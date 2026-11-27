@@ -1,17 +1,19 @@
+import {accepted,ensureSecurity,ownerMfaRequired} from './security.server';
+import {policyVersion} from './security-policy';
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { account, database, signIn, signOut } from './mishkat.server';
+import { account, rawAccount, database, signIn, signOut } from './mishkat.server';
 import surahs from '../surahs.json';
 import {actor} from './attendance.server';
-export const login = createServerFn({method:'POST'}).validator(z.object({username:z.string().trim().min(1).max(60),code:z.string().min(1).max(128),remember:z.boolean()})).handler(async({data})=>signIn(data.username,data.code,data.remember));
+export const login = createServerFn({method:'POST'}).validator(z.object({username:z.string().trim().min(1).max(60),code:z.string().min(1).max(128),remember:z.boolean(),otp:z.string().max(6).optional()})).handler(async({data})=>signIn(data.username,data.code,data.remember,data.otp));
 export const logout = createServerFn({method:'POST'}).handler(async()=>{await signOut();return true;});
 export const profile = createServerFn({method:'GET'}).handler(async()=>{
- const a=await account();if(!a)return null;
- const member=await actor();
- const db=database();
+ const a=await rawAccount();if(!a)return null;
+ const db=database();const member=a.person==='owner'?{role:'owner' as const,full_name:'خالد'}:await db.prepare('SELECT role,full_name FROM mishkat_roster WHERE id=?').bind(a.person).first<{role:'supervisor'|'teacher'|'student';full_name:string}>();if(!member)return null;
+ const policyAccepted=await accepted(a.person);
  const pref=await db.prepare('SELECT theme FROM mishkat_preferences WHERE username=?').bind(a.username).first<{theme:string}>();
- const progress=member.role==='student'?await db.prepare('SELECT surah,ayah,state,changed FROM mishkat_progress WHERE username=? ORDER BY changed DESC').bind(a.username).all<{surah:number;ayah:number;state:string;changed:number}>():{results:[]};
- return {username:a.username,role:member.role,full_name:member.full_name,theme:pref?.theme==='light'?'light' as const:'dark' as const,progress:progress.results};
+ const progress=policyAccepted&&member.role==='student'?await db.prepare('SELECT surah,ayah,state,changed FROM mishkat_progress WHERE username=? ORDER BY changed DESC').bind(a.username).all<{surah:number;ayah:number;state:string;changed:number}>():{results:[]};
+ return {policyAccepted,mfaEnabled:a.person==='owner'&&ownerMfaRequired(),username:a.username,role:member.role,full_name:member.full_name,theme:pref?.theme==='light'?'light' as const:'dark' as const,progress:progress.results};
 });
 export const themeSave = createServerFn({method:'POST'}).validator(z.enum(['dark','light'])).handler(async({data})=>{
  const a=await account();if(!a)throw Error('Unauthorized');
@@ -25,3 +27,6 @@ export const progressSave = createServerFn({method:'POST'}).validator(z.object({
  else await db.prepare('INSERT INTO mishkat_progress VALUES(?,?,?,?,?) ON CONFLICT(username,surah,ayah) DO UPDATE SET state=excluded.state,changed=excluded.changed').bind(a.username,data.surah,data.ayah,data.state,Date.now()).run();
  return true;
 });
+
+export const acceptPolicy=createServerFn({method:'POST'}).validator(z.literal(policyVersion)).handler(async()=>{const a=await rawAccount();if(!a)throw Error('Unauthorized');await ensureSecurity();await database().prepare('INSERT OR IGNORE INTO mishkat_policy_acceptance VALUES(?,?,?)').bind(a.person,policyVersion,Date.now()).run();return true;});
+export const keepAlive=createServerFn({method:'POST'}).handler(async()=>!!await account());

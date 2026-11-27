@@ -1,3 +1,5 @@
+import {ensureSecurity,ownerMfaRequired,verifyOwnerTotp,personKey,accepted,audit} from './security.server';
+import {idleSeconds} from './security-policy';
 import {normalizeDigits} from './normalize';
 import { bindings } from './bindings.server';
 import { env } from 'cloudflare:workers';
@@ -14,12 +16,18 @@ export function database() {
   if(!db) throw new Error('Database unavailable');
   return db;
 }
-export async function account() {
-  const value=getCookie(cookieName);
-  if(!value || value.length>150) return null;
-  return await database().prepare('SELECT username FROM mishkat_sessions WHERE id=? AND expires>?').bind(await digest(value),Date.now()).first<{username:string}>();
+export async function rawAccount(){
+ const value=getCookie(cookieName);if(!value||value.length>150)return null;
+ const d=database(),id=await digest(value),now=Date.now();
+ const row=await d.prepare('SELECT username,expires FROM mishkat_sessions WHERE id=? AND expires>?').bind(id,now).first<{username:string;expires:number}>();if(!row)return null;
+ await ensureSecurity();
+ if(row.username==='50505500'&&ownerMfaRequired()&&!await d.prepare('SELECT session_id FROM mishkat_owner_mfa_sessions WHERE session_id=? AND expires>?').bind(id,now).first())return null;
+ // Renew on authenticated activity; throttle renewal to at most once every minute.
+ if(row.expires<now+idleSeconds*1000-60000){const expires=now+idleSeconds*1000;await d.batch([d.prepare('UPDATE mishkat_sessions SET expires=? WHERE id=? AND expires>?').bind(expires,id,now),d.prepare('UPDATE mishkat_owner_mfa_sessions SET expires=? WHERE session_id=? AND expires>?').bind(expires,id,now)]);if(getCookie('mishkat_remember')==='1')setCookie(cookieName,value,{httpOnly:true,secure:true,sameSite:'strict',path:'/',maxAge:idleSeconds});}
+ const person=await personKey(row.username);return person?{username:row.username,person}:null;
 }
-export async function signIn(username:string, code:string, remember:boolean) {
+export async function account(){const a=await rawAccount();return a&&await accepted(a.person)?a:null;}
+export async function signIn(username:string, code:string, remember:boolean,otp:string='') {
   username=normalizeDigits(username);
   const settings=env as {MISHKAT_OWNER_CODE?:string};
   
@@ -30,19 +38,23 @@ export async function signIn(username:string, code:string, remember:boolean) {
   const expected=username==='50505500'?settings.MISHKAT_OWNER_CODE:null;
   const candidate=await deriveCode(member?.role==='student'?normalizeDigits(code):code,member?.salt??'00000000000000000000000000000000');
   const valid=username==='50505500'?(typeof expected==='string'&&await digest(expected)===await digest(code)):!!member&&candidate===member.verifier;
-  if(!valid){
+  const mfa=username==='50505500'&&ownerMfaRequired();
+  const verified=valid&&(!mfa||await verifyOwnerTotp(otp));
+  if(!verified){
     await db.prepare('INSERT INTO mishkat_attempts VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET attempts=CASE WHEN expires>? THEN attempts+1 ELSE 1 END,expires=CASE WHEN expires>? THEN expires ELSE excluded.expires END').bind(key,now+900000,now,now).run();
-    return {ok:false,message:'اسم المستخدم أو الرمز غير صحيح.'};
+    return {ok:false,message:valid&&mfa?'أدخل رمز التحقق الصحيح من تطبيق المصادقة.':'اسم المستخدم أو الرمز غير صحيح.'};
   }
   await db.prepare('DELETE FROM mishkat_attempts WHERE id=?').bind(key).run();
   await signOut();
-  const token=crypto.randomUUID()+crypto.randomUUID(), duration=remember?30*86400:86400;
-  await db.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(await digest(token),username,now+duration*1000).run();
+  await ensureSecurity();const token=crypto.randomUUID()+crypto.randomUUID(), duration=idleSeconds, sessionId=await digest(token);
+  const writes=[db.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,username,now+duration*1000)];if(mfa)writes.push(db.prepare('INSERT INTO mishkat_owner_mfa_sessions VALUES(?,?)').bind(sessionId,now+duration*1000));await db.batch(writes);
+  setCookie('mishkat_remember',remember?'1':'0',{httpOnly:true,secure:true,sameSite:'strict',path:'/',...(remember?{maxAge:duration}:{})});
   setCookie(cookieName,token,{httpOnly:true,secure:true,sameSite:'strict',path:'/',...(remember?{maxAge:duration}:{})});
+  if(username==='50505500'||member?.role!=='student')await audit((await personKey(username))||'unknown','signIn');
   return {ok:true,message:''};
 }
 export async function signOut() {
   const value=getCookie(cookieName);
   if(value) await database().prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(await digest(value)).run();
-  deleteCookie(cookieName,{path:'/'});
+  deleteCookie(cookieName,{path:'/'});deleteCookie('mishkat_remember',{path:'/'});
 }
