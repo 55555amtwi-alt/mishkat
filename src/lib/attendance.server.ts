@@ -5,7 +5,7 @@ export type Role='owner'|'supervisor'|'teacher'|'student';
 export type Staff={id:string;username:string;full_name:string;role:Role;permissions:string;circle_id:string|null};
 export async function actor():Promise<Staff>{
  const a=await account();if(!a)throw Error('Unauthorized');
- if(a.username===ownerName)return {id:'owner',username:a.username,full_name:'المالك خالد',role:'owner',permissions:'[]',circle_id:null};
+ if(a.username===ownerName)return {id:'owner',username:a.username,full_name:'خالد',role:'owner',permissions:'[]',circle_id:null};
  const r=await database().prepare('SELECT id,username,full_name,role,permissions,circle_id FROM mishkat_roster WHERE username=?').bind(a.username).first<Staff>();
  if(!r)throw Error('Unauthorized');return r;
 }
