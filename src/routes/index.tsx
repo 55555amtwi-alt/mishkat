@@ -8,7 +8,7 @@ import {MushafPage} from '../components/MushafPage';
 import '../mishkat.css';
 import {StudentDashboard} from '../components/ReportsPanel';
 import {AttendancePanel} from '../components/AttendancePanel';
-export const Route=createFileRoute('/')({component:Index});
+export const Route=createFileRoute('/')({ssr:false,component:Index});
 type Theme='dark'|'light';
 type RecordRow={surah:number;ayah:number;state:string;changed:number};
 type User={username:string;role:'owner'|'supervisor'|'teacher'|'student';full_name:string;theme:Theme;progress:RecordRow[]};
