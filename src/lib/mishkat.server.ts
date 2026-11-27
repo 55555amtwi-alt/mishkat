@@ -54,8 +54,9 @@ export async function signIn(username:string, code:string, remember:boolean,otp:
   if(username==='50505500'||member?.role!=='student')await audit((await personKey(username))||'unknown','signIn');
   return {ok:true,message:''};
 }
+export function clearSessionCookies(){deleteCookie(cookieName,{path:'/'});deleteCookie('mishkat_remember',{path:'/'});}
 export async function signOut() {
   const value=getCookie(cookieName);
   if(value){await ensureSecurity();const d=database(),id=await digest(value);await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);}
-  deleteCookie(cookieName,{path:'/'});deleteCookie('mishkat_remember',{path:'/'});
+  clearSessionCookies();
 }
