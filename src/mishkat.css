@@ -113,3 +113,5 @@
 .login-art img{display:block;max-height:420px;object-fit:contain}
 @media(max-width:680px){.staff-tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:8px}.mishkat .staff-tab{min-height:67px;font-size:.8rem}.staff-form{padding:16px}.staff-person{padding:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats article{padding:14px 12px}.stats strong{font-size:27px}.mishkat .staff-toolbar{gap:10px}.mishkat select{padding-inline-end:32px;background-position:left 8px center}.mishkat .account{flex-wrap:wrap}.login-top{z-index:1}.login-wrap{padding-top:82px}.mishkat .password button{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.mishkat *,.mishkat *::before,.mishkat *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.search-label{display:grid;gap:6px;min-width:0;font-size:14px;font-weight:600;color:var(--ink)}.search-label:focus-within{color:var(--accent)}.search-label .smart-search{margin:0}.mishkat .search-label .search-count{font-weight:400}.mishkat .staff-toolbar .search-label{align-content:start}
