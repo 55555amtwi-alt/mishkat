@@ -132,7 +132,7 @@ export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id
  d.prepare('DELETE FROM mishkat_sessions WHERE username=?').bind(p.username),
  d.prepare('DELETE FROM mishkat_preferences WHERE username=?').bind(p.username),
  d.prepare('DELETE FROM mishkat_progress WHERE username=?').bind(p.username),
- d.prepare('DELETE FROM mishkat_student_details WHERE student_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_student_details WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_milestone_exams WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_staff_details WHERE person_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_next_plans WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_attendance WHERE student_id=?').bind(x.id),
