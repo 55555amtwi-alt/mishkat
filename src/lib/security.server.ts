@@ -2,6 +2,7 @@ import {env} from 'cloudflare:workers';
 import {database} from './mishkat.server';
 import {policyVersion} from './security-policy';
 const ddl=["CREATE TABLE IF NOT EXISTS mishkat_policy_acceptance (person_id TEXT NOT NULL, version TEXT NOT NULL, accepted_at INTEGER NOT NULL, PRIMARY KEY(person_id,version))","CREATE TABLE IF NOT EXISTS mishkat_guardian_consent_log (id TEXT PRIMARY KEY, student_id TEXT NOT NULL, recorded_by TEXT NOT NULL, consent_kind TEXT NOT NULL, granted INTEGER NOT NULL, version TEXT NOT NULL, recorded_at INTEGER NOT NULL)","CREATE TABLE IF NOT EXISTS mishkat_admin_audit (id TEXT PRIMARY KEY, actor_id TEXT NOT NULL, action TEXT NOT NULL, target_id TEXT NOT NULL, recorded_at INTEGER NOT NULL)","CREATE INDEX IF NOT EXISTS mishkat_audit_date ON mishkat_admin_audit(recorded_at DESC)","CREATE TABLE IF NOT EXISTS mishkat_privacy_requests (id TEXT PRIMARY KEY, person_id TEXT NOT NULL, kind TEXT NOT NULL, message TEXT NOT NULL, created INTEGER NOT NULL, resolved INTEGER)","CREATE TABLE IF NOT EXISTS mishkat_owner_mfa_sessions_v2 (session_id TEXT PRIMARY KEY, expires INTEGER NOT NULL, secret_tag TEXT NOT NULL)","CREATE TABLE IF NOT EXISTS mishkat_owner_mfa_steps (step INTEGER PRIMARY KEY)"];
+ddl.push("CREATE TABLE IF NOT EXISTS mishkat_audit_details (audit_id TEXT PRIMARY KEY, actor_name TEXT NOT NULL, actor_role TEXT NOT NULL, target_name TEXT NOT NULL, target_role TEXT NOT NULL, detail TEXT NOT NULL)");
 let ready=false;
 export async function ensureSecurity(){if(ready)return;const d=database();await d.batch(ddl.map(sql=>d.prepare(sql)));ready=true;}
 export function ownerMfaRequired(){return !!(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim();}
@@ -19,5 +20,15 @@ export async function verifyOwnerTotp(code:string){
 }
 export async function personKey(username:string){if(username==='50505500')return 'owner';return (await database().prepare('SELECT id FROM mishkat_roster WHERE username=?').bind(username).first<{id:string}>())?.id??null;}
 export async function accepted(person:string){await ensureSecurity();return !!await database().prepare('SELECT person_id FROM mishkat_policy_acceptance WHERE person_id=? AND version=?').bind(person,policyVersion).first();}
-export async function audit(actor:string,action:string,target:string=''){await ensureSecurity();await database().prepare('INSERT INTO mishkat_admin_audit VALUES(?,?,?,?,?)').bind(crypto.randomUUID(),actor,action,target,Date.now()).run();}
+type AuditOptions={targetName?:string;targetRole?:string;detail?:string};
+const circleActions=new Set(['putAttendance','createClass','editClass','deleteClass','setSubstitute','removeSubstitute']);
+export async function auditStatements(actor:string,action:string,target:string='',options:AuditOptions={}){
+ await ensureSecurity();const d=database(),id=crypto.randomUUID();
+ const who=actor==='owner'?{full_name:'المالك',role:'owner'}:actor==='automatic'?{full_name:'النظام تلقائيًا',role:'system'}:await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(actor).first<{full_name:string;role:string}>();
+ const person=target&&!circleActions.has(action)&&action!=='resolvePrivacyRequest'?await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(target).first<{full_name:string;role:string}>():null;
+ const circle=target&&circleActions.has(action)?await d.prepare('SELECT name FROM mishkat_classes WHERE id=?').bind(target).first<{name:string}>():null;
+ return [d.prepare('INSERT INTO mishkat_admin_audit VALUES(?,?,?,?,?)').bind(id,actor,action,target,Date.now()),d.prepare('INSERT INTO mishkat_audit_details VALUES(?,?,?,?,?,?)').bind(id,who?.full_name??'حساب سابق',who?.role??'',options.targetName??person?.full_name??circle?.name??'',options.targetRole??person?.role??(circle?'circle':''),options.detail??'')];
+}
+export async function audit(actor:string,action:string,target:string='',options:AuditOptions={}){await database().batch(await auditStatements(actor,action,target,options));}
+export async function auditCircleName(id:string|null|undefined){if(!id)return 'دون حلقة';return (await database().prepare('SELECT name FROM mishkat_classes WHERE id=?').bind(id).first<{name:string}>())?.name??'حلقة غير متاحة';}
 export function guardianStatement(actor:string,student:string,kind:string,granted:boolean){return database().prepare('INSERT INTO mishkat_guardian_consent_log VALUES(?,?,?,?,?,?,?)').bind(crypto.randomUUID(),student,actor,kind,granted?1:0,policyVersion,Date.now());}
