@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS mishkat_preferences (username TEXT PRIMARY KEY, theme TEXT NOT NULL DEFAULT 'dark');
+CREATE TABLE IF NOT EXISTS mishkat_sessions (id TEXT PRIMARY KEY, username TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mishkat_attempts (id TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mishkat_progress (username TEXT NOT NULL, surah INTEGER NOT NULL, ayah INTEGER NOT NULL, state TEXT NOT NULL, changed INTEGER NOT NULL, PRIMARY KEY(username,surah,ayah));

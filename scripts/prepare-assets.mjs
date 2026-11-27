@@ -1,0 +1,11 @@
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+const encoded=[1,2,3].map(n=>readFileSync(new URL('../data/quran-part-0'+n+'.b64',import.meta.url),'utf8').trim()).join('');
+const bytes=Buffer.from(encoded,'base64');
+const surahs=JSON.parse(gunzipSync(bytes).toString('utf8'));
+if(surahs.length!==114||surahs.reduce((n,s)=>n+s.ayahs.length,0)!==6236)throw Error('Invalid Quran data');
+const folder=new URL('../public/assets/',import.meta.url);
+mkdirSync(folder,{recursive:true});
+for(const s of surahs)writeFileSync(new URL('surah-'+s.number+'.json',folder),JSON.stringify(s));
+console.log('Prepared 114 surahs / 6236 ayahs');

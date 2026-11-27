@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS mishkat_roster (id TEXT PRIMARY KEY, username TEXT NOT NULL UNIQUE, full_name TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('supervisor','teacher','student')), permissions TEXT NOT NULL DEFAULT '[]', circle_id TEXT, salt TEXT NOT NULL, verifier TEXT NOT NULL, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mishkat_classes (id TEXT PRIMARY KEY, name TEXT NOT NULL, teacher_id TEXT, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mishkat_attendance (circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('حاضر','غائب','متأخر','مستأذن')), PRIMARY KEY(circle_id,student_id,day));
