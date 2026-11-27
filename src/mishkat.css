@@ -115,3 +115,22 @@
 @media(prefers-reduced-motion:reduce){.mishkat *,.mishkat *::before,.mishkat *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .search-label{display:grid;gap:6px;min-width:0;font-size:14px;font-weight:600;color:var(--ink)}.search-label:focus-within{color:var(--accent)}.search-label .smart-search{margin:0}.mishkat .search-label .search-count{font-weight:400}.mishkat .staff-toolbar .search-label{align-content:start}
+
+/* Stable admin tab viewport: keep the navigation in place during async loading. */
+.staff-panel{overflow-anchor:none}
+.staff-tab-content{display:flow-root;min-height:100vh;min-height:100svh;overflow-anchor:none}
+.staff-tab-content>section,.staff-tab-content>form,.staff-tab-content>.attendance-list,.staff-tab-content>.stats{animation:none!important}
+.mishkat .staff-tab:not(:disabled):active{transform:none}
+.mishkat .staff-tab{-webkit-tap-highlight-color:transparent;transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s}
+.student-search-results{max-height:250px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--input)}
+.student-search-results .empty,.student-search-results>p{margin:0;padding:14px;border:0}
+.mishkat .student-result{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px;min-height:52px}
+.student-result:last-child{border-bottom:0}
+.student-result>span{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.student-result>.ui-icon{color:var(--gold)}
+.mishkat .student-result:hover,.mishkat .student-result:focus-visible{background:var(--soft-gold)}
+.mishkat .student-result:focus-visible{outline-offset:-3px}
+.picked-student{display:flex;align-items:center;gap:10px;border:1px solid #31976a;background:#31976a14;border-radius:12px;padding:12px;min-width:0}
+.picked-student>.ui-icon{color:var(--success)}.picked-student>div{display:grid;flex:1;min-width:0;overflow-wrap:anywhere}
+.picked-student .plain{font-size:.8rem;padding-inline:10px}
+.workload-label{font-size:14px;font-weight:600}.workload-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}.workload-choices button{width:100%;min-height:52px}
