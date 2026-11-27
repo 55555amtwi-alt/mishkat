@@ -1,4 +1,4 @@
-import {audit,guardianRecord,ensureSecurity} from './security.server';
+import {audit,guardianStatement,ensureSecurity} from './security.server';
 import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 import {database,deriveCode} from './mishkat.server';
@@ -59,12 +59,12 @@ export const createPerson=createServerFn({method:'POST'}).validator(z.object({ro
  if(student&&(!/^[12]\d{9}$/.test(x.username)||!/^05\d{8}$/.test(loginCode)||x.full_name.split(/\s+/).length<3||!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
  const salt=crypto.randomUUID().replaceAll('-',''),memberId=crypto.randomUUID();
  const insert=d.prepare('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)').bind(memberId,x.username,x.full_name,x.role,JSON.stringify(x.role==='supervisor'?x.permissions:[]),student?x.circle??null:null,salt,await deriveCode(loginCode,salt),Date.now());
- if(student)await d.batch([insert,d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?)').bind(memberId,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,loginCode.slice(-4))]);else if(x.role==='teacher'&&x.age)await d.batch([insert,d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?)').bind(memberId,x.age)]);else await insert.run();if(student){await guardianRecord(a.id,memberId,'processing',true);await guardianRecord(a.id,memberId,'reports',!!x.guardianConsent);}await audit(a.id,'createPerson',memberId);return true;
+ if(student){await ensureSecurity();await d.batch([insert,d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?)').bind(memberId,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,loginCode.slice(-4)),guardianStatement(a.id,memberId,'processing',true),guardianStatement(a.id,memberId,'reports',!!x.guardianConsent)]);}else if(x.role==='teacher'&&x.age)await d.batch([insert,d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?)').bind(memberId,x.age)]);else await insert.run();await audit(a.id,'createPerson',memberId);return true;
 });
 export const changePermissions=createServerFn({method:'POST'}).validator(z.object({id,permissions:z.array(perms).max(5)})).handler(async({data:x})=>{
  const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await database().prepare("UPDATE mishkat_roster SET permissions=? WHERE id=? AND role='supervisor'").bind(JSON.stringify(x.permissions),x.id).run();await audit(a.id,'changePermissions',x.id);return true;
 });
-export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional()})).handler(async({data:x})=>{
+export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();const old=await d.prepare('SELECT username,role FROM mishkat_roster WHERE id=?').bind(x.id).first<{username:string;role:string}>();
  if(!old||x.username===ownerName||(old.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  const student=old.role==='student',c=student?normalizeDigits(x.code||''):x.code||'';
@@ -77,7 +77,8 @@ export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,f
  if(x.username!==old.username)statements.push(d.prepare('UPDATE mishkat_preferences SET username=? WHERE username=?').bind(x.username,old.username),d.prepare('UPDATE mishkat_progress SET username=? WHERE username=?').bind(x.username,old.username));
  if(student)statements.push(d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET age=excluded.age,grade=excluded.grade,memorized=excluded.memorized,guardian_consent=excluded.guardian_consent,guardian_last4=COALESCE(excluded.guardian_last4,mishkat_student_details.guardian_last4)').bind(x.id,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,c?c.slice(-4):null));
  else if(x.age)statements.push(d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?) ON CONFLICT(person_id) DO UPDATE SET age=excluded.age').bind(x.id,x.age));
- await d.batch(statements);if(student&&x.guardianConsent!==undefined)await guardianRecord(a.id,x.id,'reports',x.guardianConsent);await audit(a.id,'editPerson',x.id);return true;
+ if(student){await ensureSecurity();if(x.guardianConsent!==undefined)statements.push(guardianStatement(a.id,x.id,'reports',x.guardianConsent));if(x.guardianProcessing!==undefined)statements.push(guardianStatement(a.id,x.id,'processing',x.guardianProcessing));}
+ await d.batch(statements);await audit(a.id,'editPerson',x.id);return true;
 });
 export const editClass=createServerFn({method:'POST'}).validator(z.object({id,name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
