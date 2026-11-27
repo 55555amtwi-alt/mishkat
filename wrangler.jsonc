@@ -1,10 +1,21 @@
 {
- "$schema":"node_modules/wrangler/config-schema.json",
- "name":"mishkat",
- "main":"src/server.ts",
- "compatibility_date":"2026-11-27",
- "compatibility_flags":["nodejs_compat"],
- "observability":{"enabled":true},
- "workers_dev":true
- // Before deployment: add d1_databases with binding DB, database_name mishkat-db and your real database_id.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mishkat",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mishkat-db",
+      "database_id": "9235196e-4c89-45a2-bb43-3aea4ca162e0",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
