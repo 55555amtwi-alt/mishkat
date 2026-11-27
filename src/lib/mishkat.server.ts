@@ -27,9 +27,9 @@ export async function signIn(username:string, code:string, remember:boolean) {
   const row=await db.prepare('SELECT attempts,expires FROM mishkat_attempts WHERE id=?').bind(key).first<{attempts:number;expires:number}>();
   if(row && row.expires>now && row.attempts>=8) return {ok:false,message:'محاولات كثيرة، حاول لاحقًا.'};
   const member=await db.prepare('SELECT salt,verifier,role FROM mishkat_roster WHERE username=?').bind(username).first<{salt:string;verifier:string;role:string}>();
-  const expected=username==='1234567890'?settings.MISHKAT_OWNER_CODE:null;
+  const expected=username==='50505500'?settings.MISHKAT_OWNER_CODE:null;
   const candidate=await deriveCode(member?.role==='student'?normalizeDigits(code):code,member?.salt??'00000000000000000000000000000000');
-  const valid=username==='1234567890'?(typeof expected==='string'&&await digest(expected)===await digest(code)):!!member&&candidate===member.verifier;
+  const valid=username==='50505500'?(typeof expected==='string'&&await digest(expected)===await digest(code)):!!member&&candidate===member.verifier;
   if(!valid){
     await db.prepare('INSERT INTO mishkat_attempts VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET attempts=CASE WHEN expires>? THEN attempts+1 ELSE 1 END,expires=CASE WHEN expires>? THEN expires ELSE excluded.expires END').bind(key,now+900000,now,now).run();
     return {ok:false,message:'اسم المستخدم أو الرمز غير صحيح.'};
