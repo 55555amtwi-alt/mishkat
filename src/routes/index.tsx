@@ -14,7 +14,7 @@ type RecordRow={surah:number;ayah:number;state:string;changed:number};
 type User={username:string;role:'owner'|'supervisor'|'teacher'|'student';full_name:string;theme:Theme;progress:RecordRow[]};
 type Verse={number:number;numberInSurah:number;text:string};
 const arabic=(n:number)=>n.toLocaleString('ar-SA');
-export function Index(){
+function Index(){
  const [user,setUser]=useState<User|null>(null),[theme,setTheme]=useState<Theme>('dark'),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const [name,setName]=useState(''),[code,setCode]=useState(''),[remember,setRemember]=useState(true),[show,setShow]=useState(false);
  const [view,setView]=useState<'home'|'read'|'progress'|'staff'>('home'),[surah,setSurah]=useState(1),[verses,setVerses]=useState<Verse[]>([]),[verse,setVerse]=useState(1),[hidden,setHidden]=useState(false),[repeat,setRepeat]=useState(1),[playing,setPlaying]=useState(false),[search,setSearch]=useState('');

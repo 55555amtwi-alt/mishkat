@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/prepare-assets.mjs && vite dev",
-    "build": "node scripts/prepare-assets.mjs && vite build",
+    "build": "npm run check:framework && node scripts/prepare-assets.mjs && vite build",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
-    "db:migrate": "wrangler d1 migrations apply mishkat-db --remote"
+    "db:migrate": "wrangler d1 migrations apply mishkat-db --remote",
+    "check:framework": "node scripts/check-framework.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.83.0",

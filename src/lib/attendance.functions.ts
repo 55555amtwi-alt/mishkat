@@ -24,29 +24,29 @@ export const getStaffView=createServerFn({method:'GET'}).handler(async()=>{
  const substitutes=permit(a,'classes')?(await db.prepare('SELECT circle_id,teacher_id,starts,ends FROM mishkat_substitutes ORDER BY starts DESC').all<Substitute>()).results:[];
  return {substitutes,role:a.role,name:a.full_name,permissions:JSON.parse(a.permissions) as string[],circles,people:people.map(p=>({...p,username:permit(a,'accounts')?p.username:''}))};
 });
-export const getAttendance=createServerFn({method:'POST'}).inputValidator(z.object({circle:id,day})).handler(async({data:x})=>{
+export const getAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
  await evaluateDismissals();
  return (await database().prepare("SELECT r.id,r.full_name,t.state,(SELECT m.label FROM mishkat_milestones m WHERE m.student_id=r.id AND m.starts<=tdate.day AND (m.ends IS NULL OR m.ends>tdate.day) ORDER BY m.starts DESC LIMIT 1) milestone,w.memorization_pages FROM mishkat_roster r CROSS JOIN (SELECT ? day) tdate LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_attendance t ON t.student_id=r.id AND t.circle_id=r.circle_id AND t.day=tdate.day WHERE r.role='student' AND r.circle_id=? AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").bind(x.day,x.circle).all<{id:string;full_name:string;state:string|null;milestone:string|null;memorization_pages:number|null}>()).results;
 });
-export const putAttendance=createServerFn({method:'POST'}).inputValidator(z.object({circle:id,day,rows:z.array(z.object({student:id,state})).max(300)})).handler(async({data:x})=>{
+export const putAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day,rows:z.array(z.object({student:id,state})).max(300)})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');const d=database();
  if(new Set(x.rows.map(r=>r.student)).size!==x.rows.length)throw Error('Duplicate student');
  const roster=(await d.prepare("SELECT id FROM mishkat_roster WHERE role='student' AND circle_id=? AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle).all<{id:string}>()).results;
  const ids=new Set(roster.map(r=>r.id));if(!ids.size||x.rows.length!==ids.size||x.rows.some(r=>!ids.has(r.student)))throw Error('Complete roster required');
  await d.batch([...x.rows.map(r=>d.prepare('INSERT INTO mishkat_attendance VALUES(?,?,?,?) ON CONFLICT(circle_id,student_id,day) DO UPDATE SET state=excluded.state').bind(x.circle,r.student,x.day,r.state)),d.prepare('INSERT INTO mishkat_attendance_days VALUES(?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET saved_at=excluded.saved_at').bind(x.circle,x.day,Date.now())]);await evaluateDismissals();return true;
 });
-export const createClass=createServerFn({method:'POST'}).inputValidator(z.object({name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
+export const createClass=createServerFn({method:'POST'}).validator(z.object({name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
  if(x.teacher&&!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='teacher'").bind(x.teacher).first())throw Error('Invalid teacher');
  await d.prepare('INSERT INTO mishkat_classes VALUES(?,?,?,?)').bind(crypto.randomUUID(),x.name,x.teacher,Date.now()).run();return true;
 });
-export const enrollStudent=createServerFn({method:'POST'}).inputValidator(z.object({student:id,circle:id})).handler(async({data:x})=>{
+export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({student:id,circle:id})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'enroll'))throw Error('Unauthorized');if(!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
  await d.prepare("UPDATE mishkat_roster SET circle_id=? WHERE id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle,x.student).run();return true;
 });
 
-export const createPerson=createServerFn({method:'POST'}).inputValidator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(5),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional()})).handler(async({data:x})=>{
+export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(5),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();
  if(x.username===ownerName||(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  const student=x.role==='student';
@@ -56,10 +56,10 @@ export const createPerson=createServerFn({method:'POST'}).inputValidator(z.objec
  const insert=d.prepare('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)').bind(memberId,x.username,x.full_name,x.role,JSON.stringify(x.role==='supervisor'?x.permissions:[]),null,salt,await deriveCode(loginCode,salt),Date.now());
  if(student)await d.batch([insert,d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?)').bind(memberId,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,loginCode.slice(-4))]);else if(x.age)await d.batch([insert,d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?)').bind(memberId,x.age)]);else await insert.run();return true;
 });
-export const changePermissions=createServerFn({method:'POST'}).inputValidator(z.object({id,permissions:z.array(perms).max(5)})).handler(async({data:x})=>{
+export const changePermissions=createServerFn({method:'POST'}).validator(z.object({id,permissions:z.array(perms).max(5)})).handler(async({data:x})=>{
  const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await database().prepare("UPDATE mishkat_roster SET permissions=? WHERE id=? AND role='supervisor'").bind(JSON.stringify(x.permissions),x.id).run();return true;
 });
-export const editPerson=createServerFn({method:'POST'}).inputValidator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional()})).handler(async({data:x})=>{
+export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();const old=await d.prepare('SELECT username,role FROM mishkat_roster WHERE id=?').bind(x.id).first<{username:string;role:string}>();
  if(!old||x.username===ownerName||(old.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  const student=old.role==='student',c=student?normalizeDigits(x.code||''):x.code||'';
@@ -74,13 +74,13 @@ export const editPerson=createServerFn({method:'POST'}).inputValidator(z.object(
  else if(x.age)statements.push(d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?) ON CONFLICT(person_id) DO UPDATE SET age=excluded.age').bind(x.id,x.age));
  await d.batch(statements);return true;
 });
-export const editClass=createServerFn({method:'POST'}).inputValidator(z.object({id,name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
+export const editClass=createServerFn({method:'POST'}).validator(z.object({id,name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
  if(x.teacher&&!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='teacher'").bind(x.teacher).first())throw Error('Invalid teacher');
  await d.prepare('UPDATE mishkat_classes SET name=?,teacher_id=? WHERE id=?').bind(x.name,x.teacher,x.id).run();return true;
 });
 
-export const personDetails=createServerFn({method:'POST'}).inputValidator(z.object({id})).handler(async({data:x})=>{
+export const personDetails=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'accounts'))throw Error('Unauthorized');
  const p=await d.prepare('SELECT id,role,full_name,username,circle_id,created FROM mishkat_roster WHERE id=?').bind(x.id).first<{id:string;role:string;full_name:string;username:string;circle_id:string|null;created:number}>();
  if(!p||(p.role==='supervisor'&&a.role!=='owner'))throw Error('Unauthorized');
@@ -88,21 +88,21 @@ export const personDetails=createServerFn({method:'POST'}).inputValidator(z.obje
  const staff=p.role!=='student'?await d.prepare('SELECT age FROM mishkat_staff_details WHERE person_id=?').bind(x.id).first<{age:number}>():null;
  return {...p,age:info?.age??staff?.age??null,grade:info?.grade??'',memorized:info?.memorized??'',guardianConsent:!!info?.guardian_consent,guardianLast4:info?.guardian_last4??null};
 });
-export const setSubstitute=createServerFn({method:'POST'}).inputValidator(z.object({circle:id,teacher:id,starts:day,ends:day})).handler(async({data:x})=>{
+export const setSubstitute=createServerFn({method:'POST'}).validator(z.object({circle:id,teacher:id,starts:day,ends:day})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes')||x.starts>x.ends)throw Error('Unauthorized or invalid dates');
  if(!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first()||!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='teacher'").bind(x.teacher).first())throw Error('Invalid assignment');
  await d.prepare('INSERT INTO mishkat_substitutes VALUES(?,?,?,?) ON CONFLICT(circle_id,teacher_id) DO UPDATE SET starts=excluded.starts,ends=excluded.ends').bind(x.circle,x.teacher,x.starts,x.ends).run();return true;
 });
-export const removeSubstitute=createServerFn({method:'POST'}).inputValidator(z.object({circle:id,teacher:id})).handler(async({data:x})=>{
+export const removeSubstitute=createServerFn({method:'POST'}).validator(z.object({circle:id,teacher:id})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'classes'))throw Error('Unauthorized');await database().prepare('DELETE FROM mishkat_substitutes WHERE circle_id=? AND teacher_id=?').bind(x.circle,x.teacher).run();return true;
 });
 const verse=z.object({surah:z.number().int().min(1).max(114),ayah:z.number().int().min(1).max(286)});
 const recKind=z.enum(['memorization','review']);
-export const listRecitations=createServerFn({method:'POST'}).inputValidator(z.object({circle:id,day})).handler(async({data:x})=>{
+export const listRecitations=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
  return (await database().prepare('SELECT t.student_id,t.kind,t.from_surah,t.from_ayah,t.to_surah,t.to_ayah FROM mishkat_recitations t JOIN mishkat_roster r ON r.id=t.student_id AND r.circle_id=t.circle_id WHERE t.circle_id=? AND t.day=?').bind(x.circle,x.day).all<{student_id:string;kind:'memorization'|'review';from_surah:number|null;from_ayah:number|null;to_surah:number|null;to_ayah:number|null}>()).results;
 });
-export const saveRecitation=createServerFn({method:'POST'}).inputValidator(z.object({circle:id,day,student:id,kind:recKind,range:z.object({from:verse,to:verse}).nullable()})).handler(async({data:x})=>{
+export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({circle:id,day,student:id,kind:recKind,range:z.object({from:verse,to:verse}).nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND circle_id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.student,x.circle).first())throw Error('Invalid student');
  const milestone=await d.prepare('SELECT label FROM mishkat_milestones WHERE student_id=? AND starts<=? AND (ends IS NULL OR ends>?) ORDER BY starts DESC LIMIT 1').bind(x.student,x.day,x.day).first<{label:string}>();
@@ -113,7 +113,7 @@ export const saveRecitation=createServerFn({method:'POST'}).inputValidator(z.obj
  const r=x.range;await d.prepare('INSERT INTO mishkat_recitations VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET from_surah=excluded.from_surah,from_ayah=excluded.from_ayah,to_surah=excluded.to_surah,to_ayah=excluded.to_ayah,recorded_by=excluded.recorded_by').bind(x.circle,x.student,x.day,x.kind,r?.from.surah??null,r?.from.ayah??null,r?.to.surah??null,r?.to.ayah??null,a.id).run();return true;
 });
 
-export const deletePerson=createServerFn({method:'POST'}).inputValidator(z.object({id})).handler(async({data:x})=>{
+export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
  const a=await actor(),d=database();const p=await d.prepare('SELECT role,username FROM mishkat_roster WHERE id=? AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)').bind(x.id).first<{role:string;username:string}>();
  if(!p||p.username===ownerName||(p.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  await d.batch([
@@ -129,7 +129,7 @@ export const deletePerson=createServerFn({method:'POST'}).inputValidator(z.objec
  d.prepare('UPDATE mishkat_classes SET teacher_id=NULL WHERE teacher_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_blacklist WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_dismissal_log WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_milestones WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_workload WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_roster WHERE id=?').bind(x.id)]);return true;
 });
-export const deleteClass=createServerFn({method:'POST'}).inputValidator(z.object({id})).handler(async({data:x})=>{
+export const deleteClass=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
  await d.batch([d.prepare('UPDATE mishkat_roster SET circle_id=NULL WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE circle_id=?').bind(x.id),

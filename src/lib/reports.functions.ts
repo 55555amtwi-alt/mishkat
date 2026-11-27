@@ -25,13 +25,13 @@ async function counts(circle:string|null,start:string,end:string){
  WHERE r.role='student' AND (? IS NULL OR r.circle_id=? OR t.circle_id=?)
  GROUP BY r.id,r.full_name,r.circle_id,c.name`).bind(start,end,circle,circle,circle,circle,circle).all<Counts>()).results;
 }
-export const attendanceReport=createServerFn({method:'POST'}).inputValidator(z.object({circle:id.nullable(),start:day,end:day})).handler(async({data:x})=>{
+export const attendanceReport=createServerFn({method:'POST'}).validator(z.object({circle:id.nullable(),start:day,end:day})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'attendance')||x.start>x.end)throw Error('Unauthorized or invalid period');
  const end=x.end>saudiToday()?saudiToday():x.end;
  const rows=ranked(await counts(x.circle,x.start,end));
  return {rows,start:x.start,end,completedDays:(await database().prepare('SELECT COUNT(*) n FROM mishkat_attendance_days WHERE day BETWEEN ? AND ? AND (? IS NULL OR circle_id=?)').bind(x.start,end,x.circle,x.circle).first<{n:number}>())?.n??0};
 });
-export const setNextPlan=createServerFn({method:'POST'}).inputValidator(z.object({student:id,surah:z.number().int().min(1).max(114),ayah:z.number().int().min(1).max(286)})).handler(async({data:x})=>{
+export const setNextPlan=createServerFn({method:'POST'}).validator(z.object({student:id,surah:z.number().int().min(1).max(114),ayah:z.number().int().min(1).max(286)})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'accounts')&&!permit(a,'classes'))throw Error('Unauthorized');
  if(x.ayah>surahs[x.surah-1].count||!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid plan');
  await d.prepare('INSERT INTO mishkat_next_plans VALUES(?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET surah=excluded.surah,ayah=excluded.ayah,updated=excluded.updated').bind(x.student,x.surah,x.ayah,Date.now()).run();return true;
@@ -50,7 +50,7 @@ export const studentDashboard=createServerFn({method:'GET'}).handler(async()=>{
  const milestone=await d.prepare('SELECT label FROM mishkat_milestones WHERE student_id=? AND starts<=? AND (ends IS NULL OR ends>?) ORDER BY starts DESC LIMIT 1').bind(a.id,today,today).first<{label:string}>();
  return {memorizationPages:workload?.memorization_pages??null,milestone:milestone?.label??null,dismissed,circle:me?.circle_name??null,circleRank:here?.rank??null,circleCount:localRank.filter(r=>r.total>0).length,globalRank:me?.rank??null,globalCount:global.filter(r=>r.total>0).length,plan:plan?{...plan,page:pages[plan.surah-1]?.[plan.ayah-1]??null}:null};
 });
-export const individualReport=createServerFn({method:'POST'}).inputValidator(z.object({student:id,circle:id.nullable(),start:day,end:day})).handler(async({data:x})=>{
+export const individualReport=createServerFn({method:'POST'}).validator(z.object({student:id,circle:id.nullable(),start:day,end:day})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'attendance')||x.start>x.end)throw Error('Unauthorized');
  const end=x.end>saudiToday()?saudiToday():x.end,d=database();
  const days=(await d.prepare('SELECT a.day,a.state,c.name circle_name FROM mishkat_attendance a JOIN mishkat_attendance_days s ON s.circle_id=a.circle_id AND s.day=a.day JOIN mishkat_classes c ON c.id=a.circle_id WHERE a.student_id=? AND a.day BETWEEN ? AND ? AND (? IS NULL OR a.circle_id=?) ORDER BY a.day DESC').bind(x.student,x.start,end,x.circle,x.circle).all<{day:string;state:string;circle_name:string}>()).results;

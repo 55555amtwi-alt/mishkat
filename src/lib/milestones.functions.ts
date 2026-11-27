@@ -11,18 +11,18 @@ export const milestoneView=createServerFn({method:'GET'}).handler(async()=>{
  const active=(await d.prepare('SELECT m.id,m.student_id,m.label,m.starts,r.full_name FROM mishkat_milestones m JOIN mishkat_roster r ON r.id=m.student_id WHERE m.ends IS NULL ORDER BY m.starts DESC').all<{id:string;student_id:string;label:string;starts:string;full_name:string}>()).results;
  return {students,active};
 });
-export const assignMilestone=createServerFn({method:'POST'}).inputValidator(z.object({student:id,number:z.number().int().min(1).max(15)})).handler(async({data:x})=>{
+export const assignMilestone=createServerFn({method:'POST'}).validator(z.object({student:id,number:z.number().int().min(1).max(15)})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'milestones'))throw Error('Unauthorized');
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.student).first())throw Error('Invalid student');
  const today=saudiToday();
  // Closing a milestone retains its dated history; review-only takes effect immediately.
  await d.batch([d.prepare('UPDATE mishkat_milestones SET ends=? WHERE student_id=? AND ends IS NULL').bind(today,x.student),d.prepare('INSERT INTO mishkat_milestones VALUES(?,?,?,?,NULL,?)').bind(crypto.randomUUID(),x.student,'المرحلية '+x.number,today,a.id)]);return true;
 });
-export const finishMilestone=createServerFn({method:'POST'}).inputValidator(z.object({id})).handler(async({data:x})=>{
+export const finishMilestone=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');
  await database().prepare('UPDATE mishkat_milestones SET ends=? WHERE id=? AND ends IS NULL').bind(saudiToday(),x.id).run();return true;
 });
-export const setWorkload=createServerFn({method:'POST'}).inputValidator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{
+export const setWorkload=createServerFn({method:'POST'}).validator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'milestones')&&!permit(a,'accounts')&&!permit(a,'classes'))throw Error('Unauthorized');
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid student');
  await d.prepare('INSERT INTO mishkat_workload VALUES(?,?,?) ON CONFLICT(student_id) DO UPDATE SET memorization_pages=excluded.memorization_pages,updated=excluded.updated').bind(x.student,x.pages,Date.now()).run();return true;
