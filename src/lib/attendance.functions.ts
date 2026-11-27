@@ -17,11 +17,11 @@ type Substitute={circle_id:string;teacher_id:string;starts:string;ends:string};
 export const getStaffView=createServerFn({method:'GET'}).handler(async()=>{
  const a=await actor(),db=database();
  if(a.role!=='student')await evaluateDismissals();
- const circles=a.role==='owner'||a.role==='supervisor'?(await db.prepare('SELECT id,name,teacher_id FROM mishkat_classes ORDER BY name').all<Circle>()).results:a.role==='teacher'?(await db.prepare('SELECT id,name,teacher_id FROM mishkat_classes WHERE teacher_id=? OR id IN (SELECT circle_id FROM mishkat_substitutes WHERE teacher_id=? AND starts<=? AND ends>=?) ORDER BY name').bind(a.id,a.id,saudiToday(),saudiToday()).all<Circle>()).results:[];
+ const circles=a.role==='owner'||a.role==='supervisor'?(await db.prepare('SELECT id,name,teacher_id FROM mishkat_classes ORDER BY name').all<Circle>()).results:a.role==='teacher'?(await db.prepare('SELECT id,name,teacher_id FROM mishkat_classes WHERE teacher_id=? OR id IN (SELECT circle_id FROM mishkat_substitutes WHERE teacher_id=? AND starts=? AND ends>=?) ORDER BY name').bind(a.id,a.id,saudiToday(),saudiToday()).all<Circle>()).results:[];
  let people:Person[]=[];
  if(a.role==='owner')people=(await db.prepare('SELECT id,username,full_name,role,circle_id,permissions FROM mishkat_roster WHERE id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY created DESC,id DESC').all<Person>()).results;
  else if(a.role==='supervisor'&&(permit(a,'accounts')||permit(a,'enroll')||permit(a,'classes')||permit(a,'attendance')))people=(await db.prepare("SELECT id,username,full_name,role,circle_id,permissions FROM mishkat_roster WHERE role IN ('teacher','student') AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY created DESC,id DESC").all<Person>()).results;
- const substitutes=permit(a,'classes')?(await db.prepare('SELECT circle_id,teacher_id,starts,ends FROM mishkat_substitutes ORDER BY starts DESC').all<Substitute>()).results:[];
+ const substitutes=permit(a,'classes')?(await db.prepare('SELECT circle_id,teacher_id,starts,ends FROM mishkat_substitutes WHERE starts=? AND ends>=? ORDER BY starts DESC').bind(saudiToday(),saudiToday()).all<Substitute>()).results:[];
  return {substitutes,role:a.role,name:a.full_name,permissions:JSON.parse(a.permissions) as string[],circles,people:people.map(p=>({...p,username:permit(a,'accounts')?p.username:''}))};
 });
 export const getAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
@@ -88,10 +88,11 @@ export const personDetails=createServerFn({method:'POST'}).validator(z.object({i
  const staff=p.role!=='student'?await d.prepare('SELECT age FROM mishkat_staff_details WHERE person_id=?').bind(x.id).first<{age:number}>():null;
  return {...p,age:info?.age??staff?.age??null,grade:info?.grade??'',memorized:info?.memorized??'',guardianConsent:!!info?.guardian_consent,guardianLast4:info?.guardian_last4??null};
 });
-export const setSubstitute=createServerFn({method:'POST'}).validator(z.object({circle:id,teacher:id,starts:day,ends:day})).handler(async({data:x})=>{
- const a=await actor(),d=database();if(!permit(a,'classes')||x.starts>x.ends)throw Error('Unauthorized or invalid dates');
+export const setSubstitute=createServerFn({method:'POST'}).validator(z.object({circle:id,teacher:id})).handler(async({data:x})=>{
+ const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
  if(!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first()||!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='teacher'").bind(x.teacher).first())throw Error('Invalid assignment');
- await d.prepare('INSERT INTO mishkat_substitutes VALUES(?,?,?,?) ON CONFLICT(circle_id,teacher_id) DO UPDATE SET starts=excluded.starts,ends=excluded.ends').bind(x.circle,x.teacher,x.starts,x.ends).run();return true;
+ const assignmentDay=saudiToday();
+ await d.prepare('INSERT INTO mishkat_substitutes VALUES(?,?,?,?) ON CONFLICT(circle_id,teacher_id) DO UPDATE SET starts=excluded.starts,ends=excluded.ends').bind(x.circle,x.teacher,assignmentDay,assignmentDay).run();return true;
 });
 export const removeSubstitute=createServerFn({method:'POST'}).validator(z.object({circle:id,teacher:id})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'classes'))throw Error('Unauthorized');await database().prepare('DELETE FROM mishkat_substitutes WHERE circle_id=? AND teacher_id=?').bind(x.circle,x.teacher).run();return true;

@@ -17,5 +17,5 @@ export async function mayRecord(a:Staff,circle:string,day=saudiToday()){
  if(permit(a,'attendance')||(a.role==='teacher'&&c.teacher_id===a.id))return true;
  if(a.role!=='teacher')return false;
  const now=saudiToday();
- return !!await db.prepare('SELECT teacher_id FROM mishkat_substitutes WHERE circle_id=? AND teacher_id=? AND starts<=? AND ends>=? AND starts<=? AND ends>=?').bind(circle,a.id,now,now,day,day).first();
+ return !!await db.prepare('SELECT teacher_id FROM mishkat_substitutes WHERE circle_id=? AND teacher_id=? AND starts=? AND ends>=? AND starts<=? AND ends>=?').bind(circle,a.id,now,now,day,day).first();
 }
