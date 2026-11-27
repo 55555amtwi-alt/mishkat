@@ -22,7 +22,7 @@ async function counts(circle:string|null,start:string,end:string){
  COALESCE(SUM(t.state='حاضر'),0) present,COALESCE(SUM(t.state='متأخر'),0) late,
  COALESCE(SUM(t.state='غائب'),0) absent,COALESCE(SUM(t.state='مستأذن'),0) excused
  FROM mishkat_roster r LEFT JOIN mishkat_classes c ON c.id=r.circle_id
- LEFT JOIN (SELECT a.* FROM mishkat_attendance a JOIN mishkat_attendance_days s ON s.circle_id=a.circle_id AND s.day=a.day WHERE a.day BETWEEN ? AND ? AND (? IS NULL OR a.circle_id=?)) t ON t.student_id=r.id
+ LEFT JOIN (SELECT * FROM (SELECT a.*,ROW_NUMBER() OVER(PARTITION BY a.student_id,a.day ORDER BY s.saved_at DESC,a.circle_id DESC) rn FROM mishkat_attendance a JOIN mishkat_attendance_days s ON s.circle_id=a.circle_id AND s.day=a.day WHERE a.day BETWEEN ? AND ? AND (? IS NULL OR a.circle_id=?)) WHERE rn=1) t ON t.student_id=r.id
  WHERE r.role='student' AND (? IS NULL OR r.circle_id=? OR t.circle_id=?)
  GROUP BY r.id,r.full_name,r.circle_id,c.name`).bind(start,end,circle,circle,circle,circle,circle).all<Counts>()).results;
 }
@@ -30,7 +30,8 @@ export const attendanceReport=createServerFn({method:'POST'}).validator(z.object
  const a=await actor();if(!permit(a,'attendance')||x.start>x.end)throw Error('Unauthorized or invalid period');
  const end=x.end>saudiToday()?saudiToday():x.end;
  const rows=ranked(await counts(x.circle,x.start,end));
- return {rows,start:x.start,end,completedDays:(await database().prepare('SELECT COUNT(*) n FROM mishkat_attendance_days WHERE day BETWEEN ? AND ? AND (? IS NULL OR circle_id=?)').bind(x.start,end,x.circle,x.circle).first<{n:number}>())?.n??0};
+ const saved=await database().prepare('SELECT COUNT(DISTINCT day) days,COUNT(*) sessions FROM mishkat_attendance_days WHERE day BETWEEN ? AND ? AND (? IS NULL OR circle_id=?)').bind(x.start,end,x.circle,x.circle).first<{days:number;sessions:number}>();
+ return {rows,start:x.start,end,completedDays:saved?.days??0,completedSessions:saved?.sessions??0};
 });
 export const setNextPlan=createServerFn({method:'POST'}).validator(z.object({student:id,surah:z.number().int().min(1).max(114),ayah:z.number().int().min(1).max(286)})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'accounts')&&!permit(a,'classes'))throw Error('Unauthorized');
@@ -54,7 +55,7 @@ export const studentDashboard=createServerFn({method:'GET'}).handler(async()=>{
 export const individualReport=createServerFn({method:'POST'}).validator(z.object({student:id,circle:id.nullable(),start:day,end:day})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'attendance')||x.start>x.end)throw Error('Unauthorized');
  const end=x.end>saudiToday()?saudiToday():x.end,d=database();
- const days=(await d.prepare('SELECT a.day,a.state,c.name circle_name FROM mishkat_attendance a JOIN mishkat_attendance_days s ON s.circle_id=a.circle_id AND s.day=a.day JOIN mishkat_classes c ON c.id=a.circle_id WHERE a.student_id=? AND a.day BETWEEN ? AND ? AND (? IS NULL OR a.circle_id=?) ORDER BY a.day DESC').bind(x.student,x.start,end,x.circle,x.circle).all<{day:string;state:string;circle_name:string}>()).results;
+ const days=(await d.prepare('SELECT day,state,circle_name FROM (SELECT a.day,a.state,c.name circle_name,ROW_NUMBER() OVER(PARTITION BY a.day ORDER BY s.saved_at DESC,a.circle_id DESC) rn FROM mishkat_attendance a JOIN mishkat_attendance_days s ON s.circle_id=a.circle_id AND s.day=a.day JOIN mishkat_classes c ON c.id=a.circle_id WHERE a.student_id=? AND a.day BETWEEN ? AND ? AND (? IS NULL OR a.circle_id=?)) WHERE rn=1 ORDER BY day DESC').bind(x.student,x.start,end,x.circle,x.circle).all<{day:string;state:string;circle_name:string}>()).results;
  const recitations=(await d.prepare('SELECT day,kind,from_surah,from_ayah,to_surah,to_ayah FROM mishkat_recitations WHERE student_id=? AND day BETWEEN ? AND ? AND (? IS NULL OR circle_id=?) ORDER BY day DESC').bind(x.student,x.start,end,x.circle,x.circle).all<{day:string;kind:string;from_surah:number|null;from_ayah:number|null;to_surah:number|null;to_ayah:number|null}>()).results;
  return {days,recitations};
 });

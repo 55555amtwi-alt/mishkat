@@ -7,11 +7,11 @@ export async function evaluateDismissals(){
  const d=database(),today=saudiToday();
  const policy=await d.prepare('SELECT enabled,limit_days FROM mishkat_dismissal_policy WHERE id=1').first<{enabled:number;limit_days:number}>();
  if(!policy?.enabled)return;
- // Only completed, due class sessions count; a missing or non-absent mark breaks a streak.
+ // Only saved, due days with an explicit mark for this student count; a non-absent mark breaks a streak.
  const matches=(await d.prepare(`WITH recent AS (
  SELECT r.id, a.state, ROW_NUMBER() OVER (PARTITION BY r.id ORDER BY s.day DESC) rn
  FROM mishkat_roster r JOIN mishkat_attendance_days s ON s.circle_id=r.circle_id
- LEFT JOIN mishkat_attendance a ON a.circle_id=s.circle_id AND a.day=s.day AND a.student_id=r.id
+ JOIN mishkat_attendance a ON a.circle_id=s.circle_id AND a.day=s.day AND a.student_id=r.id
  LEFT JOIN mishkat_blacklist b ON b.student_id=r.id
  WHERE r.role='student' AND COALESCE(b.active,0)=0 AND s.day<=?
  AND (b.restored_day IS NULL OR s.day>b.restored_day)

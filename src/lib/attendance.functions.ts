@@ -35,7 +35,8 @@ export const putAttendance=createServerFn({method:'POST'}).validator(z.object({c
  if(new Set(x.rows.map(r=>r.student)).size!==x.rows.length)throw Error('Duplicate student');
  const roster=(await d.prepare("SELECT id FROM mishkat_roster WHERE role='student' AND circle_id=? AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle).all<{id:string}>()).results;
  const ids=new Set(roster.map(r=>r.id));if(!ids.size||x.rows.length!==ids.size||x.rows.some(r=>!ids.has(r.student)))throw Error('Complete roster required');
- await d.batch([...x.rows.map(r=>d.prepare('INSERT INTO mishkat_attendance VALUES(?,?,?,?) ON CONFLICT(circle_id,student_id,day) DO UPDATE SET state=excluded.state').bind(x.circle,r.student,x.day,r.state)),d.prepare('INSERT INTO mishkat_attendance_days VALUES(?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET saved_at=excluded.saved_at').bind(x.circle,x.day,Date.now())]);await evaluateDismissals();await audit(a.id,'putAttendance',x.circle,{detail:'يوم الحضور: '+x.day+' · عدد الطلاب: '+x.rows.length});return true;
+ const savedAt=Date.now(),history=await auditStatements(a.id,'putAttendance',x.circle,{detail:'يوم الحضور: '+x.day+' · عدد الطلاب: '+x.rows.length});
+ await d.batch([...x.rows.map(r=>d.prepare('INSERT INTO mishkat_attendance VALUES(?,?,?,?) ON CONFLICT(circle_id,student_id,day) DO UPDATE SET state=excluded.state').bind(x.circle,r.student,x.day,r.state)),d.prepare('INSERT INTO mishkat_attendance_days VALUES(?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET saved_at=excluded.saved_at').bind(x.circle,x.day,savedAt),d.prepare('INSERT INTO mishkat_attendance_saved_by VALUES(?,?,?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET actor_id=excluded.actor_id,actor_name=excluded.actor_name,actor_role=excluded.actor_role').bind(x.circle,x.day,a.id,a.role==='owner'?'المالك':a.full_name,a.role),...history]);await evaluateDismissals();return true;
 });
 export const createClass=createServerFn({method:'POST'}).validator(z.object({name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
@@ -147,6 +148,6 @@ export const deleteClass=createServerFn({method:'POST'}).validator(z.object({id}
  d.prepare('DELETE FROM mishkat_substitutes WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_recitations WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_attendance WHERE circle_id=?').bind(x.id),
- d.prepare('DELETE FROM mishkat_attendance_days WHERE circle_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_attendance_days WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_saved_by WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_classes WHERE id=?').bind(x.id)]);return true;
 });
