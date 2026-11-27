@@ -134,3 +134,21 @@
 .picked-student>.ui-icon{color:var(--success)}.picked-student>div{display:grid;flex:1;min-width:0;overflow-wrap:anywhere}
 .picked-student .plain{font-size:.8rem;padding-inline:10px}
 .workload-label{font-size:14px;font-weight:600}.workload-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}.workload-choices button{width:100%;min-height:52px}
+
+/* Elegant permission cards and consistent selection controls */
+.permission-grid{display:grid;gap:9px;margin-block:8px}
+.permission-grid h3{margin:0 0 4px;font-size:1rem}
+.mishkat .permission-card{display:flex;align-items:center;gap:12px;min-height:62px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--input);cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
+.permission-card>span:nth-child(2){flex:1;min-width:0;font-weight:600;font-size:.88rem;overflow-wrap:anywhere}
+.permission-symbol{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:var(--soft-gold);color:var(--gold)}
+.mishkat .permission-card:has(input:checked){background:var(--soft-gold);border-color:var(--focus)}
+.permission-card:has(input:checked) .permission-symbol{background:#d6b785;color:#10243d}
+.mishkat .permission-card input[type=checkbox]{appearance:none;width:44px;height:26px;min-height:0;flex:0 0 44px;margin:0;position:relative;border:1px solid var(--line);border-radius:999px;background:var(--line);cursor:pointer}
+.permission-card input::after{content:'';position:absolute;inset-block-start:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0003;transition:transform .18s}
+.mishkat .permission-card input:checked{background:#d6b785;border-color:#d6b785}
+.permission-card input:checked::after{transform:translateX(-18px);background:#10243d}
+.mishkat input[type=checkbox]:not([role=switch]){appearance:none;width:21px;height:21px;min-height:0;flex-shrink:0;border:1px solid var(--line);border-radius:6px;background:var(--input);display:inline-grid;place-content:center;vertical-align:middle;cursor:pointer}
+.mishkat input[type=checkbox]:not([role=switch]):checked{background:#d6b785;border-color:#d6b785}
+.mishkat input[type=checkbox]:not([role=switch]):checked::after{content:'';width:10px;height:6px;border-left:2px solid #10243d;border-bottom:2px solid #10243d;transform:rotate(-45deg) translateY(-1px)}
+.mishkat select:disabled{opacity:.55;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.permission-card,.permission-card input::after{transition:none!important}}

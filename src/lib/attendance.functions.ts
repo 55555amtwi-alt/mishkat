@@ -41,20 +41,23 @@ export const createClass=createServerFn({method:'POST'}).validator(z.object({nam
  if(x.teacher&&!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='teacher'").bind(x.teacher).first())throw Error('Invalid teacher');
  await d.prepare('INSERT INTO mishkat_classes VALUES(?,?,?,?)').bind(crypto.randomUUID(),x.name,x.teacher,Date.now()).run();return true;
 });
-export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({student:id,circle:id})).handler(async({data:x})=>{
+export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({student:id,circle:id,fromCircle:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'enroll'))throw Error('Unauthorized');if(!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
- await d.prepare("UPDATE mishkat_roster SET circle_id=? WHERE id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle,x.student).run();return true;
+ if(x.fromCircle===x.circle)throw Error('Same circle');
+ const moved=await d.prepare("UPDATE mishkat_roster SET circle_id=? WHERE id=? AND circle_id IS ? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle,x.student,x.fromCircle).run();if(moved.meta.changes!==1)throw Error('Student unavailable or circle changed');return true;
 });
 
-export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(5),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional()})).handler(async({data:x})=>{
+export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(5),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();
  if(x.username===ownerName||(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  const student=x.role==='student';
+ if(x.circle&&(!student||!permit(a,'enroll')))throw Error('Unauthorized circle assignment');
+ if(x.circle&&!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
  const loginCode=student?normalizeDigits(x.code):x.code;
  if(student&&(!/^[12]\d{9}$/.test(x.username)||!/^05\d{8}$/.test(loginCode)||x.full_name.split(/\s+/).length<3||!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
  const salt=crypto.randomUUID().replaceAll('-',''),memberId=crypto.randomUUID();
- const insert=d.prepare('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)').bind(memberId,x.username,x.full_name,x.role,JSON.stringify(x.role==='supervisor'?x.permissions:[]),null,salt,await deriveCode(loginCode,salt),Date.now());
- if(student)await d.batch([insert,d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?)').bind(memberId,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,loginCode.slice(-4))]);else if(x.age)await d.batch([insert,d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?)').bind(memberId,x.age)]);else await insert.run();return true;
+ const insert=d.prepare('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)').bind(memberId,x.username,x.full_name,x.role,JSON.stringify(x.role==='supervisor'?x.permissions:[]),student?x.circle??null:null,salt,await deriveCode(loginCode,salt),Date.now());
+ if(student)await d.batch([insert,d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?)').bind(memberId,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,loginCode.slice(-4))]);else if(x.role==='teacher'&&x.age)await d.batch([insert,d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?)').bind(memberId,x.age)]);else await insert.run();return true;
 });
 export const changePermissions=createServerFn({method:'POST'}).validator(z.object({id,permissions:z.array(perms).max(5)})).handler(async({data:x})=>{
  const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await database().prepare("UPDATE mishkat_roster SET permissions=? WHERE id=? AND role='supervisor'").bind(JSON.stringify(x.permissions),x.id).run();return true;
