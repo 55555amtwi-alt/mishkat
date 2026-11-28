@@ -10,7 +10,7 @@ async function access(){const a=await actor();if(!permit(a,'milestones'))throw E
 export const examList=createServerFn({method:'GET'}).handler(async()=>{
  await access();const d=database();
  const rows=(await d.prepare(`SELECT e.id,e.student_id,e.number,e.exam_day,e.created_at,e.sent_at,e.cancelled_at,r.full_name,c.name circle_name,
- n.body draft,COALESCE(sd.guardian_consent,0) consent,CASE WHEN b.active=1 THEN 0 ELSE 1 END available
+ n.body draft,CASE WHEN EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=e.student_id AND mp.paused=1) THEN 0 ELSE COALESCE(sd.guardian_consent,0) END consent,CASE WHEN b.active=1 THEN 0 ELSE 1 END available
  FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student'
  LEFT JOIN mishkat_exam_notice_drafts n ON n.exam_id=e.id LEFT JOIN mishkat_student_details sd ON sd.student_id=r.id LEFT JOIN mishkat_classes c ON c.id=r.circle_id LEFT JOIN mishkat_blacklist b ON b.student_id=r.id
  ORDER BY CASE WHEN e.cancelled_at IS NULL AND e.exam_day>=? THEN 0 ELSE 1 END,e.exam_day DESC,e.created_at DESC LIMIT 200`).bind(saudiToday()).all<{id:string;student_id:string;number:number;exam_day:string;created_at:number;sent_at:number|null;cancelled_at:number|null;full_name:string;circle_name:string|null;draft:string|null;consent:number;available:number}>()).results;
@@ -34,7 +34,7 @@ export const scheduleExams=createServerFn({method:'POST'}).validator(z.object({s
 });
 export const confirmExamNotice=createServerFn({method:'POST'}).validator(id).handler(async({data:examId})=>{
  const a=await access(),d=database();
- const e=await d.prepare("SELECT e.student_id,e.number,e.exam_day FROM mishkat_milestone_exams e JOIN mishkat_student_details sd ON sd.student_id=e.student_id AND sd.guardian_consent=1 JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' WHERE e.id=? AND e.cancelled_at IS NULL AND e.sent_at IS NULL AND e.exam_day>=? AND e.student_id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(examId,saudiToday()).first<{student_id:string;number:number;exam_day:string}>();
+ const e=await d.prepare("SELECT e.student_id,e.number,e.exam_day FROM mishkat_milestone_exams e JOIN mishkat_student_details sd ON sd.student_id=e.student_id AND sd.guardian_consent=1 JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' WHERE e.id=? AND e.cancelled_at IS NULL AND e.sent_at IS NULL AND e.exam_day>=? AND e.student_id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) AND NOT EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=e.student_id AND mp.paused=1)").bind(examId,saudiToday()).first<{student_id:string;number:number;exam_day:string}>();
  if(!e)throw Error('Notice unavailable');
  const history=await auditStatements(a.id,'confirmMilestoneNotice',e.student_id,{detail:'إقرار إرسال يدوي · المرحلية '+e.number+' · '+e.exam_day});
  await d.batch([d.prepare('UPDATE mishkat_milestone_exams SET sent_at=?,sent_by=? WHERE id=? AND sent_at IS NULL AND cancelled_at IS NULL').bind(Date.now(),a.id,examId),...history]);return true;
@@ -46,7 +46,7 @@ export const cancelExam=createServerFn({method:'POST'}).validator(id).handler(as
 
 export const saveExamDraft=createServerFn({method:'POST'}).validator(z.object({exam:id,body:z.string().max(1500).refine(v=>!v||!!v.trim())})).handler(async({data:x})=>{
  const a=await access(),d=database();
- const e=await d.prepare("SELECT e.student_id,e.number,e.exam_day FROM mishkat_milestone_exams e JOIN mishkat_student_details sd ON sd.student_id=e.student_id AND sd.guardian_consent=1 WHERE e.id=? AND e.cancelled_at IS NULL AND e.sent_at IS NULL AND e.exam_day>=? AND e.student_id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.exam,saudiToday()).first<{student_id:string;number:number;exam_day:string}>();
+ const e=await d.prepare("SELECT e.student_id,e.number,e.exam_day FROM mishkat_milestone_exams e JOIN mishkat_student_details sd ON sd.student_id=e.student_id AND sd.guardian_consent=1 WHERE e.id=? AND e.cancelled_at IS NULL AND e.sent_at IS NULL AND e.exam_day>=? AND e.student_id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) AND NOT EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=e.student_id AND mp.paused=1)").bind(x.exam,saudiToday()).first<{student_id:string;number:number;exam_day:string}>();
  if(!e)throw Error('Notice not editable');
  const statement=x.body?d.prepare('INSERT INTO mishkat_exam_notice_drafts VALUES(?,?,?,?) ON CONFLICT(exam_id) DO UPDATE SET body=excluded.body,updated_at=excluded.updated_at,updated_by=excluded.updated_by').bind(x.exam,x.body.trim(),Date.now(),a.id):d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(x.exam);
  await d.batch([statement,...await auditStatements(a.id,'editExamNotice',e.student_id,{detail:(x.body?'تعديل مسودة الإشعار':'استعادة النص الافتراضي')+' · المرحلية '+e.number+' · '+e.exam_day})]);return true;
