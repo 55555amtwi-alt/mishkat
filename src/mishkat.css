@@ -372,3 +372,14 @@
 .mishkat button:disabled{opacity:1;cursor:not-allowed;transform:none;filter:none;box-shadow:none;background:var(--input);color:var(--muted);border:1px dashed var(--line)}
 @media(max-width:680px){.mishkat .staff-tab{min-height:66px;padding:10px 7px;font-size:.85rem}.mishkat .actions{gap:8px}.mishkat .actions>button{flex:1 1 120px}.mishkat .primary{min-height:50px}.mishkat .workspace aside nav button{min-height:54px}.mishkat .staff-form>button.primary{width:100%}}
 @media(prefers-reduced-motion:reduce){.mishkat button,.mishkat input,.mishkat select,.mishkat .staff-check,.mishkat .permission-card{transition:none!important;animation:none!important}.mishkat button:active{transform:none!important}}
+
+/* Private message categories and nested milestone actions. */
+.mishkat .private-message-picker,.mishkat .private-message-category{display:grid;gap:10px;min-width:0}
+.mishkat .private-message-category{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--input)}
+.mishkat .private-message-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mishkat .private-message-option{width:100%;min-height:58px;justify-content:center;text-align:center;flex-wrap:wrap;gap:6px;padding:10px 8px}
+.mishkat .private-category-heading{width:100%;min-height:52px;justify-content:flex-start;font-weight:700}
+.mishkat .private-category-chevron{margin-inline-start:auto;display:inline-flex;transition:transform .15s ease}
+.mishkat .private-category-heading[aria-expanded=true] .private-category-chevron{transform:rotate(180deg)}
+@media(max-width:380px){.mishkat .private-message-option{font-size:.85rem;padding:8px 5px}}
+@media(prefers-reduced-motion:reduce){.mishkat .private-category-chevron{transition:none}}
