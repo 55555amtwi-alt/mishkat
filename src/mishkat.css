@@ -383,3 +383,35 @@
 .mishkat .private-category-heading[aria-expanded=true] .private-category-chevron{transform:rotate(180deg)}
 @media(max-width:380px){.mishkat .private-message-option{font-size:.85rem;padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){.mishkat .private-category-chevron{transition:none}}
+
+/* Signed-in header: identity balances the brand without empty rows. */
+.mishkat header.signed-in-header{display:grid;grid-template-columns:minmax(140px,1fr) minmax(90px,auto) auto;align-items:center;gap:12px 22px;padding:14px clamp(14px,3vw,32px)}
+.mishkat header.signed-in-header .brand{display:grid;width:auto;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto;gap:9px;align-items:center;justify-self:start;min-width:0}
+.mishkat header.signed-in-header .brand img{grid-column:1;grid-row:1;width:44px;height:38px}
+.mishkat header.signed-in-header .complex-brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.mishkat header.signed-in-header .complex-brand b{font-size:1.55rem;line-height:1.25}
+.mishkat header.signed-in-header .complex-brand small{font-size:.85rem;line-height:1.35;overflow-wrap:anywhere}
+.mishkat .signed-in-header .header-identity{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;text-align:end;min-width:0;border-inline-start:1px solid var(--line);padding-inline-start:16px}
+.mishkat .header-identity span{font-size:.78rem;color:var(--gold);font-weight:700}
+.mishkat .header-identity strong{font-size:.95rem;color:var(--ink);line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.mishkat header.signed-in-header .account{display:flex;width:auto;flex-wrap:nowrap;justify-content:flex-end;align-items:stretch;gap:8px}
+.mishkat header.signed-in-header .account>button{width:auto;min-height:44px;min-width:0;font-size:.84rem;padding:8px 12px}
+@media(max-width:860px){
+ .mishkat header.signed-in-header{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 12px;padding:12px 14px}
+ .mishkat header.signed-in-header .brand{grid-template-columns:36px minmax(0,1fr);column-gap:7px;grid-column:1;grid-row:1}
+ .mishkat header.signed-in-header .brand img{width:36px;height:34px}
+ .mishkat header.signed-in-header .complex-brand b{font-size:1.4rem;line-height:1.25}
+ .mishkat header.signed-in-header .complex-brand small{font-size:.79rem}
+ .mishkat .signed-in-header .header-identity{grid-column:2;grid-row:1;padding-inline-start:10px;align-self:stretch}
+ .mishkat .header-identity strong{font-size:.85rem}
+ .mishkat header.signed-in-header .account{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px solid var(--line);padding-top:9px}
+ .mishkat header.signed-in-header .account>button{width:100%;min-height:44px;height:100%;font-size:.76rem;padding:7px 5px;gap:5px}
+ .mishkat header.signed-in-header .account>button .ui-icon{flex-shrink:0;width:16px;height:16px}
+}
+@media(max-width:340px){
+ .mishkat header.signed-in-header{padding:10px;gap:8px}
+ .mishkat header.signed-in-header .brand{grid-template-columns:30px minmax(0,1fr)}
+ .mishkat header.signed-in-header .brand img{width:30px}
+ .mishkat header.signed-in-header .complex-brand b{font-size:1.25rem}
+ .mishkat header.signed-in-header .account>button{font-size:.7rem}
+}
