@@ -4,12 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/prepare-assets.mjs && vite dev",
-    "build": "npm run check:framework && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
+    "build": "npm run check:framework && npm run test:complexes && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply mishkat-db --remote",
     "check:framework": "node scripts/check-framework.mjs",
-    "test:runtime": "node scripts/test-runtime.mjs"
+    "test:runtime": "node scripts/test-runtime.mjs",
+    "test:complexes": "node scripts/test-complex-scope.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.83.0",
@@ -29,5 +30,8 @@
     "vite": "8.4.0",
     "@cloudflare/vite-plugin": "1.70.2",
     "wrangler": "4.169.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

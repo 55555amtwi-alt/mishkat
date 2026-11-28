@@ -1,7 +1,7 @@
 import {ensureSecurity,ownerMfaRequired,ownerMfaTag,verifyOwnerTotp,personKey,accepted,audit} from './security.server';
 import {idleSeconds} from './security-policy';
 import {normalizeDigits} from './normalize';
-import { bindings } from './bindings.server';
+import {complexes,globalDatabase,scopedDatabase,runInComplex} from './complex-scope.server';
 import { env } from 'cloudflare:workers';
 import { getCookie, setCookie, deleteCookie } from '@tanstack/react-start/server';
 const cookieName = 'mishkat_session';
@@ -11,11 +11,7 @@ async function digest(s:string) {
   return Array.from(new Uint8Array(v), b=>b.toString(16).padStart(2,'0')).join('');
 }
 export async function deriveCode(code:string,salt:string){const key=await crypto.subtle.importKey('raw',encode(code),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encode(salt),iterations:100000},key,256);return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');}
-export function database() {
-  const db=bindings().DB;
-  if(!db) throw new Error('Database unavailable');
-  return db;
-}
+export function database(){return scopedDatabase();}
 export async function rawAccount(){
  const value=getCookie(cookieName);if(!value||value.length>150)return null;
  const d=database(),id=await digest(value),now=Date.now();
@@ -27,36 +23,30 @@ export async function rawAccount(){
  const person=await personKey(row.username);return person?{username:row.username,person}:null;
 }
 export async function account(){const a=await rawAccount();return a&&await accepted(a.person)?a:null;}
-export async function signIn(username:string, code:string, remember:boolean,otp:string='') {
-  username=normalizeDigits(username);
-  const settings=env as {MISHKAT_OWNER_CODE?:string};
-  
-  const db=database(), now=Date.now(), key=await digest(username);
-  const row=await db.prepare('SELECT attempts,expires FROM mishkat_attempts WHERE id=?').bind(key).first<{attempts:number;expires:number}>();
-  if(row && row.expires>now && row.attempts>=8) return {ok:false,message:'محاولات كثيرة، حاول لاحقًا.'};
-  const member=await db.prepare('SELECT salt,verifier,role FROM mishkat_roster WHERE username=?').bind(username).first<{salt:string;verifier:string;role:string}>();
-  const expected=username==='50505500'?settings.MISHKAT_OWNER_CODE:null;
-  const candidate=await deriveCode(member?.role==='student'?normalizeDigits(code):code,member?.salt??'00000000000000000000000000000000');
-  const valid=username==='50505500'?(typeof expected==='string'&&await digest(expected)===await digest(code)):!!member&&candidate===member.verifier;
-  const mfa=username==='50505500'&&ownerMfaRequired();
-  if(valid&&mfa&&!otp)return {ok:false,message:'أدخل رمز التحقق من تطبيق المصادقة.',requiresOtp:true};
-  const verified=valid&&(!mfa||await verifyOwnerTotp(otp));
-  if(!verified){
-    await db.prepare('INSERT INTO mishkat_attempts VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET attempts=CASE WHEN expires>? THEN attempts+1 ELSE 1 END,expires=CASE WHEN expires>? THEN expires ELSE excluded.expires END').bind(key,now+900000,now,now).run();
-    return {ok:false,message:valid&&mfa?'أدخل رمز التحقق الصحيح من تطبيق المصادقة.':'اسم المستخدم أو الرمز غير صحيح.',requiresOtp:valid&&mfa};
-  }
-  await db.prepare('DELETE FROM mishkat_attempts WHERE id=?').bind(key).run();
-  await signOut();
-  await ensureSecurity();const token=crypto.randomUUID()+crypto.randomUUID(), duration=idleSeconds, sessionId=await digest(token);
-  const writes=[db.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,username,now+duration*1000)];if(mfa)writes.push(db.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?)').bind(sessionId,now+duration*1000,await ownerMfaTag()));writes.push(db.prepare('DELETE FROM mishkat_sessions WHERE expires<=?').bind(now),db.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE expires<=? OR session_id NOT IN (SELECT id FROM mishkat_sessions)').bind(now),db.prepare('DELETE FROM mishkat_owner_mfa_steps WHERE step<?').bind(Math.floor(now/30000)-10));await db.batch(writes);
-  setCookie('mishkat_remember',remember?'1':'0',{httpOnly:true,secure:true,sameSite:'strict',path:'/',...(remember?{maxAge:duration}:{})});
-  setCookie(cookieName,token,{httpOnly:true,secure:true,sameSite:'strict',path:'/',...(remember?{maxAge:duration}:{})});
-  if(username==='50505500'||member?.role!=='student')await audit((await personKey(username))||'unknown','signIn');
-  return {ok:true,message:''};
+export async function signIn(username:string,code:string,remember:boolean,otp:string=''){
+ username=normalizeDigits(username);const db=globalDatabase(),now=Date.now(),key=await digest(username);
+ const row=await db.prepare('SELECT attempts,expires FROM mishkat_attempts WHERE id=?').bind(key).first<{attempts:number;expires:number}>();
+ if(row&&row.expires>now&&row.attempts>=8)return {ok:false as const,message:'محاولات كثيرة، حاول لاحقًا.'};
+ const all=await complexes(),owner=username==='50505500',expected=(env as {MISHKAT_OWNER_CODE?:string}).MISHKAT_OWNER_CODE;
+ let matches:typeof all=[];
+ if(owner){if(typeof expected==='string'&&await digest(expected)===await digest(code))matches=all;}
+ else {for(const c of all){const m=await scopedDatabase(c.id).prepare('SELECT salt,verifier,role FROM mishkat_roster WHERE username=?').bind(username).first<{salt:string;verifier:string;role:string}>();if(m&&await deriveCode(m.role==='student'?normalizeDigits(code):code,m.salt)===m.verifier)matches.push(c);}if(!matches.length)await deriveCode(code,'00000000000000000000000000000000');}
+ const mfa=owner&&ownerMfaRequired();
+ if(matches.length&&mfa&&!otp)return {ok:false as const,message:'أدخل رمز التحقق من تطبيق المصادقة.',requiresOtp:true};
+ if(!matches.length||(mfa&&!await runInComplex('main',()=>verifyOwnerTotp(otp)))){
+ await db.prepare('INSERT INTO mishkat_attempts VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET attempts=CASE WHEN expires>? THEN attempts+1 ELSE 1 END,expires=CASE WHEN expires>? THEN expires ELSE excluded.expires END').bind(key,now+900000,now,now).run();
+ return {ok:false as const,message:matches.length&&mfa?'أدخل رمز التحقق الصحيح من تطبيق المصادقة.':'اسم المستخدم أو الرمز غير صحيح.',requiresOtp:!!matches.length&&mfa};}
+ await db.prepare('DELETE FROM mishkat_attempts WHERE id=?').bind(key).run();await signOut();
+ const token=crypto.randomUUID()+crypto.randomUUID(),sessionId=await digest(token),duration=idleSeconds;
+ for(const c of matches)await runInComplex(c.id,async()=>{await ensureSecurity();const d=database();const writes=[d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,username,now+duration*1000)];if(mfa)writes.push(d.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?)').bind(sessionId,now+duration*1000,await ownerMfaTag()));writes.push(d.prepare('DELETE FROM mishkat_sessions WHERE expires<=?').bind(now),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE expires<=? OR session_id NOT IN (SELECT id FROM mishkat_sessions)').bind(now));await d.batch(writes);});
+ const options={httpOnly:true,secure:true,sameSite:'strict' as const,path:'/',...(remember?{maxAge:duration}:{})};setCookie('mishkat_remember',remember?'1':'0',options);setCookie(cookieName,token,options);
+ return {ok:true as const,message:'',complexes:matches};
 }
+export async function availableComplexes(){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await complexes();if(a.person==='owner')return all;const value=getCookie(cookieName);if(!value)return [];const id=await digest(value),now=Date.now();const list:typeof all=[];for(const c of all){if(await scopedDatabase(c.id).prepare('SELECT id FROM mishkat_sessions WHERE id=? AND expires>?').bind(id,now).first())list.push(c);}return list;}
+export async function authorizeComplex(target:string){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await availableComplexes();if(!all.some(c=>c.id===target))throw Error('Unauthorized');if(a.person==='owner'){const value=getCookie(cookieName);if(!value)throw Error('Unauthorized');const id=await digest(value),expires=Date.now()+idleSeconds*1000;await runInComplex(target,async()=>{await ensureSecurity();const d=database(),writes=[d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET expires=excluded.expires').bind(id,a.username,expires)];if(ownerMfaRequired())writes.push(d.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?) ON CONFLICT(session_id) DO UPDATE SET expires=excluded.expires,secret_tag=excluded.secret_tag').bind(id,expires,await ownerMfaTag()));await d.batch(writes);});}return true;}
 export function clearSessionCookies(){deleteCookie(cookieName,{path:'/'});deleteCookie('mishkat_remember',{path:'/'});}
 export async function signOut() {
   const value=getCookie(cookieName);
-  if(value){await ensureSecurity();const d=database(),id=await digest(value);await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);}
+  if(value){const id=await digest(value);for(const c of await complexes())await runInComplex(c.id,async()=>{await ensureSecurity();const d=database();await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);});}
   clearSessionCookies();
 }

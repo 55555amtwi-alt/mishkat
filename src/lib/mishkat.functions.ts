@@ -1,3 +1,4 @@
+import {currentComplex,complexes} from './complex-scope.server';
 import {accepted,ensureSecurity,ownerMfaRequired} from './security.server';
 import {policyVersion} from './security-policy';
 import { createServerFn } from '@tanstack/react-start';
@@ -13,8 +14,9 @@ export const profile = createServerFn({method:'GET'}).handler(async()=>{
  const policyAccepted=await accepted(a.person);
  const pref=await db.prepare('SELECT theme FROM mishkat_preferences WHERE username=?').bind(a.username).first<{theme:string}>();
  const progress=policyAccepted&&member.role==='student'?await db.prepare('SELECT surah,ayah,state,changed FROM mishkat_progress WHERE username=? ORDER BY changed DESC').bind(a.username).all<{surah:number;ayah:number;state:string;changed:number}>():{results:[]};
- const director=await db.prepare('SELECT person_id FROM mishkat_director WHERE id=1').first<{person_id:string}>();const complexName=(await db.prepare('SELECT name FROM mishkat_complex_settings WHERE id=1').first<{name:string}>())?.name??'المجمع القرآني';
- return {complexName,isDirector:member.role==='supervisor'&&director?.person_id===a.person,policyAccepted,mfaEnabled:a.person==='owner'&&ownerMfaRequired(),username:a.username,role:member.role,full_name:member.full_name,theme:pref?.theme==='light'?'light' as const:'dark' as const,progress:progress.results};
+ const complexId=currentComplex(),complexName=(await complexes()).find(c=>c.id===complexId)?.name??'المجمع';
+ const director=await db.prepare('SELECT person_id FROM mishkat_director WHERE id=1').first<{person_id:string}>();
+ return {complexId,complexName,isDirector:member.role==='supervisor'&&director?.person_id===a.person,policyAccepted,mfaEnabled:a.person==='owner'&&ownerMfaRequired(),username:a.username,role:member.role,full_name:member.full_name,theme:pref?.theme==='light'?'light' as const:'dark' as const,progress:progress.results};
 });
 export const themeSave = createServerFn({method:'POST'}).validator(z.enum(['dark','light'])).handler(async({data})=>{
  const a=await account();if(!a)throw Error('Unauthorized');

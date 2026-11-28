@@ -1,3 +1,4 @@
+import {currentComplex} from './complex-scope.server';
 import {env} from 'cloudflare:workers';
 import {database} from './mishkat.server';
 import {policyVersion} from './security-policy';
@@ -9,14 +10,14 @@ ddl.push("CREATE TABLE IF NOT EXISTS mishkat_whatsapp_config (id INTEGER PRIMARY
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_exam_notice_drafts (exam_id TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_recitation_assessment (circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL, lines INTEGER NOT NULL, pages INTEGER NOT NULL, grade TEXT NOT NULL, PRIMARY KEY(circle_id,student_id,day,kind))","CREATE TABLE IF NOT EXISTS mishkat_message_templates (kind TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_attendance_mark_time (circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, state TEXT NOT NULL, marked_at INTEGER NOT NULL, PRIMARY KEY(circle_id,student_id,day))","CREATE TABLE IF NOT EXISTS mishkat_review_workload (student_id TEXT PRIMARY KEY, pages INTEGER NOT NULL)","CREATE TABLE IF NOT EXISTS mishkat_message_switches (actor_id TEXT NOT NULL, kind TEXT NOT NULL, enabled INTEGER NOT NULL, PRIMARY KEY(actor_id,kind))");
-let ready=false;
+const ready=new Set<string>();
 ddl.push('CREATE TABLE IF NOT EXISTS mishkat_student_message_pause (student_id TEXT PRIMARY KEY, paused INTEGER NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)');
 ddl.push('CREATE TABLE IF NOT EXISTS mishkat_person_contacts (person_id TEXT PRIMARY KEY, identity_number TEXT UNIQUE, phone TEXT)');
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_director (id INTEGER PRIMARY KEY CHECK(id=1), person_id TEXT NOT NULL, appointed_at INTEGER NOT NULL)","CREATE TABLE IF NOT EXISTS mishkat_complex_settings (id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL)");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_admin_summons (id TEXT PRIMARY KEY, batch_id TEXT NOT NULL, teacher_id TEXT NOT NULL, student_id TEXT NOT NULL, circle_id TEXT NOT NULL, created_by TEXT NOT NULL, created_at INTEGER NOT NULL, acknowledged_at INTEGER)","CREATE INDEX IF NOT EXISTS mishkat_summons_teacher ON mishkat_admin_summons(teacher_id,acknowledged_at,created_at)");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_daily_report_delivery (circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, sent_hash TEXT, sent_at INTEGER, sent_by TEXT, sent_count INTEGER NOT NULL DEFAULT 0, pending_hash TEXT, pending_token TEXT, pending_at INTEGER, pending_by TEXT, PRIMARY KEY(circle_id,student_id,day))");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_daily_report_history (token TEXT PRIMARY KEY, circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL, correction INTEGER NOT NULL, prepared_by TEXT NOT NULL, prepared_at INTEGER NOT NULL, opened_at INTEGER, finished_by TEXT, finished_at INTEGER, status TEXT NOT NULL CHECK(status IN ('pending','confirmed','cancelled')))","CREATE INDEX IF NOT EXISTS mishkat_report_history_day ON mishkat_daily_report_history(circle_id,day,student_id,prepared_at)");
-export async function ensureSecurity(){if(ready)return;const d=database();await d.batch(ddl.map(sql=>d.prepare(sql)));ready=true;}
+export async function ensureSecurity(){const scope=currentComplex();if(ready.has(scope))return;const d=database();await d.batch(ddl.map(sql=>d.prepare(sql)));ready.add(scope);}
 export function ownerMfaRequired(){return !!(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim();}
 export async function ownerMfaTag(){const secret=(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim().toUpperCase().replace(/[\s=]/g,'')||'';const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mishkat-totp:'+secret));return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');}
 export async function verifyOwnerTotp(code:string){
