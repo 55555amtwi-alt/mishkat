@@ -234,3 +234,53 @@
  .mishkat .recitation-person .expand-button{gap:5px;white-space:normal}
  .mishkat .staff-tab{font-size:.85rem}
 }
+
+/* High-contrast daylight palette: all rules scoped to light theme. */
+.mishkat.light{
+ color-scheme:light;
+ --bg:#edf1f5;--panel:#ffffff;--ink:#14283d;--muted:#42566b;
+ --line:#aebbc8;--gold:#765019;--input:#ffffff;--accent:#704b13;
+ --focus:#95641e;--surface-hover:#e8eef5;--soft-gold:#f4e7cb;
+ --success:#145c36;--danger:#92252e;--shadow:0 4px 14px #162f4910;
+ background:var(--bg);
+}
+.mishkat.light .muted,.mishkat.light small{color:var(--muted)}
+.mishkat.light .bulk-attendance small,.mishkat.light .mushaf-page small{opacity:1}
+.mishkat.light input::placeholder,.mishkat.light textarea::placeholder{color:#536579;opacity:1}
+.mishkat.light .staff-toolbar label,.mishkat.light .search-label,.mishkat.light .staff-form label{color:var(--ink);font-weight:700}
+.mishkat.light .search-shell,.mishkat.light input:not([type=checkbox]):not([type=radio]),.mishkat.light select,.mishkat.light textarea{border-color:#879bad}
+.mishkat.light .staff-tabs,.mishkat.light .attendance-list,.mishkat.light .bulk-attendance,.mishkat.light .staff-form{border-color:#aebbc8}
+.mishkat.light .plain,.mishkat.light .mode{border-color:#a0afbf}
+.mishkat.light .staff-tab.active,.mishkat.light .selected,.mishkat.light .workspace nav .active{background:#f4e7cb;color:#704b13;border-color:#95641e}
+.mishkat.light .staff-tab.active .ui-icon{color:#704b13}
+.mishkat.light .primary{background:#173c59;color:#fff;border-color:#173c59;box-shadow:0 3px 9px #173c5920}
+.mishkat.light button:disabled,.mishkat.light select:disabled{opacity:1;color:#566779;background:#e9eef2;border-color:#b4c0cc;box-shadow:none}
+.mishkat.light .primary:disabled{background:#dbe3ea;color:#506174;border-color:#aebbc8}
+.mishkat.light .attendance-head{background:#e2e9f1;color:#173c59}
+.mishkat.light .attendance-row:nth-child(odd){background:#f5f7fa}
+.mishkat.light .empty{color:#42566b;background:#f4f7fa;border-color:#aebbc8}
+.mishkat.light .stats strong{color:#173c59}
+.mishkat.light .recitation-state.pending{color:#42566b;background:#f1f5f9;border-color:#a0afbf}
+.mishkat.light .recitation-state.recorded,.mishkat.light .recitation-person.recorded>.expand-button{background:#dff3e6;color:#145c36;border-color:#268052}
+.mishkat.light .recitation-state.milestone,.mishkat.light .recitation-person.milestone>.expand-button{background:#eee5fa;color:#563281;border-color:#8961b6}
+.mishkat.light .plain.danger{background:#fce4e6;color:#92252e;border-color:#b23b45}
+.mishkat.light .stats .stat-present{background:#dff3e6;border-color:#268052!important;color:#145c36!important}
+.mishkat.light .stats .stat-present small,.mishkat.light .stats .stat-present strong{color:#145c36;font-weight:700}
+.mishkat.light .status-select.present,.mishkat.light .status-pill.present,.mishkat.light .attendance-state.present{background-color:#dff3e6!important;color:#145c36!important;border-color:#268052!important;font-weight:700}
+.mishkat.light .bulk-attendance .status-select.present:disabled{opacity:1;color:#145c36!important;background-color:#eff8f1!important;border-color:#268052!important;border-style:dashed;font-weight:500}
+@media(hover:hover){.mishkat.light .bulk-attendance .status-select.present:not(:disabled):hover{background:#145c36!important;color:#fff!important;border-color:#145c36!important}}
+.mishkat.light .stats .stat-absent{background:#fce4e6;border-color:#b23b45!important;color:#92252e!important}
+.mishkat.light .stats .stat-absent small,.mishkat.light .stats .stat-absent strong{color:#92252e;font-weight:700}
+.mishkat.light .status-select.absent,.mishkat.light .status-pill.absent,.mishkat.light .attendance-state.absent{background-color:#fce4e6!important;color:#92252e!important;border-color:#b23b45!important;font-weight:700}
+.mishkat.light .bulk-attendance .status-select.absent:disabled{opacity:1;color:#92252e!important;background-color:#fdf1f2!important;border-color:#b23b45!important;border-style:dashed;font-weight:500}
+@media(hover:hover){.mishkat.light .bulk-attendance .status-select.absent:not(:disabled):hover{background:#92252e!important;color:#fff!important;border-color:#92252e!important}}
+.mishkat.light .stats .stat-late{background:#ffedc5;border-color:#a36b16!important;color:#80500a!important}
+.mishkat.light .stats .stat-late small,.mishkat.light .stats .stat-late strong{color:#80500a;font-weight:700}
+.mishkat.light .status-select.late,.mishkat.light .status-pill.late,.mishkat.light .attendance-state.late{background-color:#ffedc5!important;color:#80500a!important;border-color:#a36b16!important;font-weight:700}
+.mishkat.light .bulk-attendance .status-select.late:disabled{opacity:1;color:#80500a!important;background-color:#fff8e8!important;border-color:#a36b16!important;border-style:dashed;font-weight:500}
+@media(hover:hover){.mishkat.light .bulk-attendance .status-select.late:not(:disabled):hover{background:#80500a!important;color:#fff!important;border-color:#80500a!important}}
+.mishkat.light .stats .stat-excused{background:#dfeeff;border-color:#3976b6!important;color:#174c88!important}
+.mishkat.light .stats .stat-excused small,.mishkat.light .stats .stat-excused strong{color:#174c88;font-weight:700}
+.mishkat.light .status-select.excused,.mishkat.light .status-pill.excused,.mishkat.light .attendance-state.excused{background-color:#dfeeff!important;color:#174c88!important;border-color:#3976b6!important;font-weight:700}
+.mishkat.light .bulk-attendance .status-select.excused:disabled{opacity:1;color:#174c88!important;background-color:#eef5ff!important;border-color:#3976b6!important;border-style:dashed;font-weight:500}
+@media(hover:hover){.mishkat.light .bulk-attendance .status-select.excused:not(:disabled):hover{background:#174c88!important;color:#fff!important;border-color:#174c88!important}}
