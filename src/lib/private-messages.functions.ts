@@ -19,7 +19,7 @@ export const preparePrivateNotice=createServerFn({method:'POST'}).validator(z.ob
  if(!r||a.role==='teacher'&&(!r.circle_id||!await mayRecord(a,r.circle_id)))throw Error('Notice unavailable');
  const day=saudiToday();const instant=new Date(day+'T'+x.time+':00+03:00');if(instant.getTime()>Date.now()+60000)throw Error('Future event');
  const formatted=new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',hour:'numeric',minute:'2-digit',hour12:true}).format(instant);
- const details=({absence:'نحيطكم علمًا بأن ابنكم لم يحضر الحلقة اليوم حتى الساعة '+formatted+'.',late:'نحيطكم علمًا بأن ابنكم حضر الحلقة اليوم متأخرًا، الساعة '+formatted+'.',excused:'نحيطكم علمًا بأن ابنكم حضر الحلقة اليوم، واستأذن وانصرف قبل انتهاء وقتها، الساعة '+formatted+'.',escape:'نحيطكم علمًا بأن ابنكم غادر الحلقة دون إذن اليوم، الساعة '+formatted+'.'})[x.kind]+(x.notes?'\nملاحظة: '+x.notes:'');
+ const details=({late:'نحيطكم علمًا بأن ابنكم حضر الحلقة اليوم متأخرًا، الساعة '+formatted+'.',excused:'نحيطكم علمًا بأن ابنكم حضر الحلقة اليوم، واستأذن وانصرف قبل انتهاء وقتها، الساعة '+formatted+'.',escape:'نحيطكم علمًا بأن ابنكم غادر الحلقة دون إذن اليوم، الساعة '+formatted+'.'})[x.kind]+(x.notes?'\nملاحظة: '+x.notes:'');
  const custom=await d.prepare('SELECT body FROM mishkat_message_templates WHERE kind=?').bind(x.kind).first<{body:string}>();
  const template=custom?withCircleVariable(x.kind,custom.body):defaults[x.kind];
  const body=cleanMessage(renderMessage(template,{student:r.full_name,circle:r.circle_name||'غير معيّن بحلقة',details}));
