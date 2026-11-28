@@ -23,3 +23,5 @@ The project owner's instructions in current and previous conversations remain cu
 - Drafts are tab-local, expire after 24 hours, scoped to authenticated person/organization/date/record, and restored only after explicit confirmation against freshly loaded baseline data. Never automatically submit drafts or cache private server responses in a PWA.
 
 - Installable web app uses the existing brand mark, a manifest and a network-only service worker; never persist private navigation or RPC responses offline.
+
+- Health and integrity checks are owner-only, current-organization scoped and diagnostic only. Never automatically repair or delete records. Show unavailable checks explicitly; distinguish point-in-time health from historical monitoring.

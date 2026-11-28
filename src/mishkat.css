@@ -565,3 +565,5 @@ html[data-mishkat-appearance=dark] .mishkat.theme-booting{--bg:#10243d;--panel:#
 
 /* Keep the timeout indicator meaningful even when other animation is reduced. */
 @media(prefers-reduced-motion:reduce){.mishkat .operation-toast .toast-track i{animation-duration:var(--toast-duration,5s)!important;animation-timing-function:steps(10,end)!important}}
+
+.mishkat .install-app{display:grid;gap:8px;margin-block:12px}.mishkat .health-ok{color:var(--success)}.mishkat .health-review{color:var(--gold)}
