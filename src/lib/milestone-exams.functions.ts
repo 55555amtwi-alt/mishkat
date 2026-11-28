@@ -1,3 +1,4 @@
+import {milestoneFor} from './milestone-ranges';
 import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 import {actor,permit} from './attendance.server';
@@ -16,21 +17,22 @@ export const examList=createServerFn({method:'GET'}).handler(async()=>{
  ORDER BY CASE WHEN e.cancelled_at IS NULL AND e.exam_day>=? THEN 0 ELSE 1 END,e.exam_day DESC,e.created_at DESC LIMIT 200`).bind(saudiToday()).all<{id:string;student_id:string;number:number;exam_day:string;created_at:number;sent_at:number|null;cancelled_at:number|null;full_name:string;circle_name:string|null;draft:string|null;consent:number;available:number}>()).results;
  return rows;
 });
-export const scheduleExams=createServerFn({method:'POST'}).validator(z.object({students:z.array(id).min(1).max(25),number:z.number().int().min(1).max(15),examDay:day})).handler(async({data:x})=>{
+export const scheduleExams=createServerFn({method:'POST'}).validator(z.object({students:z.array(id).min(1).max(25),number:z.number().int().min(1).max(15).nullable(),examDay:day})).handler(async({data:x})=>{
  const a=await access(),d=database(),today=saudiToday();
  const date=new Date(x.examDay+'T00:00:00Z');
  if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==x.examDay||x.examDay<today)throw Error('Invalid exam date');
- const ids=[...new Set(x.students)];let count=0;
+ const ids=[...new Set(x.students)];let count=0;const examIds:string[]=[];const targets:{student:string;number:number}[]=[];
  for(const student of ids){
   const p=await d.prepare("SELECT id,full_name FROM mishkat_roster WHERE id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(student).first<{id:string;full_name:string}>();
-  if(!p)continue;
-  const old=await d.prepare('SELECT id,cancelled_at FROM mishkat_milestone_exams WHERE student_id=? AND number=? AND exam_day=?').bind(student,x.number,x.examDay).first<{id:string;cancelled_at:number|null}>();
-  if(old&&!old.cancelled_at)continue;
+  if(!p)throw Error('Invalid student');const current=x.number===null?await d.prepare('SELECT label FROM mishkat_milestones WHERE student_id=? AND ends IS NULL ORDER BY starts DESC LIMIT 1').bind(student).first<{label:string}>():null;const number=x.number??milestoneFor(current?.label)?.number;if(!number)throw Error('Missing current milestone');targets.push({student,number});}
+ for(const {student,number} of targets){
+  const old=await d.prepare('SELECT id,cancelled_at FROM mishkat_milestone_exams WHERE student_id=? AND number=? AND exam_day=?').bind(student,number,x.examDay).first<{id:string;cancelled_at:number|null}>();
+  if(old&&!old.cancelled_at){examIds.push(old.id);continue;}
   const examId=old?.id??crypto.randomUUID();
-  const history=await auditStatements(a.id,'scheduleMilestoneExam',student,{detail:'المرحلية '+x.number+' · الاختبار: '+x.examDay});
-  const result=await d.batch([d.prepare('INSERT INTO mishkat_milestone_exams VALUES(?,?,?,?,?,?,NULL,NULL,NULL) ON CONFLICT(student_id,number,exam_day) DO UPDATE SET created_at=excluded.created_at,created_by=excluded.created_by,sent_at=NULL,sent_by=NULL,cancelled_at=NULL WHERE mishkat_milestone_exams.cancelled_at IS NOT NULL').bind(examId,student,x.number,x.examDay,Date.now(),a.id),d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(examId),...history]);count+=result[0].meta.changes;
+  const history=await auditStatements(a.id,'scheduleMilestoneExam',student,{detail:'المرحلية '+number+' · الاختبار: '+x.examDay});
+  const result=await d.batch([d.prepare('INSERT INTO mishkat_milestone_exams VALUES(?,?,?,?,?,?,NULL,NULL,NULL) ON CONFLICT(student_id,number,exam_day) DO UPDATE SET created_at=excluded.created_at,created_by=excluded.created_by,sent_at=NULL,sent_by=NULL,cancelled_at=NULL WHERE mishkat_milestone_exams.cancelled_at IS NOT NULL').bind(examId,student,number,x.examDay,Date.now(),a.id),d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(examId),...history]);count+=result[0].meta.changes;examIds.push(examId);
  }
- return {count};
+ return {count,examIds};
 });
 export const confirmExamNotice=createServerFn({method:'POST'}).validator(id).handler(async({data:examId})=>{
  const a=await access(),d=database();
@@ -50,4 +52,12 @@ export const saveExamDraft=createServerFn({method:'POST'}).validator(z.object({e
  if(!e)throw Error('Notice not editable');
  const statement=x.body?d.prepare('INSERT INTO mishkat_exam_notice_drafts VALUES(?,?,?,?) ON CONFLICT(exam_id) DO UPDATE SET body=excluded.body,updated_at=excluded.updated_at,updated_by=excluded.updated_by').bind(x.exam,x.body.trim(),Date.now(),a.id):d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(x.exam);
  await d.batch([statement,...await auditStatements(a.id,'editExamNotice',e.student_id,{detail:(x.body?'تعديل مسودة الإشعار':'استعادة النص الافتراضي')+' · المرحلية '+e.number+' · '+e.exam_day})]);return true;
+});
+
+export const prepareExamNotice=createServerFn({method:'POST'}).validator(id).handler(async({data:examId})=>{
+ const a=await access(),d=database();
+ const r=await d.prepare("SELECT pc.phone FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' JOIN mishkat_student_details sd ON sd.student_id=r.id AND sd.guardian_consent=1 LEFT JOIN mishkat_person_contacts pc ON pc.person_id=r.id WHERE e.id=? AND e.cancelled_at IS NULL AND e.exam_day>=? AND NOT EXISTS(SELECT 1 FROM mishkat_blacklist b WHERE b.student_id=r.id AND b.active=1) AND NOT EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=r.id AND mp.paused=1) AND NOT EXISTS(SELECT 1 FROM mishkat_message_switches s WHERE s.actor_id IN ('owner',?) AND s.kind='exam' AND s.enabled=0)").bind(examId,saudiToday(),a.id).first<{phone:string|null}>();
+ if(!r)return {allowed:false,phone:null};
+ const raw=(r.phone??'').replace(/[^0-9]/g,'');const phone=raw.startsWith('00')?raw.slice(2):/^05\d{8}$/.test(raw)?'966'+raw.slice(1):raw;
+ return {allowed:true,phone:/^[1-9]\d{9,14}$/.test(phone)?phone:null};
 });
