@@ -291,3 +291,18 @@
 .mishkat header:not(.login-header){padding-top:22px}
 .mishkat header:not(.login-header) .complex-brand b{line-height:1.5}
 @media(max-width:680px){.mishkat header:not(.login-header){padding-top:22px}}
+
+/* Prevent stretched mobile grid rows from shifting the settings form as browser chrome changes height. */
+.mishkat .workspace.settings-view{align-items:start;grid-template-rows:auto;align-content:start;min-height:0;overflow-anchor:none}
+.mishkat .settings-view .content{align-self:start;min-height:0}
+.mishkat .settings-view .staff-form{margin-top:0;animation:none!important}
+.mishkat .settings-view .staff-form+.staff-form{margin-top:16px}
+.mishkat .settings-view input,.mishkat .settings-view button{scroll-margin-block:24px}
+@media(max-width:680px){
+ .mishkat .workspace{min-height:calc(100svh - 74px);grid-template-rows:auto 1fr;align-content:start}
+ .mishkat .workspace.settings-view{grid-template-rows:auto auto;min-height:0}
+ .mishkat .settings-view .content{padding-top:16px;padding-bottom:16px}
+ .mishkat .complex-brand{min-width:0}
+ .mishkat header:not(.login-header) .brand{width:100%;align-items:center}
+ .mishkat header:not(.login-header) .account{width:100%;justify-content:flex-start}
+}
