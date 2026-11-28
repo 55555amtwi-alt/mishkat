@@ -34,7 +34,7 @@ export const getStaffView=createServerFn({method:'GET'}).handler(async()=>{
  if(a.role==='supervisor'&&(permit(a,'accounts')||permit(a,'enroll')||permit(a,'classes')||permit(a,'attendance')))return (await db.prepare("SELECT id,username,full_name,role,circle_id,permissions FROM mishkat_roster WHERE role IN ('teacher','student') AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY created DESC,id DESC").all<Person>()).results;
  return [];})()
  ]);
- return {directorId:director?.person_id??null,isDirector:director?.person_id===a.id,substitutes,role:a.role,name:a.full_name,permissions:JSON.parse(a.permissions) as string[],circles,people:people.map(p=>({...p,username:permit(a,'accounts')?p.username:''}))};
+ return {actorId:a.id,directorId:director?.person_id??null,isDirector:director?.person_id===a.id,substitutes,role:a.role,name:a.full_name,permissions:JSON.parse(a.permissions) as string[],circles,people:people.map(p=>({...p,username:permit(a,'accounts')?p.username:''}))};
 });
 export const getAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
