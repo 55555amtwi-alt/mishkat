@@ -8,7 +8,7 @@ const compile=(p,stripImports=false)=>ts.transpileModule(stripImports?source(p).
 const {scopeSql,schema}=await import('data:text/javascript;base64,'+Buffer.from(compile('src/lib/complex-schema.ts')).toString('base64'));
 const sql=new DatabaseSync(':memory:');const other='c_1234567890abcdef';let scope='main';
 for(const id of ['main',other])for(const ddl of schema)sql.exec(scopeSql(ddl,id));
-const database=()=>({prepare(query){const stmt=sql.prepare(scopeSql(query,scope));return {bind(...params){return {run:()=>({meta:{changes:Number(stmt.run(...params).changes)}}),all:()=>({results:stmt.all(...params)}),first:()=>stmt.get(...params)??null};}};},batch(writes){sql.exec('BEGIN');try{const result=writes.map(w=>w.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}});
+const database=()=>({prepare(query){const stmt=sql.prepare(scopeSql(query,scope));const bind=(...params)=>({run:()=>({meta:{changes:Number(stmt.run(...params).changes)}}),all:()=>({results:stmt.all(...params)}),first:()=>stmt.get(...params)??null});return {...bind(),bind};},batch(writes){sql.exec('BEGIN');try{const result=writes.map(w=>w.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}});
 const run=(q,...args)=>database().prepare(q).bind(...args).run(),get=(q,...args)=>database().prepare(q).bind(...args).first();
 const sup={id:'s1',role:'supervisor',full_name:'Supervisor A'},sup2={id:'s2',role:'supervisor',full_name:'Supervisor B'},owner={id:'owner',role:'owner',full_name:'Owner'};let current=owner;
 const actor=async()=>current,ensureSecurity=async()=>{},audit=async()=>{};
