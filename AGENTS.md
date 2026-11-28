@@ -21,3 +21,5 @@ The project owner's instructions in current and previous conversations remain cu
 - Owner and staff administrative rollback: record before/after values in a scoped 30-day journal for supported actions; preserve earlier recycle-bin and supervisor recovery. Do not undo externally sent messages, re-enable withdrawn privacy consent, restore credentials, or overwrite later changes. Creation undo requires no later account use. Small operation confirmations use non-numeric yellow countdown bars, earliest expiry first.
 
 - Drafts are tab-local, expire after 24 hours, scoped to authenticated person/organization/date/record, and restored only after explicit confirmation against freshly loaded baseline data. Never automatically submit drafts or cache private server responses in a PWA.
+
+- Installable web app uses the existing brand mark, a manifest and a network-only service worker; never persist private navigation or RPC responses offline.

@@ -36,6 +36,12 @@ try {
   const verification=await fetch(url+'googlea386f87ff77e3972.html',{redirect:'manual'});
   if(verification.status!==200||await verification.text()!=="google-site-verification: googlea386f87ff77e3972.html")throw Error('Google verification file not served exactly at the public root');
   console.log('Google Search Console verification file served exactly: HTTP 200');
+  const manifest=await fetch(url+'manifest.webmanifest',{redirect:'manual'});
+  if(manifest.status!==200)throw Error('Manifest not available');
+  const m=await manifest.json();if(m.display!=='standalone'||m.start_url!=='/'||m.icons.length!==2)throw Error('Invalid app manifest');
+  for(const icon of m.icons){const response=await fetch(new URL(icon.src,url));const bytes=Buffer.from(await response.arrayBuffer());const size=Number(icon.sizes.split('x')[0]);if(response.status!==200||bytes.readUInt32BE(16)!==size||bytes.readUInt32BE(20)!==size)throw Error('Invalid PWA icon');}
+  const worker=await fetch(url+'sw.js',{redirect:'manual'});if(worker.status!==200||!(await worker.text()).includes('cache:\'no-store\''))throw Error('Service worker not available');
+  console.log('Install manifest, correctly sized icons and network-only service worker passed');
   console.log('Homepage SSR and public/private SEO smoke tests passed: HTTP '+res.status);
 }catch(e){
   console.error(e.message);
