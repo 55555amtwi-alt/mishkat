@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS mishkat_daily_report_history (token TEXT PRIMARY KEY, circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL, correction INTEGER NOT NULL, prepared_by TEXT NOT NULL, prepared_at INTEGER NOT NULL, opened_at INTEGER, finished_by TEXT, finished_at INTEGER, status TEXT NOT NULL CHECK(status IN ('pending','confirmed','cancelled')));
+CREATE INDEX IF NOT EXISTS mishkat_report_history_day ON mishkat_daily_report_history(circle_id,day,student_id,prepared_at);
