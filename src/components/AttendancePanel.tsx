@@ -1,3 +1,4 @@
+import {WhatsAppSettings} from './WhatsAppSettings';
 import {AttendanceHistoryPanel} from './AttendanceHistoryPanel';
 import {AuditPanel} from './AuditPanel';
 import {UiIcon,SearchField} from './Ui';
@@ -11,19 +12,19 @@ import {normalizeDigits} from '../lib/normalize';
 import type {FormEvent} from 'react';
 import {getStaffView,getAttendance,putAttendance,createClass,enrollStudent,createPerson,changePermissions,editPerson,editClass,personDetails,setSubstitute,removeSubstitute,deletePerson,deleteClass} from '../lib/attendance.functions';
 type Status='حاضر'|'غائب'|'متأخر'|'مستأذن';
-type Permission='accounts'|'classes'|'enroll'|'attendance'|'milestones'|'audit';
+type Permission='accounts'|'classes'|'enroll'|'attendance'|'milestones'|'audit'|'whatsapp';
 type Data=Awaited<ReturnType<typeof getStaffView>>;
 type Row={id:string;full_name:string;state:string|null;milestone:string|null;memorization_pages:number|null};
 const statuses:Status[]=['حاضر','غائب','متأخر','مستأذن'];
-const permissionLabels:Record<Permission,string>={accounts:'إنشاء حسابات الطلاب والشيوخ',classes:'إنشاء الحلقات وتعيين الشيخ',enroll:'توزيع الطلاب ونقلهم بين الحلقات',attendance:'تسجيل الحضور',milestones:'إدارة المرحليات ومقدار المراجعة',audit:'عرض سجل العمليات الإدارية'};
-const permissionIcons={accounts:'userPlus',classes:'layers',enroll:'refresh',attendance:'calendar',milestones:'book',audit:'chart'} as const;
+const permissionLabels:Record<Permission,string>={accounts:'إنشاء حسابات الطلاب والشيوخ',classes:'إنشاء الحلقات وتعيين الشيخ',enroll:'توزيع الطلاب ونقلهم بين الحلقات',attendance:'تسجيل الحضور',milestones:'إدارة المرحليات ومقدار المراجعة',audit:'عرض سجل العمليات الإدارية',whatsapp:'إدارة ربط واتساب API'};
+const permissionIcons={accounts:'userPlus',classes:'layers',enroll:'refresh',attendance:'calendar',milestones:'book',audit:'chart',whatsapp:'shield'} as const;
 const roleLabels:Record<string,string>={owner:'المالك',supervisor:'المشرف',teacher:'شيخ الحلقة',student:'الطالب'};
 const today=saudiToday;
 function GradeSelect({value,onChange}:{value:string;onChange:(v:string)=>void}){const [stage,setStage]=useState(stages.find(s=>value.endsWith(s))||'');useEffect(()=>{const s=stages.find(s=>value.endsWith(s));if(s)setStage(s);},[value]);return <><label>المرحلة الدراسية<select required value={stage} onChange={e=>{setStage(e.target.value as typeof stage);onChange('');}}><option value="">اختر المرحلة</option>{stages.map(s=><option key={s}>{s}</option>)}</select></label><label>الصف الدراسي<select required value={value} onChange={e=>onChange(e.target.value)}><option value="">اختر الصف</option>{grades(stage).map(g=><option key={g}>{g}</option>)}</select></label></>;}
 type Details=Awaited<ReturnType<typeof personDetails>>;
 export function AttendancePanel(){
  const [data,setData]=useState<Data|null>(null),[circle,setCircle]=useState(''),[date,setDate]=useState(today),[rows,setRows]=useState<Row[]>([]),[query,setQuery]=useState(''),[accountQuery,setAccountQuery]=useState(''),[note,setNote]=useState(''),[busy,setBusy]=useState(false),[rosterLoading,setRosterLoading]=useState(false);
- const [tab,setTab]=useState<'attendance'|'recitation'|'people'|'accountList'|'classes'|'reports'|'dismissal'|'milestones'|'audit'|'attendanceHistory'>('attendance');
+ const [tab,setTab]=useState<'attendance'|'recitation'|'people'|'accountList'|'classes'|'reports'|'dismissal'|'milestones'|'audit'|'attendanceHistory'|'whatsapp'>('attendance');
  const [newName,setNewName]=useState(''),[teacher,setTeacher]=useState(''),[student,setStudent]=useState(''),[target,setTarget]=useState(''),[newCircle,setNewCircle]=useState('');
  const [role,setRole]=useState<'supervisor'|'teacher'|'student'>('student'),[fullName,setFullName]=useState(''),[username,setUsername]=useState(''),[code,setCode]=useState(''),[permissions,setPermissions]=useState<Permission[]>([]);
  const [age,setAge]=useState(''),[grade,setGrade]=useState(''),[memorized,setMemorized]=useState(''),[guardianConsent,setGuardianConsent]=useState(false),[guardianProcessing,setGuardianProcessing]=useState(false);
@@ -47,9 +48,10 @@ export function AttendancePanel(){
  {record&&<><button type="button" className={'plain staff-tab '+(tab==='attendance'?'active':'')} aria-pressed={tab==='attendance'} onClick={()=>setTab('attendance')}><UiIcon name="calendar"/><span>الحضور</span></button><button type="button" className={'plain staff-tab '+(tab==='recitation'?'active':'')} aria-pressed={tab==='recitation'} onClick={()=>setTab('recitation')}><UiIcon name="book"/><span>التسميع</span></button></>}
  {(can('accounts')||can('enroll'))&&<><button type="button" className={'plain staff-tab '+(tab==='people'?'active':'')} aria-pressed={tab==='people'} onClick={()=>setTab('people')}><UiIcon name="userPlus"/><span>إنشاء الحسابات وتوزيع الطلاب</span></button><button type="button" className={'plain staff-tab '+(tab==='accountList'?'active':'')} aria-pressed={tab==='accountList'} onClick={()=>setTab('accountList')}><UiIcon name="users"/><span>إدارة الحسابات</span></button></>}
  {can('classes')&&<button type="button" className={'plain staff-tab '+(tab==='classes'?'active':'')} aria-pressed={tab==='classes'} onClick={()=>setTab('classes')}><UiIcon name="layers"/><span>الحلقات</span></button>}{can('attendance')&&<button type="button" className={'plain staff-tab '+(tab==='reports'?'active':'')} aria-pressed={tab==='reports'} onClick={()=>setTab('reports')}><UiIcon name="chart"/><span>التقارير والأوائل</span></button>}{(can('accounts')||can('attendance'))&&<button type="button" className={'plain staff-tab '+(tab==='dismissal'?'active':'')} aria-pressed={tab==='dismissal'} onClick={()=>setTab('dismissal')}><UiIcon name="shield"/><span>القائمة السوداء</span></button>}
- {can('milestones')&&<button type="button" className={'plain staff-tab '+(tab==='milestones'?'active':'')} aria-pressed={tab==='milestones'} onClick={()=>setTab('milestones')}><UiIcon name="book"/><span>المرحليات</span></button>}{can('attendance')&&<button type="button" className={'plain staff-tab '+(tab==='attendanceHistory'?'active':'')} aria-pressed={tab==='attendanceHistory'} onClick={()=>setTab('attendanceHistory')}><UiIcon name="calendar"/><span>سجل الحضور</span></button>}{can('audit')&&<button type="button" className={'plain staff-tab '+(tab==='audit'?'active':'')} aria-pressed={tab==='audit'} onClick={()=>setTab('audit')}><UiIcon name="chart"/><span>سجل العمليات</span></button>}</div><div className="staff-tab-content">{note&&<p role="status" className="notice">{note}</p>}
+ {can('milestones')&&<button type="button" className={'plain staff-tab '+(tab==='milestones'?'active':'')} aria-pressed={tab==='milestones'} onClick={()=>setTab('milestones')}><UiIcon name="book"/><span>المرحليات</span></button>}{can('attendance')&&<button type="button" className={'plain staff-tab '+(tab==='attendanceHistory'?'active':'')} aria-pressed={tab==='attendanceHistory'} onClick={()=>setTab('attendanceHistory')}><UiIcon name="calendar"/><span>سجل الحضور</span></button>}{can('audit')&&<button type="button" className={'plain staff-tab '+(tab==='audit'?'active':'')} aria-pressed={tab==='audit'} onClick={()=>setTab('audit')}><UiIcon name="chart"/><span>سجل العمليات</span></button>}{can('whatsapp')&&<button type="button" className={'plain staff-tab whatsapp-tab '+(tab==='whatsapp'?'active':'')} aria-pressed={tab==='whatsapp'} onClick={()=>setTab('whatsapp')}><UiIcon name="shield"/><span>ربط واتساب API</span></button>}</div><div className="staff-tab-content">{note&&<p role="status" className="notice">{note}</p>}
  {tab==='attendanceHistory'&&can('attendance')&&<AttendanceHistoryPanel circles={data.circles}/>}
  {tab==='audit'&&can('audit')&&<AuditPanel/>}
+ {tab==='whatsapp'&&can('whatsapp')&&<WhatsAppSettings/>}
  {tab==='milestones'&&can('milestones')&&<MilestonePanel/>}
  {tab==='dismissal'&&(can('accounts')||can('attendance'))&&<DismissalPanel students={data.people} onChange={refresh}/>}
  {tab==='reports'&&can('attendance')&&<ReportsPanel circles={data.circles}/>}

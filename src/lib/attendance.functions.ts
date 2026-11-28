@@ -11,7 +11,7 @@ import surahs from '../surahs.json';
 const id=z.string().min(1).max(100);
 const state=z.enum(['حاضر','غائب','متأخر','مستأذن']);
 const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-const perms=z.enum(['accounts','classes','enroll','attendance','milestones','audit']);
+const perms=z.enum(['accounts','classes','enroll','attendance','milestones','audit','whatsapp']);
 type Circle={id:string;name:string;teacher_id:string|null};
 type Person={id:string;username:string;full_name:string;role:string;circle_id:string|null;permissions:string};
 type Substitute={circle_id:string;teacher_id:string;starts:string;ends:string};
@@ -50,7 +50,7 @@ export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({s
  const moved=await d.prepare("UPDATE mishkat_roster SET circle_id=? WHERE id=? AND circle_id IS ? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle,x.student,x.fromCircle).run();if(moved.meta.changes!==1)throw Error('Student unavailable or circle changed');await audit(a.id,'enrollStudent',x.student,{detail:'من: '+fromName+' ← إلى: '+toName});return true;
 });
 
-export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(6),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
+export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(7),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();
  if(x.username===ownerName||(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  const student=x.role==='student';
@@ -64,7 +64,7 @@ export const createPerson=createServerFn({method:'POST'}).validator(z.object({ro
  const history=await auditStatements(a.id,'createPerson',memberId,{targetName:x.full_name,targetRole:x.role,detail:student?'الحلقة: '+await auditCircleName(x.circle):''});
  if(student){await ensureSecurity();await d.batch([insert,d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?)').bind(memberId,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,loginCode.slice(-4)),guardianStatement(a.id,memberId,'processing',true),guardianStatement(a.id,memberId,'reports',!!x.guardianConsent),...history]);}else if(x.role==='teacher'&&x.age)await d.batch([insert,d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?)').bind(memberId,x.age),...history]);else await d.batch([insert,...history]);return true;
 });
-export const changePermissions=createServerFn({method:'POST'}).validator(z.object({id,permissions:z.array(perms).max(6)})).handler(async({data:x})=>{
+export const changePermissions=createServerFn({method:'POST'}).validator(z.object({id,permissions:z.array(perms).max(7)})).handler(async({data:x})=>{
  const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await database().prepare("UPDATE mishkat_roster SET permissions=? WHERE id=? AND role='supervisor'").bind(JSON.stringify(x.permissions),x.id).run();await audit(a.id,'changePermissions',x.id);return true;
 });
 export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional()})).handler(async({data:x})=>{

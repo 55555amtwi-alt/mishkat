@@ -5,6 +5,7 @@ const ddl=["CREATE TABLE IF NOT EXISTS mishkat_policy_acceptance (person_id TEXT
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_audit_details (audit_id TEXT PRIMARY KEY, actor_name TEXT NOT NULL, actor_role TEXT NOT NULL, target_name TEXT NOT NULL, target_role TEXT NOT NULL, detail TEXT NOT NULL)");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_attendance_saved_by (circle_id TEXT NOT NULL, day TEXT NOT NULL, actor_id TEXT NOT NULL, actor_name TEXT NOT NULL, actor_role TEXT NOT NULL, PRIMARY KEY(circle_id,day))");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_milestone_exams (id TEXT PRIMARY KEY, student_id TEXT NOT NULL, number INTEGER NOT NULL, exam_day TEXT NOT NULL, created_at INTEGER NOT NULL, created_by TEXT NOT NULL, sent_at INTEGER, sent_by TEXT, cancelled_at INTEGER, UNIQUE(student_id,number,exam_day))","CREATE INDEX IF NOT EXISTS mishkat_exam_day ON mishkat_milestone_exams(exam_day,created_at)");
+ddl.push("CREATE TABLE IF NOT EXISTS mishkat_whatsapp_config (id INTEGER PRIMARY KEY CHECK(id=1), phone_id TEXT NOT NULL, token_cipher TEXT NOT NULL, token_iv TEXT NOT NULL, display_phone TEXT NOT NULL, verified_name TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)");
 let ready=false;
 export async function ensureSecurity(){if(ready)return;const d=database();await d.batch(ddl.map(sql=>d.prepare(sql)));ready=true;}
 export function ownerMfaRequired(){return !!(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim();}
