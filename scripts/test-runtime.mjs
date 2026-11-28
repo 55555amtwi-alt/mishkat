@@ -23,8 +23,16 @@ try {
   if(!privatePage.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Scoped page must not be indexed');
   const robots=await (await fetch(url+'robots.txt')).text();
   if(!robots.includes('Allow: /')||/^Disallow: \/$/m.test(robots))throw Error('Robots file blocks public homepage');
-  const sitemap=await (await fetch(url+'sitemap.xml')).text();
-  if(!sitemap.includes('<loc>'+url+'</loc>'))throw Error('Missing public sitemap URL');
+  for(const path of ['sitemap.xml','sitemap.xml/']){
+    const sitemapRes=await fetch(url+path,{redirect:'manual',headers:{'User-Agent':'Googlebot'}});
+    const sitemap=await sitemapRes.text();
+    if(sitemapRes.status!==200||!sitemapRes.headers.get('content-type')?.includes('application/xml')||!sitemap.includes('<loc>'+url+'</loc>')||!sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')||sitemapRes.headers.has('location'))throw Error('Invalid public sitemap: '+path+' HTTP '+sitemapRes.status);
+    const headRes=await fetch(url+path,{method:'HEAD',redirect:'manual'});
+    if(headRes.status!==200||!headRes.headers.get('content-type')?.includes('application/xml'))throw Error('Sitemap HEAD failed');
+  }
+  const robotRes=await fetch(url+'robots.txt',{redirect:'manual',headers:{'User-Agent':'Googlebot'}});
+  if(robotRes.status!==200||!(await robotRes.text()).includes('Sitemap: '+url+'sitemap.xml'))throw Error('Crawler robots response failed');
+  console.log('Sitemap and robots served directly to crawler: HTTP 200, XML, no redirect');
   const verification=await fetch(url+'googlea386f87ff77e3972.html',{redirect:'manual'});
   if(verification.status!==200||await verification.text()!=="google-site-verification: googlea386f87ff77e3972.html")throw Error('Google verification file not served exactly at the public root');
   console.log('Google Search Console verification file served exactly: HTTP 200');

@@ -9,6 +9,15 @@ export default createServerEntry({
     try {
       // Google requires the exact .html URL without the static asset HTML redirect.
       if(new URL(request.url).pathname==='/googlea386f87ff77e3972.html'&&(request.method==='GET'||request.method==='HEAD'))return new Response(request.method==='HEAD'?null:"google-site-verification: googlea386f87ff77e3972.html",{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'}});
+      const publicUrl=new URL(request.url);
+      // Public crawler resources must not depend on SSR, sessions, or database availability.
+      if((request.method==='GET'||request.method==='HEAD')&&['/sitemap.xml','/sitemap.xml/','/robots.txt','/robots.txt/'].includes(publicUrl.pathname)){
+        const sitemap=publicUrl.pathname.startsWith('/sitemap.xml');
+        const origin=publicUrl.origin;
+        const xmlOrigin=origin.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+        const body=sitemap?'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>'+xmlOrigin+'/</loc></url>\n</urlset>\n':'User-agent: *\nAllow: /\nDisallow: /_serverFn/\nDisallow: /*?complex=\n\nSitemap: '+origin+'/sitemap.xml\n';
+        return new Response(request.method==='HEAD'?null:body,{status:200,headers:{'Content-Type':sitemap?'application/xml; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}});
+      }
       const scope=await requestComplex(request);if(!scope)return new Response('Invalid complex',{status:400});const response=await runInComplex(scope,()=>startHandler(request,opts));const headers=new Headers(response.headers);headers.set('Referrer-Policy','same-origin');
       const url=new URL(request.url),rpc=request.headers.has('x-tsr-serverFn')||url.pathname.startsWith('/_serverFn/'),session=/(?:^|;\s*)mishkat_session=/.test(request.headers.get('cookie')??''),html=(headers.get('Content-Type')??'').includes('text/html'),publicHome=url.pathname==='/'&&!url.search&&!session&&!rpc&&response.status===200;
       if(rpc||session||html&&url.search){headers.set('Cache-Control','no-store');}
