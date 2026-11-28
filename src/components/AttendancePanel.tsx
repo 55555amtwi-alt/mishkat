@@ -27,12 +27,12 @@ import {normalizeDigits} from '../lib/normalize';
 import type {FormEvent} from 'react';
 import {getStaffView,getAttendance,putAttendance,createClass,enrollStudent,createPerson,changePermissions,editPerson,editClass,personDetails,setSubstitute,removeSubstitute,deletePerson,deleteClass} from '../lib/attendance.functions';
 type Status='حاضر'|'غائب'|'متأخر'|'مستأذن';
-type Permission='accounts'|'classes'|'enroll'|'attendance'|'milestones'|'audit'|'whatsapp'|'summons'|'milestoneMessages';
+type Permission='accounts'|'classes'|'enroll'|'attendance'|'milestones'|'audit'|'whatsapp'|'summons'|'milestoneMessages'|'aiDevelopment';
 type Data=Awaited<ReturnType<typeof getStaffView>>;
 type Row={id:string;full_name:string;state:string|null;milestone:string|null;memorization_pages:number|null;review_pages:number|null};
 const statuses:Status[]=['حاضر','غائب','متأخر','مستأذن'];
-const permissionLabels:Record<Permission,string>={accounts:'إدارة حسابات الطلاب والشيوخ ورموز الطلاب',classes:'إنشاء الحلقات وتعيين الشيخ',enroll:'توزيع الطلاب ونقلهم بين الحلقات',attendance:'تسجيل الحضور',milestones:'إدارة المرحليات ومقدار المراجعة',audit:'عرض سجل العمليات الإدارية',whatsapp:'إدارة ربط واتساب API',summons:'استدعاء الطلاب للإدارة',milestoneMessages:'إرسال إشعارات المرحليات والتهاني والنتائج'};
-const permissionIcons={accounts:'userPlus',classes:'layers',enroll:'refresh',attendance:'calendar',milestones:'book',audit:'chart',whatsapp:'shield',summons:'users',milestoneMessages:'book'} as const;
+const permissionLabels:Record<Permission,string>={accounts:'إدارة حسابات الطلاب والشيوخ ورموز الطلاب',classes:'إنشاء الحلقات وتعيين الشيخ',enroll:'توزيع الطلاب ونقلهم بين الحلقات',attendance:'تسجيل الحضور',milestones:'إدارة المرحليات ومقدار المراجعة',audit:'عرض سجل العمليات الإدارية',whatsapp:'إدارة ربط واتساب API',summons:'استدعاء الطلاب للإدارة',milestoneMessages:'إرسال إشعارات المرحليات والتهاني والنتائج',aiDevelopment:'طلب تطوير الموقع عبر مساعد مشكاة'};
+const permissionIcons={accounts:'userPlus',classes:'layers',enroll:'refresh',attendance:'calendar',milestones:'book',audit:'chart',whatsapp:'shield',summons:'users',milestoneMessages:'book',aiDevelopment:'edit'} as const;
 const roleLabels:Record<string,string>={owner:'المالك',supervisor:'المشرف',teacher:'شيخ الحلقة',student:'الطالب'};
 const today=saudiToday;
 function GradeSelect({value,onChange}:{value:string;onChange:(v:string)=>void}){const [stage,setStage]=useState(stages.find(s=>value.endsWith(s))||'');useEffect(()=>{const s=stages.find(s=>value.endsWith(s));if(s)setStage(s);},[value]);return <><label>المرحلة الدراسية<select required value={stage} onChange={e=>{setStage(e.target.value as typeof stage);onChange('');}}><option value="">اختر المرحلة</option>{stages.map(s=><option key={s}>{s}</option>)}</select></label><label>الصف الدراسي<select required value={value} onChange={e=>onChange(e.target.value)}><option value="">اختر الصف</option>{grades(stage).map(g=><option key={g}>{g}</option>)}</select></label></>;}

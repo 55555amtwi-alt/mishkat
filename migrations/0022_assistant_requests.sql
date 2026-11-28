@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS mishkat_development_requests (id TEXT PRIMARY KEY,requester_id TEXT NOT NULL,requester_name TEXT NOT NULL,description TEXT NOT NULL,created_at INTEGER NOT NULL,state TEXT NOT NULL CHECK(state IN ('submitted','prepared','approved','rejected')),prepared_ref TEXT,prepared_sha TEXT,prepared_at INTEGER,decision_at INTEGER,decision_note TEXT);
+CREATE INDEX IF NOT EXISTS mishkat_development_requester ON mishkat_development_requests(requester_id,created_at);
+CREATE TABLE IF NOT EXISTS mishkat_ai_usage (actor_id TEXT NOT NULL,day TEXT NOT NULL,used INTEGER NOT NULL,PRIMARY KEY(actor_id,day));
