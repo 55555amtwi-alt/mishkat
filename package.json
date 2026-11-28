@@ -4,14 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/prepare-assets.mjs && vite dev",
-    "build": "npm run check:framework && npm run test:complexes && npm run test:milestone-notices && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
+    "build": "npm run check:framework && npm run test:complexes && npm run test:milestone-notices && npm run test:owner-identity && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply mishkat-db --remote",
     "check:framework": "node scripts/check-framework.mjs",
     "test:runtime": "node scripts/test-runtime.mjs",
     "test:complexes": "node scripts/test-complex-scope.mjs",
-    "test:milestone-notices": "node scripts/test-milestone-notices.mjs"
+    "test:milestone-notices": "node scripts/test-milestone-notices.mjs",
+    "test:owner-identity": "node scripts/test-owner-identity.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.83.0",

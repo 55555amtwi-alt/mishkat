@@ -11,3 +11,5 @@ The project owner's instructions in current and previous conversations remain cu
 - Preserve the report calculations, duplicate protection, corrected-report apology, privacy/consent checks and accurate manual/API sending status distinctions.
 - After a change, inspect the diff, run available type/build/regression checks, and report verified results separately from unverified deployment and real-world behavior. Never claim production verification without evidence.
 - These reminders are not an exhaustive list of prior requirements. If prior intent is unclear and a conflict might exist, consult the relevant conversation/history and ask the owner before overriding it.
+
+- Owner login username is configured via MISHKAT_OWNER_USERNAME; keep the stable internal owner key, legacy fallback only when unset, and collision checks. Never expose or commit configured credentials.

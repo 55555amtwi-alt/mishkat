@@ -1,3 +1,4 @@
+import {ownerName} from './owner-identity';
 import {currentComplex} from './complex-scope.server';
 import {env} from 'cloudflare:workers';
 import {database} from './mishkat.server';
@@ -35,7 +36,7 @@ export async function verifyOwnerTotp(code:string){
  if(String(value).padStart(6,'0')===code){await ensureSecurity();const d=database();const result=await d.prepare('INSERT OR IGNORE INTO mishkat_owner_mfa_steps VALUES(?)').bind(n).run();return result.meta.changes===1;}}
  return false;
 }
-export async function personKey(username:string){if(username==='50505500')return 'owner';return (await database().prepare('SELECT id FROM mishkat_roster WHERE username=?').bind(username).first<{id:string}>())?.id??null;}
+export async function personKey(username:string){if(username===ownerName)return 'owner';return (await database().prepare('SELECT id FROM mishkat_roster WHERE username=?').bind(username).first<{id:string}>())?.id??null;}
 export async function accepted(person:string){await ensureSecurity();return !!await database().prepare('SELECT person_id FROM mishkat_policy_acceptance WHERE person_id=? AND version=?').bind(person,policyVersion).first();}
 type AuditOptions={targetName?:string;targetRole?:string;detail?:string};
 const circleActions=new Set(['putAttendance','createClass','editClass','deleteClass','setSubstitute','removeSubstitute']);

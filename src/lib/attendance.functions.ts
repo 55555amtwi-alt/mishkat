@@ -5,6 +5,7 @@ import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 import {database,deriveCode} from './mishkat.server';
 import {actor,permit,mayRecord,ownerName} from './attendance.server';
+import {isReservedOwnerUsername} from './owner-identity.server';
 import {milestoneFor} from './milestone-ranges';
 import {evaluateDismissals} from './dismissal.server';
 import {normalizeDigits} from './normalize';
@@ -60,7 +61,7 @@ export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({s
 
 export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),phone:contactPhone,permissions:z.array(perms).max(9),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();
- if(x.username===ownerName||(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
+ if(isReservedOwnerUsername(x.username)||(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  const student=x.role==='student';
  if(x.circle&&(!student||!permit(a,'enroll')))throw Error('Unauthorized circle assignment');
  if(x.circle&&!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
@@ -78,14 +79,14 @@ export const changePermissions=createServerFn({method:'POST'}).validator(z.objec
 });
 export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),identityNumber:identityNumber.optional(),phone:contactPhone.optional(),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();const old=await d.prepare('SELECT username,role FROM mishkat_roster WHERE id=?').bind(x.id).first<{username:string;role:string}>();
- if(!old||x.username===ownerName||(old.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
+ if(!old||(x.username!==old.username&&isReservedOwnerUsername(x.username))||x.username===ownerName||(old.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  if(a.role!=='owner'&&x.username!==old.username)throw Error('Only the owner may change usernames');
  await ensureSecurity();
  const previous=await d.prepare('SELECT identity_number,phone FROM mishkat_person_contacts WHERE person_id=?').bind(x.id).first<{identity_number:string|null;phone:string|null}>();
  const identityChanged=x.identityNumber!==undefined&&x.identityNumber!==previous?.identity_number;
  if(identityChanged&&a.role!=='owner')throw Error('Only the owner may change identity numbers');
  const nextUsername=identityChanged?x.identityNumber!:x.username;
- if(nextUsername===ownerName)throw Error('Reserved username');
+ if(nextUsername===ownerName||(nextUsername!==old.username&&isReservedOwnerUsername(nextUsername)))throw Error('Reserved username');
  const student=old.role==='student',phoneChanged=x.phone!==undefined&&x.phone!==previous?.phone;
  if(student&&phoneChanged&&x.code&&normalizeDigits(x.code)!==x.phone)throw Error('Changing student phone sets the code to that phone');
  const c=student?(phoneChanged?x.phone!:normalizeDigits(x.code||'')):x.code||'';

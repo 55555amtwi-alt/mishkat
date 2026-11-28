@@ -1,6 +1,7 @@
 import {saudiToday} from './school';
 import { database, account } from './mishkat.server';
-export const ownerName='50505500';
+import {ownerName} from './owner-identity';
+export {ownerName} from './owner-identity';
 export type Role='owner'|'supervisor'|'teacher'|'student';
 export type Staff={id:string;username:string;full_name:string;role:Role;permissions:string;circle_id:string|null};
 export async function actor():Promise<Staff>{
