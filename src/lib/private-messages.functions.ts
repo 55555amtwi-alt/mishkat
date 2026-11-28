@@ -12,13 +12,14 @@ import {saudiToday} from './school';
 const id=z.string().min(1).max(100);
 const kind=z.enum(privateMessageKinds);
 const time=z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-async function access(){const a=await actor();if(a.role!=='teacher'&&!permit(a,'attendance')&&!permit(a,'whatsapp'))throw Error('Unauthorized');await ensureSecurity();return a;}
+async function access(){const a=await actor();if(a.role!=='teacher'&&!permit(a,'attendance')&&!permit(a,'whatsapp')&&!permit(a,'milestoneMessages'))throw Error('Unauthorized');await ensureSecurity();return a;}
 export const privateMessageStudents=createServerFn({method:'GET'}).handler(async()=>{
  const a=await access(),d=database();const rows=(await d.prepare("SELECT r.id,r.full_name,r.circle_id,c.name circle_name,CASE WHEN s.guardian_consent=1 AND COALESCE(mp.paused,0)=0 THEN 1 ELSE 0 END consent FROM mishkat_roster r LEFT JOIN mishkat_classes c ON c.id=r.circle_id LEFT JOIN mishkat_student_details s ON s.student_id=r.id LEFT JOIN mishkat_student_message_pause mp ON mp.student_id=r.id WHERE r.role='student' AND NOT EXISTS(SELECT 1 FROM mishkat_blacklist b WHERE b.student_id=r.id AND b.active=1) ORDER BY c.name,r.full_name").all<{id:string;full_name:string;circle_id:string|null;circle_name:string|null;consent:number}>()).results;
  if(a.role!=='teacher')return rows;const allowed=new Set<string>();for(const c of new Set(rows.map(r=>r.circle_id).filter((v):v is string=>!!v)))if(await mayRecord(a,c))allowed.add(c);return rows.filter(r=>r.circle_id&&allowed.has(r.circle_id));
 });
 export const preparePrivateNotice=createServerFn({method:'POST'}).validator(z.object({student:id,kind,time,exam:id.optional(),notes:z.string().trim().max(300)})).handler(async({data:x})=>{
  const a=await access(),d=database();
+ if(isPrivateExamKind(x.kind)?!permit(a,'milestoneMessages'):a.role!=='teacher'&&!permit(a,'attendance')&&!permit(a,'whatsapp'))throw Error('Unauthorized');
  const r=await d.prepare("SELECT r.id,r.full_name,r.circle_id,c.name circle_name,pc.phone FROM mishkat_roster r LEFT JOIN mishkat_classes c ON c.id=r.circle_id JOIN mishkat_student_details s ON s.student_id=r.id AND s.guardian_consent=1 LEFT JOIN mishkat_person_contacts pc ON pc.person_id=r.id WHERE r.id=? AND r.role='student' AND NOT EXISTS(SELECT 1 FROM mishkat_blacklist b WHERE b.student_id=r.id AND b.active=1) AND NOT EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=r.id AND mp.paused=1) AND NOT EXISTS(SELECT 1 FROM mishkat_message_switches ms WHERE ms.actor_id IN ('owner',?) AND ms.kind=? AND ms.enabled=0)").bind(x.student,a.id,x.kind).first<{id:string;full_name:string;circle_id:string|null;circle_name:string|null;phone:string|null}>();
  if(!r||a.role==='teacher'&&(!r.circle_id||!await mayRecord(a,r.circle_id)))throw Error('Notice unavailable');
  const day=saudiToday();let details='',stage='',date='',range='';
@@ -43,7 +44,7 @@ export const preparePrivateNotice=createServerFn({method:'POST'}).validator(z.ob
 });
 
 export const privateMessageExams=createServerFn({method:'GET'}).handler(async()=>{
- const a=await access(),d=database(),today=saudiToday();
+ const a=await access(),d=database(),today=saudiToday();if(!permit(a,'milestoneMessages'))return [];
  const rows=(await d.prepare("SELECT e.id,e.student_id,e.number,e.exam_day,er.result,er.result_day,r.circle_id FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' JOIN mishkat_student_details s ON s.student_id=r.id AND s.guardian_consent=1 LEFT JOIN mishkat_exam_results er ON er.exam_id=e.id WHERE e.cancelled_at IS NULL AND (er.result IS NOT NULL OR e.exam_day>=?) AND NOT EXISTS(SELECT 1 FROM mishkat_blacklist b WHERE b.student_id=r.id AND b.active=1) AND NOT EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=r.id AND mp.paused=1) ORDER BY e.exam_day DESC,e.id").bind(today).all<PrivateExam&{circle_id:string|null}>()).results;
  const allowed=new Set<string>();if(a.role==='teacher')for(const c of new Set(rows.map(r=>r.circle_id).filter((v):v is string=>!!v)))if(await mayRecord(a,c))allowed.add(c);
  return rows.filter(r=>a.role!=='teacher'||!!r.circle_id&&allowed.has(r.circle_id)).map(({circle_id,...r})=>r);

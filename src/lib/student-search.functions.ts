@@ -17,7 +17,7 @@ export const findStudentIdentity=createServerFn({method:'POST'}).validator(z.str
  const where:string[]=[];const args:(string|number)[]=[];
  if(a.role==='teacher'){where.push("r.role='student' AND r.circle_id IN (SELECT id FROM mishkat_classes WHERE teacher_id=? UNION SELECT circle_id FROM mishkat_substitutes WHERE teacher_id=? AND starts=? AND ends>=?)");args.push(a.id,a.id,saudiToday(),saudiToday());}
  else if(a.role==='supervisor'){
-  if(!['accounts','enroll','attendance','classes','milestones','whatsapp','audit','summons'].some(p=>permit(a,p)))return [];
+  if(!['accounts','enroll','attendance','classes','milestones','whatsapp','audit','summons','milestoneMessages'].some(p=>permit(a,p)))return [];
   where.push(permit(a,'accounts')||permit(a,'audit')?"r.role IN ('student','teacher')":"r.role='student'");
  }else if(a.role!=='owner')return [];
  const matches:string[]=[];
