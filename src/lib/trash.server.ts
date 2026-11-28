@@ -11,7 +11,9 @@ export function snapshotDeletion(kind:TrashKind,target:string,username:string,ac
  const title=kind==='account'?'(SELECT full_name FROM mishkat_roster WHERE id=?)':'(SELECT name FROM mishkat_classes WHERE id=?)';
  const role=kind==='account'?'(SELECT role FROM mishkat_roster WHERE id=?)':'NULL';
  const start=d.prepare("INSERT INTO mishkat_trash(id,kind,target_id,title,role,deleted_by,deleted_at,expires_at) VALUES(?,?,?,"+title+","+role+",?,?,CASE WHEN "+blocked+" THEN 0 ELSE ? END)").bind(id,kind,target,target,...(kind==='account'?[target]:[]),actorId,now,target,target,now+retentionMs);
- return [start,...trashSpecs[kind].map(s=>d.prepare('INSERT INTO mishkat_trash_rows(trash_id,row_type,payload) SELECT ?,?,json_array('+s.columns.join(',')+') FROM '+s.table+' WHERE '+s.where).bind(id,s.key,s.arg==='username'?username:target))];
+ const selects=trashSpecs[kind].map(s=>'SELECT ?,?,json_array('+s.columns.join(',')+') FROM '+s.table+' WHERE '+s.where);
+ const args=trashSpecs[kind].flatMap(s=>[id,s.key,s.arg==='username'?username:target]);
+ return [start,d.prepare('INSERT INTO mishkat_trash_rows(trash_id,row_type,payload) '+selects.join(' UNION ALL ')).bind(...args)];
 }
 export function restoreWrites(kind:TrashKind,id:string,now:number){
  const d=database();
