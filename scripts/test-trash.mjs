@@ -15,7 +15,7 @@ const {trashSpecs,retentionMs}=await import('data:text/javascript;base64,'+Buffe
 const {snapshotDeletion,restoreWrites,purgeExpiredTrash}=new Function('database','trashSpecs','retentionMs',compile('src/lib/trash.server.ts',true).replaceAll('export ','')+';return {snapshotDeletion,restoreWrites,purgeExpiredTrash}')(database,trashSpecs,retentionMs);
 const actor=async()=>current,ensureSecurity=async()=>{},auditStatements=async()=>[],isReservedOwnerUsername=u=>u==='owner';
 let current={role:'owner'};
-const createServerFn=()=>({validator:()=>({handler:fn=>fn})});
+const createServerFn=()=>({handler:fn=>fn,validator:()=>({handler:fn=>fn})});
 const {listTrash,restoreTrash}=new Function('database','actor','ensureSecurity','auditStatements','purgeExpiredTrash','restoreWrites','isReservedOwnerUsername','createServerFn','z',compile('src/lib/trash.functions.ts',true).replaceAll('export ','')+';return {listTrash,restoreTrash}')(database,actor,ensureSecurity,auditStatements,purgeExpiredTrash,restoreWrites,isReservedOwnerUsername,createServerFn,z);
 const roster=(id,user,role='supervisor',circle=null)=>run('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)',id,user,id,role,'["attendance"]',circle,'salt','verifier',1);
 for(const id of ['main',other]){scope=id;roster('sup','supervisor');roster('student','student','student','circle');run('INSERT INTO mishkat_classes VALUES(?,?,?,?)','circle','Circle',null,1);run('INSERT INTO mishkat_person_contacts VALUES(?,?,?)','sup','123','0501234567');run('INSERT INTO mishkat_preferences VALUES(?,?)','supervisor','dark');run('INSERT INTO mishkat_attendance VALUES(?,?,?,?)','circle','student','2026-11-28','حاضر');}
