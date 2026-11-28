@@ -49,3 +49,5 @@ export const finishDailyReport=createServerFn({method:'POST'}).validator(scope.e
  const args=[x.circle,x.student,x.day,x.token];const result=await d.prepare(sql).bind(...(x.confirmed?[Date.now(),a.id,...args]:args)).run();if(result.meta.changes!==1)throw Error('Draft changed');
  await d.batch(await auditStatements(a.id,x.confirmed?'confirmDailyReport':'cancelDailyReport',x.student,{detail:x.day+' · '+(x.confirmed?(r.sent_hash?'تأكيد إرسال التصحيح':'تأكيد الإرسال الأول'):'إلغاء مسودة غير مرسلة')}));return true;
 });
+
+export const openDailyReport=createServerFn({method:'POST'}).validator(scope.extend({student:id,token:id})).handler(async({data:x})=>{const a=await access(x),r=(await rows(x,a))[0];if(!r||block(r)||r.pending_token!==x.token||r.pending_hash!==await fingerprint(r,x.day))throw Error('Report changed or permission revoked');return {phone:phone(r.phone)};});
