@@ -284,3 +284,5 @@
 .mishkat.light .status-select.excused,.mishkat.light .status-pill.excused,.mishkat.light .attendance-state.excused{background-color:#dfeeff!important;color:#174c88!important;border-color:#3976b6!important;font-weight:700}
 .mishkat.light .bulk-attendance .status-select.excused:disabled{opacity:1;color:#174c88!important;background-color:#eef5ff!important;border-color:#3976b6!important;border-style:dashed;font-weight:500}
 @media(hover:hover){.mishkat.light .bulk-attendance .status-select.excused:not(:disabled):hover{background:#174c88!important;color:#fff!important;border-color:#174c88!important}}
+
+.mishkat .complex-brand{display:grid;gap:3px;min-width:0}.mishkat .complex-brand small{color:var(--ink);font-weight:700;line-height:1.4;white-space:normal;overflow-wrap:anywhere}.mishkat header .brand{min-width:0;max-width:100%}.mishkat .permission-grid h3{margin-block:8px}

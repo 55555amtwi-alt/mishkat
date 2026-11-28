@@ -13,6 +13,7 @@ ddl.push("CREATE TABLE IF NOT EXISTS mishkat_attendance_mark_time (circle_id TEX
 const ready=new Set<string>();
 ddl.push('CREATE TABLE IF NOT EXISTS mishkat_student_message_pause (student_id TEXT PRIMARY KEY, paused INTEGER NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)');
 ddl.push('CREATE TABLE IF NOT EXISTS mishkat_person_contacts (person_id TEXT PRIMARY KEY, identity_number TEXT UNIQUE, phone TEXT)');
+ddl.push("CREATE TABLE IF NOT EXISTS mishkat_director (id INTEGER PRIMARY KEY CHECK(id=1), person_id TEXT NOT NULL, appointed_at INTEGER NOT NULL)","CREATE TABLE IF NOT EXISTS mishkat_complex_settings (id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL)");
 export async function ensureSecurity(){const scope=currentComplex();if(ready.has(scope))return;const d=database();await d.batch(ddl.map(sql=>d.prepare(sql)));ready.add(scope);}
 export function ownerMfaRequired(){return !!(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim();}
 export async function ownerMfaTag(){const secret=(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim().toUpperCase().replace(/[\s=]/g,'')||'';const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mishkat-totp:'+secret));return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');}
@@ -33,10 +34,11 @@ type AuditOptions={targetName?:string;targetRole?:string;detail?:string};
 const circleActions=new Set(['putAttendance','createClass','editClass','deleteClass','setSubstitute','removeSubstitute']);
 export async function auditStatements(actor:string,action:string,target:string='',options:AuditOptions={}){
  await ensureSecurity();const d=database(),id=crypto.randomUUID();
- const who=actor==='owner'?{full_name:'المالك',role:'owner'}:actor==='automatic'?{full_name:'النظام تلقائيًا',role:'system'}:await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(actor).first<{full_name:string;role:string}>();
+ const who=actor==='owner'?{full_name:'المدير',role:'owner'}:actor==='automatic'?{full_name:'النظام تلقائيًا',role:'system'}:await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(actor).first<{full_name:string;role:string}>();
  const person=target&&!circleActions.has(action)&&action!=='resolvePrivacyRequest'?await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(target).first<{full_name:string;role:string}>():null;
  const circle=target&&circleActions.has(action)?await d.prepare('SELECT name FROM mishkat_classes WHERE id=?').bind(target).first<{name:string}>():null;
- return [d.prepare('INSERT INTO mishkat_admin_audit VALUES(?,?,?,?,?)').bind(id,actor,action,target,Date.now()),d.prepare('INSERT INTO mishkat_audit_details VALUES(?,?,?,?,?,?)').bind(id,who?.full_name??'حساب سابق',who?.role??'',options.targetName??person?.full_name??circle?.name??'',options.targetRole??person?.role??(circle?'circle':''),options.detail??'')];
+ const director=await d.prepare('SELECT person_id FROM mishkat_director WHERE id=1').first<{person_id:string}>();
+ return [d.prepare('INSERT INTO mishkat_admin_audit VALUES(?,?,?,?,?)').bind(id,actor,action,target,Date.now()),d.prepare('INSERT INTO mishkat_audit_details VALUES(?,?,?,?,?,?)').bind(id,who?.full_name??'حساب سابق',director?.person_id===actor?'director':who?.role??'',options.targetName??person?.full_name??circle?.name??'',options.targetRole??(director?.person_id===target?'director':person?.role??(circle?'circle':'')),options.detail??'')];
 }
 export async function audit(actor:string,action:string,target:string='',options:AuditOptions={}){await database().batch(await auditStatements(actor,action,target,options));}
 export async function auditCircleName(id:string|null|undefined){if(!id)return 'دون حلقة';return (await database().prepare('SELECT name FROM mishkat_classes WHERE id=?').bind(id).first<{name:string}>())?.name??'حلقة غير متاحة';}
