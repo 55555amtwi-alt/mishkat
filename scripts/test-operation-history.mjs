@@ -29,6 +29,12 @@ run('INSERT INTO mishkat_attendance VALUES(?,?,?,?)','circle','student',day,'ح�
 const attendance=await op(owner,'putAttendance','circle',parts,[d.prepare('UPDATE mishkat_attendance SET state=? WHERE circle_id=? AND day=?').bind('غائب','circle',day),d.prepare('INSERT INTO mishkat_attendance_days VALUES(?,?,?)').bind('circle',day,1)]);assert.equal(await revertOperation(attendance),true);assert.equal(get('SELECT state FROM mishkat_attendance WHERE circle_id=?','circle').state,'حاضر');assert.equal(get('SELECT day FROM mishkat_attendance_days WHERE circle_id=?','circle'),null);
 const circle=await op(owner,'createClass','new',[{kind:'circle',keys:['new']}],[d.prepare('INSERT INTO mishkat_classes VALUES(?,?,?,?)').bind('new','New',null,1)]);
 run('UPDATE mishkat_roster SET circle_id=? WHERE id=?','new','student');assert.equal(await revertOperation(circle),false);run('UPDATE mishkat_roster SET circle_id=? WHERE id=?','circle','student');assert.equal(await revertOperation(circle),true);
+const exam='exam-undo',examDay='2026-12-10';
+const scheduled=await op(owner,'scheduleMilestoneExam','student',[{kind:'examSchedule',keys:[exam]}],[d.prepare('INSERT INTO mishkat_milestone_exams VALUES(?,?,?,?,?,?,NULL,NULL,NULL)').bind(exam,'student',1,examDay,Date.now(),'owner')]);
+const cancelled=await op(sup,'cancelMilestoneExam','student',[{kind:'examSchedule',keys:[exam]}],[d.prepare('UPDATE mishkat_milestone_exams SET cancelled_at=? WHERE id=?').bind(Date.now(),exam)]);
+assert.equal(await revertOperation(scheduled),false);assert.equal(await revertOperation(cancelled),true);assert.equal(get('SELECT cancelled_at FROM mishkat_milestone_exams WHERE id=?',exam).cancelled_at,null);
+run('UPDATE mishkat_milestone_exams SET sent_at=?,sent_by=? WHERE id=?',Date.now(),'owner',exam);assert.equal(await revertOperation(scheduled),false);
+run('UPDATE mishkat_milestone_exams SET sent_at=NULL,sent_by=NULL WHERE id=?',exam);assert.equal(await revertOperation(scheduled),true);assert.equal(get('SELECT id FROM mishkat_milestone_exams WHERE id=?',exam),null);
 const expiry=await edit(owner,'Expired');run('UPDATE mishkat_operation_history SET expires_at=? WHERE id=?',Date.now()-1,expiry);assert.equal(await revertOperation(expiry),false);
 const {unusedCreationCheck}=await import('data:text/javascript;base64,'+Buffer.from(compile('src/lib/creation-undo.server.ts')).toString('base64'));
 run('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)','new-account','new-account','New Account','supervisor','[]',null,'salt','verifier',Date.now());

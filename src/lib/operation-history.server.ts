@@ -15,6 +15,7 @@ const specs={
  plan:{table:'mishkat_next_plans',columns:['student_id','surah','ayah','updated'],keys:['student_id'],order:['student_id']},
  substitute:{table:'mishkat_substitutes',columns:['circle_id','teacher_id','starts','ends'],keys:['circle_id','teacher_id'],order:['circle_id','teacher_id']},
  milestones:{table:'mishkat_milestones',columns:['id','student_id','label','starts','ends','created_by'],keys:['student_id'],order:['id']},
+ examSchedule:{table:'mishkat_milestone_exams',columns:['id','student_id','number','exam_day','created_at','created_by','sent_at','sent_by','cancelled_at'],keys:['id'],order:['id']},
  examResult:{table:'mishkat_exam_results',columns:['exam_id','student_id','circle_id','result_day','result','recorded_by','recorded_at'],keys:['exam_id'],order:['exam_id']},
  examDraft:{table:'mishkat_exam_notice_drafts',columns:['exam_id','body','updated_at','updated_by'],keys:['exam_id'],order:['exam_id']},
  template:{table:'mishkat_message_templates',columns:['kind','body','updated_at','updated_by'],keys:['kind'],order:['kind']},
@@ -62,6 +63,14 @@ export async function revertOperation(id:string,now=Date.now()){
  if(part.kind==='plan'||part.kind==='milestones'){checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
  if(part.kind==='milestones'){checks.push('NOT EXISTS(SELECT 1 FROM mishkat_milestone_exams WHERE student_id=? AND created_at>?)');args.push(keys[0],item.created_at);checks.push("NOT EXISTS(SELECT 1 FROM mishkat_admin_audit WHERE target_id=? AND action='saveRecitation' AND recorded_at>?)");args.push(keys[0],item.created_at);}
  if(part.kind==='substitute'){checks.push('EXISTS(SELECT 1 FROM mishkat_classes WHERE id=?) AND EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role=\'teacher\')');args.push(...keys);}
+ if(part.kind==='examSchedule'){
+  const after=JSON.parse(part.after_json??'[]') as (string|number|null)[][];
+  if(after.length!==1||prior.some(r=>r[6]!==null||r[7]!==null)||after.some(r=>r[6]!==null||r[7]!==null))return false;
+  const student=after[0][1];checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(student);
+  checks.push('NOT EXISTS(SELECT 1 FROM mishkat_exam_results WHERE exam_id=?)');args.push(keys[0]);
+  checks.push("NOT EXISTS(SELECT 1 FROM mishkat_admin_audit WHERE target_id=? AND action IN ('confirmMilestoneNotice','confirmPrivateNotice','preparePrivateNotice') AND recorded_at>=?)");args.push(student,item.created_at);
+  checks.push('NOT EXISTS(SELECT 1 FROM mishkat_exam_notice_drafts WHERE exam_id=?)');args.push(keys[0]);
+ }
  if(part.kind==='examResult'||part.kind==='examDraft'){checks.push('EXISTS(SELECT 1 FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id WHERE e.id=? AND e.cancelled_at IS NULL)');args.push(keys[0]);if(part.kind==='examDraft'){checks.push('NOT EXISTS(SELECT 1 FROM mishkat_milestone_exams WHERE id=? AND sent_at IS NOT NULL)');args.push(keys[0]);}}
  }
  // Academic data can be corrected, but never erase sent reports or roll back automatic dismissal.

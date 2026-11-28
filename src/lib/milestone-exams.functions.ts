@@ -32,7 +32,8 @@ export const scheduleExams=createServerFn({method:'POST'}).validator(z.object({s
   if(old&&!old.cancelled_at){examIds.push(old.id);continue;}
   const examId=old?.id??crypto.randomUUID();
   const history=await auditStatements(a.id,'scheduleMilestoneExam',student,{detail:'المرحلية '+number+' · الاختبار: '+x.examDay});
-  const result=await d.batch([d.prepare('INSERT INTO mishkat_milestone_exams VALUES(?,?,?,?,?,?,NULL,NULL,NULL) ON CONFLICT(student_id,number,exam_day) DO UPDATE SET created_at=excluded.created_at,created_by=excluded.created_by,sent_at=NULL,sent_by=NULL,cancelled_at=NULL WHERE mishkat_milestone_exams.cancelled_at IS NOT NULL').bind(examId,student,number,x.examDay,Date.now(),a.id),d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(examId),...history]);count+=result[0].meta.changes;examIds.push(examId);
+  const priorDraft=await d.prepare('SELECT exam_id FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(examId).first();
+  const writes=[d.prepare('INSERT INTO mishkat_milestone_exams VALUES(?,?,?,?,?,?,NULL,NULL,NULL) ON CONFLICT(student_id,number,exam_day) DO UPDATE SET created_at=excluded.created_at,created_by=excluded.created_by,sent_at=NULL,sent_by=NULL,cancelled_at=NULL WHERE mishkat_milestone_exams.cancelled_at IS NOT NULL AND mishkat_milestone_exams.id=excluded.id').bind(examId,student,number,x.examDay,Date.now(),a.id),d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(examId),...history];const result=priorDraft?await d.batch(writes):await operationBatch(a,'scheduleMilestoneExam',student,[{kind:'examSchedule',keys:[examId]}],writes);count+=result[0].meta.changes;examIds.push(examId);
  }
  return {count,examIds};
 });
@@ -45,7 +46,7 @@ export const confirmExamNotice=createServerFn({method:'POST'}).validator(id).han
 });
 export const cancelExam=createServerFn({method:'POST'}).validator(id).handler(async({data:examId})=>{
  const a=await access(),d=database();const e=await d.prepare('SELECT student_id,number,exam_day FROM mishkat_milestone_exams WHERE id=? AND cancelled_at IS NULL AND NOT EXISTS(SELECT 1 FROM mishkat_exam_results WHERE exam_id=?)').bind(examId,examId).first<{student_id:string;number:number;exam_day:string}>();if(!e)throw Error('Exam unavailable');
- await d.batch([d.prepare('UPDATE mishkat_milestone_exams SET cancelled_at=? WHERE id=? AND cancelled_at IS NULL AND NOT EXISTS(SELECT 1 FROM mishkat_exam_results WHERE exam_id=?)').bind(Date.now(),examId,examId),...await auditStatements(a.id,'cancelMilestoneExam',e.student_id,{detail:'المرحلية '+e.number+' · '+e.exam_day})]);return true;
+ await operationBatch(a,'cancelMilestoneExam',e.student_id,[{kind:'examSchedule',keys:[examId]}],[d.prepare('UPDATE mishkat_milestone_exams SET cancelled_at=? WHERE id=? AND cancelled_at IS NULL AND NOT EXISTS(SELECT 1 FROM mishkat_exam_results WHERE exam_id=?)').bind(Date.now(),examId,examId),...await auditStatements(a.id,'cancelMilestoneExam',e.student_id,{detail:'المرحلية '+e.number+' · '+e.exam_day})]);return true;
 });
 
 export const saveExamDraft=createServerFn({method:'POST'}).validator(z.object({exam:id,body:z.string().max(1500).refine(v=>!v||!!v.trim())})).handler(async({data:x})=>{
