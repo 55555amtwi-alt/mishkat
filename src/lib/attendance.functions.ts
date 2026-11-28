@@ -52,16 +52,15 @@ export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({s
  const moved=await d.prepare("UPDATE mishkat_roster SET circle_id=? WHERE id=? AND circle_id IS ? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle,x.student,x.fromCircle).run();if(moved.meta.changes!==1)throw Error('Student unavailable or circle changed');await audit(a.id,'enrollStudent',x.student,{detail:'من: '+fromName+' ← إلى: '+toName});return true;
 });
 
-export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(7),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
+export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),code:z.string().min(10).max(128),permissions:z.array(perms).max(7),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();
  if(x.username===ownerName||(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
- if(x.role==='supervisor'&&!/^[12]\d{9}$/.test(x.username))throw Error('Supervisor identity required');
  const student=x.role==='student';
  if(x.circle&&(!student||!permit(a,'enroll')))throw Error('Unauthorized circle assignment');
  if(x.circle&&!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
  if(student&&!x.guardianProcessing)throw Error('Guardian authorization required');
  const loginCode=student?normalizeDigits(x.code):x.code;
- if(student&&(!/^[12]\d{9}$/.test(x.username)||!/^05\d{8}$/.test(loginCode)||x.full_name.split(/\s+/).length<3||!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
+ if(student&&(!/^05\d{8}$/.test(loginCode)||x.full_name.split(/\s+/).length<3||!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
  const salt=crypto.randomUUID().replaceAll('-',''),memberId=crypto.randomUUID();
  const insert=d.prepare('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)').bind(memberId,x.username,x.full_name,x.role,JSON.stringify(x.role==='supervisor'?x.permissions:[]),student?x.circle??null:null,salt,await deriveCode(loginCode,salt),Date.now());
  const history=await auditStatements(a.id,'createPerson',memberId,{targetName:x.full_name,targetRole:x.role,detail:student?'الحلقة: '+await auditCircleName(x.circle):''});
@@ -70,15 +69,15 @@ export const createPerson=createServerFn({method:'POST'}).validator(z.object({ro
 export const changePermissions=createServerFn({method:'POST'}).validator(z.object({id,permissions:z.array(perms).max(7)})).handler(async({data:x})=>{
  const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await database().prepare("UPDATE mishkat_roster SET permissions=? WHERE id=? AND role='supervisor'").bind(JSON.stringify(x.permissions),x.id).run();await audit(a.id,'changePermissions',x.id);return true;
 });
-export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().transform(normalizeDigits).pipe(z.string().min(3).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional()})).handler(async({data:x})=>{
+export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,full_name:z.string().trim().min(3).max(120),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),code:z.string().max(128).optional(),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().max(60).optional(),memorized:z.string().trim().max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();const old=await d.prepare('SELECT username,role FROM mishkat_roster WHERE id=?').bind(x.id).first<{username:string;role:string}>();
  if(!old||x.username===ownerName||(old.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
- if(old.role==='supervisor'&&!/^[12]\d{9}$/.test(x.username))throw Error('Supervisor identity required');
+ if(a.role!=='owner'&&x.username!==old.username)throw Error('Only the owner may change usernames');
  const student=old.role==='student',c=student?normalizeDigits(x.code||''):x.code||'';
- if(student&&(!/^[12]\d{9}$/.test(x.username)||x.full_name.split(/\s+/).length<3||c&&!/^05\d{8}$/.test(c)))throw Error('Invalid student details');
+ if(student&&(x.full_name.split(/\s+/).length<3||c&&!/^05\d{8}$/.test(c)))throw Error('Invalid student details');
  if(student&&(!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
  if(c&&c.length<10)throw Error('Invalid code');
- const statements=[d.prepare('UPDATE mishkat_roster SET full_name=?,username=? WHERE id=?').bind(x.full_name,x.username,x.id)];
+ const statements=[a.role==='owner'?d.prepare('UPDATE mishkat_roster SET full_name=?,username=? WHERE id=?').bind(x.full_name,x.username,x.id):d.prepare('UPDATE mishkat_roster SET full_name=? WHERE id=?').bind(x.full_name,x.id)];
  if(c){const salt=crypto.randomUUID().replaceAll('-','');statements.push(d.prepare('UPDATE mishkat_roster SET salt=?,verifier=? WHERE id=?').bind(salt,await deriveCode(c,salt),x.id));}
  if(c||x.username!==old.username)statements.push(d.prepare('DELETE FROM mishkat_sessions WHERE username=?').bind(old.username));
  if(x.username!==old.username)statements.push(d.prepare('UPDATE mishkat_preferences SET username=? WHERE username=?').bind(x.username,old.username),d.prepare('UPDATE mishkat_progress SET username=? WHERE username=?').bind(x.username,old.username));
