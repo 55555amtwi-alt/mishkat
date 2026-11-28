@@ -543,3 +543,7 @@
  .mishkat .account-create-form>label>small{margin-top:4px;line-height:1.85}
  .mishkat .account-create-form>label.staff-check{padding:12px;gap:10px;line-height:1.85}
 }
+
+/* Bring the selected administration section into view without changing the navigation layout. */
+.mishkat .staff-tab-content{scroll-margin-block-start:16px;scroll-margin-block-end:100px}
+@media(max-width:680px){.mishkat .staff-tab-content{scroll-margin-block-start:12px;scroll-margin-block-end:120px}}
