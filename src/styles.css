@@ -1,6 +1,6 @@
 @font-face{font-family:Tajawal;src:url('/fonts/Tajawal-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap;}
 @font-face{font-family:Tajawal;src:url('/fonts/Tajawal-Medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap;}
 @font-face{font-family:Tajawal;src:url('/fonts/Tajawal-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap;}
-*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:#10243D}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.fallback{color:#f8f5ed;padding:3rem;max-width:600px;margin:auto}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:#f5f4ef}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.fallback{color:#10243d;padding:3rem;max-width:600px;margin:auto}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

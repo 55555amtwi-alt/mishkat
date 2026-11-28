@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-export type IconName='search'|'close'|'check'|'users'|'userPlus'|'book'|'calendar'|'chart'|'shield'|'layers'|'home'|'sun'|'moon'|'logout'|'eye'|'eyeOff'|'save'|'trash'|'edit'|'download'|'print'|'chevron'|'plus'|'refresh'|'play'|'pause';
+export type IconName='search'|'close'|'check'|'users'|'userPlus'|'book'|'calendar'|'chart'|'shield'|'layers'|'home'|'sun'|'moon'|'logout'|'eye'|'eyeOff'|'save'|'trash'|'edit'|'download'|'print'|'chevron'|'plus'|'refresh'|'play'|'pause'|'more';
 const paths:Record<IconName,ReactNode>={
  search:<><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></>,
  close:<path d="m6 6 12 12M18 6 6 18"/>,
@@ -26,7 +26,8 @@ const paths:Record<IconName,ReactNode>={
  plus:<path d="M12 5v14M5 12h14"/>,
  refresh:<path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-3l1 7M4 12l1 7a8 8 0 0 0 14-3"/>,
  play:<path d="m8 4 13 8-13 8z"/>,
- pause:<path d="M9 4v16M15 4v16"/>
+ pause:<path d="M9 4v16M15 4v16"/>,
+ more:<><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></>
 };
 export function UiIcon({name}:{name:IconName}){return <svg className="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{paths[name]}</svg>;}
 export function SearchField({value,onChange,placeholder='ابحث بالاسم',count}:{value:string;onChange:(v:string)=>void;placeholder?:string;count?:number}){return <div className="smart-search"><div className="search-shell"><UiIcon name="search"/><input type="search" inputMode="search" dir="auto" maxLength={120} aria-label={placeholder} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} autoComplete="off"/>{value&&<button type="button" className="search-clear" aria-label="مسح البحث" title="مسح البحث" onClick={()=>onChange('')}><UiIcon name="close"/></button>}</div>{count!==undefined&&<small className="search-count" aria-live="polite">{value.trim()?'نتائج البحث: ':'العدد: '}{count.toLocaleString('ar-SA')}</small>}</div>;}
