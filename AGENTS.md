@@ -1,0 +1,13 @@
+# Mishkat — standing change-control instructions
+The project owner's instructions in current and previous conversations remain cumulative. A new feature request is not permission to remove, disable, replace, weaken or silently override a previously agreed feature, permission, data rule, design requirement or exclusion.
+
+- Before changing code, inspect existing behavior, relevant history and documented requirements. Check new requests for conflicts with earlier instructions.
+- If a material conflict or a need to remove/change an existing agreed behavior is found, explain the old requirement, proposed change, reason, effects and alternatives to the owner, and obtain explicit approval before applying the conflicting change. Do not treat silence as approval. Continue only with independent, non-conflicting work.
+- Preserve existing records, permissions, organization isolation, account behavior and user preferences. Do not make destructive migrations or reset data without explicit authorization.
+- Preserve owner-only appointment of a director per organization from existing supervisors; delegated permissions and current-organization-only access for the director.
+- Keep organization names flexible and exact; do not require a “مجمع” prefix. Keep authorized organization switching.
+- Preserve supervisor-controlled milestone messages, pass/fail outcomes without numeric exam grades, absence as a separate state, and milestone message grouping. Keep the user's previously specified feature exclusions.
+- Preserve light mode as the default for users without a saved choice, saved appearance choices, account menu and responsive accessible controls.
+- Preserve the report calculations, duplicate protection, corrected-report apology, privacy/consent checks and accurate manual/API sending status distinctions.
+- After a change, inspect the diff, run available type/build/regression checks, and report verified results separately from unverified deployment and real-world behavior. Never claim production verification without evidence.
+- These reminders are not an exhaustive list of prior requirements. If prior intent is unclear and a conflict might exist, consult the relevant conversation/history and ask the owner before overriding it.
