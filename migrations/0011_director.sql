@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS mishkat_director (id INTEGER PRIMARY KEY CHECK(id=1), person_id TEXT NOT NULL, appointed_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mishkat_complex_settings (id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL);
