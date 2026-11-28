@@ -18,3 +18,5 @@ export const undoOperation=createServerFn({method:'POST'}).validator(z.object({i
  const d=await access(),row=await d.prepare('SELECT action,target_id FROM mishkat_operation_history WHERE id=?').bind(x.id).first<{action:string;target_id:string}>();
  if(!row)return false;const ok=await revertOperation(x.id);if(ok)await audit('owner','undoOperation',row.target_id,{detail:'استرجاع القيم السابقة للعملية: '+row.action});return ok;
 });
+
+export const createdAccountsForUndo=createServerFn({method:'GET'}).handler(async()=>{const d=await access();return (await d.prepare("SELECT l.id,l.target_id,l.actor_id,l.recorded_at,p.full_name,p.role,COALESCE(v.actor_name,CASE WHEN l.actor_id='owner' THEN 'المالك' ELSE 'حساب سابق' END) actor_name FROM mishkat_admin_audit l JOIN mishkat_roster p ON p.id=l.target_id LEFT JOIN mishkat_audit_details v ON v.audit_id=l.id WHERE l.action='createPerson' AND l.recorded_at>? ORDER BY l.recorded_at DESC LIMIT 100").bind(Date.now()-retentionMs).all<{id:string;target_id:string;actor_id:string;recorded_at:number;full_name:string;role:string;actor_name:string}>()).results;});

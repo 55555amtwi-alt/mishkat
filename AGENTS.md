@@ -17,3 +17,5 @@ The project owner's instructions in current and previous conversations remain cu
 - Public root is eligible for search indexing; authenticated and organization-scoped content remains private. Recovery tools must be owner-only, scoped, previewed and conflict checked. Never infer historical before-values from audit text; do not erase other actors' work or sent-message evidence.
 
 - Account and circle deletions must keep a 30-day scoped, owner-only recycle bin; snapshot affected rows atomically, do not restore sessions or overwrite live data, and exclude snapshot credentials from exports. Existing selective recovery remains available; do not silently shorten its retention.
+
+- Owner and staff administrative rollback: record before/after values in a scoped 30-day journal for supported actions; preserve earlier recycle-bin and supervisor recovery. Do not undo externally sent messages, re-enable withdrawn privacy consent, restore credentials, or overwrite later changes. Creation undo requires no later account use. Small operation confirmations use non-numeric yellow countdown bars, earliest expiry first.

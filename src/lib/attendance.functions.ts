@@ -147,13 +147,13 @@ export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({
  const r=x.range,m=r&&x.assessment?{...measureRecitation(r),grade:x.assessment.grade}:null;const history=await auditStatements(a.id,'saveRecitation',x.student,{detail:(x.kind==='memorization'?'الحفظ':'المراجعة')+' · يوم التسميع: '+x.day+(m?' · '+m.lines+' سطر · '+m.pages+' صفحة · '+m.grade:' · لم يسمع')});await operationBatch(a,'saveRecitation',x.student,[{kind:'recitation',keys:[x.circle,x.student,x.day,x.kind]},{kind:'recAssessment',keys:[x.circle,x.student,x.day,x.kind]}],[d.prepare('DELETE FROM mishkat_session_closure WHERE circle_id=? AND day=?').bind(x.circle,x.day),d.prepare('INSERT INTO mishkat_recitations VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET from_surah=excluded.from_surah,from_ayah=excluded.from_ayah,to_surah=excluded.to_surah,to_ayah=excluded.to_ayah,recorded_by=excluded.recorded_by').bind(x.circle,x.student,x.day,x.kind,r?.from.surah??null,r?.from.ayah??null,r?.to.surah??null,r?.to.ayah??null,a.id),m?d.prepare('INSERT INTO mishkat_recitation_assessment VALUES(?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET lines=excluded.lines,pages=excluded.pages,grade=excluded.grade').bind(x.circle,x.student,x.day,x.kind,m.lines,m.pages,m.grade):d.prepare('DELETE FROM mishkat_recitation_assessment WHERE circle_id=? AND student_id=? AND day=? AND kind=?').bind(x.circle,x.student,x.day,x.kind),...history]);return {lines:m?.lines??null,pages:m?.pages??null};
 });
 
-export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
+export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id,creationAudit:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();const p=await d.prepare('SELECT role,username FROM mishkat_roster WHERE id=? AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)').bind(x.id).first<{role:string;username:string}>();
- if(!p||p.username===ownerName||(p.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
+ if(!p||p.username===ownerName||(x.creationAudit&&a.role!=='owner')||(p.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  await ensureSecurity();await purgeExpiredTrash();
- const history=await auditStatements(a.id,'deletePerson',x.id);
+ const history=await auditStatements(a.id,'deletePerson',x.id,{detail:x.creationAudit?'التراجع عن إنشاء الحساب؛ محفوظ في سلة المحذوفات':''});
  await d.batch([
- ...snapshotDeletion('account',x.id,p.username,a.id),...history,
+ ...snapshotDeletion('account',x.id,p.username,a.id,x.creationAudit),...history,
  d.prepare('DELETE FROM mishkat_sessions WHERE username=?').bind(p.username),
  d.prepare('DELETE FROM mishkat_preferences WHERE username=?').bind(p.username),
  d.prepare('DELETE FROM mishkat_progress WHERE username=?').bind(p.username),
