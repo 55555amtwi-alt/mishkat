@@ -4,3 +4,5 @@
 *{box-sizing:border-box}body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:#f5f4ef}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.fallback{color:#10243d;padding:3rem;max-width:600px;margin:auto}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+html[data-mishkat-appearance=dark],html[data-mishkat-appearance=dark] body{background:#10243d;color-scheme:dark}html[data-mishkat-appearance=light]{color-scheme:light}

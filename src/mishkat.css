@@ -554,3 +554,7 @@
 .mishkat .account-menu-panel{width:240px;max-width:calc(100vw - 24px)}.mishkat .account-menu-panel>.account-menu-logout{white-space:normal;line-height:1.5;min-height:44px}.mishkat .account-menu-panel>.account-menu-logout .ui-icon{flex-shrink:0}
 
 .mishkat .public-intro{margin-block:16px 0;padding-top:14px;border-top:1px solid var(--line);text-align:start;color:var(--ink);line-height:1.7}.mishkat .public-intro h2{font-size:1.04rem;margin:0 0 8px;color:var(--gold)}.mishkat .public-intro p{font-size:.88rem;margin:0 0 8px}.mishkat .public-intro-mark{width:56px;height:auto;object-fit:contain}
+
+/* Use the pre-paint cached appearance until the authenticated profile resolves. */
+html[data-mishkat-appearance=dark] .mishkat.theme-booting{--bg:#10243d;--panel:#192f49;--ink:#f8f5ed;--muted:#b5c4ce;--line:#39526a;--gold:#d6b785;--input:#10243d;--accent:#e2c18a;--focus:#d6b785;--surface-hover:#233f59;--success:#83d8aa;--danger:#ffaaaa;background:var(--bg);color:var(--ink)}
+.mishkat.theme-booting{transition:none!important}
