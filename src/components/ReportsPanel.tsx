@@ -1,3 +1,4 @@
+import {notifySuccess} from '../lib/toasts';
 import {emptyAchievement} from '../lib/report-achievements';
 import {useStudentSearch} from './useStudentSearch';
 import {ReportMessages} from './ReportMessages';
@@ -27,7 +28,7 @@ export function ReportsPanel({circles}:{circles:Circle[]}){
 }
 export function PlanEditor({student}:{student:string}){
  const [surah,setSurah]=useState(67),[ayah,setAyah]=useState(5),[note,setNote]=useState(''),[busy,setBusy]=useState(false);
- return <form className="staff-form" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await setNextPlan({data:{student,surah,ayah}});setNote('تم تعيين بداية الخطة القادمة.');}catch{setNote('تعذر الحفظ.');}finally{setBusy(false);}}}><h3>بداية خطة الحفظ القادمة</h3><label>السورة<select value={surah} onChange={e=>{setSurah(Number(e.target.value));setAyah(1);}}>{surahs.map(s=><option key={s.number} value={s.number}>{s.name}</option>)}</select></label><label>الآية<select value={ayah} onChange={e=>setAyah(Number(e.target.value))}>{Array.from({length:surahs[surah-1].count},(_,i)=><option key={i+1}>{i+1}</option>)}</select></label><MushafPage key={pages[surah-1][ayah-1]} page={pages[surah-1][ayah-1]}/><button className="primary" disabled={busy}><UiIcon name="save"/>حفظ الخطة</button>{note&&<p role="status">{note}</p>}</form>;
+ return <form className="staff-form" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await setNextPlan({data:{student,surah,ayah}});setNote('تم تعيين بداية الخطة القادمة.');notifySuccess('تم تعيين بداية الخطة القادمة.');}catch{setNote('تعذر الحفظ.');}finally{setBusy(false);}}}><h3>بداية خطة الحفظ القادمة</h3><label>السورة<select value={surah} onChange={e=>{setSurah(Number(e.target.value));setAyah(1);}}>{surahs.map(s=><option key={s.number} value={s.number}>{s.name}</option>)}</select></label><label>الآية<select value={ayah} onChange={e=>setAyah(Number(e.target.value))}>{Array.from({length:surahs[surah-1].count},(_,i)=><option key={i+1}>{i+1}</option>)}</select></label><MushafPage key={pages[surah-1][ayah-1]} page={pages[surah-1][ayah-1]}/><button className="primary" disabled={busy}><UiIcon name="save"/>حفظ الخطة</button>{note&&<p role="status">{note}</p>}</form>;
 }
 export function StudentDashboard(){
  const [data,setData]=useState<Awaited<ReturnType<typeof studentDashboard>>|null>(null),[error,setError]=useState(false);

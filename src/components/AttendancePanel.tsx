@@ -1,3 +1,4 @@
+import {notifySuccess} from '../lib/toasts';
 import {ArchivePanel} from './ArchivePanel';
 import {SupervisorReports} from './SupervisorReports';
 import {DailyReportPanel} from './DailyReportPanel';
@@ -57,7 +58,7 @@ export function AttendancePanel(){
  const can=(p:Permission)=>data?.role==='owner'||(data?.role==='supervisor'&&data.permissions.includes(p));
  const record=can('attendance')||data?.role==='teacher';
  useEffect(()=>{let active=true;setRows([]);setMarkedAt({});if(circle&&record&&(tab==='attendance'||tab==='recitation')){setRosterLoading(true);getAttendance({data:{circle,day:date}}).then(r=>{if(active)setRows(r);}).catch(()=>{if(active)setNote('تعذر تحميل الحضور.');}).finally(()=>{if(active)setRosterLoading(false);});}else setRosterLoading(false);return()=>{active=false;};},[circle,date,record,tab]);
- async function action(fn:()=>Promise<unknown>,message:string){setBusy(true);setNote('');try{await fn();await refresh();if(record&&circle&&tab==='attendance')setRows(await getAttendance({data:{circle,day:date}}));setNote(message);}catch{setNote('تعذر تنفيذ الطلب. تحقق من البيانات والصلاحيات.');}finally{setBusy(false);}}
+ async function action(fn:()=>Promise<unknown>,message:string){setBusy(true);setNote('');try{await fn();await refresh();if(record&&circle&&tab==='attendance')setRows(await getAttendance({data:{circle,day:date}}));setNote(message);notifySuccess(message);}catch{setNote('تعذر تنفيذ الطلب. تحقق من البيانات والصلاحيات.');}finally{setBusy(false);}}
  function handleSave(){if(!rows.length||rows.some(r=>!statuses.includes(r.state as Status))){setNote('حدد حالة الحضور لكل طالب أولًا.');return;}void action(()=>putAttendance({data:{circle,day:date,rows:rows.map(r=>({student:r.id,state:r.state as Status,markedAt:markedAt[r.id]}))}}),'تم حفظ حضور الحلقة بالكامل وإضافته إلى سجل الحضور.');}
  function flip(p:Permission){setPermissions(v=>v.includes(p)?v.filter(x=>x!==p):[...v,p]);}
  const matchesQuery=useStudentSearch(query),matchesTransfer=useStudentSearch(enrollQuery),matchesAccount=useStudentSearch(accountQuery);

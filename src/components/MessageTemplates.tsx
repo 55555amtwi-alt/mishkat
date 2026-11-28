@@ -1,3 +1,4 @@
+import {notifySuccess} from '../lib/toasts';
 import {useEffect,useRef,useState} from 'react';
 import {getMessageTemplates,saveMessageTemplate} from '../lib/message-templates.functions';
 import {defaults,messageKinds,messageLabels,fieldLabels,allowedFields,validTemplate,renderMessage,privateMessageKinds,isPrivateExamKind,type MessageKind} from '../lib/message-templates';
@@ -7,7 +8,7 @@ export function MessageTemplates({privateOnly=false,initialKind='followup',onSav
  const [data,setData]=useState({...defaults}),[kind,setKind]=useState<MessageKind>(initialKind),[body,setBody]=useState(defaults[initialKind]),[note,setNote]=useState(''),[ready,setReady]=useState(false),[busy,setBusy]=useState(false);
  const editor=useRef<HTMLTextAreaElement>(null);
  useEffect(()=>{let active=true;getMessageTemplates().then(r=>{if(active){setData(r);setKind(initialKind);setBody(r[initialKind]);setReady(true);}}).catch(()=>{if(active)setNote('تعذر تحميل القوالب.');});return()=>{active=false;};},[initialKind]);
- async function save(reset=false){setBusy(true);setNote('');try{await saveMessageTemplate({data:{kind,body:reset?'':body}});const r=await getMessageTemplates();setData(r);setBody(r[kind]);setNote('تم حفظ القالب.');onSaved?.();}catch{setNote('تعذر الحفظ. تأكد من وجود متغير اسم الطالب وصحة المتغيرات.');}finally{setBusy(false);}}
+ async function save(reset=false){setBusy(true);setNote('');try{await saveMessageTemplate({data:{kind,body:reset?'':body}});const r=await getMessageTemplates();setData(r);setBody(r[kind]);setNote('تم حفظ القالب.');notifySuccess('تم حفظ القالب.');onSaved?.();}catch{setNote('تعذر الحفظ. تأكد من وجود متغير اسم الطالب وصحة المتغيرات.');}finally{setBusy(false);}}
  function insert(field:string){const e=editor.current;if(!e)return;const start=e.selectionStart,end=e.selectionEnd,token='{{'+field+'}}';setBody(v=>v.slice(0,start)+token+v.slice(end));requestAnimationFrame(()=>{e.focus();e.setSelectionRange(start+token.length,start+token.length);});}
  const kinds=(privateOnly?privateMessageKinds:messageKinds).filter(k=>canExamMessages||!isPrivateExamKind(k));
  const valid=validTemplate(kind,body);
