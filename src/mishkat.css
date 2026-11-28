@@ -286,3 +286,8 @@
 @media(hover:hover){.mishkat.light .bulk-attendance .status-select.excused:not(:disabled):hover{background:#174c88!important;color:#fff!important;border-color:#174c88!important}}
 
 .mishkat .complex-brand{display:grid;gap:3px;min-width:0}.mishkat .complex-brand small{color:var(--ink);font-weight:700;line-height:1.4;white-space:normal;overflow-wrap:anywhere}.mishkat header .brand{min-width:0;max-width:100%}.mishkat .permission-grid h3{margin-block:8px}
+
+/* Give the signed-in brand and Arabic diacritics room below the top edge. */
+.mishkat header:not(.login-header){padding-top:22px}
+.mishkat header:not(.login-header) .complex-brand b{line-height:1.5}
+@media(max-width:680px){.mishkat header:not(.login-header){padding-top:22px}}
