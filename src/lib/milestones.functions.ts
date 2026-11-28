@@ -8,7 +8,7 @@ const id=z.string().min(1).max(100);
 export const milestoneView=createServerFn({method:'GET'}).handler(async()=>{
  const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');
  const d=database();await ensureSecurity();
- const students=(await d.prepare("SELECT r.id,r.full_name,c.name circle_name,w.memorization_pages,rw.pages review_pages FROM mishkat_roster r LEFT JOIN mishkat_classes c ON c.id=r.circle_id LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_review_workload rw ON rw.student_id=r.id WHERE r.role='student' AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").all<{id:string;full_name:string;circle_name:string|null;memorization_pages:number|null;review_pages:number|null}>()).results;
+ const students=(await d.prepare("SELECT r.id,r.full_name,c.name circle_name,COALESCE(w.memorization_pages,1) memorization_pages,COALESCE(rw.pages,3) review_pages FROM mishkat_roster r LEFT JOIN mishkat_classes c ON c.id=r.circle_id LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_review_workload rw ON rw.student_id=r.id WHERE r.role='student' AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").all<{id:string;full_name:string;circle_name:string|null;memorization_pages:number|null;review_pages:number|null}>()).results;
  const active=(await d.prepare('SELECT m.id,m.student_id,m.label,m.starts,r.full_name FROM mishkat_milestones m JOIN mishkat_roster r ON r.id=m.student_id WHERE m.ends IS NULL ORDER BY m.starts DESC').all<{id:string;student_id:string;label:string;starts:string;full_name:string}>()).results;
  return {students,active};
 });
