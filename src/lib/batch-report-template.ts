@@ -1,0 +1,5 @@
+export const batchTemplateName='mishkat_daily_report_v1';
+export const batchTemplateLanguage='ar';
+export const batchTemplateBody='السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب: {{1}}\nالحلقة: {{2}}\nتاريخ التقرير: {{3}}\nنوع التقرير: {{4}}\nالحضور: {{5}}\nالحفظ: {{6}}\nالمراجعة: {{7}}\nالحفظ القادم: {{8}}\nالمراجعة القادمة: {{9}}\nتاريخ الإرسال: {{10}}\nنسأل الله لابنكم التوفيق والسداد.\nمشكاة | إدارة التحفيظ';
+export const batchTemplateExamples=['أحمد محمد عبدالله','حلقة الإمام الشافعي','١٨/٠٦/١٤٤٨ هـ، الموافق ٢٨/١١/٢٠٢٦ م','تقرير يومي','حاضر','من سورة يوسف آية ٣١ إلى آية ٥٢، التقدير ممتاز','ثلاثة أوجه، التقدير ممتاز','سورة يوسف آية ٥٣','سورة الزخرف آية ٢٣','١٨/٠٦/١٤٤٨ هـ، الموافق ٢٨/١١/٢٠٢٦ م'];
+export function formatBatchTemplate(values:string[]){if(values.length!==10)throw Error('Invalid template parameters');const params=values.map(v=>v.replace(/\s+/g,' ').trim()||'غير مسجل');const body=batchTemplateBody.replace(/\{\{(\d+)\}\}/g,(_,n:string)=>params[Number(n)-1]);if([...body].length>1024)throw Error('Report too long for approved template');return {params,body};}

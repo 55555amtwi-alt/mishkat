@@ -153,7 +153,7 @@ export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id
  d.prepare('DELETE FROM mishkat_director WHERE person_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_person_contacts WHERE person_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_student_message_pause WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_student_details WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id IN (SELECT id FROM mishkat_milestone_exams WHERE student_id=?)').bind(x.id),d.prepare('DELETE FROM mishkat_milestone_exams WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_staff_details WHERE person_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_next_plans WHERE student_id=?').bind(x.id),
- d.prepare('DELETE FROM mishkat_daily_report_history WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_delivery WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_mark_time WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_review_workload WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance WHERE student_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_report_api_attempts WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_history WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_delivery WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_mark_time WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_review_workload WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_recitation_assessment WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_recitations WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE teacher_id=?').bind(x.id),
  d.prepare('UPDATE mishkat_classes SET teacher_id=NULL WHERE teacher_id=?').bind(x.id),
@@ -165,7 +165,7 @@ export const deleteClass=createServerFn({method:'POST'}).validator(z.object({id}
  await d.batch([...history,d.prepare('UPDATE mishkat_roster SET circle_id=NULL WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_recitation_assessment WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_recitations WHERE circle_id=?').bind(x.id),
- d.prepare('DELETE FROM mishkat_daily_report_history WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_delivery WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_mark_time WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance WHERE circle_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_report_api_attempts WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_history WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_delivery WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_mark_time WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_attendance_days WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_saved_by WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_classes WHERE id=?').bind(x.id)]);return true;
 });

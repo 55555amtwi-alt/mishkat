@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS mishkat_report_api_attempts (token TEXT PRIMARY KEY, student_id TEXT NOT NULL, circle_id TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('sending','accepted','rejected','unknown')), message_id TEXT, error_code TEXT, updated_at INTEGER NOT NULL);
