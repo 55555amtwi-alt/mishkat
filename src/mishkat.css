@@ -1,4 +1,4 @@
-.mishkat{--bg:#10243d;--panel:#192f49;--ink:#f8f5ed;--muted:#b5c4ce;--line:#39526a;--gold:#d6b785;--input:#10243d;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65;direction:rtl}
+.mishkat{--bg:#10243d;--panel:#192f49;--ink:#f8f5ed;--muted:#b5c4ce;--line:#39526a;--gold:#d6b785;--input:#10243d;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:17px;line-height:1.65;direction:rtl}
 .mishkat.light{--bg:#f5f4ef;--panel:#fff;--ink:#10243d;--muted:#52657a;--line:#ced8df;--gold:#80602b;--input:#fbfaf7}
 .mishkat *{box-sizing:border-box}
 .mishkat h1,.mishkat h2,.mishkat p{margin:0 0 12px}
@@ -187,3 +187,50 @@
 
 /* Inline recitation and authorized student details */
 .recitation-state-grid.three-status{grid-template-columns:repeat(3,minmax(0,1fr))}.three-status .recitation-state{width:100%;min-width:0;text-align:right;white-space:normal;overflow-wrap:anywhere;font-size:.85rem;justify-content:flex-start}.three-status .recitation-state .ui-icon{flex-shrink:0}.three-status button.recitation-state{cursor:pointer}.three-status button:disabled{cursor:default}.three-status .active-record{outline:2px solid var(--gold);outline-offset:1px}.recitation-expanded .student-name b{font-size:1.25rem}.student-name b{font-size:1.08rem}.attendance-state.present{color:var(--success);border-color:#429868}.attendance-state.absent{color:#c75d5d;border-color:#c75d5d}.attendance-state.late,.attendance-state.excused{color:var(--gold)}.student-info{display:grid;gap:6px;min-width:0}.student-info .student-info-details{display:grid;gap:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--input);overflow-wrap:anywhere}.student-info .plain{justify-self:start;white-space:normal;text-align:right}.recitation-expanded>.staff-form{max-width:none}.recitation-person .expand-icon{gap:5px;align-items:center}.recitation-person .expand-button[aria-expanded=true] .expand-icon{transform:none}.recitation-person .expand-button[aria-expanded=true] .expand-icon svg{transform:rotate(180deg)}@media(max-width:450px){.three-status .recitation-state{flex-direction:column;align-items:flex-start;padding:8px 5px;font-size:.75rem}.recitation-state-grid.three-status{gap:5px}}
+
+/* Responsive Arabic typography; Quran and decorative signature retain their own fonts. */
+.mishkat h1{font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.35;font-weight:700}
+.mishkat h2{font-size:clamp(1.38rem,2.25vw,1.65rem);line-height:1.4;font-weight:700}
+.mishkat h3,.mishkat .staff-form h3{font-size:1.18rem;line-height:1.45;font-weight:700}
+.mishkat b,.mishkat strong{font-weight:700}
+.mishkat small{font-size:.875rem;line-height:1.55}
+.mishkat button,.mishkat input,.mishkat select,.mishkat textarea{font-family:inherit;line-height:1.45}
+.mishkat input,.mishkat select,.mishkat textarea{font-size:1rem}
+.mishkat button{font-weight:500}
+.mishkat .primary,.mishkat .selected,.mishkat .staff-tab.active{font-weight:700}
+.mishkat .staff-form label,.mishkat .staff-toolbar label,.mishkat .search-label,.mishkat .login-panel label,.mishkat .workload-label{font-size:.975rem;font-weight:500;line-height:1.5}
+.mishkat .staff-tab{font-size:.95rem;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.mishkat .staff-tab span{min-width:0;white-space:normal}
+.mishkat .student-name b,.mishkat .staff-person>b,.mishkat .student-result b{font-size:1.125rem;line-height:1.45}
+.mishkat .recitation-expanded .student-name b{font-size:1.35rem}
+.mishkat .attendance-row>span{font-size:1.0625rem;font-weight:500}
+.mishkat .search-count,.mishkat .status-pill{font-size:.875rem}
+.mishkat .three-status .recitation-state{font-size:.95rem;line-height:1.45}
+.mishkat .permission-card>span:nth-child(2){font-size:.95rem;line-height:1.5}
+.mishkat .stats strong{line-height:1.25}
+.mishkat .login-identity strong{font-size:1rem;line-height:1.4}
+.mishkat .login-identity small{font-size:.875rem}
+.mishkat .brand b{font-size:1.65rem;line-height:1.25}
+.mishkat .designer-credit{font-family:'Aref Ruqaa','Traditional Arabic','Arabic Typesetting',serif}
+@media(max-width:680px){
+ .mishkat{font-size:16px;line-height:1.65}
+ .mishkat h1{font-size:1.65rem}
+ .mishkat h2{font-size:1.4rem}
+ .mishkat .staff-tab{font-size:.9rem;line-height:1.45;min-height:70px}
+ .mishkat .workspace nav button,.mishkat .account{font-size:.875rem}
+ .mishkat .login-header>.mode,.mishkat .password button{font-size:.875rem}
+ .mishkat .login-header .brand b{font-size:1.5rem}
+ .mishkat .login-identity strong{font-size:.95rem}
+ .mishkat .login-identity small{font-size:.8125rem}
+ .mishkat .attendance-row select{font-size:1rem;min-width:0}
+ .mishkat .attendance-row>span{font-size:1rem}
+ .mishkat .student-name b,.mishkat .staff-person>b,.mishkat .student-result b{font-size:1.1rem}
+ .mishkat .recitation-expanded .student-name b{font-size:1.25rem}
+ .mishkat input:not([type=checkbox]):not([type=radio]),.mishkat select,.mishkat textarea{font-size:16px;min-width:0}
+ .mishkat .three-status .recitation-state{font-size:.875rem}
+}
+@media(max-width:360px){
+ .mishkat .three-status .recitation-state{font-size:.8125rem}
+ .mishkat .recitation-person .expand-button{gap:5px;white-space:normal}
+ .mishkat .staff-tab{font-size:.85rem}
+}
