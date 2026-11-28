@@ -25,6 +25,9 @@ try {
   if(!robots.includes('Allow: /')||/^Disallow: \/$/m.test(robots))throw Error('Robots file blocks public homepage');
   const sitemap=await (await fetch(url+'sitemap.xml')).text();
   if(!sitemap.includes('<loc>'+url+'</loc>'))throw Error('Missing public sitemap URL');
+  const verification=await fetch(url+'googlea386f87ff77e3972.html',{redirect:'manual'});
+  if(verification.status!==200||await verification.text()!=="google-site-verification: googlea386f87ff77e3972.html")throw Error('Google verification file not served exactly at the public root');
+  console.log('Google Search Console verification file served exactly: HTTP 200');
   console.log('Homepage SSR and public/private SEO smoke tests passed: HTTP '+res.status);
 }catch(e){
   console.error(e.message);
