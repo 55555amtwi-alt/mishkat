@@ -1,3 +1,4 @@
+import {snapshotDeletion,purgeExpiredTrash} from './trash.server';
 import {alphabeticalDescending} from './school';
 import {measureRecitation,measuredEntry} from './recitation-measure';
 import {audit,auditStatements,auditCircleName,guardianStatement,ensureSecurity} from './security.server';
@@ -148,9 +149,10 @@ export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({
 export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
  const a=await actor(),d=database();const p=await d.prepare('SELECT role,username FROM mishkat_roster WHERE id=? AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)').bind(x.id).first<{role:string;username:string}>();
  if(!p||p.username===ownerName||(p.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
+ await ensureSecurity();await purgeExpiredTrash();
  const history=await auditStatements(a.id,'deletePerson',x.id);
  await d.batch([
- ...history,
+ ...snapshotDeletion('account',x.id,p.username,a.id),...history,
  d.prepare('DELETE FROM mishkat_sessions WHERE username=?').bind(p.username),
  d.prepare('DELETE FROM mishkat_preferences WHERE username=?').bind(p.username),
  d.prepare('DELETE FROM mishkat_progress WHERE username=?').bind(p.username),
@@ -165,8 +167,9 @@ export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id
 });
 export const deleteClass=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
+ await ensureSecurity();await purgeExpiredTrash();
  const history=await auditStatements(a.id,'deleteClass',x.id);
- await d.batch([...history,d.prepare('UPDATE mishkat_roster SET circle_id=NULL WHERE circle_id=?').bind(x.id),
+ await d.batch([...snapshotDeletion('circle',x.id,'',a.id),...history,d.prepare('UPDATE mishkat_roster SET circle_id=NULL WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_recitation_assessment WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_recitations WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_report_api_attempts WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_session_closure WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_history WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_daily_report_delivery WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_mark_time WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance WHERE circle_id=?').bind(x.id),
