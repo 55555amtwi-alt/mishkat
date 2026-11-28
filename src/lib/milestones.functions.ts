@@ -1,3 +1,4 @@
+import {workloadWrites} from './workload-history.server';
 import {ensureSecurity,audit,auditStatements} from './security.server';
 import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
@@ -26,7 +27,7 @@ export const finishMilestone=createServerFn({method:'POST'}).validator(z.object(
 export const setWorkload=createServerFn({method:'POST'}).validator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'milestones'))throw Error('Unauthorized');
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid student');
- await d.prepare('INSERT INTO mishkat_workload VALUES(?,?,?) ON CONFLICT(student_id) DO UPDATE SET memorization_pages=excluded.memorization_pages,updated=excluded.updated').bind(x.student,x.pages,Date.now()).run();await audit(a.id,'setWorkload',x.student,{detail:x.pages+' أوجه'});return true;
+ await ensureSecurity();await d.batch([...workloadWrites(a,x.student,'memorization',x.pages),...await auditStatements(a.id,'setWorkload',x.student,{detail:x.pages+' أوجه'})]);return true;
 });
 
-export const setReviewWorkload=createServerFn({method:'POST'}).validator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');await ensureSecurity();const d=database();if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid student');await d.batch([d.prepare('INSERT INTO mishkat_review_workload VALUES(?,?) ON CONFLICT(student_id) DO UPDATE SET pages=excluded.pages').bind(x.student,x.pages),...await auditStatements(a.id,'setReviewWorkload',x.student,{detail:x.pages+' أوجه للمراجعة'})]);return true;});
+export const setReviewWorkload=createServerFn({method:'POST'}).validator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');await ensureSecurity();const d=database();if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid student');await d.batch([...workloadWrites(a,x.student,'review',x.pages),...await auditStatements(a.id,'setReviewWorkload',x.student,{detail:x.pages+' أوجه للمراجعة'})]);return true;});

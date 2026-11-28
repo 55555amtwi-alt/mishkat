@@ -13,3 +13,5 @@ The project owner's instructions in current and previous conversations remain cu
 - These reminders are not an exhaustive list of prior requirements. If prior intent is unclear and a conflict might exist, consult the relevant conversation/history and ask the owner before overriding it.
 
 - Owner login username is configured via MISHKAT_OWNER_USERNAME; keep the stable internal owner key, legacy fallback only when unset, and collision checks. Never expose or commit configured credentials.
+
+- Public root is eligible for search indexing; authenticated and organization-scoped content remains private. Recovery tools must be owner-only, scoped, previewed and conflict checked. Never infer historical before-values from audit text; do not erase other actors' work or sent-message evidence.

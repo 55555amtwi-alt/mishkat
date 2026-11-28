@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS mishkat_workload_changes (seq INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT NOT NULL UNIQUE,student_id TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('memorization','review')),before_value INTEGER,before_updated INTEGER,after_value INTEGER NOT NULL,actor_id TEXT NOT NULL,actor_role TEXT NOT NULL,actor_name TEXT NOT NULL,created_at INTEGER NOT NULL,reverted_at INTEGER,revert_token TEXT);
+CREATE INDEX IF NOT EXISTS mishkat_workload_changes_lookup ON mishkat_workload_changes(student_id,kind,seq);
+CREATE TABLE IF NOT EXISTS mishkat_notice_retractions (notice_id TEXT PRIMARY KEY,retracted_at INTEGER NOT NULL,retracted_by TEXT NOT NULL);
