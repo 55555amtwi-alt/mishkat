@@ -33,7 +33,7 @@ type AuditOptions={targetName?:string;targetRole?:string;detail?:string};
 const circleActions=new Set(['putAttendance','createClass','editClass','deleteClass','setSubstitute','removeSubstitute']);
 export async function auditStatements(actor:string,action:string,target:string='',options:AuditOptions={}){
  await ensureSecurity();const d=database(),id=crypto.randomUUID();
- const who=actor==='owner'?{full_name:'المدير',role:'owner'}:actor==='automatic'?{full_name:'النظام تلقائيًا',role:'system'}:await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(actor).first<{full_name:string;role:string}>();
+ const who=actor==='owner'?{full_name:'المالك',role:'owner'}:actor==='automatic'?{full_name:'النظام تلقائيًا',role:'system'}:await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(actor).first<{full_name:string;role:string}>();
  const person=target&&!circleActions.has(action)&&action!=='resolvePrivacyRequest'?await d.prepare('SELECT full_name,role FROM mishkat_roster WHERE id=?').bind(target).first<{full_name:string;role:string}>():null;
  const circle=target&&circleActions.has(action)?await d.prepare('SELECT name FROM mishkat_classes WHERE id=?').bind(target).first<{name:string}>():null;
  const director=await d.prepare('SELECT person_id FROM mishkat_director WHERE id=1').first<{person_id:string}>();
