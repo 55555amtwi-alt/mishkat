@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import ts from 'typescript';
+import {z} from 'zod';
+const source=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const compile=(p,stripImports=false)=>ts.transpileModule(stripImports?source(p).replace(/^import .*;$/gm,''):source(p),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const {scopeSql,schema}=await import('data:text/javascript;base64,'+Buffer.from(compile('src/lib/complex-schema.ts')).toString('base64'));
+const sql=new DatabaseSync(':memory:');const other='c_1234567890abcdef';let scope='main';
+for(const id of ['main',other])for(const ddl of schema)sql.exec(scopeSql(ddl,id));
+const database=()=>({prepare(query){const stmt=sql.prepare(scopeSql(query,scope));const bind=(...params)=>({run:()=>({meta:{changes:Number(stmt.run(...params).changes)}}),all:()=>({results:stmt.all(...params)}),first:()=>stmt.get(...params)??null});return {...bind(),bind};},batch(writes){sql.exec('BEGIN');try{const result=writes.map(w=>w.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}});
+const run=(q,...args)=>database().prepare(q).bind(...args).run(),get=(q,...args)=>database().prepare(q).bind(...args).first();
+
+
+const load=async p=>import('data:text/javascript;base64,'+Buffer.from(compile(p)).toString('base64'));
+const {canAsk,canRequest,safeQuestion,validPreparedRef}=await load('src/lib/assistant-access.ts'),{guide,faq}=await load('src/lib/assistant-guide.ts');
+assert.equal(canAsk('student'),false);assert.equal(canAsk('teacher'),true);assert.equal(canRequest('teacher',['aiDevelopment']),false);assert.equal(canRequest('supervisor',[]),false);assert.equal(canRequest('supervisor',['aiDevelopment']),true);
+assert.equal(safeQuestion('رقم ٠٥٠١٢٣٤٥٦٧'),false);assert.equal(safeQuestion('كيف أسجل الحضور؟'),true);assert.equal(validPreparedRef('https://evil.example/pull/1'),false);
+let current={id:'sup',role:'supervisor',full_name:'Supervisor',permissions:'["aiDevelopment"]'};
+const actor=async()=>current,ensureSecurity=async()=>{},auditStatements=async()=>[],env={},saudiToday=()=> '2026-11-29';
+const createServerFn=()=>({handler:fn=>fn,validator:()=>({handler:fn=>fn})});
+const {assistantStatus,askMishkat,developmentRequests,developmentAlerts,submitDevelopment,markDevelopmentPrepared,decideDevelopment}=new Function('database','actor','ensureSecurity','auditStatements','env','saudiToday','createServerFn','z','canAsk','canRequest','safeQuestion','validPreparedRef','guide','faq',compile('src/lib/assistant.functions.ts',true).replaceAll('export ','')+';return {assistantStatus,askMishkat,developmentRequests,developmentAlerts,submitDevelopment,markDevelopmentPrepared,decideDevelopment}')(database,actor,ensureSecurity,auditStatements,env,saudiToday,createServerFn,z,canAsk,canRequest,safeQuestion,validPreparedRef,guide,faq);
+current={id:'teacher',role:'teacher',full_name:'Teacher',permissions:'["aiDevelopment"]'};await assert.rejects(()=>submitDevelopment({data:'إضافة تحسين جديد إلى الموقع'}),/Unauthorized/);assert.equal((await assistantStatus()).canRequest,false);assert.equal((await askMishkat({data:{question:'كيف أسجل الحضور؟',useAI:false}})).source,'guide');
+current={id:'student',role:'student',full_name:'Student',permissions:'[]'};await assert.rejects(()=>assistantStatus(),/Unauthorized/);
+current={id:'sup',role:'supervisor',full_name:'Supervisor',permissions:'[]'};await assert.rejects(()=>submitDevelopment({data:'إضافة تحسين جديد إلى الموقع'}),/Unauthorized/);
+current.permissions='["aiDevelopment"]';assert.equal(await submitDevelopment({data:'إضافة تحسين جديد إلى الموقع'}),true);const row=(await developmentRequests())[0];assert.equal(row.state,'submitted');const sha='a'.repeat(40),ref='https://github.com/55555amtwi-alt/mishkat/pull/12';
+await assert.rejects(()=>markDevelopmentPrepared({data:{id:row.id,ref,sha}}),/Unauthorized/);await assert.rejects(()=>decideDevelopment({data:{id:row.id,decision:'approved',note:'',sha}}),/Unauthorized/);
+current={id:'other',role:'supervisor',full_name:'Other',permissions:'["aiDevelopment"]'};assert.equal((await developmentRequests()).length,0);
+current={id:'owner',role:'owner',full_name:'Owner',permissions:'[]'};assert.equal((await developmentAlerts())[0].state,'submitted');assert.equal(await decideDevelopment({data:{id:row.id,decision:'approved',note:'',sha}}),false);assert.equal(await markDevelopmentPrepared({data:{id:row.id,ref,sha}}),true);assert.equal(await decideDevelopment({data:{id:row.id,decision:'approved',note:'',sha:'b'.repeat(40)}}),false);
+scope=other;assert.equal((await developmentRequests()).length,0);assert.equal(await decideDevelopment({data:{id:row.id,decision:'approved',note:'',sha}}),false);scope='main';assert.equal(await decideDevelopment({data:{id:row.id,decision:'approved',note:'',sha}}),true);assert.equal(await decideDevelopment({data:{id:row.id,decision:'rejected',note:'',sha:null}}),false);
+current={id:'sup',role:'supervisor',full_name:'Supervisor',permissions:'[]'};assert.equal((await developmentAlerts())[0].state,'approved');assert.equal((await developmentRequests())[0].state,'approved');sql.close();console.log('Assistant role checks, private-data guard, development approval, exact version, isolation and notifications passed');
