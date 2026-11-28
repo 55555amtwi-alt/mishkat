@@ -8,7 +8,7 @@ import {normalizeDigits} from './normalize';
 export const changeOwnCredentials=createServerFn({method:'POST'}).validator(z.object({
  username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),
  currentCode:z.string().min(1).max(128),
- newCode:z.union([z.literal(''),z.string().min(10).max(128)])
+ newCode:z.string().min(10).max(128)
 })).handler(async({data:x})=>{
  const a=await actor();
  if(a.role!=='supervisor'&&a.role!=='teacher')throw Error('Unauthorized');
@@ -19,11 +19,9 @@ export const changeOwnCredentials=createServerFn({method:'POST'}).validator(z.ob
  const attempts=await d.prepare('INSERT INTO mishkat_attempts VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET attempts=CASE WHEN expires>? THEN attempts+1 ELSE 1 END,expires=CASE WHEN expires>? THEN expires ELSE excluded.expires END RETURNING attempts').bind(key,now+900000,now,now).first<{attempts:number}>();
  if(!attempts||attempts.attempts>8)return {ok:false,message:'محاولات كثيرة. حاول بعد ١٥ دقيقة.'};
  if(await deriveCode(x.currentCode,old.salt)!==old.verifier)return {ok:false,message:'رمز الدخول الحالي غير صحيح.'};
- if(x.username===ownerName||await d.prepare('SELECT id FROM mishkat_roster WHERE username=? AND id<>?').bind(x.username,a.id).first())return {ok:false,message:'اسم المستخدم غير متاح. اختر اسمًا آخر.'};
- if(x.username!==old.username)return {ok:false,message:'تغيير اسم المستخدم من صلاحيات المالك فقط.'};
- const codeChanged=!!x.newCode;
- if(!codeChanged)return {ok:false,message:'لم تغيّر أيًا من بيانات الدخول.'};
- const salt=crypto.randomUUID().replaceAll('-',''),verifier=await deriveCode(x.newCode||x.currentCode,salt);
+ if(x.username!==old.username||x.username===ownerName)return {ok:false,message:'تغيير اسم المستخدم من صلاحيات المالك فقط.'};
+ if(x.newCode===x.currentCode)return {ok:false,message:'اختر رمز دخول جديدًا مختلفًا عن الحالي.'};
+ const salt=crypto.randomUUID().replaceAll('-',''),verifier=await deriveCode(x.newCode,salt);
  const guard='EXISTS (SELECT 1 FROM mishkat_roster WHERE id=? AND salt=?)';
  const writes=[d.prepare('UPDATE mishkat_roster SET salt=?,verifier=? WHERE id=? AND username=? AND salt=? AND verifier=? AND role=?').bind(salt,verifier,a.id,old.username,old.salt,old.verifier,a.role)];
  const auditId=crypto.randomUUID();
