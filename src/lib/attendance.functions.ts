@@ -74,6 +74,7 @@ export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,f
  if(!old||x.username===ownerName||(old.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  if(a.role!=='owner'&&x.username!==old.username)throw Error('Only the owner may change usernames');
  const student=old.role==='student',c=student?normalizeDigits(x.code||''):x.code||'';
+ if(c&&a.role!=='owner'&&!(a.role==='supervisor'&&student&&permit(a,'accounts')))throw Error('Only the owner may reset staff credentials');
  if(student&&(x.full_name.split(/\s+/).length<3||c&&!/^05\d{8}$/.test(c)))throw Error('Invalid student details');
  if(student&&(!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
  if(c&&c.length<10)throw Error('Invalid code');
@@ -84,7 +85,7 @@ export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,f
  if(student)statements.push(d.prepare('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET age=excluded.age,grade=excluded.grade,memorized=excluded.memorized,guardian_consent=excluded.guardian_consent,guardian_last4=COALESCE(excluded.guardian_last4,mishkat_student_details.guardian_last4)').bind(x.id,x.age!,x.grade!,x.memorized!,x.guardianConsent?1:0,c?c.slice(-4):null));
  else if(x.age)statements.push(d.prepare('INSERT INTO mishkat_staff_details VALUES(?,?) ON CONFLICT(person_id) DO UPDATE SET age=excluded.age').bind(x.id,x.age));
  if(student){await ensureSecurity();if(x.guardianConsent!==undefined)statements.push(guardianStatement(a.id,x.id,'reports',x.guardianConsent));if(x.guardianProcessing!==undefined)statements.push(guardianStatement(a.id,x.id,'processing',x.guardianProcessing));}
- await d.batch([...statements,...await auditStatements(a.id,'editPerson',x.id,{targetName:x.full_name,targetRole:old.role})]);return true;
+ await d.batch([...statements,...await auditStatements(a.id,'editPerson',x.id,{targetName:x.full_name,targetRole:old.role,detail:[x.username!==old.username?'تغيير اسم المستخدم':'',c?'تغيير رمز الدخول':''].filter(Boolean).join(' · ')})]);return true;
 });
 export const editClass=createServerFn({method:'POST'}).validator(z.object({id,name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
