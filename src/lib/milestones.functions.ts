@@ -1,3 +1,4 @@
+import {operationBatch} from './operation-history.server';
 import {workloadWrites} from './workload-history.server';
 import {ensureSecurity,audit,auditStatements} from './security.server';
 import {createServerFn} from '@tanstack/react-start';
@@ -18,11 +19,11 @@ export const assignMilestone=createServerFn({method:'POST'}).validator(z.object(
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.student).first())throw Error('Invalid student');
  const today=saudiToday();
  // Closing a milestone retains its dated history; review-only takes effect immediately.
- await d.batch([d.prepare('UPDATE mishkat_milestones SET ends=? WHERE student_id=? AND ends IS NULL').bind(today,x.student),d.prepare('INSERT INTO mishkat_milestones VALUES(?,?,?,?,NULL,?)').bind(crypto.randomUUID(),x.student,'المرحلية '+x.number,today,a.id)]);await audit(a.id,'assignMilestone',x.student,{detail:'المرحلية '+x.number});return true;
+ await operationBatch(a,'assignMilestone',x.student,[{kind:'milestones',keys:[x.student]}],[d.prepare('UPDATE mishkat_milestones SET ends=? WHERE student_id=? AND ends IS NULL').bind(today,x.student),d.prepare('INSERT INTO mishkat_milestones VALUES(?,?,?,?,NULL,?)').bind(crypto.randomUUID(),x.student,'المرحلية '+x.number,today,a.id)]);await audit(a.id,'assignMilestone',x.student,{detail:'المرحلية '+x.number});return true;
 });
 export const finishMilestone=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');
- const d=database(),m=await d.prepare('SELECT student_id,label FROM mishkat_milestones WHERE id=? AND ends IS NULL').bind(x.id).first<{student_id:string;label:string}>();if(!m)throw Error('Milestone not active');await d.batch([d.prepare('UPDATE mishkat_milestones SET ends=? WHERE id=? AND ends IS NULL').bind(saudiToday(),x.id),...await auditStatements(a.id,'finishMilestone',m.student_id,{detail:m.label})]);return true;
+ const d=database(),m=await d.prepare('SELECT student_id,label FROM mishkat_milestones WHERE id=? AND ends IS NULL').bind(x.id).first<{student_id:string;label:string}>();if(!m)throw Error('Milestone not active');await operationBatch(a,'finishMilestone',m.student_id,[{kind:'milestones',keys:[m.student_id]}],[d.prepare('UPDATE mishkat_milestones SET ends=? WHERE id=? AND ends IS NULL').bind(saudiToday(),x.id),...await auditStatements(a.id,'finishMilestone',m.student_id,{detail:m.label})]);return true;
 });
 export const setWorkload=createServerFn({method:'POST'}).validator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'milestones'))throw Error('Unauthorized');

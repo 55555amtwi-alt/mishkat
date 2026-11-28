@@ -1,3 +1,4 @@
+import {operationBatch} from './operation-history.server';
 import {milestoneFor} from './milestone-ranges';
 import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
@@ -52,7 +53,7 @@ export const saveExamDraft=createServerFn({method:'POST'}).validator(z.object({e
  const e=await d.prepare("SELECT e.student_id,e.number,e.exam_day FROM mishkat_milestone_exams e JOIN mishkat_student_details sd ON sd.student_id=e.student_id AND sd.guardian_consent=1 WHERE e.id=? AND e.cancelled_at IS NULL AND e.sent_at IS NULL AND e.exam_day>=? AND e.student_id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) AND NOT EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=e.student_id AND mp.paused=1)").bind(x.exam,saudiToday()).first<{student_id:string;number:number;exam_day:string}>();
  if(!e)throw Error('Notice not editable');
  const statement=x.body?d.prepare('INSERT INTO mishkat_exam_notice_drafts VALUES(?,?,?,?) ON CONFLICT(exam_id) DO UPDATE SET body=excluded.body,updated_at=excluded.updated_at,updated_by=excluded.updated_by').bind(x.exam,x.body.trim(),Date.now(),a.id):d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id=?').bind(x.exam);
- await d.batch([statement,...await auditStatements(a.id,'editExamNotice',e.student_id,{detail:(x.body?'تعديل مسودة الإشعار':'استعادة النص الافتراضي')+' · المرحلية '+e.number+' · '+e.exam_day})]);return true;
+ await operationBatch(a,'editExamNotice',e.student_id,[{kind:'examDraft',keys:[x.exam]}],[statement,...await auditStatements(a.id,'editExamNotice',e.student_id,{detail:(x.body?'تعديل مسودة الإشعار':'استعادة النص الافتراضي')+' · المرحلية '+e.number+' · '+e.exam_day})]);return true;
 });
 
 export const prepareExamNotice=createServerFn({method:'POST'}).validator(id).handler(async({data:examId})=>{
@@ -69,6 +70,6 @@ export const recordExamResult=createServerFn({method:'POST'}).validator(z.object
  const e=await d.prepare("SELECT e.student_id,e.number FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' WHERE e.id=? AND e.cancelled_at IS NULL AND e.exam_day<=?").bind(x.exam,saudiToday()).first<{student_id:string;number:number}>();
  if(!e)throw Error('Exam not available');
  const label={passed:'ناجح',failed:'راسب',absent:'لم يحضر الاختبار'}[x.result];
- const writes=await d.batch([d.prepare("INSERT INTO mishkat_exam_results(exam_id,student_id,circle_id,result_day,result,recorded_by,recorded_at) SELECT e.id,e.student_id,r.circle_id,?,?,?,? FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' WHERE e.id=? AND e.cancelled_at IS NULL ON CONFLICT(exam_id) DO UPDATE SET result_day=excluded.result_day,result=excluded.result,recorded_by=excluded.recorded_by,recorded_at=excluded.recorded_at").bind(x.resultDay,x.result,a.id,Date.now(),x.exam),...await auditStatements(a.id,'recordExamResult',e.student_id,{detail:'المرحلية '+e.number+' · '+label+' · '+x.resultDay})]);
+ const writes=await operationBatch(a,'recordExamResult',e.student_id,[{kind:'examResult',keys:[x.exam]}],[d.prepare("INSERT INTO mishkat_exam_results(exam_id,student_id,circle_id,result_day,result,recorded_by,recorded_at) SELECT e.id,e.student_id,r.circle_id,?,?,?,? FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' WHERE e.id=? AND e.cancelled_at IS NULL ON CONFLICT(exam_id) DO UPDATE SET result_day=excluded.result_day,result=excluded.result,recorded_by=excluded.recorded_by,recorded_at=excluded.recorded_at").bind(x.resultDay,x.result,a.id,Date.now(),x.exam),...await auditStatements(a.id,'recordExamResult',e.student_id,{detail:'المرحلية '+e.number+' · '+label+' · '+x.resultDay})]);
  if(writes[0].meta.changes!==1)throw Error('Exam changed');return true;
 });
