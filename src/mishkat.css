@@ -415,3 +415,57 @@
  .mishkat header.signed-in-header .complex-brand b{font-size:1.25rem}
  .mishkat header.signed-in-header .account>button{font-size:.7rem}
 }
+
+/* Compact mobile administration; preserve accessible touch targets and Quran text. */
+@media(max-width:680px){
+ .mishkat{font-size:14px;line-height:1.55}
+ .mishkat h1{font-size:21px;line-height:1.4;margin-block:0 7px}
+ .mishkat h2{font-size:18px;line-height:1.45;margin-block:12px 7px}
+ .mishkat h3,.mishkat .staff-form h3{font-size:15px;line-height:1.45;margin-block:8px 5px}
+ .mishkat p{margin-block:0 8px}
+ .mishkat small,.mishkat .small-label,.mishkat .search-count,.mishkat .status-pill{font-size:12px;line-height:1.5}
+ .mishkat .staff-form label,.mishkat .staff-toolbar label,.mishkat .search-label,.mishkat .login-panel label,.mishkat .workload-label{font-size:13px;line-height:1.5}
+ .mishkat button{font-size:13px}
+ .mishkat .plain,.mishkat .mode,.mishkat .primary,.mishkat .student-result{font-size:13px;padding:8px 10px;min-height:44px}
+ .mishkat .primary{min-height:46px}
+ .mishkat .login-panel form>.primary,.mishkat .login-panel form>button[type=submit]{font-size:15px;min-height:48px}
+ .mishkat input:not([type=checkbox]):not([type=radio]),.mishkat select,.mishkat textarea{font-size:16px;min-height:44px;padding:8px 10px}
+ .mishkat select{padding-inline-end:30px}
+ .mishkat .staff-tab{font-size:12px;min-height:58px;padding:7px 5px;gap:4px}
+ .mishkat .staff-tab .ui-icon{width:20px;height:20px}
+ .mishkat .staff-tabs{gap:6px;padding:6px;margin-block:8px 12px}
+ .mishkat .student-name b,.mishkat .staff-person>b,.mishkat .student-result b{font-size:14px}
+ .mishkat .recitation-expanded .student-name b{font-size:15px}
+ .mishkat .attendance-row>span,.mishkat .permission-card>span:nth-child(2),.mishkat .three-status .recitation-state{font-size:13px}
+ .mishkat .staff-form,.mishkat .staff-person,.mishkat .dashboard-group,.mishkat .exam-message{padding:10px;gap:8px}
+ .mishkat .staff-form{margin-block:10px}
+ .mishkat .staff-toolbar{gap:8px;margin-block:10px}
+ .mishkat .workspace>.content{padding:12px}
+ .mishkat .management-dashboard,.mishkat .family-dashboard{gap:12px}
+ .mishkat .dashboard-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start}
+ .mishkat .dashboard-heading p{font-size:12px;line-height:1.5;margin:0}
+ .mishkat .dashboard-heading>.plain{font-size:12px;padding:6px 9px;min-height:44px;align-self:start}
+ .mishkat .dashboard-metrics{gap:8px}
+ .mishkat .dashboard-metrics article,.mishkat .stats article{padding:10px 12px;gap:3px;min-height:72px}
+ .mishkat .dashboard-metrics strong,.mishkat .stats strong{font-size:23px;line-height:1.25}
+ .mishkat .dashboard-tags span{font-size:11px;padding:4px 7px}
+ .mishkat .private-message-option{font-size:12px;min-height:50px}
+ .mishkat .private-category-heading{font-size:14px;min-height:46px}
+ .mishkat .workspace aside nav button{font-size:11px;min-height:52px;padding:5px 3px;gap:3px;flex-basis:60px;min-width:60px}
+ .mishkat .workspace aside nav .ui-icon{width:18px;height:18px}
+ .mishkat .workspace aside{padding-block:4px calc(4px + env(safe-area-inset-bottom))}
+ .mishkat .workspace{padding-bottom:90px}
+ .mishkat header.signed-in-header .complex-brand b{font-size:21px}
+ .mishkat header.signed-in-header .complex-brand small{font-size:12px}
+ .mishkat .header-identity strong{font-size:13px}
+ .mishkat .header-identity span{font-size:11px}
+ .mishkat header.signed-in-header .account>button{font-size:12px;min-height:44px;padding:6px 4px}
+ .mishkat .login-wrap .login-panel{padding:16px}
+ .mishkat .login-panel form{gap:8px;margin-block:16px 10px}
+}
+@media(max-width:360px){
+ .mishkat .dashboard-heading h1{font-size:19px}
+ .mishkat header.signed-in-header .complex-brand b{font-size:19px}
+ .mishkat header.signed-in-header .account>button{font-size:11px}
+ .mishkat .workspace aside nav button{font-size:10px;min-width:56px;flex-basis:56px}
+}
