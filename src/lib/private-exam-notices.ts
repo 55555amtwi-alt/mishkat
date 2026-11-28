@@ -1,0 +1,2 @@
+export type PrivateExam={id:string;student_id:string;number:number;exam_day:string;result:'passed'|'failed'|'absent'|null;result_day:string|null};
+export function matchesPrivateExam(kind:string,e:PrivateExam,today:string){if(kind==='exam')return e.exam_day>=today&&e.result===null;const expected=kind==='success'?'passed':kind==='examFailed'?'failed':kind==='examAbsent'?'absent':null;return expected!==null&&e.result===expected&&!!e.result_day&&e.result_day<=today;}

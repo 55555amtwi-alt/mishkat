@@ -1,8 +1,10 @@
 import {dualDate} from './message-dates';
-export const messageKinds=['followup','absence','late','excused','escape','exam','reminder','success','dismissal','weekly','restore','general','suspension','suspensionExam','exitToday','exitChange'] as const;
+export const messageKinds=['followup','absence','late','excused','escape','exam','reminder','success','examAbsent','examFailed','dismissal','weekly','restore','general','suspension','suspensionExam','exitToday','exitChange'] as const;
 export type MessageKind=typeof messageKinds[number];
-export const messageLabels:Record<MessageKind,string>={followup:'المتابعة اليومية',absence:'الغياب',late:'التأخر',excused:'الاستئذان والانصراف المبكر',escape:'الهروب / الخروج دون إذن',exam:'موعد اختبار المرحلية',reminder:'تذكير بالاختبار',success:'اجتياز المرحلية',dismissal:'فصل الطالب',weekly:'التقرير الأسبوعي',restore:'إعادة الطالب',general:'رسالة عامة',suspension:'تعليق الدراسة للجميع',suspensionExam:'تعليق الدراسة مع استثناء الاختبارات',exitToday:'خروج مبكر أو استثنائي اليوم',exitChange:'تغيير موعد الخروج للأيام القادمة'};
-export const privateMessageKinds=['late','escape'] as const;
+export const messageLabels:Record<MessageKind,string>={followup:'المتابعة اليومية',absence:'الغياب',late:'التأخر',excused:'الاستئذان والانصراف المبكر',escape:'الهروب / الخروج دون إذن',exam:'موعد اختبار المرحلية',reminder:'تذكير بالاختبار',success:'نجاح الطالب في اختبار المرحلية',examAbsent:'عدم حضور اختبار المرحلية',examFailed:'عدم اجتياز اختبار المرحلية',dismissal:'فصل الطالب',weekly:'التقرير الأسبوعي',restore:'إعادة الطالب',general:'رسالة عامة',suspension:'تعليق الدراسة للجميع',suspensionExam:'تعليق الدراسة مع استثناء الاختبارات',exitToday:'خروج مبكر أو استثنائي اليوم',exitChange:'تغيير موعد الخروج للأيام القادمة'};
+export const privateMessageKinds=['late','escape','exam','examAbsent','success','examFailed'] as const;
+export const privateExamKinds=['exam','examAbsent','success','examFailed'] as const;
+export const isPrivateExamKind=(kind:string)=>privateExamKinds.some(k=>k===kind);
 export const announcementKinds=['suspension','suspensionExam','exitToday','exitChange','general'] as const;
 const opening='السلام عليكم ورحمة الله وبركاته،\nالمكرم ولي أمر الطالب: {{student}}\n\n{{circle}}\n\n',closing='\n\n──────────\nمِشْكَاة | حلقات تحفيظ القرآن الكريم\nنسأل الله أن يبارك في أبنائنا ويجعلهم من أهل القرآن.\n{{sentdate}}';
 export const defaults:Record<MessageKind,string>={
@@ -15,6 +17,8 @@ export const defaults:Record<MessageKind,string>={
  exam:opening+'📖 تذكير باختبار المرحلية\n\nنذكّركم بأن اختبار ابنكم للمرحلية رقم {{stage}} سيكون {{date}} بإذن الله.\n\nالمقرر: {{range}}\n\nنأمل تشجيعه على الاستعداد وإتقان المراجعة.\nنسأل الله له التوفيق والسداد.'+closing,
  reminder:opening+'⏳ تذكير بموعد الاختبار\n{{details}}\nنسعد بمتابعتكم وتحفيزكم لابنكم.'+closing,
  success:opening+'🎉 تهنئة بالإنجاز\nنبارك لكم اجتياز ابنكم اختبار المرحلية: {{details}}.\nهنيئًا لكم هذا الإنجاز، وإلى مزيد من التميز مع كتاب الله.'+closing,
+ examAbsent:opening+'📋 إشعار عدم حضور اختبار المرحلية\n\nنحيطكم علمًا بأن ابنكم لم يحضر اختبار المرحلية رقم {{stage}} بتاريخ {{date}}.\n\nنأمل التواصل مع الإدارة لترتيب موعد مناسب للاختبار.\n{{details}}'+closing,
+ examFailed:opening+'🌿 نتيجة اختبار المرحلية\n\nنفيدكم بأن ابنكم لم يجتز اختبار المرحلية رقم {{stage}} بتاريخ {{date}}.\n\nنأمل تشجيعه على مراجعة المقرر والاستعداد للمحاولة القادمة. نسأل الله له التوفيق.\n{{details}}'+closing,
  dismissal:opening+'📋 إشعار إداري\nنفيدكم بقرار فصل ابنكم من الحلقة: {{details}}.\nنقدّر تعاونكم ويمكنكم التواصل مع الإدارة للاستفسار.'+closing,
  restore:opening+'🌱 إشعار العودة للحلقة\nنفيدكم بإعادة ابنكم إلى الحلقة: {{details}}.\nنسعد بعودته ونتطلع إلى انتظامه وتميزه.'+closing,
  general:opening+'📢 إشعار من إدارة مشكاة\n{{details}}'+closing,
@@ -23,7 +27,7 @@ export const defaults:Record<MessageKind,string>={
  exitToday:opening+'🕒 تنبيه | موعد خروج استثنائي\nسيكون خروج الطلاب {{eventday}} بشكل استثنائي الساعة {{exittime}}.\nنأمل ترتيب استلام الأبناء في الموعد المحدد.'+closing,
  exitChange:opening+'🕒 تنبيه | تحديث موعد الخروج\nسيكون خروج الطلاب اعتبارًا من {{eventday}} وللأيام القادمة الساعة {{exittime}}.\nنأمل مراعاة الموعد الجديد، وشكرًا لتعاونكم.'+closing
 };
-export const allowedFields=Object.fromEntries(messageKinds.map(k=>[k,templateFields(defaults[k])])) as Record<MessageKind,string[]>;
+export const allowedFields=Object.fromEntries(messageKinds.map(k=>[k,[...new Set([...templateFields(defaults[k]),...(isPrivateExamKind(k)?['stage','date','range','details']:[])])]])) as Record<MessageKind,string[]>;
 export function sentDate(){return dualDate(new Date());}
 export function ensureMessageDate(body:string){const date=sentDate();return body.includes(date)?body.trim():body.trim()+'\n\nالتاريخ: '+date;}
 export function renderMessage(template:string,values:Record<string,string>){return ensureMessageDate(template.replace(/\{\{([a-z]+)\}\}/g,(_,k:string)=>k==='sentdate'?sentDate():values[k]??'غير مسجل').replace(/\n{3,}/g,'\n\n').trim());}
