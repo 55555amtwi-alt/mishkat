@@ -87,3 +87,19 @@ export const sendDailyReportAPI=createServerFn({method:'POST'}).validator(scope.
  await d.batch(await auditStatements(a.id,result.state==='accepted'?'confirmDailyReport':'prepareDailyReport',x.student,{detail:x.day+' · WhatsApp API · '+result.state+(result.code?' · '+result.code:'')}));
  return {state:result.state,code:result.code};
 });
+
+// Closure is a sign-off, not a permanent lock. Attendance/recitation edits reopen it.
+export const sessionClosure=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
+ const a=await access(x),d=database(),r=await rows(x,a);
+ const incomplete=r.filter(s=>!s.state||s.state!=='غائب'&&(!s.review||(!s.milestone&&!s.memorization))).length;
+ const waiting=(await Promise.all(r.map(async s=>!!s.pending_token||(!block(s)&&s.sent_hash!==await fingerprint(s,x.day))))).filter(Boolean).length;
+ const closed=await d.prepare("SELECT c.closed_at,CASE WHEN c.closed_by='owner' THEN 'المالك' ELSE COALESCE(r.full_name,'حساب سابق') END closed_name FROM mishkat_session_closure c LEFT JOIN mishkat_roster r ON r.id=c.closed_by WHERE c.circle_id=? AND c.day=?").bind(x.circle,x.day).first<{closed_at:number;closed_name:string}>();
+ return {students:r.length,incomplete,waiting,excluded:r.filter(s=>!!block(s)&&!!s.state).length,closed:incomplete||waiting?null:closed};
+});
+export const closeSession=createServerFn({method:'POST'}).validator(z.object({circle:id,day,close:z.boolean()})).handler(async({data:x})=>{
+ const a=await access(x),d=database();
+ if(x.close){const r=await rows(x,a);if(!r.length||r.some(s=>!s.state||s.state!=='غائب'&&(!s.review||(!s.milestone&&!s.memorization))))throw Error('Incomplete records');
+ for(const s of r)if(s.pending_token||!block(s)&&s.sent_hash!==await fingerprint(s,x.day))throw Error('Reports pending');
+ await d.batch([d.prepare('INSERT INTO mishkat_session_closure VALUES(?,?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET closed_by=excluded.closed_by,closed_at=excluded.closed_at').bind(x.circle,x.day,a.id,Date.now()),...await auditStatements(a.id,'closeSession',x.circle,{detail:x.day})]);
+ }else await d.batch([d.prepare('DELETE FROM mishkat_session_closure WHERE circle_id=? AND day=?').bind(x.circle,x.day),...await auditStatements(a.id,'reopenSession',x.circle,{detail:x.day})]);return true;
+});
