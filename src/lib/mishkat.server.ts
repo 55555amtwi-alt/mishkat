@@ -1,7 +1,7 @@
 import {ensureSecurity,ownerMfaRequired,ownerMfaTag,verifyOwnerTotp,personKey,accepted,audit} from './security.server';
 import {idleSeconds} from './security-policy';
 import {normalizeDigits} from './normalize';
-import {complexes,globalDatabase,scopedDatabase,runInComplex} from './complex-scope.server';
+import {complexes,currentComplex,globalDatabase,scopedDatabase,runInComplex,scopeSql} from './complex-scope.server';
 import { env } from 'cloudflare:workers';
 import { getCookie, setCookie, deleteCookie } from '@tanstack/react-start/server';
 const cookieName = 'mishkat_session';
@@ -49,4 +49,32 @@ export async function signOut() {
   const value=getCookie(cookieName);
   if(value){const id=await digest(value);for(const c of await complexes())await runInComplex(c.id,async()=>{await ensureSecurity();const d=database();await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);});}
   clearSessionCookies();
+}
+
+/** A browser login may have the same session ID in several authorized organizations.
+ * Count it once for the global owner; ordinary accounts remain organization-local. */
+export async function activeSessionCount(){
+ const a=await rawAccount();if(!a)throw Error('Unauthorized');
+ const owner=a.person==='owner',ids=owner?(await complexes()).map(c=>c.id):[currentComplex()],now=Date.now();
+ const sql="SELECT id FROM mishkat_sessions WHERE username=? AND expires>?";
+ const queries=ids.map(id=>scopeSql(sql,id));const args=ids.flatMap(()=>[a.username,now]);
+ if(!queries.length)return 0;
+ const r=await globalDatabase().prepare('SELECT COUNT(*) n FROM ('+queries.join(' UNION ')+')').bind(...args).first<{n:number}>();
+ return r?.n??0;
+}
+export async function signOutAll(){
+ const a=await rawAccount();if(!a)throw Error('Unauthorized');
+ const owner=a.person==='owner',current=currentComplex(),value=getCookie(cookieName);
+ if(!value)throw Error('Unauthorized');
+ const tokenId=await digest(value),all=await complexes();
+ // One atomic D1 batch. Non-owner usernames are independent in each organization.
+ // In other organizations remove only the current browser's session, as ordinary logout does.
+ const writes=all.flatMap(c=>{const d=scopedDatabase(c.id);
+ if(owner||c.id===current)return [
+ d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id IN (SELECT id FROM mishkat_sessions WHERE username=?)').bind(a.username),
+ d.prepare('DELETE FROM mishkat_sessions WHERE username=?').bind(a.username)];
+ return [d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(tokenId),d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(tokenId)];
+ });
+ if(writes.length)await globalDatabase().batch(writes);
+ clearSessionCookies();
 }

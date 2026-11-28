@@ -3,11 +3,13 @@ import {accepted,ensureSecurity,ownerMfaRequired} from './security.server';
 import {policyVersion} from './security-policy';
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { account, rawAccount, database, signIn, signOut } from './mishkat.server';
+import { account, rawAccount, database, signIn, signOut, activeSessionCount, signOutAll } from './mishkat.server';
 import surahs from '../surahs.json';
 import {actor} from './attendance.server';
 export const login = createServerFn({method:'POST'}).validator(z.object({username:z.string().trim().min(1).max(60),code:z.string().min(1).max(128),remember:z.boolean(),otp:z.string().max(6).optional()})).handler(async({data})=>signIn(data.username,data.code,data.remember,data.otp));
 export const logout = createServerFn({method:'POST'}).handler(async()=>{await signOut();return true;});
+export const mySessionCount=createServerFn({method:'GET'}).handler(async()=>({count:await activeSessionCount()}));
+export const logoutAll=createServerFn({method:'POST'}).handler(async()=>{await signOutAll();return true;});
 export const profile = createServerFn({method:'GET'}).handler(async()=>{
  const a=await rawAccount();if(!a)return null;
  const db=database();const member=a.person==='owner'?{role:'owner' as const,full_name:'خالد'}:await db.prepare('SELECT role,full_name FROM mishkat_roster WHERE id=?').bind(a.person).first<{role:'supervisor'|'teacher'|'student';full_name:string}>();if(!member)return null;
