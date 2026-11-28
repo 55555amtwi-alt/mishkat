@@ -498,3 +498,33 @@
 
 /* Independent organization selection and naming. */
 .mishkat .complex-settings-layout{display:grid;gap:12px;max-width:720px;margin-inline:auto;min-width:0}.mishkat .complex-settings-card{width:100%;margin:0;display:grid;gap:12px;min-width:0}.mishkat .complex-settings-card h2,.mishkat .complex-settings-card p{margin:0}.mishkat .complex-settings-card form{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}.mishkat .current-complex{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;background:var(--input);padding:12px;min-width:0}.mishkat .current-complex .ui-icon{color:var(--success);flex-shrink:0;width:20px;height:20px}.mishkat .current-complex>div{display:grid;gap:3px;min-width:0}.mishkat .current-complex strong{overflow-wrap:anywhere}.mishkat .complex-settings-card button{justify-content:center}.mishkat .complex-settings-card select,.mishkat .complex-settings-card input{width:100%}
+
+/* Balanced main-menu tiles and breathing room around the header and navigation. */
+.mishkat header.signed-in-header{padding-block:19px 15px}
+.mishkat .staff-panel>h1{margin-bottom:12px}
+.mishkat .staff-groups{display:flex;flex-wrap:wrap;overflow:visible;gap:7px;margin-block:12px 16px;padding-bottom:0}
+.mishkat .staff-groups>button{flex:0 0 auto;min-height:44px;padding:7px 12px;font-size:13px;border-radius:10px}
+.mishkat .staff-tabs{gap:10px;padding:10px;margin-block:12px 24px;grid-auto-rows:1fr}
+.mishkat .staff-tabs>.staff-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:78px;padding:10px 9px;border-radius:12px;font-size:14px;line-height:1.45;transition:transform .12s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+.mishkat .staff-tabs>.staff-tab:not(.active):not(:disabled){box-shadow:0 2px 0 var(--line)}
+.mishkat .staff-tabs>.staff-tab.active{box-shadow:inset 0 0 0 1px var(--button-selected-border),0 2px 0 var(--button-selected-border)}
+.mishkat .staff-tabs>.staff-tab:not(:disabled):active{transform:translateY(2px) scale(.98);box-shadow:none}
+.mishkat .staff-tabs>.staff-tab .ui-icon{width:22px;height:22px}
+.mishkat .staff-tabs>.staff-tab>span{display:block;max-width:100%;text-align:center}
+.mishkat .dashboard-metrics{margin-bottom:4px}
+@media(max-width:680px){
+ .mishkat header.signed-in-header{padding-block:17px 13px}
+ .mishkat .workspace>.content{padding-block:16px 14px}
+ .mishkat .staff-groups{gap:6px;margin-block:10px 14px}
+ .mishkat .staff-groups>button{font-size:12px;padding:6px 10px}
+ .mishkat .staff-tabs{gap:9px;padding:8px;margin-block:12px 22px}
+ .mishkat .staff-tabs>.staff-tab{min-height:70px;font-size:12px;gap:6px;padding:8px 7px 10px}
+ .mishkat .staff-tabs>.staff-tab .ui-icon{width:20px;height:20px}
+ .mishkat .dashboard-metrics{row-gap:11px;margin-bottom:6px}
+ .mishkat .workspace aside{padding-block:6px calc(11px + env(safe-area-inset-bottom))}
+ .mishkat .workspace aside nav button{padding-block:7px 9px;gap:5px}
+ .mishkat .workspace,.mishkat .workspace.settings-view{padding-bottom:110px}
+ .mishkat .summons-alert-button{bottom:105px}
+}
+@media(max-width:340px){.mishkat header.signed-in-header{padding-block:15px 12px}.mishkat .staff-groups>button{font-size:11px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.mishkat .staff-tabs>.staff-tab{transition:none!important}.mishkat .staff-tabs>.staff-tab:not(:disabled):active{transform:none!important}}
