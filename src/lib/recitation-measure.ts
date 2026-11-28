@@ -18,3 +18,18 @@ export function measuredEntry<T extends {from_surah:number|null;from_ayah:number
  if(row.from_surah==null||row.from_ayah==null||row.to_surah==null||row.to_ayah==null)return {...row,lines:null,pages:null};
  try{return {...row,...measureRecitation({from:{surah:row.from_surah,ayah:row.from_ayah},to:{surah:row.to_surah,ayah:row.to_ayah}})};}catch{return {...row,lines:null,pages:null};}
 }
+
+function fromIndex(i:number):Verse{const s=boundary(layout.surahFirst,i);return {surah:s+1,ayah:i-layout.surahFirst[s]+1};}
+export function nextRange(last:Verse,pages:number,descending=false,limit?:{min:number;max:number}):Range|null{
+ if(!Number.isInteger(pages)||pages<1||pages>604)return null;
+ const first=verseIndex(last);let start=first+1;
+ if(descending&&last.ayah===layout.surahCounts[last.surah-1]){if(last.surah<=1)return null;start=layout.surahFirst[last.surah-2];}
+ if(start>=layout.ayahStarts.length)return null;const from=fromIndex(start);
+ if(limit&&(from.surah<limit.min||from.surah>limit.max))return null;
+ // A target of N faces means N consecutive physical pages from the first assigned verse.
+ if(!descending){const target=Math.min(layout.pageStarts.length-1,boundary(layout.pageStarts,layout.ayahStarts[start])+pages-1);const endWord=layout.pageStarts[target+1]??layout.wordCount;let end=boundary(layout.ayahStarts,endWord-1);if(limit)end=Math.min(end,layout.surahFirst[limit.max-1]+layout.surahCounts[limit.max-1]-1);return {from,to:fromIndex(Math.max(start,end))};}
+ // Reverse surah sequence, but verses within each surah remain in reading order.
+ let remaining=pages,prevPage=-1,lastVerse=from;
+ for(let n=from.surah;n>=(limit?.min??1);n--){let k=layout.surahFirst[n-1]+(n===from.surah?from.ayah-1:0),end=layout.surahFirst[n-1]+layout.surahCounts[n-1];for(;k<end;k++){const p=boundary(layout.pageStarts,layout.ayahStarts[k]);if(p!==prevPage){if(remaining===0)return {from,to:lastVerse};remaining--;prevPage=p;}lastVerse=fromIndex(k);}}
+ return {from,to:lastVerse};
+}

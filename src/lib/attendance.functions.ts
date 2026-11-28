@@ -31,13 +31,13 @@ export const getAttendance=createServerFn({method:'POST'}).validator(z.object({c
  await evaluateDismissals();
  return (await database().prepare("SELECT r.id,r.full_name,t.state,(SELECT m.label FROM mishkat_milestones m WHERE m.student_id=r.id AND m.starts<=tdate.day AND (m.ends IS NULL OR m.ends>tdate.day) ORDER BY m.starts DESC LIMIT 1) milestone,w.memorization_pages FROM mishkat_roster r CROSS JOIN (SELECT ? day) tdate LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_attendance t ON t.student_id=r.id AND t.circle_id=r.circle_id AND t.day=tdate.day WHERE r.role='student' AND r.circle_id=? AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").bind(x.day,x.circle).all<{id:string;full_name:string;state:string|null;milestone:string|null;memorization_pages:number|null}>()).results;
 });
-export const putAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day,rows:z.array(z.object({student:id,state})).max(300)})).handler(async({data:x})=>{
+export const putAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day,rows:z.array(z.object({student:id,state,markedAt:z.number().int().positive().optional()})).max(300)})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');const d=database();
  if(new Set(x.rows.map(r=>r.student)).size!==x.rows.length)throw Error('Duplicate student');
  const roster=(await d.prepare("SELECT id FROM mishkat_roster WHERE role='student' AND circle_id=? AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle).all<{id:string}>()).results;
  const ids=new Set(roster.map(r=>r.id));if(!ids.size||x.rows.length!==ids.size||x.rows.some(r=>!ids.has(r.student)))throw Error('Complete roster required');
  const savedAt=Date.now(),history=await auditStatements(a.id,'putAttendance',x.circle,{detail:'يوم الحضور: '+x.day+' · عدد الطلاب: '+x.rows.length});
- await d.batch([...x.rows.map(r=>d.prepare('INSERT INTO mishkat_attendance VALUES(?,?,?,?) ON CONFLICT(circle_id,student_id,day) DO UPDATE SET state=excluded.state').bind(x.circle,r.student,x.day,r.state)),d.prepare('INSERT INTO mishkat_attendance_days VALUES(?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET saved_at=excluded.saved_at').bind(x.circle,x.day,savedAt),d.prepare('INSERT INTO mishkat_attendance_saved_by VALUES(?,?,?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET actor_id=excluded.actor_id,actor_name=excluded.actor_name,actor_role=excluded.actor_role').bind(x.circle,x.day,a.id,a.role==='owner'?'المالك':a.full_name,a.role),...history]);await evaluateDismissals();return true;
+ await d.batch([...x.rows.map(r=>d.prepare('INSERT INTO mishkat_attendance_mark_time VALUES(?,?,?,?,?) ON CONFLICT(circle_id,student_id,day) DO UPDATE SET state=excluded.state,marked_at=CASE WHEN mishkat_attendance_mark_time.state=excluded.state THEN mishkat_attendance_mark_time.marked_at ELSE excluded.marked_at END').bind(x.circle,r.student,x.day,r.state,r.markedAt&&r.markedAt<=savedAt&&savedAt-r.markedAt<86400000&&x.day===saudiToday()?r.markedAt:savedAt)),...x.rows.map(r=>d.prepare('INSERT INTO mishkat_attendance VALUES(?,?,?,?) ON CONFLICT(circle_id,student_id,day) DO UPDATE SET state=excluded.state').bind(x.circle,r.student,x.day,r.state)),d.prepare('INSERT INTO mishkat_attendance_days VALUES(?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET saved_at=excluded.saved_at').bind(x.circle,x.day,savedAt),d.prepare('INSERT INTO mishkat_attendance_saved_by VALUES(?,?,?,?,?) ON CONFLICT(circle_id,day) DO UPDATE SET actor_id=excluded.actor_id,actor_name=excluded.actor_name,actor_role=excluded.actor_role').bind(x.circle,x.day,a.id,a.role==='owner'?'المالك':a.full_name,a.role),...history]);await evaluateDismissals();return true;
 });
 export const createClass=createServerFn({method:'POST'}).validator(z.object({name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
@@ -136,7 +136,7 @@ export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id
  d.prepare('DELETE FROM mishkat_student_details WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_exam_notice_drafts WHERE exam_id IN (SELECT id FROM mishkat_milestone_exams WHERE student_id=?)').bind(x.id),d.prepare('DELETE FROM mishkat_milestone_exams WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_staff_details WHERE person_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_next_plans WHERE student_id=?').bind(x.id),
- d.prepare('DELETE FROM mishkat_attendance WHERE student_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_attendance_mark_time WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_review_workload WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_recitation_assessment WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_recitations WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE teacher_id=?').bind(x.id),
  d.prepare('UPDATE mishkat_classes SET teacher_id=NULL WHERE teacher_id=?').bind(x.id),
@@ -148,7 +148,7 @@ export const deleteClass=createServerFn({method:'POST'}).validator(z.object({id}
  await d.batch([...history,d.prepare('UPDATE mishkat_roster SET circle_id=NULL WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_recitation_assessment WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_recitations WHERE circle_id=?').bind(x.id),
- d.prepare('DELETE FROM mishkat_attendance WHERE circle_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_attendance_mark_time WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_attendance_days WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_saved_by WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_classes WHERE id=?').bind(x.id)]);return true;
 });

@@ -1,4 +1,4 @@
-import {audit,auditStatements} from './security.server';
+import {ensureSecurity,audit,auditStatements} from './security.server';
 import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 import {actor,permit} from './attendance.server';
@@ -7,8 +7,8 @@ import {saudiToday} from './school';
 const id=z.string().min(1).max(100);
 export const milestoneView=createServerFn({method:'GET'}).handler(async()=>{
  const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');
- const d=database();
- const students=(await d.prepare("SELECT r.id,r.full_name,c.name circle_name,w.memorization_pages FROM mishkat_roster r LEFT JOIN mishkat_classes c ON c.id=r.circle_id LEFT JOIN mishkat_workload w ON w.student_id=r.id WHERE r.role='student' AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").all<{id:string;full_name:string;circle_name:string|null;memorization_pages:number|null}>()).results;
+ const d=database();await ensureSecurity();
+ const students=(await d.prepare("SELECT r.id,r.full_name,c.name circle_name,w.memorization_pages,rw.pages review_pages FROM mishkat_roster r LEFT JOIN mishkat_classes c ON c.id=r.circle_id LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_review_workload rw ON rw.student_id=r.id WHERE r.role='student' AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").all<{id:string;full_name:string;circle_name:string|null;memorization_pages:number|null;review_pages:number|null}>()).results;
  const active=(await d.prepare('SELECT m.id,m.student_id,m.label,m.starts,r.full_name FROM mishkat_milestones m JOIN mishkat_roster r ON r.id=m.student_id WHERE m.ends IS NULL ORDER BY m.starts DESC').all<{id:string;student_id:string;label:string;starts:string;full_name:string}>()).results;
  return {students,active};
 });
@@ -28,3 +28,5 @@ export const setWorkload=createServerFn({method:'POST'}).validator(z.object({stu
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid student');
  await d.prepare('INSERT INTO mishkat_workload VALUES(?,?,?) ON CONFLICT(student_id) DO UPDATE SET memorization_pages=excluded.memorization_pages,updated=excluded.updated').bind(x.student,x.pages,Date.now()).run();await audit(a.id,'setWorkload',x.student,{detail:x.pages+' أوجه'});return true;
 });
+
+export const setReviewWorkload=createServerFn({method:'POST'}).validator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');await ensureSecurity();const d=database();if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid student');await d.batch([d.prepare('INSERT INTO mishkat_review_workload VALUES(?,?) ON CONFLICT(student_id) DO UPDATE SET pages=excluded.pages').bind(x.student,x.pages),...await auditStatements(a.id,'setReviewWorkload',x.student,{detail:x.pages+' أوجه للمراجعة'})]);return true;});
