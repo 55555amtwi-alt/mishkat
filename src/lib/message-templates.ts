@@ -2,7 +2,7 @@ import {dualDate} from './message-dates';
 export const messageKinds=['followup','absence','late','excused','escape','exam','reminder','success','dismissal','weekly','restore','general','suspension','suspensionExam','exitToday','exitChange'] as const;
 export type MessageKind=typeof messageKinds[number];
 export const messageLabels:Record<MessageKind,string>={followup:'المتابعة اليومية',absence:'الغياب',late:'التأخر',excused:'الاستئذان والانصراف المبكر',escape:'الهروب / الخروج دون إذن',exam:'موعد اختبار المرحلية',reminder:'تذكير بالاختبار',success:'اجتياز المرحلية',dismissal:'فصل الطالب',weekly:'التقرير الأسبوعي',restore:'إعادة الطالب',general:'رسالة عامة',suspension:'تعليق الدراسة للجميع',suspensionExam:'تعليق الدراسة مع استثناء الاختبارات',exitToday:'خروج مبكر أو استثنائي اليوم',exitChange:'تغيير موعد الخروج للأيام القادمة'};
-export const privateMessageKinds=['late','excused','escape'] as const;
+export const privateMessageKinds=['late','escape'] as const;
 export const announcementKinds=['suspension','suspensionExam','exitToday','exitChange','general'] as const;
 const opening='السلام عليكم ورحمة الله وبركاته،\nالمكرم ولي أمر الطالب: {{student}}\n\n{{circle}}\n\n',closing='\n\n──────────\nمِشْكَاة | حلقات تحفيظ القرآن الكريم\nنسأل الله أن يبارك في أبنائنا ويجعلهم من أهل القرآن.\n{{sentdate}}';
 export const defaults:Record<MessageKind,string>={
