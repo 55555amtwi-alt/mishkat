@@ -178,3 +178,5 @@
 .exam-message textarea{display:block;width:100%;min-height:170px;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;line-height:1.8;resize:vertical}.exam-message textarea:focus{outline:2px solid var(--focus);outline-offset:2px}.exam-message .actions{margin:0;flex-wrap:wrap}
 
 .message-templates textarea,.exam-message textarea{width:100%;box-sizing:border-box;min-height:170px;resize:vertical;background:var(--input);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;line-height:1.8}
+
+.protected-template{display:grid;gap:6px}.protected-template textarea{min-height:56px}.locked-variable{display:flex;align-items:center;gap:8px;background:var(--soft-gold);color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex-wrap:wrap}.locked-variable small{margin-inline-start:auto;color:var(--muted)}

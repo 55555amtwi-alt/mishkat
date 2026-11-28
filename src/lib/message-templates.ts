@@ -17,3 +17,8 @@ export const defaults:Record<MessageKind,string>={
 };
 export const allowedFields:Record<MessageKind,string[]>={followup:['student','period','attendance','memorization','review'],weekly:['student','period','attendance','memorization','review'],exam:['student','stage','date','range'],absence:['student','details'],late:['student','details'],excused:['student','details'],reminder:['student','details'],success:['student','details'],dismissal:['student','details'],restore:['student','details'],general:['student','details']};
 export function renderMessage(template:string,values:Record<string,string>){return template.replace(/\{\{([a-z]+)\}\}/g,(_,k:string)=>values[k]??'غير مسجل');}
+
+export const fieldLabels:Record<string,string>={student:'اسم الطالب',period:'الفترة / التاريخ',attendance:'بيانات الحضور',memorization:'مقدار الحفظ وتقديره أو لم يسمع',review:'مقدار المراجعة وتقديرها أو لم يسمع',stage:'رقم المرحلية',date:'تاريخ الاختبار',range:'مقرر الاختبار',details:'تفاصيل الرسالة'};
+export function templateFields(body:string){return [...body.matchAll(/\{\{([a-z]+)\}\}/g)].map(m=>m[1]);}
+export function validTemplate(kind:MessageKind,body:string){const found=templateFields(body),expected=allowedFields[kind];return found.length===expected.length&&found.every((v,i)=>v===expected[i])&&!/[{}]/.test(body.replace(/\{\{[a-z]+\}\}/g,''));}
+export function splitTemplate(body:string){return body.split(/(\{\{[a-z]+\}\})/);}
