@@ -2,7 +2,7 @@ import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 import {actor,permit,type Staff} from './attendance.server';
 import {database} from './mishkat.server';
-import {complexes,currentComplex,scopedDatabase,runInComplex} from './complex-scope.server';
+import {complexes,currentComplex,runInComplex} from './complex-scope.server';
 import {ensureSecurity,auditStatements} from './security.server';
 import {saudiToday} from './school';
 const id=z.string().min(1).max(100);
@@ -14,7 +14,8 @@ async function metrics(day:string,attendance:boolean){
  const totals=await d.prepare("SELECT COALESCE(SUM("+active+"),0) students,COALESCE(SUM(r.role='teacher'),0) teachers,COALESCE(SUM(r.role='supervisor'),0) supervisors FROM mishkat_roster r").first<{students:number;teachers:number;supervisors:number}>();
  const count=await d.prepare('SELECT COUNT(*) n FROM mishkat_classes').first<{n:number}>();
  const circles=attendance?(await d.prepare("SELECT c.id,c.name,t.full_name teacher,(SELECT COUNT(*) FROM mishkat_roster r WHERE r.circle_id=c.id AND "+active+") students,(SELECT COUNT(*) FROM mishkat_attendance a JOIN mishkat_attendance_days ad ON ad.circle_id=a.circle_id AND ad.day=a.day AND ad.saved_at>0 WHERE a.circle_id=c.id AND a.day=?) marked,(SELECT COUNT(*) FROM mishkat_attendance a JOIN mishkat_attendance_days ad ON ad.circle_id=a.circle_id AND ad.day=a.day AND ad.saved_at>0 WHERE a.circle_id=c.id AND a.day=? AND a.state IN ('حاضر','متأخر','مستأذن')) present,(SELECT COUNT(*) FROM mishkat_recitations r WHERE r.circle_id=c.id AND r.day=? AND r.kind='memorization' AND r.from_surah IS NOT NULL) mem,(SELECT COUNT(*) FROM mishkat_recitations r WHERE r.circle_id=c.id AND r.day=? AND r.kind='review' AND r.from_surah IS NOT NULL) review,(SELECT COUNT(*) FROM mishkat_daily_report_delivery l WHERE l.circle_id=c.id AND l.day=? AND l.sent_at IS NOT NULL) confirmed,(SELECT closed_at FROM mishkat_session_closure s WHERE s.circle_id=c.id AND s.day=?) closed_at FROM mishkat_classes c LEFT JOIN mishkat_roster t ON t.id=c.teacher_id ORDER BY c.name").bind(day,day,day,day,day,day).all<CircleMetric>()).results:[];
- return {students:totals?.students??0,teachers:totals?.teachers??0,supervisors:totals?.supervisors??0,circleCount:count?.n??0,circles};
+ const evaluation=attendance?(await d.prepare("SELECT r.id,r.full_name,(SELECT COUNT(*) FROM mishkat_classes c WHERE c.teacher_id=r.id) assigned,(SELECT COUNT(*) FROM mishkat_attendance_saved_by s JOIN mishkat_attendance_days d ON d.circle_id=s.circle_id AND d.day=s.day AND d.saved_at>0 WHERE s.actor_id=r.id AND s.day BETWEEN date(?,'-29 days') AND ?) attendance,(SELECT COUNT(*) FROM mishkat_recitations t WHERE t.recorded_by=r.id AND t.day BETWEEN date(?,'-29 days') AND ?) recitations,(SELECT COUNT(*) FROM mishkat_daily_report_history h WHERE h.finished_by=r.id AND h.status='confirmed' AND h.day BETWEEN date(?,'-29 days') AND ?) reports,(SELECT COUNT(*) FROM mishkat_session_closure s WHERE s.closed_by=r.id AND s.day BETWEEN date(?,'-29 days') AND ?) closures FROM mishkat_roster r WHERE r.role='teacher' ORDER BY r.full_name").bind(day,day,day,day,day,day,day,day).all<{id:string;full_name:string;assigned:number;attendance:number;recitations:number;reports:number;closures:number}>()).results:[];
+ return {evaluation,students:totals?.students??0,teachers:totals?.teachers??0,supervisors:totals?.supervisors??0,circleCount:count?.n??0,circles};
 }
 export const managementDashboard=createServerFn({method:'GET'}).handler(async()=>{
  const a=await actor();await ensureSecurity();if(a.role!=='owner'&&!await isDirector(a))throw Error('Unauthorized');

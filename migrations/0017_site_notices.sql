@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS mishkat_site_notices (id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, audience TEXT NOT NULL, circle_id TEXT, created_by TEXT NOT NULL, created_at INTEGER NOT NULL);
