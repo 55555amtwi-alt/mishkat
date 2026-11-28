@@ -36,7 +36,7 @@ export const preparePrivateNotice=createServerFn({method:'POST'}).validator(z.ob
  }
  const custom=await d.prepare('SELECT body FROM mishkat_message_templates WHERE kind=?').bind(x.kind).first<{body:string}>();
  const template=custom?withCircleVariable(x.kind,custom.body):defaults[x.kind];
- const body=cleanMessage(renderMessage(template,{student:r.full_name,circle:r.circle_name||'غير معيّن بحلقة',details,stage,date,range}));
+ const body=cleanMessage(renderMessage(x.kind==='exam'&&x.notes&&!template.includes('{{details}}')?(template.includes('{{sentdate}}')?template.replace('{{sentdate}}','{{details}}\n{{sentdate}}'):template+'\n{{details}}'):template,{student:r.full_name,circle:r.circle_name||'غير معيّن بحلقة',details,stage,date,range}));
  const stored=(r.phone??'').trim(),raw=stored.replace(/[^0-9]/g,'');const phone=raw.startsWith('00')?raw.slice(2):/^05\d{8}$/.test(raw)?'966'+raw.slice(1):stored.startsWith('+')||/^9665\d{8}$/.test(raw)?raw:'';
  await d.batch(await auditStatements(a.id,'preparePrivateNotice',r.id,{detail:messageLabels[x.kind]+' · '+day+' · '+(x.exam?'اختبار '+x.exam+' · المرحلية '+stage:x.time)}));
  return {body,phone:/^[1-9]\d{9,14}$/.test(phone)?phone:null};
