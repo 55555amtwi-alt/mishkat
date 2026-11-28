@@ -16,7 +16,8 @@ export function ReportMessages({name,detail}:{name:string;detail:Detail}){const 
  const state=effective==='absence'?'غائب':effective==='late'?'متأخر':effective==='excused'?'مستأذن':'';
  const matching=state?detail.days.filter(d=>d.state===state):[];
  const current=matching.find(d=>d.day===today);
- const time=current?.marked_at?new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(current.marked_at)):'';
+ const markDay=current?.marked_at?new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(current.marked_at)):'';
+ const time=current?.marked_at&&markDay===today?new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(current.marked_at)):'';
  const context=effective==='absence'?(current?'ابنكم غائب اليوم '+formatDay(today)+'.':''):effective==='late'?(current&&time?'وصل ابنكم إلى التحفيظ متأخرًا اليوم '+formatDay(today)+'، الساعة '+time+' (وقت الرصد).':''):effective==='excused'?(current?'تم تسجيل استئذان ابنكم اليوم '+formatDay(today)+'.':''):details.trim();
  const generated=renderMessage(templates[effective],{student:name,period:daily?'اليوم '+formatDay(today):detail.start+' إلى '+detail.end,attendance,memorization:summarize(records,'memorization'),review:summarize(records,'review'),nextmemorization:'📌 الحفظ القادم: '+detail.nextMemorization,nextreview:'📌 المراجعة القادمة: '+detail.nextReview,details:context});
  const body=override??generated,canSend=enabled&&detail.consent&&!!body.trim()&&(effective==='followup'?!!todayRow:effective==='weekly'?true:!!context);
