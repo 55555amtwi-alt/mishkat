@@ -2,7 +2,7 @@ export const messageKinds=['followup','absence','late','excused','exam','reminde
 export type MessageKind=typeof messageKinds[number];
 export const messageLabels:Record<MessageKind,string>={followup:'المتابعة اليومية',absence:'الغياب',late:'التأخر',excused:'الاستئذان',exam:'موعد اختبار المرحلية',reminder:'تذكير بالاختبار',success:'اجتياز المرحلية',dismissal:'فصل الطالب',weekly:'التقرير الأسبوعي',restore:'إعادة الطالب',general:'رسالة عامة',suspension:'تعليق الدراسة للجميع',suspensionExam:'تعليق الدراسة مع استثناء الاختبارات',exitToday:'خروج مبكر أو استثنائي اليوم',exitChange:'تغيير موعد الخروج للأيام القادمة'};
 export const announcementKinds=['suspension','suspensionExam','exitToday','exitChange','general'] as const;
-const opening='السلام عليكم ورحمة الله وبركاته،\nالمكرم ولي أمر الطالب: *{{student}}*\n',closing='\n──────────\n*مِشْكَاة | حلقات تحفيظ القرآن الكريم*\nنسأل الله أن يبارك في أبنائنا ويجعلهم من أهل القرآن.\nللتواصل: https://wa.me/966500980496\nhttps://mishkat.55555amtwi.workers.dev/\nلإيقاف الإشعارات، تواصل مع الإدارة.\n{{sentdate}}';
+const opening='السلام عليكم ورحمة الله وبركاته،\nالمكرم ولي أمر الطالب: *{{student}}*\nالحلقة: *{{circle}}*\n',closing='\n──────────\n*مِشْكَاة | حلقات تحفيظ القرآن الكريم*\nنسأل الله أن يبارك في أبنائنا ويجعلهم من أهل القرآن.\nللتواصل: https://wa.me/966500980496\nhttps://mishkat.55555amtwi.workers.dev/\nلإيقاف الإشعارات، تواصل مع الإدارة.\n{{sentdate}}';
 export const defaults:Record<MessageKind,string>={
  followup:opening+'🌿 *ثمار يوم مع القرآن*\n{{period}}\n{{attendance}}\n{{memorization}}\n{{review}}\n{{nextmemorization}}\n{{nextreview}}'+closing,
  weekly:opening+'🌿 *حصاد الأسبوع القرآني*\n{{period}}\n{{attendance}}\n{{memorization}}\n{{review}}\n{{nextmemorization}}\n{{nextreview}}'+closing,
@@ -23,7 +23,11 @@ export const defaults:Record<MessageKind,string>={
 export const allowedFields=Object.fromEntries(messageKinds.map(k=>[k,templateFields(defaults[k])])) as Record<MessageKind,string[]>;
 export function sentDate(){return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())+' هـ';}
 export function renderMessage(template:string,values:Record<string,string>){return template.replace(/\{\{([a-z]+)\}\}/g,(_,k:string)=>k==='sentdate'?sentDate():values[k]??'غير مسجل').split('\n').filter(l=>l.trim()).join('\n');}
-export const fieldLabels:Record<string,string>={student:'اسم الطالب',period:'الفترة / التاريخ',attendance:'بيانات الحضور',memorization:'قسم الحفظ (يظهر حسب الحالة)',review:'قسم المراجعة (يظهر حسب الحالة)',nextmemorization:'الحفظ القادم',nextreview:'المراجعة القادمة',stage:'رقم المرحلية',date:'تاريخ الاختبار',range:'مقرر الاختبار',details:'تفاصيل الإشعار',eventday:'يوم التنبيه وتاريخه',exittime:'ساعة الخروج',sentdate:'تاريخ تجهيز الرسالة'};
+export const fieldLabels:Record<string,string>={student:'اسم الطالب',circle:'اسم الحلقة',period:'الفترة / التاريخ',attendance:'بيانات الحضور',memorization:'قسم الحفظ (يظهر حسب الحالة)',review:'قسم المراجعة (يظهر حسب الحالة)',nextmemorization:'الحفظ القادم',nextreview:'المراجعة القادمة',stage:'رقم المرحلية',date:'تاريخ الاختبار',range:'مقرر الاختبار',details:'تفاصيل الإشعار',eventday:'يوم التنبيه وتاريخه',exittime:'ساعة الخروج',sentdate:'تاريخ تجهيز الرسالة'};
 export function templateFields(body:string){return [...body.matchAll(/\{\{([a-z]+)\}\}/g)].map(m=>m[1]);}
 export function validTemplate(kind:MessageKind,body:string){const found=templateFields(body),expected=allowedFields[kind];return found.length===expected.length&&found.every((v,i)=>v===expected[i])&&!/[{}]/.test(body.replace(/\{\{[a-z]+\}\}/g,''));}
 export function splitTemplate(body:string){return body.split(/(\{\{[a-z]+\}\})/);}
+
+// Preserve previously edited wording when adding the new required circle variable.
+export function withCircleVariable(kind:MessageKind,body:string){if(validTemplate(kind,body))return body;if(!templateFields(body).includes('circle')&&templateFields(body).includes('student')){const next=body.replace(/\{\{student\}\}(\*?)/,'{{student}}$1\nالحلقة: *{{circle}}*');if(validTemplate(kind,next))return next;}return defaults[kind];}
+export function includeCircle(body:string,circle:string|null|undefined){const label=circle||'غير معيّن بحلقة';return body.includes('الحلقة: *'+label+'*')?body:'الحلقة: *'+label+'*\n'+body;}

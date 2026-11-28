@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import {getMessageTemplates,saveMessageTemplate} from '../lib/message-templates.functions';
 import {defaults,messageKinds,messageLabels,fieldLabels,splitTemplate,validTemplate,renderMessage,type MessageKind} from '../lib/message-templates';
 import {UiIcon} from './Ui';
-const example={student:'أحمد محمد عبدالله',period:'اليوم',attendance:'حاضر',memorization:'١٥ سطرًا، وجه مكتمل، ممتاز',review:'لم يسمع',stage:'١',date:'الأحد',range:'من سورة الناس إلى سورة الملك',details:'التفاصيل حسب السجل',nextmemorization:'من سورة يوسف آية 53 إلى نهاية المقدار المحدد',nextreview:'أربعة أوجه',eventday:'اليوم الأربعاء',exittime:'5:45 مساءً'};
+const example={student:'أحمد محمد عبدالله',circle:'حلقة الإمام الشافعي',period:'اليوم',attendance:'حاضر',memorization:'١٥ سطرًا، وجه مكتمل، ممتاز',review:'لم يسمع',stage:'١',date:'الأحد',range:'من سورة الناس إلى سورة الملك',details:'التفاصيل حسب السجل',nextmemorization:'من سورة يوسف آية 53 إلى نهاية المقدار المحدد',nextreview:'أربعة أوجه',eventday:'اليوم الأربعاء',exittime:'5:45 مساءً'};
 export function MessageTemplates(){const [data,setData]=useState({...defaults}),[kind,setKind]=useState<MessageKind>('followup'),[body,setBody]=useState(defaults.followup),[note,setNote]=useState(''),[ready,setReady]=useState(false),[busy,setBusy]=useState(false);
  useEffect(()=>{getMessageTemplates().then(r=>{setData(r);setBody(r.followup);setReady(true);}).catch(()=>setNote('تعذر تحميل القوالب.'));},[]);
  async function save(reset=false){setBusy(true);setNote('');try{await saveMessageTemplate({data:{kind,body:reset?'':body}});const r=await getMessageTemplates();setData(r);setBody(r[kind]);setNote('تم حفظ القالب.');}catch{setNote('تعذر الحفظ. تحقق من طول النص.');}finally{setBusy(false);}}
