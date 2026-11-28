@@ -110,9 +110,9 @@ const verse=z.object({surah:z.number().int().min(1).max(114),ayah:z.number().int
 const recKind=z.enum(['memorization','review']);
 export const listRecitations=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
- return (await database().prepare('SELECT t.student_id,t.kind,t.from_surah,t.from_ayah,t.to_surah,t.to_ayah FROM mishkat_recitations t JOIN mishkat_roster r ON r.id=t.student_id AND r.circle_id=t.circle_id WHERE t.circle_id=? AND t.day=?').bind(x.circle,x.day).all<{student_id:string;kind:'memorization'|'review';from_surah:number|null;from_ayah:number|null;to_surah:number|null;to_ayah:number|null}>()).results;
+ return (await database().prepare('SELECT t.student_id,t.kind,t.from_surah,t.from_ayah,t.to_surah,t.to_ayah,m.lines,m.pages,m.grade FROM mishkat_recitations t LEFT JOIN mishkat_recitation_assessment m ON m.circle_id=t.circle_id AND m.student_id=t.student_id AND m.day=t.day AND m.kind=t.kind JOIN mishkat_roster r ON r.id=t.student_id AND r.circle_id=t.circle_id WHERE t.circle_id=? AND t.day=?').bind(x.circle,x.day).all<{student_id:string;kind:'memorization'|'review';from_surah:number|null;from_ayah:number|null;to_surah:number|null;to_ayah:number|null;lines:number|null;pages:number|null;grade:string|null}>()).results;
 });
-export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({circle:id,day,student:id,kind:recKind,range:z.object({from:verse,to:verse}).nullable()})).handler(async({data:x})=>{
+export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({circle:id,day,student:id,kind:recKind,range:z.object({from:verse,to:verse}).nullable(),assessment:z.object({lines:z.number().int().min(1).max(10000),pages:z.number().int().min(0).max(604),grade:z.enum(['ممتاز','جيد جدًا','جيد','ضعيف'])}).nullable()}).refine(x=>!!x.range===!!x.assessment)).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND circle_id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.student,x.circle).first())throw Error('Invalid student');
  const milestone=await d.prepare('SELECT label FROM mishkat_milestones WHERE student_id=? AND starts<=? AND (ends IS NULL OR ends>?) ORDER BY starts DESC LIMIT 1').bind(x.student,x.day,x.day).first<{label:string}>();
@@ -120,7 +120,7 @@ export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({
  const mr=milestoneFor(milestone?.label);
  if(mr&&x.range&&[x.range.from,x.range.to].some(v=>v.surah<mr.end||v.surah>mr.start))throw Error('Verse outside milestone');
  if(x.range&&[x.range.from,x.range.to].some(v=>v.ayah>surahs[v.surah-1].count))throw Error('Invalid verse');
- const r=x.range;await d.prepare('INSERT INTO mishkat_recitations VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET from_surah=excluded.from_surah,from_ayah=excluded.from_ayah,to_surah=excluded.to_surah,to_ayah=excluded.to_ayah,recorded_by=excluded.recorded_by').bind(x.circle,x.student,x.day,x.kind,r?.from.surah??null,r?.from.ayah??null,r?.to.surah??null,r?.to.ayah??null,a.id).run();await audit(a.id,'saveRecitation',x.student,{detail:(x.kind==='memorization'?'الحفظ':'المراجعة')+' · يوم التسميع: '+x.day});return true;
+ const r=x.range,m=x.assessment;const history=await auditStatements(a.id,'saveRecitation',x.student,{detail:(x.kind==='memorization'?'الحفظ':'المراجعة')+' · يوم التسميع: '+x.day+(m?' · '+m.lines+' سطر · '+m.pages+' صفحة · '+m.grade:' · لم يسمع')});await d.batch([d.prepare('INSERT INTO mishkat_recitations VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET from_surah=excluded.from_surah,from_ayah=excluded.from_ayah,to_surah=excluded.to_surah,to_ayah=excluded.to_ayah,recorded_by=excluded.recorded_by').bind(x.circle,x.student,x.day,x.kind,r?.from.surah??null,r?.from.ayah??null,r?.to.surah??null,r?.to.ayah??null,a.id),m?d.prepare('INSERT INTO mishkat_recitation_assessment VALUES(?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET lines=excluded.lines,pages=excluded.pages,grade=excluded.grade').bind(x.circle,x.student,x.day,x.kind,m.lines,m.pages,m.grade):d.prepare('DELETE FROM mishkat_recitation_assessment WHERE circle_id=? AND student_id=? AND day=? AND kind=?').bind(x.circle,x.student,x.day,x.kind),...history]);return true;
 });
 
 export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
@@ -136,7 +136,7 @@ export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id
  d.prepare('DELETE FROM mishkat_staff_details WHERE person_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_next_plans WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_attendance WHERE student_id=?').bind(x.id),
- d.prepare('DELETE FROM mishkat_recitations WHERE student_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_recitation_assessment WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_recitations WHERE student_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE teacher_id=?').bind(x.id),
  d.prepare('UPDATE mishkat_classes SET teacher_id=NULL WHERE teacher_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_blacklist WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_dismissal_log WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_milestones WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_workload WHERE student_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_roster WHERE id=?').bind(x.id)]);return true;
@@ -146,7 +146,7 @@ export const deleteClass=createServerFn({method:'POST'}).validator(z.object({id}
  const history=await auditStatements(a.id,'deleteClass',x.id);
  await d.batch([...history,d.prepare('UPDATE mishkat_roster SET circle_id=NULL WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_substitutes WHERE circle_id=?').bind(x.id),
- d.prepare('DELETE FROM mishkat_recitations WHERE circle_id=?').bind(x.id),
+ d.prepare('DELETE FROM mishkat_recitation_assessment WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_recitations WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_attendance WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_attendance_days WHERE circle_id=?').bind(x.id),d.prepare('DELETE FROM mishkat_attendance_saved_by WHERE circle_id=?').bind(x.id),
  d.prepare('DELETE FROM mishkat_classes WHERE id=?').bind(x.id)]);return true;
