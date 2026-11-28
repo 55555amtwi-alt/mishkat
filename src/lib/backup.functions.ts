@@ -13,9 +13,9 @@ const sources:Record<string,string>={
  mishkat_daily_report_history:'SELECT circle_id,student_id,day,body,correction,prepared_by,prepared_at,opened_at,finished_by,finished_at,status FROM mishkat_daily_report_history'
 };
 export const downloadBusinessBackup=createServerFn({method:'POST'}).handler(async()=>{
- const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await ensureSecurity();const d=database(),id=currentComplex(),name=(await complexes()).find(c=>c.id===id)?.name??'المجمع';
+ const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await ensureSecurity();const d=database(),id=currentComplex(),name=(await complexes()).find(c=>c.id===id)?.name??'جهة التحفيظ';
  const tables:Record<string,unknown[]>=Object.create(null);let size=0;
  for(const [table,sql] of Object.entries(sources)){const rows=(await d.prepare(sql+' LIMIT 50001').all()).results;if(rows.length>50000)throw Error('Use provider backup for large dataset');size+=JSON.stringify(rows).length;if(size>6000000)throw Error('Use provider backup for large dataset');tables[table]=rows;}
- await audit(a.id,'downloadBusinessBackup','',{detail:'نسخة بيانات تشغيلية للمجمع الحالي دون أسرار الدخول'});
+ await audit(a.id,'downloadBusinessBackup','',{detail:'نسخة بيانات تشغيلية للجهة الحالية دون أسرار الدخول'});
  const created=new Date().toISOString();return {created,complex:{id,name},payload:JSON.stringify({format:'mishkat-business-backup',version:1,created,complex:{id,name},tables,completeDatabase:false},null,2)};
 });
