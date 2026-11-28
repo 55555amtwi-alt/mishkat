@@ -14,7 +14,7 @@ export default createServerEntry({
       else if(html&&publicHome){headers.set('X-Robots-Tag','index, follow');headers.append('Link','<'+url.origin+'/>; rel="canonical"');}
       const output=new Response(response.body,{status:response.status,statusText:response.statusText,headers});
       const token=(env as {MISHKAT_GOOGLE_VERIFICATION?:string}).MISHKAT_GOOGLE_VERIFICATION?.trim();
-      if(html&&publicHome&&token&&/^[A-Za-z0-9_-]{10,250}$/.test(token))return new HTMLRewriter().on('head',{element(e){e.append('<meta name="google-site-verification" content="'+token+'">',{html:true});}}).transform(output);
+      if(html&&publicHome&&token&&/^[A-Za-z0-9_-]{10,250}$/.test(token)){const markup=await output.text();headers.delete('Content-Length');return new Response(markup.replace('</head>','<meta name="google-site-verification" content="'+token+'"></head>'),{status:response.status,statusText:response.statusText,headers});}
       return output;
     } catch (error) {
       if (error instanceof Error) {

@@ -6,6 +6,9 @@ import {retentionMs} from './trash-specs';
 type Spec={table:string;columns:string[];keys:string[];order:string[];partial?:boolean};
 const specs={
  circle:{table:'mishkat_classes',columns:['id','name','teacher_id','created'],keys:['id'],order:['id']},
+ personName:{table:'mishkat_roster',columns:['id','full_name'],keys:['id'],order:['id'],partial:true},
+ learning:{table:'mishkat_student_details',columns:['student_id','age','grade','memorized'],keys:['student_id'],order:['student_id'],partial:true},
+ staffDetails:{table:'mishkat_staff_details',columns:['person_id','age'],keys:['person_id'],order:['person_id']},
  permissions:{table:'mishkat_roster',columns:['id','permissions'],keys:['id'],order:['id'],partial:true},
  director:{table:'mishkat_director',columns:['id','person_id','appointed_at'],keys:['id'],order:['id']},
  transfer:{table:'mishkat_roster',columns:['id','circle_id'],keys:['id'],order:['id'],partial:true},
@@ -52,10 +55,12 @@ export async function revertOperation(id:string,now=Date.now()){
  if(part.kind==='transfer'&&prior[0][1]!==null){checks.push('EXISTS(SELECT 1 FROM mishkat_classes WHERE id=?)');args.push(prior[0][1]);}
  if(part.kind==='circle'){
   if(prior.length&&prior[0][2]!==null){checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='teacher')");args.push(prior[0][2]);}
-  if(!prior.length){for(const table of ['mishkat_roster','mishkat_attendance','mishkat_recitations','mishkat_substitutes','mishkat_site_notices','mishkat_admin_summons','mishkat_daily_report_delivery','mishkat_milestone_exams','mishkat_exam_results'].filter(t=>t!=='mishkat_milestone_exams')){checks.push('NOT EXISTS(SELECT 1 FROM '+table+' WHERE circle_id=?)');args.push(keys[0]);}}
+  if(!prior.length){for(const table of ['mishkat_roster','mishkat_attendance','mishkat_recitations','mishkat_substitutes','mishkat_site_notices','mishkat_admin_summons','mishkat_daily_report_delivery','mishkat_exam_results','mishkat_session_closure','mishkat_attendance_days','mishkat_attendance_saved_by','mishkat_attendance_mark_time','mishkat_recitation_assessment','mishkat_daily_report_history','mishkat_report_api_attempts']){checks.push('NOT EXISTS(SELECT 1 FROM '+table+' WHERE circle_id=?)');args.push(keys[0]);}}
  }
+ if(part.kind==='personName'||part.kind==='staffDetails'){checks.push('EXISTS(SELECT 1 FROM mishkat_roster WHERE id=?)');args.push(keys[0]);}
+ if(part.kind==='learning'){if(prior.length!==1)return false;checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
  if(part.kind==='plan'||part.kind==='milestones'){checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
- if(part.kind==='milestones'){checks.push('NOT EXISTS(SELECT 1 FROM mishkat_milestone_exams WHERE student_id=? AND created_at>?)');args.push(keys[0],item.created_at);}
+ if(part.kind==='milestones'){checks.push('NOT EXISTS(SELECT 1 FROM mishkat_milestone_exams WHERE student_id=? AND created_at>?)');args.push(keys[0],item.created_at);checks.push("NOT EXISTS(SELECT 1 FROM mishkat_admin_audit WHERE target_id=? AND action='saveRecitation' AND recorded_at>?)");args.push(keys[0],item.created_at);}
  if(part.kind==='substitute'){checks.push('EXISTS(SELECT 1 FROM mishkat_classes WHERE id=?) AND EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role=\'teacher\')');args.push(...keys);}
  if(part.kind==='examResult'||part.kind==='examDraft'){checks.push('EXISTS(SELECT 1 FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id WHERE e.id=? AND e.cancelled_at IS NULL)');args.push(keys[0]);if(part.kind==='examDraft'){checks.push('NOT EXISTS(SELECT 1 FROM mishkat_milestone_exams WHERE id=? AND sent_at IS NOT NULL)');args.push(keys[0]);}}
  }
@@ -80,6 +85,6 @@ export async function revertOperation(id:string,now=Date.now()){
  else{mutations.push(d.prepare('DELETE FROM '+spec.table+' WHERE '+where(spec)+' AND '+gate).bind(...keys,id,token),d.prepare("INSERT INTO "+spec.table+"("+spec.columns.join(',')+") SELECT "+spec.columns.map((_,i)=>"json_extract(j.value,'$["+i+"]')").join(',')+" FROM json_each(?) j WHERE "+gate).bind(part.before_json,id,token));}
  }
  // A restored transfer invalidates both affected daily sign-offs; do not restore old sign-offs.
- const transfer=rows.find(r=>r.part.kind==='transfer');if(transfer){const before=JSON.parse(transfer.part.before_json)[0][1],after=JSON.parse(transfer.part.after_json!)[0][1];mutations.push(d.prepare("DELETE FROM mishkat_session_closure WHERE (circle_id=? OR circle_id=?) AND day=strftime('%Y-%m-%d','now','+3 hours') AND "+gate).bind(before,after,id,token));}
+ const transfer=rows.find(r=>r.part.kind==='transfer');if(transfer&&transfer.part.before_json!==transfer.part.after_json){const before=JSON.parse(transfer.part.before_json)[0][1],after=JSON.parse(transfer.part.after_json!)[0][1];mutations.push(d.prepare("DELETE FROM mishkat_session_closure WHERE (circle_id=? OR circle_id=?) AND day=strftime('%Y-%m-%d','now','+3 hours') AND "+gate).bind(before,after,id,token));}
  const result=await d.batch([claim,...mutations]);return !!result[0].meta.changes;
 }
