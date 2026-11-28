@@ -20,6 +20,7 @@ export const changeOwnCredentials=createServerFn({method:'POST'}).validator(z.ob
  if(!attempts||attempts.attempts>8)return {ok:false,message:'محاولات كثيرة. حاول بعد ١٥ دقيقة.'};
  if(await deriveCode(x.currentCode,old.salt)!==old.verifier)return {ok:false,message:'رمز الدخول الحالي غير صحيح.'};
  if(x.username===ownerName||await d.prepare('SELECT id FROM mishkat_roster WHERE username=? AND id<>?').bind(x.username,a.id).first())return {ok:false,message:'اسم المستخدم غير متاح. اختر اسمًا آخر.'};
+ if(a.role==='supervisor'&&x.username!==old.username)return {ok:false,message:'اسم مستخدم المشرف هو رقم الهوية، ولا يمكن تغييره من إعدادات الحساب.'};
  const nameChanged=x.username!==old.username,codeChanged=!!x.newCode;
  if(!nameChanged&&!codeChanged)return {ok:false,message:'لم تغيّر أيًا من بيانات الدخول.'};
  const salt=crypto.randomUUID().replaceAll('-',''),verifier=await deriveCode(x.newCode||x.currentCode,salt);
