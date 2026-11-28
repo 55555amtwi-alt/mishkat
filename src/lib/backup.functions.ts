@@ -17,5 +17,5 @@ export const downloadBusinessBackup=createServerFn({method:'POST'}).handler(asyn
  const tables:Record<string,unknown[]>=Object.create(null);let size=0;
  for(const [table,sql] of Object.entries(sources)){const rows=(await d.prepare(sql+' LIMIT 50001').all()).results;if(rows.length>50000)throw Error('Use provider backup for large dataset');size+=JSON.stringify(rows).length;if(size>6000000)throw Error('Use provider backup for large dataset');tables[table]=rows;}
  await audit(a.id,'downloadBusinessBackup','',{detail:'نسخة بيانات تشغيلية للمجمع الحالي دون أسرار الدخول'});
- return {format:'mishkat-business-backup',version:1,created:new Date().toISOString(),complex:{id,name},tables,completeDatabase:false};
+ const created=new Date().toISOString();return {created,complex:{id,name},payload:JSON.stringify({format:'mishkat-business-backup',version:1,created,complex:{id,name},tables,completeDatabase:false},null,2)};
 });
