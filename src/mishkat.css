@@ -306,3 +306,41 @@
  .mishkat header:not(.login-header) .brand{width:100%;align-items:center}
  .mishkat header:not(.login-header) .account{width:100%;justify-content:flex-start}
 }
+
+/* Brand alignment: the wordmark shares the icon's row, the complex name is below. */
+.mishkat header:not(.login-header) .brand{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;justify-items:start}
+.mishkat header:not(.login-header) .complex-brand{display:contents}
+.mishkat header:not(.login-header) .brand img{grid-column:1;grid-row:1;align-self:center;justify-self:center;width:46px;height:38px;object-fit:contain}
+.mishkat header:not(.login-header) .complex-brand b{grid-column:2;grid-row:1;line-height:1.4;align-self:center}
+.mishkat header:not(.login-header) .complex-brand small{grid-column:2;grid-row:2;line-height:1.5;max-width:100%;font-size:.9rem}
+.mishkat:not(.light){color-scheme:dark;--bg:#0d2035;--panel:#1b3450;--input:#10263d;--ink:#f9fbff;--muted:#c6d4e3;--line:#56738e;--gold:#f1cd8c;--accent:#f4d59f;--focus:#e7bc77;--soft-gold:#e7bc7728;--surface-hover:#284764;--success:#8ce9af;--danger:#ffb0b0;background:var(--bg)}
+.mishkat.light{--bg:#e9eef4;--panel:#fff;--input:#fff;--ink:#132b43;--muted:#394e65;--line:#8599ae;--gold:#765019;--accent:#704b13;--focus:#95641e;--soft-gold:#f5e7c8;background:var(--bg)}
+.mishkat input::placeholder,.mishkat textarea::placeholder{color:var(--muted);opacity:1}
+.mishkat .staff-tab:not(.active){background:var(--input);border-color:var(--line);color:var(--ink)}
+.mishkat .staff-tab.active{background:var(--soft-gold);border-color:var(--focus);color:var(--accent)}
+.mishkat .workspace nav .active{background:var(--soft-gold);color:var(--accent)}
+.mishkat .bulk-attendance small{opacity:1}
+.mishkat:not(.light) button:disabled,.mishkat:not(.light) select:disabled{opacity:1;background:#1b3046;color:#a4b7c9;border-color:#62778a;box-shadow:none}
+.mishkat:not(.light) .primary:disabled{background:#3c4b5c;color:#c6d4e3}
+.mishkat:not(.light) .recitation-state.milestone,.mishkat:not(.light) .recitation-person.milestone>.expand-button{background:#342d50;color:#d8c0ff;border-color:#ac8de1}
+.mishkat .workload-tab-content{min-height:0}
+.workload-panel{display:grid;gap:12px}
+.workload-panel h2,.workload-panel p{margin:0}
+.workload-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.workload-overview article{display:grid;gap:5px;align-content:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.workload-overview .ui-icon{color:var(--gold);font-size:1.3rem}
+.workload-overview strong{color:var(--ink);font-size:1.05rem}
+.workload-empty{display:grid;justify-items:center;gap:10px;text-align:center;background:var(--panel)}
+.workload-empty h3{margin:0;color:var(--ink)}
+.workload-empty>.ui-icon{font-size:2rem;color:var(--gold)}
+.workload-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.workload-student{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.workload-values{display:flex;flex-wrap:wrap;gap:8px}
+.workload-values span{background:var(--input);border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--ink)}
+.workload-values b{color:var(--gold)}
+@media(max-width:680px){.workload-overview article{padding:10px;gap:3px}.workload-overview small{font-size:.75rem}.workload-overview strong{font-size:.88rem}.workload-panel .staff-toolbar{margin:4px 0}}
+
+.mishkat:not(.light) .stats .stat-present,.mishkat:not(.light) .status-select.present,.mishkat:not(.light) .status-pill.present,.mishkat:not(.light) .attendance-state.present{background-color:#153e32!important;color:#9af0ba!important;border-color:#54b77a!important}.mishkat:not(.light) .stats .stat-present strong,.mishkat:not(.light) .stats .stat-present small{color:#9af0ba}
+.mishkat:not(.light) .stats .stat-absent,.mishkat:not(.light) .status-select.absent,.mishkat:not(.light) .status-pill.absent,.mishkat:not(.light) .attendance-state.absent{background-color:#482c3a!important;color:#ffb9bb!important;border-color:#d77780!important}.mishkat:not(.light) .stats .stat-absent strong,.mishkat:not(.light) .stats .stat-absent small{color:#ffb9bb}
+.mishkat:not(.light) .stats .stat-late,.mishkat:not(.light) .status-select.late,.mishkat:not(.light) .status-pill.late,.mishkat:not(.light) .attendance-state.late{background-color:#463922!important;color:#ffdc9b!important;border-color:#cba454!important}.mishkat:not(.light) .stats .stat-late strong,.mishkat:not(.light) .stats .stat-late small{color:#ffdc9b}
+.mishkat:not(.light) .stats .stat-excused,.mishkat:not(.light) .status-select.excused,.mishkat:not(.light) .status-pill.excused,.mishkat:not(.light) .attendance-state.excused{background-color:#203e5f!important;color:#b6d8ff!important;border-color:#75a6de!important}.mishkat:not(.light) .stats .stat-excused strong,.mishkat:not(.light) .stats .stat-excused small{color:#b6d8ff}
