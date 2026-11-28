@@ -58,6 +58,6 @@ export const prepareExamNotice=createServerFn({method:'POST'}).validator(id).han
  const a=await access(),d=database();
  const r=await d.prepare("SELECT pc.phone FROM mishkat_milestone_exams e JOIN mishkat_roster r ON r.id=e.student_id AND r.role='student' JOIN mishkat_student_details sd ON sd.student_id=r.id AND sd.guardian_consent=1 LEFT JOIN mishkat_person_contacts pc ON pc.person_id=r.id WHERE e.id=? AND e.cancelled_at IS NULL AND e.exam_day>=? AND NOT EXISTS(SELECT 1 FROM mishkat_blacklist b WHERE b.student_id=r.id AND b.active=1) AND NOT EXISTS(SELECT 1 FROM mishkat_student_message_pause mp WHERE mp.student_id=r.id AND mp.paused=1) AND NOT EXISTS(SELECT 1 FROM mishkat_message_switches s WHERE s.actor_id IN ('owner',?) AND s.kind='exam' AND s.enabled=0)").bind(examId,saudiToday(),a.id).first<{phone:string|null}>();
  if(!r)return {allowed:false,phone:null};
- const raw=(r.phone??'').replace(/[^0-9]/g,'');const phone=raw.startsWith('00')?raw.slice(2):/^05\d{8}$/.test(raw)?'966'+raw.slice(1):raw;
+ const stored=(r.phone??'').trim();const raw=stored.replace(/[^0-9]/g,'');const phone=raw.startsWith('00')?raw.slice(2):/^05\d{8}$/.test(raw)?'966'+raw.slice(1):stored.startsWith('+')||/^9665\d{8}$/.test(raw)?raw:'';
  return {allowed:true,phone:/^[1-9]\d{9,14}$/.test(phone)?phone:null};
 });
