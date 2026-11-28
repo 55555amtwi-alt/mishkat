@@ -1,11 +1,11 @@
 import {useState} from 'react';
 import {UiIcon} from './Ui';
 import {changeOwnCredentials} from '../lib/account-settings.functions';
-export function AccountSettings({username,role,onCancel,onChanged}:{username:string;role:'teacher'|'supervisor';onCancel:()=>void;onChanged:(name:string)=>void}){
+export function AccountSettings({username,onCancel,onChanged}:{username:string;role:'teacher'|'supervisor';onCancel:()=>void;onChanged:(name:string)=>void}){
  const [current,setCurrent]=useState(''),[next,setNext]=useState(''),[confirm,setConfirm]=useState(''),[show,setShow]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState('');
  const changed=!!next;
  return <section className="staff-form account-settings"><h2><UiIcon name="edit"/> إعدادات حسابي</h2><p className="muted">يمكنك تغيير رمز الدخول فقط. تغيير اسم المستخدم من صلاحيات المالك وحده. لا تتغير صلاحياتك أو بياناتك التعليمية.</p><form onSubmit={async e=>{e.preventDefault();setNote('');if(next!==confirm){setNote('رمزا الدخول الجديدان غير متطابقين.');return;}if(!window.confirm('سيتم تسجيل خروجك من جميع الأجهزة بعد حفظ التغييرات. هل تريد المتابعة؟'))return;setBusy(true);try{const r=await changeOwnCredentials({data:{username,currentCode:current,newCode:next}});if(r.ok&&'username' in r&&r.username){setCurrent('');setNext('');setConfirm('');onChanged(r.username);}else setNote(r.message);}catch{setNote('تعذر حفظ التغييرات. تحقق من البيانات أو أعد تسجيل الدخول.');}finally{setBusy(false);}}}>
- <label>{role==='supervisor'?'رقم الهوية أو وثيقة التعريف (اسم المستخدم)':'اسم المستخدم'}<input readOnly value={username} autoComplete="username"/><small className="muted">لا يمكن تعديله إلا بواسطة المالك.</small></label>
+ <label>اسم المستخدم<input readOnly value={username} autoComplete="username"/><small className="muted">لا يمكن تعديله إلا بواسطة المالك.</small></label>
  <label>رمز الدخول الحالي<input required type={show?'text':'password'} autoComplete="current-password" value={current} maxLength={128} onChange={e=>setCurrent(e.target.value)}/></label>
  <label>رمز الدخول الجديد<input type={show?'text':'password'} autoComplete="new-password" minLength={10} maxLength={128} value={next} onChange={e=>setNext(e.target.value)} required placeholder="أدخل رمز الدخول الجديد"/><small className="muted">١٠ خانات على الأقل، وفق القاعدة الحالية.</small></label>
  {next&&<label>تأكيد رمز الدخول الجديد<input required type={show?'text':'password'} autoComplete="new-password" value={confirm} maxLength={128} onChange={e=>setConfirm(e.target.value)}/></label>}
