@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {defaults,renderMessage} from '../lib/message-templates';
 import {getMessageTemplates,getMessageSwitches} from '../lib/message-templates.functions';
+import {useStudentSearch} from './useStudentSearch';
 import {UiIcon,SearchField} from './Ui';
 import {examList,scheduleExams,confirmExamNotice,cancelExam,saveExamDraft} from '../lib/milestone-exams.functions';
 import {milestoneRanges,rangeText} from '../lib/milestone-ranges';
@@ -12,11 +13,12 @@ const dateLabel=(day:string)=>new Intl.DateTimeFormat('ar-SA',{calendar:'gregory
 function message(e:Exam,template:string){return renderMessage(template,{student:e.full_name,stage:String(e.number),date:dateLabel(e.exam_day),range:rangeText(milestoneRanges[e.number-1])});}
 export function MilestoneExams({students}:{students:Student[]}){
  const [query,setQuery]=useState(''),[chosen,setChosen]=useState<string[]>([]),[number,setNumber]=useState(1),[day,setDay]=useState(()=>plusDays(7)),[rows,setRows]=useState<Exam[]>([]),[busy,setBusy]=useState(false),[note,setNote]=useState(''),[opened,setOpened]=useState<string|null>(null),[filter,setFilter]=useState(''),[drafts,setDrafts]=useState<Record<string,string>>({}),[template,setTemplate]=useState(defaults.exam),[enabled,setEnabled]=useState(false);
- const matches=students.filter(p=>searchName(p.full_name,query)),selected=students.filter(p=>chosen.includes(p.id));
+ const match=useStudentSearch(query),matchHistory=useStudentSearch(filter);
+ const matches=students.filter(match),selected=students.filter(p=>chosen.includes(p.id));
  async function load(){setRows(await examList());}
  useEffect(()=>{void load().catch(()=>setNote('تعذر تحميل اختبارات المرحليات.'));void Promise.all([getMessageTemplates(),getMessageSwitches()]).then(([r,v])=>{setTemplate(r.exam);setEnabled(v.global.exam&&v.personal.exam);}).catch(()=>setNote('تعذر تحميل قالب الرسالة.'));},[]);
  async function run(f:()=>Promise<unknown>,success:string){setBusy(true);setNote('');try{await f();await load();setNote(success);}catch{setNote('تعذر تنفيذ الطلب. تحقق من البيانات والصلاحية.');}finally{setBusy(false);}}
- const visible=rows.filter(e=>searchName(e.full_name+' '+(e.circle_name||''),filter));
+ const visible=rows.filter(e=>matchHistory({...e,full_name:e.full_name+' '+(e.circle_name||'')}));
  return <section className="staff-form milestone-exams"><h2><UiIcon name="calendar"/> اختبارات المرحليات</h2><p className="muted">اختر الطلاب والمرحلية وموعد الاختبار لتجهيز إشعار مستقل لكل ولي أمر. لا يغيّر هذا الموعد المرحلية الجارية للطالب.</p>
  <SearchField value={query} onChange={setQuery} placeholder="ابحث عن طلاب الاختبار" count={matches.length}/><div className="student-search-results">{!matches.length?<p className="empty">لا يوجد طلاب مطابقون.</p>:matches.map(p=><button type="button" className={'student-result '+(chosen.includes(p.id)?'selected':'')} aria-pressed={chosen.includes(p.id)} disabled={busy||(!chosen.includes(p.id)&&chosen.length>=25)} key={p.id} onClick={()=>setChosen(v=>v.includes(p.id)?v.filter(id=>id!==p.id):[...v,p.id])}><UiIcon name={chosen.includes(p.id)?'check':'plus'}/><span><b>{p.full_name}</b><small>{p.circle_name||'دون حلقة'}</small></span></button>)}</div><p className="muted">المختارون: {selected.length} طالب (حتى ٢٥ لكل دفعة)</p>{selected.length>0&&<div className="exam-selected">{selected.map(p=><button type="button" className="plain" key={p.id} disabled={busy} onClick={()=>setChosen(v=>v.filter(id=>id!==p.id))}>{p.full_name}<UiIcon name="close"/></button>)}</div>}
  <label>المرحلية للاختبار<select value={number} onChange={e=>setNumber(Number(e.target.value))}>{milestoneRanges.map(r=><option key={r.number} value={r.number}>{r.number} · {rangeText(r)}</option>)}</select></label>

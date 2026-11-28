@@ -24,7 +24,7 @@ export const finishMilestone=createServerFn({method:'POST'}).validator(z.object(
  const d=database(),m=await d.prepare('SELECT student_id,label FROM mishkat_milestones WHERE id=? AND ends IS NULL').bind(x.id).first<{student_id:string;label:string}>();if(!m)throw Error('Milestone not active');await d.batch([d.prepare('UPDATE mishkat_milestones SET ends=? WHERE id=? AND ends IS NULL').bind(saudiToday(),x.id),...await auditStatements(a.id,'finishMilestone',m.student_id,{detail:m.label})]);return true;
 });
 export const setWorkload=createServerFn({method:'POST'}).validator(z.object({student:id,pages:z.number().int().min(1).max(604)})).handler(async({data:x})=>{
- const a=await actor(),d=database();if(!permit(a,'milestones')&&!permit(a,'accounts')&&!permit(a,'classes'))throw Error('Unauthorized');
+ const a=await actor(),d=database();if(!permit(a,'milestones'))throw Error('Unauthorized');
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid student');
  await d.prepare('INSERT INTO mishkat_workload VALUES(?,?,?) ON CONFLICT(student_id) DO UPDATE SET memorization_pages=excluded.memorization_pages,updated=excluded.updated').bind(x.student,x.pages,Date.now()).run();await audit(a.id,'setWorkload',x.student,{detail:x.pages+' أوجه'});return true;
 });

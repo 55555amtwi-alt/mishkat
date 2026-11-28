@@ -36,7 +36,7 @@ export const attendanceReport=createServerFn({method:'POST'}).validator(z.object
  return {rows,start:x.start,end,completedDays:saved?.days??0,completedSessions:saved?.sessions??0};
 });
 export const setNextPlan=createServerFn({method:'POST'}).validator(z.object({student:id,surah:z.number().int().min(1).max(114),ayah:z.number().int().min(1).max(286)})).handler(async({data:x})=>{
- const a=await actor(),d=database();if(!permit(a,'accounts')&&!permit(a,'classes'))throw Error('Unauthorized');
+ const a=await actor(),d=database();if(!permit(a,'milestones'))throw Error('Unauthorized');
  if(x.ayah>surahs[x.surah-1].count||!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='student'").bind(x.student).first())throw Error('Invalid plan');
  await d.prepare('INSERT INTO mishkat_next_plans VALUES(?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET surah=excluded.surah,ayah=excluded.ayah,updated=excluded.updated').bind(x.student,x.surah,x.ayah,Date.now()).run();await audit(a.id,'setNextPlan',x.student);return true;
 });

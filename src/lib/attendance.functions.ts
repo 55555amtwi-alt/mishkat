@@ -1,3 +1,4 @@
+import {alphabeticalDescending} from './school';
 import {measureRecitation,measuredEntry} from './recitation-measure';
 import {audit,auditStatements,auditCircleName,guardianStatement,ensureSecurity} from './security.server';
 import {createServerFn} from '@tanstack/react-start';
@@ -29,7 +30,7 @@ export const getStaffView=createServerFn({method:'GET'}).handler(async()=>{
 export const getAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
  await evaluateDismissals();
- return (await database().prepare("SELECT r.id,r.full_name,t.state,(SELECT m.label FROM mishkat_milestones m WHERE m.student_id=r.id AND m.starts<=tdate.day AND (m.ends IS NULL OR m.ends>tdate.day) ORDER BY m.starts DESC LIMIT 1) milestone,w.memorization_pages FROM mishkat_roster r CROSS JOIN (SELECT ? day) tdate LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_attendance t ON t.student_id=r.id AND t.circle_id=r.circle_id AND t.day=tdate.day WHERE r.role='student' AND r.circle_id=? AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").bind(x.day,x.circle).all<{id:string;full_name:string;state:string|null;milestone:string|null;memorization_pages:number|null}>()).results;
+ return alphabeticalDescending((await database().prepare("SELECT r.id,r.full_name,t.state,(SELECT m.label FROM mishkat_milestones m WHERE m.student_id=r.id AND m.starts<=tdate.day AND (m.ends IS NULL OR m.ends>tdate.day) ORDER BY m.starts DESC LIMIT 1) milestone,w.memorization_pages FROM mishkat_roster r CROSS JOIN (SELECT ? day) tdate LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_attendance t ON t.student_id=r.id AND t.circle_id=r.circle_id AND t.day=tdate.day WHERE r.role='student' AND r.circle_id=? AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").bind(x.day,x.circle).all<{id:string;full_name:string;state:string|null;milestone:string|null;memorization_pages:number|null}>()).results);
 });
 export const putAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day,rows:z.array(z.object({student:id,state,markedAt:z.number().int().positive().optional()})).max(300)})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');const d=database();
