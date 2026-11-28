@@ -9,7 +9,7 @@ const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const attendanceHistory=createServerFn({method:'POST'}).validator(z.object({circle:id.nullable(),start:day,end:day,offset:z.number().int().min(0).max(1000000)})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'attendance')||x.start>x.end)throw Error('Unauthorized or invalid period');
  await ensureSecurity();const d=database();
- const rows=(await d.prepare(`SELECT s.circle_id,s.day,s.saved_at,c.name circle_name,b.actor_name,b.actor_role,
+ const rows=(await d.prepare(`SELECT s.circle_id,s.day,s.saved_at,c.name circle_name,CASE WHEN b.actor_id='owner' THEN 'المالك' ELSE b.actor_name END actor_name,b.actor_role,
  COUNT(t.student_id) total,COALESCE(SUM(t.state='حاضر'),0) present,COALESCE(SUM(t.state='غائب'),0) absent,COALESCE(SUM(t.state='متأخر'),0) late,COALESCE(SUM(t.state='مستأذن'),0) excused
  FROM mishkat_attendance_days s JOIN mishkat_classes c ON c.id=s.circle_id LEFT JOIN mishkat_attendance_saved_by b ON b.circle_id=s.circle_id AND b.day=s.day LEFT JOIN mishkat_attendance t ON t.circle_id=s.circle_id AND t.day=s.day
  WHERE s.day BETWEEN ? AND ? AND (? IS NULL OR s.circle_id=?)
