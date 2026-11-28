@@ -18,7 +18,14 @@ try {
   if(!res.ok || !html.includes('جارٍ التحميل') || html.includes('تعذر تحميل الصفحة') || html.includes("This page didn't load")){
     throw new Error('Homepage smoke test failed: HTTP '+res.status+'; expected initial Mishkat interface not present');
   }
-  console.log('Homepage SSR smoke test passed: HTTP '+res.status);
+  if(!html.includes('منصة تحفيظ القرآن الكريم')||/name="robots" content="noindex/i.test(html)||!res.headers.get('X-Robots-Tag')?.includes('index, follow'))throw Error('Public SEO smoke test failed');
+  const privatePage=await fetch(url+'?complex=main');
+  if(!privatePage.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Scoped page must not be indexed');
+  const robots=await (await fetch(url+'robots.txt')).text();
+  if(!robots.includes('Allow: /')||/^Disallow: \/$/m.test(robots))throw Error('Robots file blocks public homepage');
+  const sitemap=await (await fetch(url+'sitemap.xml')).text();
+  if(!sitemap.includes('<loc>'+url+'</loc>'))throw Error('Missing public sitemap URL');
+  console.log('Homepage SSR and public/private SEO smoke tests passed: HTTP '+res.status);
 }catch(e){
   console.error(e.message);
   process.exitCode=1;

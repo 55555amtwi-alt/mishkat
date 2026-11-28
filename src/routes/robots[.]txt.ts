@@ -7,14 +7,16 @@ export const Route = createFileRoute('/robots.txt')({
         const origin = new URL(request.url).origin
         const body = [
           'User-agent: *',
-          'Disallow: /',
+          'Allow: /',
+          'Disallow: /_serverFn/',
+          'Disallow: /*?complex=',
           '',
           `Sitemap: ${origin}/sitemap.xml`,
         ].join('\n')
         return new Response(body, {
           headers: {
             'Content-Type': 'text/plain; charset=utf-8',
-            'Cache-Control': 'public, max-age=86400',
+            'Cache-Control': 'public, max-age=3600',
           },
         })
       },

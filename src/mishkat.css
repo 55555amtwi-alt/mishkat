@@ -552,3 +552,5 @@
 .mishkat .staff-initial-loading{min-height:320px}.mishkat .staff-placeholder-tile{min-height:78px;border:1px solid var(--line);background:var(--input);border-radius:12px;display:grid;justify-items:center;align-content:center;gap:9px;padding:10px}.mishkat .staff-placeholder-tile span{display:block;background:var(--line);border-radius:5px;opacity:.6;width:60%;height:9px}.mishkat .staff-placeholder-tile span:first-child{width:21px;height:21px}.mishkat .staff-no-selection{margin-block:8px 16px}@media(max-width:680px){.mishkat .staff-placeholder-tile{min-height:70px}}
 
 .mishkat .account-menu-panel{width:240px;max-width:calc(100vw - 24px)}.mishkat .account-menu-panel>.account-menu-logout{white-space:normal;line-height:1.5;min-height:44px}.mishkat .account-menu-panel>.account-menu-logout .ui-icon{flex-shrink:0}
+
+.mishkat .public-intro{margin-block:16px 0;padding-top:14px;border-top:1px solid var(--line);text-align:start;color:var(--ink);line-height:1.7}.mishkat .public-intro h2{font-size:1.04rem;margin:0 0 8px;color:var(--gold)}.mishkat .public-intro p{font-size:.88rem;margin:0 0 8px}.mishkat .public-intro-mark{width:56px;height:auto;object-fit:contain}
