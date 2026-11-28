@@ -1,3 +1,4 @@
+import {currentComplex} from './complex-scope.server';
 import {env} from 'cloudflare:workers';
 import {database} from './mishkat.server';
 import {policyVersion} from './security-policy';
@@ -9,9 +10,9 @@ ddl.push("CREATE TABLE IF NOT EXISTS mishkat_whatsapp_config (id INTEGER PRIMARY
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_exam_notice_drafts (exam_id TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_recitation_assessment (circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL, lines INTEGER NOT NULL, pages INTEGER NOT NULL, grade TEXT NOT NULL, PRIMARY KEY(circle_id,student_id,day,kind))","CREATE TABLE IF NOT EXISTS mishkat_message_templates (kind TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)");
 ddl.push("CREATE TABLE IF NOT EXISTS mishkat_attendance_mark_time (circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, state TEXT NOT NULL, marked_at INTEGER NOT NULL, PRIMARY KEY(circle_id,student_id,day))","CREATE TABLE IF NOT EXISTS mishkat_review_workload (student_id TEXT PRIMARY KEY, pages INTEGER NOT NULL)","CREATE TABLE IF NOT EXISTS mishkat_message_switches (actor_id TEXT NOT NULL, kind TEXT NOT NULL, enabled INTEGER NOT NULL, PRIMARY KEY(actor_id,kind))");
-let ready=false;
+const ready=new Set<string>();
 ddl.push('CREATE TABLE IF NOT EXISTS mishkat_student_message_pause (student_id TEXT PRIMARY KEY, paused INTEGER NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL)');
-export async function ensureSecurity(){if(ready)return;const d=database();await d.batch(ddl.map(sql=>d.prepare(sql)));ready=true;}
+export async function ensureSecurity(){const scope=currentComplex();if(ready.has(scope))return;const d=database();await d.batch(ddl.map(sql=>d.prepare(sql)));ready.add(scope);}
 export function ownerMfaRequired(){return !!(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim();}
 export async function ownerMfaTag(){const secret=(env as {MISHKAT_OWNER_TOTP_SECRET?:string}).MISHKAT_OWNER_TOTP_SECRET?.trim().toUpperCase().replace(/[\s=]/g,'')||'';const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mishkat-totp:'+secret));return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');}
 export async function verifyOwnerTotp(code:string){

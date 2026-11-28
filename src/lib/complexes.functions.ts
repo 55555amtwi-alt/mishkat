@@ -1,0 +1,10 @@
+import {createServerFn} from '@tanstack/react-start';
+import {z} from 'zod';
+import {actor} from './attendance.server';
+import {availableComplexes,authorizeComplex} from './mishkat.server';
+import {complexes,provisionComplex,globalDatabase,currentComplex} from './complex-scope.server';
+const id=z.string().regex(/^(main|c_[a-f0-9]{16})$/);
+export const listMyComplexes=createServerFn({method:'GET'}).handler(async()=>({current:currentComplex(),items:await availableComplexes()}));
+export const switchComplex=createServerFn({method:'POST'}).validator(id).handler(async({data})=>authorizeComplex(data));
+export const createComplex=createServerFn({method:'POST'}).validator(z.string().trim().min(2).max(100)).handler(async({data})=>{const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');const c=await provisionComplex(data);await authorizeComplex(c.id);return c;});
+export const renameComplex=createServerFn({method:'POST'}).validator(z.object({id,name:z.string().trim().min(2).max(100)})).handler(async({data})=>{const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await globalDatabase().prepare('UPDATE mishkat_complex_directory SET name=? WHERE id=?').bind(data.name,data.id).run();return complexes();});
