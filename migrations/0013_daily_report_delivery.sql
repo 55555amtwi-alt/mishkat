@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS mishkat_daily_report_delivery (circle_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, sent_hash TEXT, sent_at INTEGER, sent_by TEXT, sent_count INTEGER NOT NULL DEFAULT 0, pending_hash TEXT, pending_token TEXT, pending_at INTEGER, pending_by TEXT, PRIMARY KEY(circle_id,student_id,day));
