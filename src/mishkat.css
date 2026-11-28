@@ -528,3 +528,18 @@
 }
 @media(max-width:340px){.mishkat header.signed-in-header{padding-block:15px 12px}.mishkat .staff-groups>button{font-size:11px;padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){.mishkat .staff-tabs>.staff-tab{transition:none!important}.mishkat .staff-tabs>.staff-tab:not(:disabled):active{transform:none!important}}
+
+/* Account creation: clear separation of fields, helper text and consent statements. */
+.mishkat .staff-form.account-create-form{gap:18px}
+.mishkat .account-create-form>label:not(.staff-check){gap:10px;margin:0}
+.mishkat .account-create-form>label>small{margin-top:3px;line-height:1.8}
+.mishkat .account-create-form>p.muted{margin:0;line-height:1.85}
+.mishkat .account-create-form>label.staff-check{margin:0;gap:10px;padding:12px;line-height:1.85;align-items:start}
+.mishkat .account-create-form>label.staff-check input{margin-top:3px}
+.mishkat .account-create-form>.permission-grid{gap:12px}
+@media(max-width:680px){
+ .mishkat .staff-form.account-create-form{gap:20px}
+ .mishkat .account-create-form>label:not(.staff-check){gap:10px}
+ .mishkat .account-create-form>label>small{margin-top:4px;line-height:1.85}
+ .mishkat .account-create-form>label.staff-check{padding:12px;gap:10px;line-height:1.85}
+}
