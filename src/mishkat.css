@@ -608,3 +608,27 @@ html[data-mishkat-appearance=dark] .mishkat.theme-booting{--bg:#10243d;--panel:#
 .mishkat input:user-invalid,.mishkat select:user-invalid,.mishkat textarea:user-invalid{border-color:var(--danger)}
 .mishkat .toast-close{min-height:32px;min-width:30px}
 @media(prefers-reduced-motion:reduce){.mishkat button,.mishkat input,.mishkat textarea,.mishkat select,.mishkat .staff-tab-content,.mishkat .assistant-dialog,.mishkat .account-menu-panel,.mishkat .operation-toast,.mishkat .toast-symbol .ui-icon path{animation:none!important;transition:none!important;transform:none!important;stroke-dashoffset:0!important}.mishkat .toast-track i{animation-timing-function:steps(10,end)!important}}
+
+/* UI Moments Core / Ink Switch and Leaf Tabs; Inputs / Stroke Checklist.
+   Adapted to native RTL inputs, existing permissions and real application state.
+   MIT attribution: docs/ui-moments-license.txt. */
+.mishkat .permission-card input[role=switch],.mishkat .switch-control input[type=checkbox]{width:48px;min-width:48px;height:28px;min-height:28px;flex:0 0 48px;border-radius:23px;background:var(--input);border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate;transition:border-color .2s}
+.mishkat .permission-card input[role=switch]::before,.mishkat .switch-control input[type=checkbox]::before{content:'';position:absolute;inset:0;background:var(--button-main);clip-path:circle(0 at 77% 50%);transition:clip-path .36s var(--motion-ease)}
+.mishkat .permission-card input[role=switch]:checked::before,.mishkat .switch-control input[type=checkbox]:checked::before{clip-path:circle(60px at 23% 50%)}
+.mishkat .permission-card input[role=switch]::after,.mishkat .switch-control input[type=checkbox]::after{width:20px;height:20px;inset-block-start:3px;inset-inline-start:3px;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 5px #0002;transform:none;transition:transform .52s var(--motion-spring),background .25s}
+.mishkat .permission-card input[role=switch]:checked::after,.mishkat .switch-control input[type=checkbox]:checked::after{transform:translateX(-20px);background:var(--button-main-text);border-color:transparent}
+.mishkat .permission-card input[role=switch]:checked,.mishkat .switch-control input[type=checkbox]:checked{background:var(--button-main);border-color:var(--button-main)}
+.mishkat input[type=checkbox]:not([role=switch]):checked{background:var(--button-main);border-color:var(--button-main);animation:mishkat-check-pop .4s var(--motion-spring)}
+.mishkat input[type=checkbox]:not([role=switch]):checked::after{border-color:var(--button-main-text)}
+@keyframes mishkat-check-pop{0%{scale:.7}60%{scale:1.15}100%{scale:1}}
+.mishkat .staff-groups{background:var(--input);border:1px solid var(--line);padding:6px;border-radius:16px;isolation:isolate}
+.mishkat .staff-groups>button{position:relative;border-color:transparent;background:transparent;box-shadow:none;transition:color .25s .1s,background .25s,transform .35s var(--motion-spring)}
+.mishkat .staff-groups>button.selected{background:var(--panel);border-color:var(--button-selected-border);box-shadow:var(--shadow);animation:mishkat-leaf .34s var(--motion-ease) both}
+@keyframes mishkat-leaf{0%{transform:perspective(260px) rotateY(-12deg) scale(.97)}100%{transform:none}}
+.mishkat .dashboard-metrics article{transition:box-shadow .24s,transform .32s var(--motion-spring);border-radius:var(--radius-card)}
+@media(hover:hover){.mishkat .dashboard-metrics article:hover{transform:translateY(-2px);box-shadow:var(--shadow)}}
+.mishkat .dashboard-circle progress{border:0;border-radius:999px;overflow:hidden;background:var(--input);height:12px;color:var(--button-main)}
+.mishkat .dashboard-circle progress::-webkit-progress-bar{background:var(--input);border-radius:999px}
+.mishkat .dashboard-circle progress::-webkit-progress-value{background:linear-gradient(90deg,var(--button-main-end),var(--button-main));border-radius:999px;transition:width .55s var(--motion-spring)}
+.mishkat .dashboard-circle progress::-moz-progress-bar{background:linear-gradient(90deg,var(--button-main-end),var(--button-main));border-radius:999px}
+@media(prefers-reduced-motion:reduce){.mishkat input::before,.mishkat input::after,.mishkat .staff-groups>button,.mishkat .dashboard-metrics article,.mishkat progress::-webkit-progress-value{animation:none!important;transition:none!important}}
