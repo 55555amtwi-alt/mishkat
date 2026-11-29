@@ -820,3 +820,49 @@ html[data-mishkat-palette] .mishkat .workspace aside{background:var(--panel)}
 .pwa-update{position:fixed;z-index:1800;inset-inline:12px;inset-block-start:calc(10px + env(safe-area-inset-top));margin-inline:auto;max-width:430px;background:var(--brand-panel,#FFFDF7);color:var(--brand-ink,#172E2D);border:1px solid var(--brand-line,#638580);border-radius:16px;padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 8px 24px #0003;animation:toast-in .24s cubic-bezier(.16,1,.3,1)}
 .pwa-update button{background:var(--brand-accent,#165557);color:var(--brand-on-accent,#FFFDF7);border:0;border-radius:10px;padding:9px 12px;min-height:44px}
 .pwa-update button:active{scale:.97}
+
+/* UI Moments shared spring/reveal timing. Physical right anchor avoids RTL flex cross-axis drift. */
+html .mishkat .mishkat-assistant{inset-inline-start:auto;inset-inline-end:auto;right:18px;left:auto;align-items:flex-start;direction:rtl}
+html .mishkat .assistant-dialog{transform-origin:right bottom;animation:mishkat-right-reveal .38s var(--motion-ease) both}
+@keyframes mishkat-right-reveal{from{opacity:0;transform:translateX(24px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+@media(max-width:680px){html .mishkat .mishkat-assistant{inset-inline-start:auto;inset-inline-end:auto;right:12px;left:auto;align-items:flex-start}}
+.mishkat .quick-design-save{width:100%;min-height:44px;animation:mishkat-reveal .25s var(--motion-ease) both}
+.layout-library{display:grid;gap:8px}.layout-library h3{margin:0}
+.layout-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.layout-choice{display:grid;align-content:start;gap:6px;border:1px solid var(--line);border-radius:var(--radius-card);padding:8px;background:var(--panel)}
+.layout-choice.chosen{outline:2px solid var(--accent);outline-offset:1px}
+.mishkat .layout-select{width:100%;display:grid;justify-items:stretch;gap:6px;text-align:start;padding:8px;white-space:normal}
+.layout-preview{display:grid;gap:5px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.layout-preview>i{height:7px;background:var(--accent);border-radius:6px}
+.layout-preview>span{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.layout-preview b{height:22px;background:var(--panel);border:1px solid var(--line);border-radius:7px}
+.layout-preview.layout-modern b{border-radius:12px;box-shadow:0 2px 3px #0002;height:29px}
+.layout-preview.layout-compact{gap:3px;padding:5px}.layout-preview.layout-compact b{height:13px;border-radius:3px}
+.layout-preview.layout-minimal>span{grid-template-columns:1fr;gap:3px}.layout-preview.layout-minimal b{height:9px;border-radius:2px}
+html[data-mishkat-layout=modern] .mishkat{--radius-card:26px;--radius-control:16px}
+html[data-mishkat-layout=modern] .mishkat :is(.staff-form,.dashboard-group,.dashboard-metrics article,.staff-person,.login-panel){border-radius:26px;box-shadow:var(--shadow)}
+html[data-mishkat-layout=modern] .mishkat :is(.primary,.plain,.staff-tab,.mode){border-radius:16px}
+html[data-mishkat-layout=modern] .mishkat .dashboard-metrics{gap:16px}
+html[data-mishkat-layout=modern] .mishkat .dashboard-metrics article{padding:20px}
+html[data-mishkat-layout=compact] .mishkat{--radius-card:10px;--radius-control:8px}
+html[data-mishkat-layout=compact] .mishkat :is(.staff-form,.staff-person,.dashboard-group,.dashboard-metrics article){padding:10px;gap:6px;border-radius:10px}
+html[data-mishkat-layout=compact] .mishkat :is(.plain,.primary,.mode,.staff-tab){border-radius:8px}
+html[data-mishkat-layout=compact] .mishkat .dashboard-metrics{gap:6px}
+html[data-mishkat-layout=compact] .mishkat .staff-tabs{gap:5px;padding:6px}
+html[data-mishkat-layout=compact] .mishkat .staff-tab{min-height:48px;padding:6px}
+html[data-mishkat-layout=minimal] .mishkat{--radius-card:8px;--radius-control:8px;--shadow:none}
+html[data-mishkat-layout=minimal] .mishkat :is(.staff-form,.staff-person,.dashboard-group,.dashboard-metrics article,.login-panel){border-radius:8px;box-shadow:none}
+html[data-mishkat-layout=minimal] .mishkat :is(.primary,.plain,.staff-tab,.mode){border-radius:8px;box-shadow:none}
+html[data-mishkat-layout=minimal] .mishkat .staff-tabs{grid-template-columns:1fr}
+html[data-mishkat-layout=minimal] .mishkat .staff-tab{min-height:48px;justify-content:flex-start}
+@media(prefers-reduced-motion:reduce){html .mishkat .assistant-dialog,.mishkat .quick-design-save{animation:none!important}}
+
+.palette-preview-choice{position:relative;min-width:0;border-radius:15px}
+.mishkat .palette-preview-hit{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent!important;box-shadow:none!important;border-radius:15px;cursor:pointer}
+.mishkat .palette-preview-hit:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mishkat .palette-preview-hit:active{scale:1;transform:none}
+.mishkat .design-save-dock{position:fixed;inset-inline-start:auto;inset-inline-end:16px;bottom:24px;z-index:1210;display:grid;gap:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:10px 12px;border-radius:var(--radius-card);box-shadow:var(--shadow);max-width:calc(100vw - 32px);animation:mishkat-reveal .25s var(--motion-ease) both}
+.mishkat .design-save-dock>div{display:flex;gap:6px;flex-wrap:wrap}
+.mishkat .design-save-dock button{min-height:44px}
+@media(max-width:680px){.mishkat .design-save-dock{bottom:calc(166px + env(safe-area-inset-bottom));inset-inline:12px;max-width:none}}
+@media(prefers-reduced-motion:reduce){.mishkat .design-save-dock{animation:none!important}}
