@@ -26,7 +26,7 @@ export function AnimatedMetric({value}:{value:string|number}){
   preference.addEventListener('change',reduce);
   void import('motion').then(({animate})=>{
    if(!live||!motionAllowed()){update(value);return;}
-   const a=animate(from,target.number,{duration:first?.92:.68,ease:[.16,1,.3,1],onUpdate:n=>update(format(n)),onComplete:()=>update(value)});
+   const a=animate(from,target.number,{duration:first ? .92 : .68,ease:[.16,1,.3,1],onUpdate:n=>update(format(n)),onComplete:()=>update(value)});
    stop=()=>a.stop();
   }).catch(()=>update(value));
   return()=>{live=false;preference.removeEventListener('change',reduce);stop?.();};
