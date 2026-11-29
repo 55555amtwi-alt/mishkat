@@ -41,6 +41,8 @@ try {
   if(manifest.status!==200)throw Error('Manifest not available');
   const m=await manifest.json();if(m.display!=='standalone'||m.start_url!=='/'||m.icons.length!==2)throw Error('Invalid app manifest');
   for(const icon of m.icons){const response=await fetch(new URL(icon.src,url));const bytes=Buffer.from(await response.arrayBuffer());const size=Number(icon.sizes.split('x')[0]);if(response.status!==200||bytes.readUInt32BE(16)!==size||bytes.readUInt32BE(20)!==size)throw Error('Invalid PWA icon');}
+  if(m.theme_color!=='#142828'||m.background_color!=='#142828'||m.icons.some(i=>!i.src.includes('petrol-v2')))throw Error('Old PWA identity');
+  const version=await fetch(url+'app-version.json',{cache:'no-store'});if(!version.ok||!/^[a-f0-9]{20}$/.test((await version.json()).version))throw Error('Missing app release version');
   const worker=await fetch(url+'sw.js',{redirect:'manual'});if(worker.status!==200||!(await worker.text()).includes('cache:\'no-store\''))throw Error('Service worker not available');
   console.log('Install manifest, correctly sized icons and network-only service worker passed');
   console.log('Homepage SSR and public/private SEO smoke tests passed: HTTP '+res.status);

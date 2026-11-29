@@ -11,3 +11,5 @@ html[data-mishkat-appearance=dark],html[data-mishkat-appearance=dark] body{backg
 html,body{min-height:100%;background:#F5F0E6}html[data-mishkat-appearance=dark],html[data-mishkat-appearance=dark] body{background:#142828;color:#F7F2E7}html[data-mishkat-appearance=light],html[data-mishkat-appearance=light] body{background:#F5F0E6;color:#30291F}html[data-mishkat-appearance=light] .fallback{color:#30291F}html[data-mishkat-appearance=dark] .fallback{color:#F7F2E7}
 
 html[data-mishkat-palette],html[data-mishkat-palette] body{background:var(--brand-bg);color:var(--brand-ink)}html[data-mishkat-palette] .fallback{color:var(--brand-ink)}
+
+html[data-mishkat-palette][data-mishkat-appearance],html[data-mishkat-palette][data-mishkat-appearance] body{background:var(--brand-bg);color:var(--brand-ink);min-height:100dvh}

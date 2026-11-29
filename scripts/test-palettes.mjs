@@ -24,3 +24,5 @@ assert.equal(palettes.find(p=>p.id==='p7').name,'العاجي والبنفسجي
 const toastCss=source('src/mishkat.css');assert.ok(!/\.toast-track i\{[^}]*background:#e8b94e/i.test(toastCss));assert.ok(toastCss.includes('.operation-toast.toast-error{--toast-status-color:var(--danger)}'));assert.ok(toastCss.includes('.operation-toast.toast-success{--toast-status-color:var(--success)}'));
 
 for(const mode of ['light','dark']){const c=tokenData.p11[mode];for(const [fg,bg] of [['ink','panel'],['muted','panel'],['ink','input'],['on-accent','accent'],['ink','soft']])assert.ok(contrast(c[fg],c[bg])>=4.5,'p11 '+mode+' '+fg+'/'+bg);assert.ok(contrast(c.line,c.panel)>=3,'p11 '+mode+' control border');}
+
+for(const p of palettes)for(const mode of ['light','dark']){const c=tokenData[p.id][mode];for(const [fg,bg] of [['ink','panel'],['muted','panel'],['ink','input'],['on-accent','accent'],['ink','soft']])assert.ok(contrast(c[fg],c[bg])>=4.5,p.id+' '+mode+' '+fg+'/'+bg);assert.ok(contrast(c.line,c.panel)>=3,p.id+' '+mode+' border');}
