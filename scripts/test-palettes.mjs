@@ -19,5 +19,4 @@ console.log('36 paired palettes, contrast, default p11, scope isolation and all-
 
 const tokenData=JSON.parse(source('src/lib/palette-tokens.json'));for(const p of palettes)for(const mode of ['light','dark']){const row=source('src/palettes.css').split('\n').find(l=>l.startsWith('html[data-mishkat-palette="'+p.id+'"][data-mishkat-appearance="'+mode+'"]{'));const expected=Object.fromEntries([...row.matchAll(/--brand-([\w-]+):(#\w{6});/g)].map(m=>[m[1],m[2].toUpperCase()]));assert.equal(Object.keys(expected).length,11);assert.deepEqual(tokenData[p.id][mode],expected);}
 
-for(const p of palettes){assert.ok(!/بنفسجي|وردي|توتي|لافندر|برقوقي|أرجواني|نيلي|صدفي/.test(p.name));}
-assert.deepEqual(palettes.find(p=>p.id==='p11').light,['#F5F0E6','#FFFDF7','#205F60','#263C3B','#A7CCCA']);
+assert.equal(palettes.find(p=>p.id==='p7').name,'العاجي والبنفسجي الملكي');assert.equal(palettes.find(p=>p.id==='p19').name,'الوردي الباهت والتوتي');assert.equal(palettes.find(p=>p.id==='p36').name,'السكري والأرجواني');assert.ok(source('src/lib/palette-details.ts').includes("id==='p11'?"));for(const mode of ['light','dark'])assert.ok(source('src/mishkat.css').includes('html[data-mishkat-palette="p11"][data-mishkat-appearance="'+mode+'"] .mishkat'));

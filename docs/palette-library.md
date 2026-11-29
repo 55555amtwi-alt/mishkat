@@ -4,4 +4,4 @@
 
 Gallery shows day on the right, night on the left, with complete paired brand-token details and shared semantic status swatches. Token values are checked against the stylesheet by test-palettes; preview uses the actual values rather than the original design seed colors. No persistence or permission changes in this gallery revision.
 
-Replaced ten pink, purple, plum, indigo and rosy brand options with neutral, earth, forest and slate alternatives. Existing palette IDs are preserved, including p11 unchanged; complexes assigned a replaced ID automatically receive its new colors. Milestone indicators use slate blue rather than purple; error/absence red remains semantic.
+Only p11 uses slate milestone and earth-red absence/error colors; all other 35 original brand and semantic palettes are preserved. Details show the appropriate per-identity semantic colors.
