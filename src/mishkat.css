@@ -856,3 +856,13 @@ html[data-mishkat-layout=minimal] .mishkat :is(.primary,.plain,.staff-tab,.mode)
 html[data-mishkat-layout=minimal] .mishkat .staff-tabs{grid-template-columns:1fr}
 html[data-mishkat-layout=minimal] .mishkat .staff-tab{min-height:48px;justify-content:flex-start}
 @media(prefers-reduced-motion:reduce){html .mishkat .assistant-dialog,.mishkat .quick-design-save{animation:none!important}}
+
+.palette-preview-choice{position:relative;min-width:0;border-radius:15px}
+.mishkat .palette-preview-hit{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent!important;box-shadow:none!important;border-radius:15px;cursor:pointer}
+.mishkat .palette-preview-hit:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mishkat .palette-preview-hit:active{scale:1;transform:none}
+.mishkat .design-save-dock{position:fixed;inset-inline-start:auto;inset-inline-end:16px;bottom:24px;z-index:1210;display:grid;gap:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:10px 12px;border-radius:var(--radius-card);box-shadow:var(--shadow);max-width:calc(100vw - 32px);animation:mishkat-reveal .25s var(--motion-ease) both}
+.mishkat .design-save-dock>div{display:flex;gap:6px;flex-wrap:wrap}
+.mishkat .design-save-dock button{min-height:44px}
+@media(max-width:680px){.mishkat .design-save-dock{bottom:calc(166px + env(safe-area-inset-bottom));inset-inline:12px;max-width:none}}
+@media(prefers-reduced-motion:reduce){.mishkat .design-save-dock{animation:none!important}}
