@@ -62,7 +62,7 @@ export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({s
  const [moved]=await operationBatch(a,'enrollStudent',x.student,[{kind:'transfer',keys:[x.student]}],[d.prepare("UPDATE mishkat_roster SET circle_id=? WHERE id=? AND circle_id IS ? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle,x.student,x.fromCircle),d.prepare('DELETE FROM mishkat_session_closure WHERE day=? AND (circle_id=? OR circle_id=?) AND changes()=1').bind(saudiToday(),x.circle,x.fromCircle)]);if(moved.meta.changes!==1)throw Error('Student unavailable or circle changed');await audit(a.id,'enrollStudent',x.student,{detail:'من: '+fromName+' ← إلى: '+toName});return true;
 });
 
-export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),phone:contactPhone,loginCode:z.string().max(128).optional(),permissions:z.array(perms).max(11),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
+export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),phone:contactPhone,permissions:z.array(perms).max(11),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();
  if(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts'))throw Error('Unauthorized');
  const duplicate=async()=>!!(await d.prepare('SELECT id FROM mishkat_roster WHERE username=? UNION ALL SELECT person_id AS id FROM mishkat_person_contacts WHERE identity_number=? LIMIT 1').bind(x.username,x.username).first());
@@ -72,7 +72,7 @@ export const createPerson=createServerFn({method:'POST'}).validator(z.object({ro
  if(x.circle&&(!student||!permit(a,'enroll')))throw Error('Unauthorized circle assignment');
  if(x.circle&&!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
  if(student&&!x.guardianProcessing)throw Error('Guardian authorization required');
- const loginCode=student?phoneLoginCode(x.phone):(x.loginCode||phoneLoginCode(x.phone));
+ const loginCode=phoneLoginCode(x.phone);
  if(!validLoginCode(x.role,loginCode))throw Error('Invalid login code');
  if(student&&(x.full_name.split(/\s+/).length<3||!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
  const salt=crypto.randomUUID().replaceAll('-',''),memberId=crypto.randomUUID();
