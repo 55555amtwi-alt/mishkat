@@ -8,7 +8,7 @@ import {normalizeDigits} from './normalize';
 export const changeOwnCredentials=createServerFn({method:'POST'}).validator(z.object({
  username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),
  currentCode:z.string().min(1).max(128),
- newCode:z.string().min(10).max(128)
+ newCode:z.string().regex(/^[A-Za-z0-9]{10,128}$/)
 })).handler(async({data:x})=>{
  const a=await actor();
  if(a.role!=='supervisor'&&a.role!=='teacher')throw Error('Unauthorized');
