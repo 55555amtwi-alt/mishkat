@@ -7,7 +7,7 @@ import {ensureSecurity,auditStatements} from './security.server';
 const version='v25.0';
 const encode=(a:Uint8Array)=>btoa(String.fromCharCode(...a));
 const decode=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function encryptionKey(){try{const secret=(env as {MISHKAT_WHATSAPP_ENCRYPTION_KEY?:string}).MISHKAT_WHATSAPP_ENCRYPTION_KEY?.trim()||'';const bytes=decode(secret);if(bytes.length!==32)return null;return await crypto.subtle.importKey('raw',bytes,{name:'AES-GCM'},false,['encrypt','decrypt']);}catch{return null;}}
+async function encryptionKey(){if((env as {MISHKAT_ENVIRONMENT?:string}).MISHKAT_ENVIRONMENT==='preview')return null;try{const secret=(env as {MISHKAT_WHATSAPP_ENCRYPTION_KEY?:string}).MISHKAT_WHATSAPP_ENCRYPTION_KEY?.trim()||'';const bytes=decode(secret);if(bytes.length!==32)return null;return await crypto.subtle.importKey('raw',bytes,{name:'AES-GCM'},false,['encrypt','decrypt']);}catch{return null;}}
 const aad=(phone:string)=>new TextEncoder().encode('mishkat-whatsapp:'+phone);
 async function access(){const a=await actor();if(!permit(a,'whatsapp'))throw Error('Unauthorized');await ensureSecurity();return a;}
 type Config={phone_id:string;token_cipher:string;token_iv:string;display_phone:string;verified_name:string;updated_at:number};
