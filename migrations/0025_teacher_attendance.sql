@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS mishkat_teacher_attendance (seq INTEGER PRIMARY KEY AUTOINCREMENT, teacher_id TEXT NOT NULL, teacher_name TEXT NOT NULL, day TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('حاضر','غائب','مستأذن')), recorded_at INTEGER NOT NULL, actor_id TEXT NOT NULL, actor_name TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS mishkat_teacher_attendance_day ON mishkat_teacher_attendance(day,teacher_id,seq);

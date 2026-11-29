@@ -54,4 +54,10 @@ assert.throws(()=>db.prepare(scopeSql(circleEdit,A)).run('teacher1','teacher1','
 assert.equal(db.prepare(scopeSql(circleEdit,A)).run('teacher1','teacher1','class1','Renamed','teacher1','class1').changes,1);
 assert.equal(db.prepare(scopeSql(circleEdit,A)).run(null,null,'class1','Released',null,'class1').changes,1);
 assert.equal(db.prepare(scopeSql(circleEdit,A)).run('teacher1','teacher1','class2','Second','teacher1','class2').changes,1);
+const markSql='INSERT INTO mishkat_teacher_attendance(teacher_id,teacher_name,day,state,recorded_at,actor_id,actor_name) VALUES(?,?,?,?,?,?,?)';
+for(const [state,at] of [['حاضر',100],['غائب',200],['مستأذن',300]])db.prepare(scopeSql(markSql,A)).run('teacher1','Teacher','2026-11-29',state,at,'owner','Owner');
+assert.throws(()=>db.prepare(scopeSql(markSql,A)).run('teacher1','Teacher','2026-11-29','متأخر',400,'owner','Owner'));
+assert.equal(db.prepare(scopeSql('SELECT COUNT(*) n FROM mishkat_teacher_attendance',B)).get().n,0);
+assert.equal(db.prepare(scopeSql('SELECT COUNT(*) n FROM mishkat_teacher_attendance',A)).get().n,3);
+assert.equal(db.prepare(scopeSql('SELECT recorded_at FROM mishkat_teacher_attendance WHERE teacher_id=? ORDER BY seq DESC LIMIT 1',A)).get('teacher1').recorded_at,300);
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

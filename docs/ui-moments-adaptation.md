@@ -14,3 +14,5 @@ No gallery iframe or remote JS in authenticated pages. Existing access checks, c
 
 ## Standing coverage requirement
 UI Moments is the first design/motion reference for all future UI changes. Shared interaction timing is adapted from `gallery/originals/interaction.css` (press-ease, return-ease, press-duration and focus-visible). Extended to links, summaries, labeled controls, account metadata and accordion feedback; avoids dimming text during presses. Existing Arabic layout, real state, and reduced-motion behavior are retained. The gallery README identifies further candidate originals (Paper Plane Send, Download Ring, Bell Toggle, Tide Progress, Step Track) for future targeted adaptation; these are not claimed implemented. The source was inspected from upstream main; source attribution and MIT notice are retained.
+
+- Teacher attendance: uses shared Originals interaction.css press/return timing, status selection feedback and history reveal, with real saved state and reduced-motion support.

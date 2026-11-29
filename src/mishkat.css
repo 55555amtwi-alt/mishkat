@@ -775,3 +775,14 @@ html[data-mishkat-palette] .mishkat .operation-toast.toast-error .toast-track i{
 .mishkat :where(.expand-icon,.private-category-chevron,.transfer-result .student-result>.ui-icon:last-child){transition:transform .32s var(--return-ease)}
 .mishkat :where(.student-info-details,.transfer-expanded-body,.owner-login-info){animation:mishkat-reveal .28s var(--motion-ease) both}
 @media(prefers-reduced-motion:reduce){.mishkat{--press-duration:0s}.mishkat :where(button,summary,a[href],label[for],.expand-icon,.private-category-chevron,.student-info-details,.transfer-expanded-body,.owner-login-info){transition:none!important;animation:none!important;scale:1!important}}
+
+/* UI Moments: shared press/return and selected-control feedback for teacher attendance. */
+.mishkat .teacher-attendance-options,.mishkat .teacher-attendance-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mishkat .teacher-attendance-options button{padding:8px 3px;min-height:44px;justify-content:center;font-size:.88rem;white-space:normal;transition:scale .3s var(--return-ease),background-color .24s,border-color .24s,color .24s}
+.mishkat .teacher-attendance-options button:not(:disabled):active{scale:.96;transition:scale var(--press-duration) var(--press-ease)}
+.mishkat .teacher-attendance-options button.teacher-marked{animation:mishkat-check-pop .4s var(--motion-spring);opacity:1}
+.mishkat .teacher-attendance-options button.teacher-marked .ui-icon{width:16px;height:16px}
+.mishkat .teacher-history-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-control);padding:10px;background:var(--panel);animation:mishkat-reveal .24s var(--motion-ease)}
+.mishkat .teacher-history-row>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.mishkat .teacher-history-row .status-pill{flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.mishkat .teacher-attendance-options button,.mishkat .teacher-history-row{animation:none!important;transition:none!important;scale:1!important}}
