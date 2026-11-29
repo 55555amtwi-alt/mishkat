@@ -5,4 +5,4 @@ export function resolveLayout(x:unknown,fallback:unknown='classic'):SiteLayout{r
 export function canCustomize(role:string,appointed:boolean){return role==='owner'||(role==='supervisor'&&appointed);}
 export function canCustomizeTarget(owner:boolean,current:string,target:string){return owner||target===current;}
 
-export function canViewDesign(role:string){return role==='owner'||role==='supervisor'||role==='teacher';}
+export function canViewDesign(role:string){return role==='owner'||role==='supervisor'||role==='teacher'||role==='student';}
