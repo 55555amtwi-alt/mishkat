@@ -1,3 +1,4 @@
+import {validLoginCode,phoneLoginCode} from './credential-policy';
 import {operationBatch} from './operation-history.server';
 import {snapshotDeletion,purgeExpiredTrash} from './trash.server';
 import {alphabeticalDescending} from './school';
@@ -61,7 +62,7 @@ export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({s
  const [moved]=await operationBatch(a,'enrollStudent',x.student,[{kind:'transfer',keys:[x.student]}],[d.prepare("UPDATE mishkat_roster SET circle_id=? WHERE id=? AND circle_id IS ? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.circle,x.student,x.fromCircle),d.prepare('DELETE FROM mishkat_session_closure WHERE day=? AND (circle_id=? OR circle_id=?) AND changes()=1').bind(saudiToday(),x.circle,x.fromCircle)]);if(moved.meta.changes!==1)throw Error('Student unavailable or circle changed');await audit(a.id,'enrollStudent',x.student,{detail:'من: '+fromName+' ← إلى: '+toName});return true;
 });
 
-export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),phone:contactPhone,permissions:z.array(perms).max(11),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
+export const createPerson=createServerFn({method:'POST'}).validator(z.object({role:z.enum(['supervisor','teacher','student']),username:z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/)),full_name:z.string().trim().min(3).max(120),phone:contactPhone,loginCode:z.string().max(128).optional(),permissions:z.array(perms).max(11),age:z.number().int().min(3).max(100).optional(),grade:z.string().trim().min(1).max(60).optional(),memorized:z.string().trim().min(1).max(120).optional(),guardianConsent:z.boolean().optional(),guardianProcessing:z.boolean().optional(),circle:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();
  if(x.role==='supervisor'?a.role!=='owner':!permit(a,'accounts'))throw Error('Unauthorized');
  const duplicate=async()=>!!(await d.prepare('SELECT id FROM mishkat_roster WHERE username=? UNION ALL SELECT person_id AS id FROM mishkat_person_contacts WHERE identity_number=? LIMIT 1').bind(x.username,x.username).first());
@@ -71,7 +72,8 @@ export const createPerson=createServerFn({method:'POST'}).validator(z.object({ro
  if(x.circle&&(!student||!permit(a,'enroll')))throw Error('Unauthorized circle assignment');
  if(x.circle&&!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
  if(student&&!x.guardianProcessing)throw Error('Guardian authorization required');
- const loginCode=x.phone;
+ const loginCode=student?phoneLoginCode(x.phone):(x.loginCode||phoneLoginCode(x.phone));
+ if(!validLoginCode(x.role,loginCode))throw Error('Invalid login code');
  if(student&&(x.full_name.split(/\s+/).length<3||!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
  const salt=crypto.randomUUID().replaceAll('-',''),memberId=crypto.randomUUID();
  const insert=d.prepare('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)').bind(memberId,x.username,x.full_name,x.role,JSON.stringify(x.role==='supervisor'?x.permissions:[]),student?x.circle??null:null,salt,await deriveCode(loginCode,salt),Date.now());
@@ -93,12 +95,12 @@ export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,f
  const nextUsername=identityChanged?x.identityNumber!:x.username;
  if(nextUsername===ownerName||(nextUsername!==old.username&&isReservedOwnerUsername(nextUsername)))throw Error('Reserved username');
  const student=old.role==='student',phoneChanged=x.phone!==undefined&&x.phone!==previous?.phone;
- if(student&&phoneChanged&&x.code&&normalizeDigits(x.code)!==x.phone)throw Error('Changing student phone sets the code to that phone');
- const c=student?(phoneChanged?x.phone!:normalizeDigits(x.code||'')):x.code||'';
+ if(student&&phoneChanged&&x.code&&normalizeDigits(x.code)!==phoneLoginCode(x.phone!))throw Error('Changing student phone sets the code to that phone');
+ const c=student?(phoneChanged?phoneLoginCode(x.phone!):normalizeDigits(x.code||'')):x.code||'';
  if(c&&a.role!=='owner'&&!(a.role==='supervisor'&&student&&permit(a,'accounts')))throw Error('Only the owner may reset staff credentials');
  if(student&&x.full_name.split(/\s+/).length<3)throw Error('Invalid student details');
  if(student&&(!x.age||!x.grade||!validGrades.includes(x.grade)||!x.memorized))throw Error('Invalid student details');
- if(c&&c.length<10)throw Error('Invalid code');
+ if(c&&!validLoginCode(old.role,c))throw Error('Invalid code');
  const statements=[a.role==='owner'?d.prepare('UPDATE mishkat_roster SET full_name=?,username=? WHERE id=?') .bind(x.full_name,nextUsername,x.id):d.prepare('UPDATE mishkat_roster SET full_name=? WHERE id=?').bind(x.full_name,x.id)];
  if(c){const salt=crypto.randomUUID().replaceAll('-','');statements.push(d.prepare('UPDATE mishkat_roster SET salt=?,verifier=? WHERE id=?').bind(salt,await deriveCode(c,salt),x.id));}
  if(identityChanged||phoneChanged)statements.push(d.prepare('INSERT INTO mishkat_person_contacts(person_id,identity_number,phone) VALUES(?,?,?) ON CONFLICT(person_id) DO UPDATE SET identity_number=COALESCE(excluded.identity_number,mishkat_person_contacts.identity_number),phone=COALESCE(excluded.phone,mishkat_person_contacts.phone)').bind(x.id,identityChanged?x.identityNumber!:null,phoneChanged?x.phone!:null));

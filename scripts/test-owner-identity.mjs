@@ -20,3 +20,8 @@ assert.ok(source('src/lib/mishkat.server.ts').includes('else if(username!==owner
 assert.ok(source('src/lib/mishkat.functions.ts').includes("a.person==='owner'?(ownerLoginName()??a.username)"));
 assert.ok(source('src/lib/attendance.functions.ts').includes('isReservedOwnerUsername(nextUsername)'));
 console.log('Owner login alias, reservation and collision checks passed');
+
+const normJs=ts.transpileModule(source('src/lib/normalize.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const policyJs=ts.transpileModule(source('src/lib/credential-policy.ts').replace(/^import .*;$/gm,''),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const {validLoginCode,phoneLoginCode}=await import('data:text/javascript;base64,'+Buffer.from(normJs+'\n'+policyJs).toString('base64'));
+assert.equal(validLoginCode('student','1234567890'),true);assert.equal(validLoginCode('student','123456789A'),false);assert.equal(validLoginCode('teacher','Ab12345678'),true);assert.equal(validLoginCode('supervisor','Ab1234567!'),false);assert.equal(validLoginCode('teacher','123456789'),false);assert.equal(phoneLoginCode('+966501234567'),'966501234567');
