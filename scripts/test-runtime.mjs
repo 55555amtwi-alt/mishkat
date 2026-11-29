@@ -20,6 +20,21 @@ try {
   }
   if(!html.includes('منصة تحفيظ القرآن الكريم')||/name="robots" content="noindex/i.test(html)||!res.headers.get('X-Robots-Tag')?.includes('index, follow'))throw Error('Public SEO smoke test failed');
   if(!html.includes('document.documentElement.dataset.mishkatPalette="p11"'))throw Error('Default palette bootstrap missing');
+  const publicPaths=['about','features','faq','privacy','terms','contact'];
+  for(const path of publicPaths){
+    if(!html.includes('href="/'+path+'"'))throw Error('Missing crawlable link: '+path);
+    const page=await fetch(url+path,{redirect:'manual'});
+    const markup=await page.text();
+    if(page.status!==200||page.headers.get('X-Robots-Tag')!=='index, follow'||!markup.includes('rel="canonical" href="'+url+path+'"')||!markup.includes('<h1>')||!markup.includes('lang="ar"'))throw Error('Public page failed: '+path);
+    const scoped=await fetch(url+path+'?complex=main');
+    if(!scoped.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Scoped public URL indexed: '+path);
+    const signed=await fetch(url+path,{headers:{Cookie:'mishkat_session=test'}});
+    if(!signed.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Session URL indexed: '+path);
+    const head=await fetch(url+path,{method:'HEAD'});
+    if(head.status!==200||(await head.text())!=='')throw Error('Public HEAD failed: '+path);
+  }
+  const login=await fetch(url+'login',{redirect:'manual'});
+  if(login.status!==302||login.headers.get('location')!=='/')throw Error('Login alias must preserve existing root');
   const privatePage=await fetch(url+'?complex=main');
   if(!privatePage.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Scoped page must not be indexed');
   const robots=await (await fetch(url+'robots.txt')).text();
@@ -28,6 +43,7 @@ try {
     const sitemapRes=await fetch(url+path,{redirect:'manual',headers:{'User-Agent':'Googlebot'}});
     const sitemap=await sitemapRes.text();
     if(sitemapRes.status!==200||!sitemapRes.headers.get('content-type')?.includes('application/xml')||!sitemap.includes('<loc>'+url+'</loc>')||!sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')||sitemapRes.headers.has('location'))throw Error('Invalid public sitemap: '+path+' HTTP '+sitemapRes.status);
+    for(const page of publicPaths)if(!sitemap.includes('<loc>'+url+page+'</loc>'))throw Error('Sitemap missing '+page);
     const headRes=await fetch(url+path,{method:'HEAD',redirect:'manual'});
     if(headRes.status!==200||!headRes.headers.get('content-type')?.includes('application/xml'))throw Error('Sitemap HEAD failed');
   }
