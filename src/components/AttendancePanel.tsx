@@ -17,7 +17,7 @@ import {TeacherAttendancePanel} from './TeacherAttendancePanel';
 import {AttendanceHistoryPanel} from './AttendanceHistoryPanel';
 import {AuditPanel} from './AuditPanel';
 import {UiIcon,SearchField} from './Ui';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,useLayoutEffect} from 'react';
 import {grades,stages,searchName,saudiToday} from '../lib/school';
 import {MilestonePanel} from './MilestonePanel';
 import {DismissalPanel} from './DismissalPanel';
@@ -47,7 +47,7 @@ export function AttendancePanel({complexId}:{complexId:string}){
  const sectionContent=useRef<HTMLDivElement|null>(null);
  const [scrollRequest,setScrollRequest]=useState(0);
  useEffect(()=>{const el=sectionContent.current;if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const animation=el.animate([{opacity:.45,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'});return()=>animation.cancel();},[tab]);
- useEffect(()=>{if(tab&&sectionContent.current)return revealView(sectionContent.current);},[tab]);
+ useLayoutEffect(()=>{if(tab&&sectionContent.current)return revealView(sectionContent.current);},[tab]);
  function openSection(next:NonNullable<typeof tab>){setTab(next);setScrollRequest(n=>n+1);}
  useEffect(()=>{if(!scrollRequest)return;const frame=requestAnimationFrame(()=>{const target=sectionContent.current;if(!target)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;target.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});});return()=>cancelAnimationFrame(frame);},[scrollRequest]);
  const [menuGroup,setMenuGroup]=useState('all');

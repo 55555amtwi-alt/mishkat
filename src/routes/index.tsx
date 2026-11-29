@@ -25,7 +25,7 @@ import {policyVersion,idleSeconds} from '../lib/security-policy';
 import {UiIcon,SearchField} from '../components/Ui';
 import {searchName} from '../lib/school';
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState, useRef } from 'react';
+import {useEffect, useState, useRef,useLayoutEffect} from 'react';
 import type { FormEvent } from 'react';
 import { login, logout, logoutAll, mySessionCount, profile, themeSave, progressSave, acceptPolicy, keepAlive } from '../lib/mishkat.functions';
 import surahs from '../surahs.json';
@@ -48,7 +48,7 @@ function Index(){
  const [name,setName]=useState(''),[code,setCode]=useState(''),[remember,setRemember]=useState(true),[show,setShow]=useState(false),[otp,setOtp]=useState(''),[showOtp,setShowOtp]=useState(false);
  const [view,setView]=useState<'home'|'read'|'progress'|'staff'|'security'|'settings'|'dashboard'|'notices'|'family'|'recovery'>('home'),[surah,setSurah]=useState(1),[verses,setVerses]=useState<Verse[]>([]),[verse,setVerse]=useState(1),[hidden,setHidden]=useState(false),[repeat,setRepeat]=useState(1),[playing,setPlaying]=useState(false),[search,setSearch]=useState('');
  const audio=useRef<HTMLAudioElement|null>(null), repetitions=useRef(0), viewContent=useRef<HTMLDivElement|null>(null);
- useEffect(()=>{const el=viewContent.current;if(el)return revealView(el);},[view,loading,user?.username]);
+ useLayoutEffect(()=>{const el=viewContent.current;if(el)return revealView(el);},[view,loading,user?.username]);
  const [menuOpen,setMenuOpen]=useState(false),[themeBusy,setThemeBusy]=useState(false);
  const [sessionCount,setSessionCount]=useState<number|null>(null),[sessionError,setSessionError]=useState(false),[sessionReload,setSessionReload]=useState(0),[leaving,setLeaving]=useState(false);const leaveLock=useRef(false);
  const accountMenu=useRef<HTMLDivElement|null>(null),menuButton=useRef<HTMLButtonElement|null>(null),themeLock=useRef(false);
