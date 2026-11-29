@@ -684,3 +684,7 @@
 .mishkat .dashboard-metrics article:nth-child(n+3){animation-delay:65ms}
 @media(max-width:680px){.mishkat .workspace aside{background:var(--panel);padding-bottom:calc(11px + env(safe-area-inset-bottom));}.mishkat .mishkat-assistant{inset-inline-start:auto;inset-inline-end:12px}}
 @media(prefers-reduced-motion:reduce){.mishkat *,.mishkat *::before,.mishkat *::after{transition-duration:0s!important;animation-duration:.001ms!important;animation-delay:0s!important;scroll-behavior:auto!important;scale:1!important}.mishkat .ui-spinner{animation:none!important}}
+
+.mishkat.light img[src="/assets/mishkat-mark.png"],html[data-mishkat-appearance=light] .mishkat.theme-booting img[src="/assets/mishkat-mark.png"]{content:url('/assets/mishkat-mark-light.svg')}
+.mishkat:not(.light) img[src="/assets/mishkat-mark.png"],html[data-mishkat-appearance=dark] .mishkat.theme-booting img[src="/assets/mishkat-mark.png"]{content:url('/assets/mishkat-mark-dark.svg')}
+html[data-mishkat-appearance=dark] .mishkat.theme-booting img[src="/assets/mishkat-mark.png"]{content:url('/assets/mishkat-mark-dark.svg')}
