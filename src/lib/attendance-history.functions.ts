@@ -15,7 +15,7 @@ export const attendanceHistory=createServerFn({method:'POST'}).validator(z.objec
  WHERE s.day BETWEEN ? AND ? AND (? IS NULL OR s.circle_id=?)
  GROUP BY s.circle_id,s.day,s.saved_at,c.name,b.actor_name,b.actor_role ORDER BY s.day DESC,s.saved_at DESC,s.circle_id DESC LIMIT 51 OFFSET ?`).bind(x.start,x.end,x.circle,x.circle,x.offset).all<{circle_id:string;day:string;saved_at:number;circle_name:string;actor_name:string|null;actor_role:string|null;total:number;present:number;absent:number;late:number;excused:number}>()).results;
  const totals=await d.prepare('SELECT COUNT(DISTINCT CASE WHEN day<=? THEN day END) days,COUNT(CASE WHEN day<=? THEN 1 END) sessions,COUNT(CASE WHEN day>? THEN 1 END) future FROM mishkat_attendance_days WHERE day BETWEEN ? AND ? AND (? IS NULL OR circle_id=?)').bind(saudiToday(),saudiToday(),saudiToday(),x.start,x.end,x.circle,x.circle).first<{days:number;sessions:number;future:number}>();
- return {rows:rows.slice(0,50),hasMore:rows.length>50,totals:totals??{days:0,sessions:0,future:0}};
+ return {rows:rows.slice(0,50).map(r=>a.role!=='owner'&&(r.actor_role==='deputyOwner'||r.actor_role==='owner')?{...r,actor_name:'الإدارة',actor_role:null}:r),hasMore:rows.length>50,totals:totals??{days:0,sessions:0,future:0}};
 });
 export const attendanceHistoryDay=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
  const a=await actor();if(!permit(a,'attendance'))throw Error('Unauthorized');
