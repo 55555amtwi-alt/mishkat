@@ -18,3 +18,6 @@ const api=source('src/lib/palette.functions.ts');assert.ok(api.includes("if(a.ro
 console.log('36 paired palettes, contrast, default p11, scope isolation and all-complex inheritance passed.');
 
 const tokenData=JSON.parse(source('src/lib/palette-tokens.json'));for(const p of palettes)for(const mode of ['light','dark']){const row=source('src/palettes.css').split('\n').find(l=>l.startsWith('html[data-mishkat-palette="'+p.id+'"][data-mishkat-appearance="'+mode+'"]{'));const expected=Object.fromEntries([...row.matchAll(/--brand-([\w-]+):(#\w{6});/g)].map(m=>[m[1],m[2].toUpperCase()]));assert.equal(Object.keys(expected).length,11);assert.deepEqual(tokenData[p.id][mode],expected);}
+
+for(const p of palettes){assert.ok(!/بنفسجي|وردي|توتي|لافندر|برقوقي|أرجواني|نيلي|صدفي/.test(p.name));}
+assert.deepEqual(palettes.find(p=>p.id==='p11').light,['#F5F0E6','#FFFDF7','#205F60','#263C3B','#A7CCCA']);
