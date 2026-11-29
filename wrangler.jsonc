@@ -17,5 +17,17 @@
       "database_id": "9235196e-4c89-45a2-bb43-3aea4ca162e0",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "previews": {
+    "vars": {
+      "MISHKAT_ENVIRONMENT": "preview"
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "mishkat-preview-db",
+        "database_id": "75ffd006-c213-43af-9932-5f6f9a629235"
+      }
+    ]
+  }
 }
