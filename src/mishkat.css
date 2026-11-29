@@ -764,3 +764,14 @@ html[data-mishkat-palette] .mishkat .operation-toast.toast-error .toast-track i{
 .mishkat .transfer-expanded-body .student-info-details{margin:0}
 .mishkat .owner-login-info{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--input)}
 @media(prefers-reduced-motion:reduce){.mishkat .transfer-expanded-body{animation:none}}
+
+/* UI Moments / gallery/originals/interaction.css — shared timing.
+   RTL and reduced-motion adaptation; do not dim text on pointer press. */
+.mishkat{--press-ease:cubic-bezier(.2,.8,.2,1);--return-ease:cubic-bezier(.2,.9,.34,1.16);--press-duration:45ms}
+.mishkat :where(button:not(:disabled,[aria-disabled=true]),summary,a[href],label[for]){cursor:pointer}
+.mishkat :where(button:not(:disabled,[aria-disabled=true]),summary,a[href],label[for]){transition:scale .3s var(--return-ease),background-color .24s var(--motion-ease),border-color .24s,color .24s,box-shadow .24s}
+.mishkat :where(button:not(:disabled,[aria-disabled=true]),summary,a[href],label[for]):active{scale:.97;transition:scale var(--press-duration) var(--press-ease)}
+.mishkat :where(button,summary,a[href],label[for],[role=slider],[tabindex="0"]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mishkat :where(.expand-icon,.private-category-chevron,.transfer-result .student-result>.ui-icon:last-child){transition:transform .32s var(--return-ease)}
+.mishkat :where(.student-info-details,.transfer-expanded-body,.owner-login-info){animation:mishkat-reveal .28s var(--motion-ease) both}
+@media(prefers-reduced-motion:reduce){.mishkat{--press-duration:0s}.mishkat :where(button,summary,a[href],label[for],.expand-icon,.private-category-chevron,.student-info-details,.transfer-expanded-body,.owner-login-info){transition:none!important;animation:none!important;scale:1!important}}
