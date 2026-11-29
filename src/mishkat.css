@@ -788,3 +788,15 @@ html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat .bulk-
 .mishkat .teacher-attendance-options button.teacher-marked:disabled{color:var(--ink);background:var(--soft-gold);border-color:var(--accent);opacity:1}
 .mishkat .teacher-attendance-options button.teacher-marked.present:disabled{color:var(--success);border-color:var(--success)}
 .mishkat .teacher-attendance-options button.teacher-marked.absent:disabled{color:var(--danger);border-color:var(--danger)}
+
+/* p11 only: stronger separation between the canvas, cards, fields and actions. */
+html[data-mishkat-palette="p11"] .mishkat :is(.staff-person,.staff-form,.dashboard-group,.dashboard-metrics article){background:var(--panel);border-color:var(--line)}
+html[data-mishkat-palette="p11"] .mishkat .staff-person .staff-form{background:var(--bg)}
+html[data-mishkat-palette="p11"] .mishkat :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--input);color:var(--ink);border-color:var(--line)}
+html[data-mishkat-palette="p11"] .mishkat :is(input,select,textarea):focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+html[data-mishkat-palette="p11"] .mishkat :is(.plain,.mode):not(.danger,.selected,.staff-tab,.student-result,.toast-close):not(:disabled){background:var(--input);color:var(--ink)}
+html[data-mishkat-palette="p11"] .mishkat :is(.plain,.mode):not(.danger,.selected,.staff-tab,.student-result,.toast-close):not(:disabled):hover{background:var(--surface-hover)}
+html[data-mishkat-palette="p11"] .mishkat .workspace nav button:not(.active){color:var(--muted)}
+html[data-mishkat-palette="p11"] .mishkat :is(.staff-person,.staff-form,.dashboard-group) small:not([role=alert],.field-error){color:var(--muted)}
+html[data-mishkat-palette="p11"] .mishkat .staff-person .field-error{color:var(--danger)}
+html[data-mishkat-palette="p11"] .mishkat .workspace nav button.active{color:var(--ink);background:var(--soft-gold)}

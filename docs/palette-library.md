@@ -5,3 +5,5 @@
 Gallery shows day on the right, night on the left, with complete paired brand-token details and shared semantic status swatches. Token values are checked against the stylesheet by test-palettes; preview uses the actual values rather than the original design seed colors. No persistence or permission changes in this gallery revision.
 
 Only p11 uses slate milestone and earth-red absence/error colors; all other 35 original brand and semantic palettes are preserved. Details show the appropriate per-identity semantic colors.
+
+P11 only: increased contrast of text, secondary text, controls, input surfaces, selected navigation and card boundaries. Regression checks require 4.5:1 for key text pairs and 3:1 for card/control borders. Other palettes remain unchanged.
