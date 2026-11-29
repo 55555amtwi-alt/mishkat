@@ -571,3 +571,92 @@ html[data-mishkat-appearance=dark] .mishkat.theme-booting{--bg:#10243d;--panel:#
 .mishkat .mishkat-assistant{position:fixed;z-index:1200;inset-inline-start:18px;inset-block-end:24px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;max-width:calc(100vw - 36px)}.mishkat .assistant-fab{display:flex;align-items:center;gap:7px;background:var(--gold);color:#10243d;border:0;border-radius:999px;padding:10px 15px;font-weight:700;box-shadow:var(--shadow)}.mishkat .assistant-dialog{width:min(420px,calc(100vw - 36px));max-height:65dvh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:grid;gap:10px}.mishkat .assistant-dialog h2{font-size:1.05rem;margin:0}.mishkat .assistant-dialog textarea{width:100%;min-height:70px;resize:vertical}.mishkat .assistant-dialog form{display:grid;gap:8px}.mishkat .assistant-dialog .monitor-text{white-space:pre-wrap;overflow-wrap:anywhere}.mishkat .assistant-dialog small{overflow-wrap:anywhere}@media(max-width:680px){.mishkat .mishkat-assistant{inset-inline-start:12px;inset-block-end:calc(110px + env(safe-area-inset-bottom));}.mishkat .assistant-dialog{max-height:60dvh}}
 
 .mishkat .assistant-count{font-size:11px;background:#10243d;color:#fff;border-radius:999px;padding:2px 6px}
+
+/* Premium visual layer. Motion adapted from UI Moments Originals / Actions
+   https://github.com/guanmo-ai/ui-moments (MIT; docs/ui-moments-license.txt).
+   Code Shake, Copy Button check-draw and spring/ease timing. */
+.mishkat{--motion-spring:cubic-bezier(.3,1.45,.5,1);--motion-ease:cubic-bezier(.16,1,.3,1);--radius-card:20px;--radius-control:13px}
+.mishkat.light{--bg:#edf2ef;--panel:#fff;--ink:#17352e;--muted:#48625b;--line:#9cafaa;--input:#fafcfb;--gold:#79551e;--accent:#75501a;--focus:#24785f;--surface-hover:#e7f2ec;--soft-gold:#f5ead4;--success:#17633d;--danger:#a52b39;--shadow:0 12px 32px #17352e12;--button-main:#236b53;--button-main-end:#174a3a;--button-main-text:#fff;--button-secondary:#fff;--button-border:#9cafaa;--button-selected:#e0efe6;--button-selected-text:#154b37;--button-selected-border:#388362;background:radial-gradient(ellipse at 95% 0%,#d9e9df 0,transparent 48%),var(--bg)}
+.mishkat:not(.light){--bg:#102721;--panel:#193b32;--ink:#f4f8f3;--muted:#bfd2c9;--line:#57796d;--input:#142f28;--gold:#f0cc8b;--accent:#f0cc8b;--focus:#a3e0bf;--surface-hover:#244b3e;--soft-gold:#e7bc7728;--success:#9be5b5;--danger:#ffb5bc;--shadow:0 14px 38px #051a1570;--button-main:#d9bc82;--button-main-end:#b99a61;--button-main-text:#152f26;--button-secondary:#23463a;--button-border:#648678;--button-selected:#345b49;--button-selected-text:#fff2d2;--button-selected-border:#c5ac76;background:radial-gradient(ellipse at 95% 0%,#305b483f,transparent 50%),var(--bg)}
+.mishkat .primary,.mishkat .plain,.mishkat .mode,.mishkat .staff-tab,.mishkat .workspace nav button{border-radius:var(--radius-control);transition:transform .22s var(--motion-spring),background-color .2s,border-color .2s,box-shadow .2s}
+.mishkat .primary{background:linear-gradient(145deg,var(--button-main),var(--button-main-end));color:var(--button-main-text);box-shadow:0 3px 9px #0d241d26}
+.mishkat .plain.danger{color:var(--danger)}
+.mishkat .workspace nav button.active,.mishkat .staff-tab.active,.mishkat .selected{color:var(--button-selected-text)}
+.mishkat button:not(:disabled):active{transform:scale(.97)}
+@media(hover:hover){.mishkat .primary:not(:disabled):hover,.mishkat .plain:not(:disabled):hover,.mishkat .staff-tab:not(:disabled):hover{box-shadow:0 5px 14px #163b3024;transform:translateY(-1px)}}
+.mishkat input:not([type=checkbox]):not([type=radio]),.mishkat select,.mishkat textarea{border-radius:var(--radius-control);transition:border-color .18s,box-shadow .18s;background-color:var(--input);color:var(--ink)}
+.mishkat input:not([type=checkbox]):focus,.mishkat select:focus,.mishkat textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 20%,transparent)}
+.mishkat .staff-form,.mishkat .login-panel,.mishkat .welcome,.mishkat .reader,.mishkat .stats article,.mishkat .attendance-list,.mishkat .staff-person,.mishkat .assistant-dialog,.mishkat .account-menu-panel{border-radius:var(--radius-card);box-shadow:var(--shadow)}
+.mishkat .staff-form label,.mishkat .login-panel label{font-weight:500}
+.mishkat .staff-tabs>.staff-tab{border-radius:15px}.mishkat .staff-tabs>.staff-tab .ui-icon{stroke-width:1.85}
+.mishkat .staff-tab-content,.mishkat .assistant-dialog,.mishkat .account-menu-panel{animation:mishkat-reveal .24s var(--motion-ease) both}
+@keyframes mishkat-reveal{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+.mishkat .assistant-fab{background:linear-gradient(135deg,var(--button-main),var(--button-main-end));color:var(--button-main-text);border:1px solid var(--button-border);min-height:44px}
+.mishkat .assistant-dialog{padding:16px;border-color:var(--button-border)}
+.mishkat .operation-toasts{width:min(420px,calc(100vw - 24px));gap:9px}
+.mishkat .operation-toast{grid-template-columns:36px minmax(0,1fr) 30px;gap:11px;padding:13px 13px 17px;border-radius:16px;border-inline-start:4px solid var(--success);animation:toast-in .3s var(--motion-spring);box-shadow:0 10px 30px #0002}
+.mishkat .operation-toast.toast-error{border-inline-start-color:var(--danger)}
+.mishkat .toast-symbol{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--success);background:color-mix(in srgb,var(--success) 13%,var(--panel))}
+.mishkat .toast-error .toast-symbol{color:var(--danger);background:color-mix(in srgb,var(--danger) 13%,var(--panel))}
+.mishkat .toast-symbol .ui-icon{width:21px;height:21px}
+.mishkat .toast-success .toast-symbol .ui-icon path{stroke-dasharray:24;stroke-dashoffset:24;animation:mishkat-check-draw .35s var(--motion-ease) .1s forwards}
+@keyframes mishkat-check-draw{to{stroke-dashoffset:0}}
+.mishkat .toast-copy{display:grid;gap:2px;overflow-wrap:anywhere}.mishkat .toast-copy strong{font-size:14px;color:var(--success)}.mishkat .toast-error .toast-copy strong{color:var(--danger)}
+.mishkat input[aria-invalid=true],.mishkat select[aria-invalid=true],.mishkat textarea[aria-invalid=true]{border:2px solid var(--danger)!important;background:color-mix(in srgb,var(--danger) 5%,var(--input));animation:mishkat-field-shake .42s ease-out}
+.mishkat .field-error{color:var(--danger);font-weight:700;font-size:13px}
+@keyframes mishkat-field-shake{0%,100%{translate:0}20%{translate:-9px 0}40%{translate:8px 0}60%{translate:-6px 0}80%{translate:4px 0}}
+.mishkat input:user-invalid,.mishkat select:user-invalid,.mishkat textarea:user-invalid{border-color:var(--danger)}
+.mishkat .toast-close{min-height:32px;min-width:30px}
+@media(prefers-reduced-motion:reduce){.mishkat button,.mishkat input,.mishkat textarea,.mishkat select,.mishkat .staff-tab-content,.mishkat .assistant-dialog,.mishkat .account-menu-panel,.mishkat .operation-toast,.mishkat .toast-symbol .ui-icon path{animation:none!important;transition:none!important;transform:none!important;stroke-dashoffset:0!important}.mishkat .toast-track i{animation-timing-function:steps(10,end)!important}}
+
+/* UI Moments Core / Ink Switch and Leaf Tabs; Inputs / Stroke Checklist.
+   Adapted to native RTL inputs, existing permissions and real application state.
+   MIT attribution: docs/ui-moments-license.txt. */
+.mishkat .permission-card input[role=switch],.mishkat .switch-control input[type=checkbox]{width:48px;min-width:48px;height:28px;min-height:28px;flex:0 0 48px;border-radius:23px;background:var(--input);border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate;transition:border-color .2s}
+.mishkat .permission-card input[role=switch]::before,.mishkat .switch-control input[type=checkbox]::before{content:'';position:absolute;inset:0;background:var(--button-main);clip-path:circle(0 at 77% 50%);transition:clip-path .36s var(--motion-ease)}
+.mishkat .permission-card input[role=switch]:checked::before,.mishkat .switch-control input[type=checkbox]:checked::before{clip-path:circle(60px at 23% 50%)}
+.mishkat .permission-card input[role=switch]::after,.mishkat .switch-control input[type=checkbox]::after{width:20px;height:20px;inset-block-start:3px;inset-inline-start:3px;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 5px #0002;transform:none;transition:transform .52s var(--motion-spring),background .25s}
+.mishkat .permission-card input[role=switch]:checked::after,.mishkat .switch-control input[type=checkbox]:checked::after{transform:translateX(-20px);background:var(--button-main-text);border-color:transparent}
+.mishkat .permission-card input[role=switch]:checked,.mishkat .switch-control input[type=checkbox]:checked{background:var(--button-main);border-color:var(--button-main)}
+.mishkat input[type=checkbox]:not([role=switch]):checked{background:var(--button-main);border-color:var(--button-main);animation:mishkat-check-pop .4s var(--motion-spring)}
+.mishkat input[type=checkbox]:not([role=switch]):checked::after{border-color:var(--button-main-text)}
+@keyframes mishkat-check-pop{0%{scale:.7}60%{scale:1.15}100%{scale:1}}
+.mishkat .staff-groups{background:var(--input);border:1px solid var(--line);padding:6px;border-radius:16px;isolation:isolate}
+.mishkat .staff-groups>button{position:relative;border-color:transparent;background:transparent;box-shadow:none;transition:color .25s .1s,background .25s,transform .35s var(--motion-spring)}
+.mishkat .staff-groups>button.selected{background:var(--panel);border-color:var(--button-selected-border);box-shadow:var(--shadow);animation:mishkat-leaf .34s var(--motion-ease) both}
+@keyframes mishkat-leaf{0%{transform:perspective(260px) rotateY(-12deg) scale(.97)}100%{transform:none}}
+.mishkat .dashboard-metrics article{transition:box-shadow .24s,transform .32s var(--motion-spring);border-radius:var(--radius-card)}
+@media(hover:hover){.mishkat .dashboard-metrics article:hover{transform:translateY(-2px);box-shadow:var(--shadow)}}
+.mishkat .dashboard-circle progress{border:0;border-radius:999px;overflow:hidden;background:var(--input);height:12px;color:var(--button-main)}
+.mishkat .dashboard-circle progress::-webkit-progress-bar{background:var(--input);border-radius:999px}
+.mishkat .dashboard-circle progress::-webkit-progress-value{background:linear-gradient(90deg,var(--button-main-end),var(--button-main));border-radius:999px;transition:width .55s var(--motion-spring)}
+.mishkat .dashboard-circle progress::-moz-progress-bar{background:linear-gradient(90deg,var(--button-main-end),var(--button-main));border-radius:999px}
+@media(prefers-reduced-motion:reduce){.mishkat input::before,.mishkat input::after,.mishkat .staff-groups>button,.mishkat .dashboard-metrics article,.mishkat progress::-webkit-progress-value{animation:none!important;transition:none!important}}
+
+.mishkat .freeze-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:12px;border-radius:var(--radius-control);background:var(--input)}.mishkat .freeze-row>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.mishkat .freeze-row button{flex-shrink:0;min-height:44px}
+
+/* UI Moments shared interaction timing and Ripple Pad / Secret Eye adaptations. */
+.mishkat{--press-ease:cubic-bezier(.2,.8,.2,1);--return-ease:cubic-bezier(.2,.9,.34,1.16);--press-duration:45ms}
+.mishkat :is(.primary,.plain,.mode,.staff-tab,.assistant-fab):not(:disabled):active{scale:.97;transition:scale var(--press-duration) var(--press-ease)}
+.mishkat :is(.primary,.plain,.mode,.staff-tab,.assistant-fab){transition:scale .3s var(--return-ease),transform .3s var(--return-ease),box-shadow .22s,background-color .22s,border-color .22s}
+.mishkat .password{background:var(--input);border-radius:var(--radius-control);align-items:center;gap:8px}
+.mishkat .password button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;min-width:44px;border-radius:9px;color:var(--muted);transition:background .2s,color .2s,scale .25s var(--motion-ease)}
+.mishkat .password button:hover{color:var(--ink);background:var(--surface-hover)}
+.mishkat .password button:active .ui-icon{scale:.85}
+.mishkat .search-shell{border-radius:var(--radius-control);transition:box-shadow .24s var(--motion-ease),border-color .24s}
+.mishkat .search-shell:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 15%,transparent)}
+.mishkat .search-clear{animation:mishkat-chip .38s var(--motion-spring)}
+@keyframes mishkat-chip{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+.mishkat .assistant-dialog{border-radius:24px;box-shadow:0 18px 52px #0a201c32;overscroll-behavior:contain}
+.mishkat .assistant-dialog>.dashboard-heading{padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--gold)}
+.mishkat .assistant-dialog .actions{background:var(--input);padding:6px;border-radius:15px;margin:0;gap:5px}
+.mishkat .assistant-dialog .actions>button{flex:1}
+.mishkat .assistant-dialog .actions>.selected{animation:mishkat-leaf .34s var(--motion-ease)}
+.mishkat .assistant-dialog textarea{padding:12px;border:1px solid var(--line);min-height:86px;line-height:1.65}
+.mishkat .assistant-dialog .monitor-text{background:var(--input);border:1px solid var(--line);border-radius:16px;padding:12px;animation:mishkat-reveal .3s var(--motion-ease)}
+.mishkat :is(.staff-person,.dashboard-group,.dashboard-metrics article,.staff-form,.attendance-list,.welcome,.reader){border-radius:var(--radius-card)}
+.mishkat details>summary{transition:color .25s,background-color .25s;border-radius:10px;padding-block:4px}
+.mishkat details[open]>summary{color:var(--gold)}
+.mishkat details[open]>summary~*{animation:mishkat-reveal .22s var(--motion-ease)}
+.mishkat .ui-spinner{animation-timing-function:var(--motion-ease)}
+@media(prefers-reduced-motion:reduce){.mishkat :is(.primary,.plain,.mode,.staff-tab,.assistant-fab),.mishkat .password button,.mishkat .search-clear,.mishkat details[open]>summary~*,.mishkat .assistant-dialog .monitor-text,.mishkat .assistant-dialog .actions>.selected{animation:none!important;transition:none!important;scale:1!important}}
