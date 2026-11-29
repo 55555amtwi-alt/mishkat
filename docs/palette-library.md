@@ -9,3 +9,5 @@ Only p11 uses slate milestone and earth-red absence/error colors; all other 35 o
 P11 only: increased contrast of text, secondary text, controls, input surfaces, selected navigation and card boundaries. Regression checks require 4.5:1 for key text pairs and 3:1 for card/control borders. Other palettes remain unchanged.
 
 All 36 palette IDs and names preserved; contrast strengthened without removing pink/purple options. Explicit single-open inline Details accordion and text contrast ratios. PWA uses new petrol raster icons, network-only navigation, and a release-version prompt on foreground/interval (no forced reload during edits). OS launcher metadata refresh remains browser-controlled.
+
+Owner and appointed director can customize design. Director may only read/save current organization; owner can save all. Layout preference is independent from color and user appearance. Four styles, inline save on selection, and right-anchored assistant using shared UI Moments reveal timing. Layout defaults to classic; no destructive migration.
