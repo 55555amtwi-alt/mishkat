@@ -893,3 +893,12 @@ html[data-mishkat-layout=minimal] .mishkat .staff-tab{min-height:48px;justify-co
 .mishkat .design-catalogue>summary:focus-visible{outline:2px solid var(--accent)}
 @media(hover:hover) and (pointer:fine){.mishkat :is(.staff-tab,.palette-option,.layout-choice){transition:border-color .24s,box-shadow .24s,background-color .24s}.mishkat :is(.staff-tab,.palette-option,.layout-choice):hover{border-color:var(--accent)}}
 @media(prefers-reduced-motion:reduce){.mishkat .workspace nav button .ui-icon,.mishkat .staff-tabs>.staff-tab .ui-icon{transition:none!important;transform:none!important}}
+
+/* Shared statistical motion, adapted to UI Moments timing; never animate identifiers. */
+.animated-metric{font-variant-numeric:tabular-nums}
+.metric-final{display:none}
+.report-periods{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:8px 14px}
+.report-periods button{min-height:44px}
+.report-periods small{color:var(--muted)}
+@media print{.animated-metric .metric-live{display:none}.animated-metric .metric-final{display:inline}.report-periods{display:none}}
+@media(prefers-reduced-motion:reduce){.animated-metric .metric-live{display:none}.animated-metric .metric-final{display:inline}}
