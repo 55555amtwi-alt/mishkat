@@ -1,10 +1,13 @@
+@import './palettes.css';
 @font-face{font-family:Tajawal;src:url('/fonts/Tajawal-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap;}
 @font-face{font-family:Tajawal;src:url('/fonts/Tajawal-Medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap;}
 @font-face{font-family:Tajawal;src:url('/fonts/Tajawal-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap;}
-*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:#F5EFE3}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.fallback{color:#102721;padding:3rem;max-width:600px;margin:auto}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:#F5F0E6}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.fallback{color:#142828;padding:3rem;max-width:600px;margin:auto}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
-html[data-mishkat-appearance=dark],html[data-mishkat-appearance=dark] body{background:#102721;color-scheme:dark}html[data-mishkat-appearance=light]{color-scheme:light}
+html[data-mishkat-appearance=dark],html[data-mishkat-appearance=dark] body{background:#142828;color-scheme:dark}html[data-mishkat-appearance=light]{color-scheme:light}
 
-html,body{min-height:100%;background:#F5EFE3}html[data-mishkat-appearance=dark],html[data-mishkat-appearance=dark] body{background:#102721;color:#F7F2E7}html[data-mishkat-appearance=light],html[data-mishkat-appearance=light] body{background:#F5EFE3;color:#30291F}html[data-mishkat-appearance=light] .fallback{color:#30291F}html[data-mishkat-appearance=dark] .fallback{color:#F7F2E7}
+html,body{min-height:100%;background:#F5F0E6}html[data-mishkat-appearance=dark],html[data-mishkat-appearance=dark] body{background:#142828;color:#F7F2E7}html[data-mishkat-appearance=light],html[data-mishkat-appearance=light] body{background:#F5F0E6;color:#30291F}html[data-mishkat-appearance=light] .fallback{color:#30291F}html[data-mishkat-appearance=dark] .fallback{color:#F7F2E7}
+
+html[data-mishkat-palette],html[data-mishkat-palette] body{background:var(--brand-bg);color:var(--brand-ink)}html[data-mishkat-palette] .fallback{color:var(--brand-ink)}

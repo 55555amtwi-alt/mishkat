@@ -1,4 +1,6 @@
 import {env} from 'cloudflare:workers';
+import {readPalette} from './lib/palette-store.server';
+import {defaultPalette} from './lib/palettes';
 import {requestComplex,runInComplex} from './lib/complex-scope.server';
 import { createStartHandler, defaultStreamHandler, handleStartError } from '@tanstack/react-start/server';
 import { createServerEntry } from '@tanstack/react-start/server-entry';
@@ -25,7 +27,7 @@ export default createServerEntry({
       else if(html&&publicHome){headers.set('X-Robots-Tag','index, follow');headers.append('Link','<'+url.origin+'/>; rel="canonical"');}
       const output=new Response(response.body,{status:response.status,statusText:response.statusText,headers});
       const token=(env as {MISHKAT_GOOGLE_VERIFICATION?:string}).MISHKAT_GOOGLE_VERIFICATION?.trim();
-      if(html&&publicHome&&token&&/^[A-Za-z0-9_-]{10,250}$/.test(token)){const markup=await output.text();headers.delete('Content-Length');return new Response(markup.replace('</head>','<meta name="google-site-verification" content="'+token+'"></head>'),{status:response.status,statusText:response.statusText,headers});}
+      if(html&&!rpc&&request.method==='GET'){let palette=defaultPalette;try{palette=await readPalette(scope);}catch{ /* Public home remains available during storage outages. */ }let markup=await output.text();markup=markup.replace(/<head(?:\s[^>]*)?>/i,head=>head+'<script>document.documentElement.dataset.mishkatPalette='+JSON.stringify(palette)+'</script>');if(publicHome&&token&&/^[A-Za-z0-9_-]{10,250}$/.test(token))markup=markup.replace('</head>','<meta name="google-site-verification" content="'+token+'"></head>');headers.delete('Content-Length');headers.set('Cache-Control','no-store');return new Response(markup,{status:response.status,statusText:response.statusText,headers});}
       return output;
     } catch (error) {
       if (error instanceof Error) {
