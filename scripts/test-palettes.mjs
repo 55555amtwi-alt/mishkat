@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+const source=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const palettes=JSON.parse(source('src/lib/palettes.json'));
+assert.equal(palettes.length,36);assert.equal(new Set(palettes.map(p=>p.id)).size,36);
+assert.equal(palettes.find(p=>p.id==='p11').name,'السكري والأخضر البترولي');
+function luminance(h){const c=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function contrast(a,b){return (Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);}
+for(const p of palettes)for(const mode of ['light','dark']){const [bg,panel,accent,ink]=p[mode];assert.ok(p[mode].every(c=>/^#[A-Fa-f0-9]{6}$/.test(c)));assert.ok(contrast(bg,accent)>=4.5,p.id+' accent');assert.ok(contrast(panel,ink)>=4.5,p.id+' ink');assert.ok(source('src/palettes.css').includes('data-mishkat-palette="'+p.id+'"][data-mishkat-appearance="'+mode+'"'));}
+const db=new DatabaseSync(':memory:');db.exec(source('migrations/0024_palette_preferences.sql'));
+const set=db.prepare('INSERT INTO mishkat_palette_preferences VALUES(?,?,?) ON CONFLICT(scope_id) DO UPDATE SET palette_id=excluded.palette_id,updated_at=excluded.updated_at');
+const get=scope=>db.prepare("SELECT palette_id FROM mishkat_palette_preferences WHERE scope_id IN (?, '*') ORDER BY scope_id=? DESC LIMIT 1").get(scope,scope)?.palette_id??'p11';
+assert.equal(get('main'),'p11');set.run('main','p3',1);assert.equal(get('main'),'p3');assert.equal(get('c_0000000000000001'),'p11');set.run('c_0000000000000001','p7',2);assert.equal(get('c_0000000000000001'),'p7');
+db.exec("BEGIN; DELETE FROM mishkat_palette_preferences WHERE scope_id<>'*';");set.run('*','p11',3);db.exec('COMMIT;');
+assert.equal(get('main'),'p11');assert.equal(get('c_0000000000000001'),'p11');assert.equal(get('c_0000000000000002'),'p11');set.run('main','p9',4);assert.equal(get('main'),'p9');assert.equal(get('c_0000000000000001'),'p11');db.close();
+const api=source('src/lib/palette.functions.ts');assert.ok(api.includes("if(a.role!=='owner')"));assert.ok(api.includes("await owner();"));assert.ok(api.includes('refine(validPalette)'));
+console.log('36 paired palettes, contrast, default p11, scope isolation and all-complex inheritance passed.');

@@ -19,6 +19,7 @@ try {
     throw new Error('Homepage smoke test failed: HTTP '+res.status+'; expected initial Mishkat interface not present');
   }
   if(!html.includes('منصة تحفيظ القرآن الكريم')||/name="robots" content="noindex/i.test(html)||!res.headers.get('X-Robots-Tag')?.includes('index, follow'))throw Error('Public SEO smoke test failed');
+  if(!html.includes('document.documentElement.dataset.mishkatPalette="p11"'))throw Error('Default palette bootstrap missing');
   const privatePage=await fetch(url+'?complex=main');
   if(!privatePage.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Scoped page must not be indexed');
   const robots=await (await fetch(url+'robots.txt')).text();
