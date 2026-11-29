@@ -43,4 +43,15 @@ assert.equal(db.prepare(scopeSql(loginSql,A)).run('blocked','same-user',Date.now
 assert.equal(db.prepare(scopeSql(loginSql,B)).run('allowed','same-user',Date.now()+60000,'same-user').changes,1);
 db.prepare(scopeSql('DELETE FROM mishkat_account_freezes WHERE person_id=?',A)).run('student-1');
 assert.equal(db.prepare(scopeSql(loginSql,A)).run('unfrozen','same-user',Date.now()+60000,'same-user').changes,1);
+const circleInsert='INSERT INTO mishkat_classes VALUES(?,CASE WHEN EXISTS (SELECT 1 FROM mishkat_classes WHERE teacher_id=?) THEN NULL ELSE ? END,?,?)';
+const circleEdit='UPDATE mishkat_classes SET name=CASE WHEN ? IS NOT teacher_id AND EXISTS (SELECT 1 FROM mishkat_classes WHERE teacher_id=? AND id<>?) THEN NULL ELSE ? END,teacher_id=? WHERE id=?';
+const add=(scope,id,teacher)=>db.prepare(scopeSql(circleInsert,scope)).run(id,teacher,'Circle '+id,teacher,0);
+add(A,'class1','teacher1');
+assert.throws(()=>add(A,'class2','teacher1'));
+add(B,'class2','teacher1');
+add(A,'class2',null);
+assert.throws(()=>db.prepare(scopeSql(circleEdit,A)).run('teacher1','teacher1','class2','Second','teacher1','class2'));
+assert.equal(db.prepare(scopeSql(circleEdit,A)).run('teacher1','teacher1','class1','Renamed','teacher1','class1').changes,1);
+assert.equal(db.prepare(scopeSql(circleEdit,A)).run(null,null,'class1','Released',null,'class1').changes,1);
+assert.equal(db.prepare(scopeSql(circleEdit,A)).run('teacher1','teacher1','class2','Second','teacher1','class2').changes,1);
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

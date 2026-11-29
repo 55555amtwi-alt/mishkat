@@ -53,7 +53,9 @@ export const putAttendance=createServerFn({method:'POST'}).validator(z.object({c
 export const createClass=createServerFn({method:'POST'}).validator(z.object({name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
  if(x.teacher&&!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='teacher'").bind(x.teacher).first())throw Error('Invalid teacher');
- const classId=crypto.randomUUID();await operationBatch(a,'createClass',classId,[{kind:'circle',keys:[classId]}],[d.prepare('INSERT INTO mishkat_classes VALUES(?,?,?,?)').bind(classId,x.name,x.teacher,Date.now()),...await auditStatements(a.id,'createClass',classId,{targetName:x.name,targetRole:'circle'})]);return true;
+ const conflict=async()=>!!x.teacher&&!!await d.prepare('SELECT id FROM mishkat_classes WHERE teacher_id=? LIMIT 1').bind(x.teacher).first();
+ if(await conflict())return {ok:false as const};
+ const classId=crypto.randomUUID();try{await operationBatch(a,'createClass',classId,[{kind:'circle',keys:[classId]}],[d.prepare('INSERT INTO mishkat_classes VALUES(?,CASE WHEN EXISTS (SELECT 1 FROM mishkat_classes WHERE teacher_id=?) THEN NULL ELSE ? END,?,?)').bind(classId,x.teacher,x.name,x.teacher,Date.now()),...await auditStatements(a.id,'createClass',classId,{targetName:x.name,targetRole:'circle'})]);}catch(e){if(await conflict())return {ok:false as const};throw e;}return true as const;
 });
 export const enrollStudent=createServerFn({method:'POST'}).validator(z.object({student:id,circle:id,fromCircle:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'enroll'))throw Error('Unauthorized');if(!await d.prepare('SELECT id FROM mishkat_classes WHERE id=?').bind(x.circle).first())throw Error('Invalid class');
@@ -114,7 +116,9 @@ export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,f
 export const editClass=createServerFn({method:'POST'}).validator(z.object({id,name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
  if(x.teacher&&!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND role='teacher'").bind(x.teacher).first())throw Error('Invalid teacher');
- await operationBatch(a,'editClass',x.id,[{kind:'circle',keys:[x.id]}],[d.prepare('UPDATE mishkat_classes SET name=?,teacher_id=? WHERE id=?').bind(x.name,x.teacher,x.id),...await auditStatements(a.id,'editClass',x.id)]);return true;
+ const conflict=async()=>!!x.teacher&&!!await d.prepare('SELECT id FROM mishkat_classes WHERE teacher_id=? AND id<>? AND NOT EXISTS (SELECT 1 FROM mishkat_classes WHERE id=? AND teacher_id=?) LIMIT 1').bind(x.teacher,x.id,x.id,x.teacher).first();
+ if(await conflict())return {ok:false as const};
+ try{await operationBatch(a,'editClass',x.id,[{kind:'circle',keys:[x.id]}],[d.prepare('UPDATE mishkat_classes SET name=CASE WHEN ? IS NOT teacher_id AND EXISTS (SELECT 1 FROM mishkat_classes WHERE teacher_id=? AND id<>?) THEN NULL ELSE ? END,teacher_id=? WHERE id=?').bind(x.teacher,x.teacher,x.id,x.name,x.teacher,x.id),...await auditStatements(a.id,'editClass',x.id)]);}catch(e){if(await conflict())return {ok:false as const};throw e;}return true as const;
 });
 
 export const personDetails=createServerFn({method:'POST'}).validator(z.object({id})).handler(async({data:x})=>{
