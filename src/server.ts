@@ -8,6 +8,13 @@ import { createServerEntry } from '@tanstack/react-start/server-entry';
 const startHandler = createStartHandler(defaultStreamHandler);
 export default createServerEntry({
   async fetch(request, opts) {
+    const isPreview=(env as {MISHKAT_ENVIRONMENT?:string}).MISHKAT_ENVIRONMENT==='preview';
+    const path=new URL(request.url).pathname;
+    if(isPreview&&['/robots.txt','/robots.txt/','/sitemap.xml','/sitemap.xml/','/googlea386f87ff77e3972.html'].includes(path)){
+      const robots=path.startsWith('/robots.txt');
+      return new Response(request.method==='HEAD'?null:robots?'User-agent: *\nDisallow: /\n':'Not found',{status:robots?200:404,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
+    }
+    const result=await (async()=>{
     try {
       // Google requires the exact .html URL without the static asset HTML redirect.
       if(new URL(request.url).pathname==='/googlea386f87ff77e3972.html'&&(request.method==='GET'||request.method==='HEAD'))return new Response(request.method==='HEAD'?null:"google-site-verification: googlea386f87ff77e3972.html",{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'}});
@@ -37,5 +44,9 @@ export default createServerEntry({
       }
       return handleStartError(error);
     }
+    })();
+    if(!isPreview)return result;
+    const previewHeaders=new Headers(result.headers);previewHeaders.set('X-Robots-Tag','noindex, nofollow');previewHeaders.set('Cache-Control','no-store');previewHeaders.delete('Link');
+    return new Response(result.body,{status:result.status,statusText:result.statusText,headers:previewHeaders});
   },
 });
