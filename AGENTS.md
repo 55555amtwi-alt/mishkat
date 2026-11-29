@@ -18,7 +18,7 @@ The project owner's instructions in current and previous conversations remain cu
 
 - Account and circle deletions must keep a 30-day scoped, owner-only recycle bin; snapshot affected rows atomically, do not restore sessions or overwrite live data, and exclude snapshot credentials from exports. Existing selective recovery remains available; do not silently shorten its retention.
 
-- Owner and staff administrative rollback: record before/after values in a scoped 30-day journal for supported actions; preserve earlier recycle-bin and supervisor recovery. Do not undo externally sent messages, re-enable withdrawn privacy consent, restore credentials, or overwrite later changes. Creation undo requires no later account use. Small operation confirmations use non-numeric yellow countdown bars, earliest expiry first.
+- Owner and staff administrative rollback: record before/after values in a scoped 30-day journal for supported actions; preserve earlier recycle-bin and supervisor recovery. Do not undo externally sent messages, re-enable withdrawn privacy consent, restore credentials, or overwrite later changes. Creation undo requires no later account use. Small operation confirmations use non-numeric semantic-color countdown bars (success/error), earliest expiry first.
 
 - Drafts are tab-local, expire after 24 hours, scoped to authenticated person/organization/date/record, and restored only after explicit confirmation against freshly loaded baseline data. Never automatically submit drafts or cache private server responses in a PWA.
 
@@ -27,3 +27,11 @@ The project owner's instructions in current and previous conversations remain cu
 - Health and integrity checks are owner-only, current-organization scoped and diagnostic only. Never automatically repair or delete records. Show unavailable checks explicitly; distinguish point-in-time health from historical monitoring.
 
 - Mishkat assistant is authenticated staff-only and read-only. Only the owner or supervisors explicitly granted aiDevelopment may submit feature requests; owner decisions and preparation references are scoped and audited. Approval is not deployment. No AI tool access to production, secrets, or repository; never execute generated code from the web chat. Do not send student records or credentials to external AI. AI usage is opt-in, configured server-side, and quota-limited.
+
+## Required motion and component design — UI Moments
+- For every existing, new or revised interactive UI in Mishkat, use UI Moments as the primary reference: https://github.com/guanmo-ai/ui-moments and https://guanmo-ai.github.io/ui-moments/. Inspect the relevant source before adapting it. This applies to every role, organization, palette, and both appearances, including earlier pending changes and future requests.
+- Prefer appropriate UI Moments originals or featured components for buttons, inputs, switches, selection, tabs, menus, accordions, dialogs, chat, notifications, loaders, progress and feedback. Record the source path, revision and license for any copied/adapted example in docs/ui-moments-adaptation.md. Do not import gallery demo state, iframe or remote executable code into authenticated pages.
+- Use shared motion tokens and real application state; preserve Arabic RTL, keyboard/touch operation, focus, permissions, contrast, and reduced-motion settings. Do not apply every animation to every component or replace functional business logic with demonstrations. Explicitly report missing coverage and verify on real devices before claiming completion.
+- Keep login verification one-way (salted PBKDF2); do not store reversible or plaintext user passwords, log them, export them, or send them to AI. Owner-only account metadata and authorized reset remain available without revealing existing passwords.
+
+- Teacher attendance is separate from student attendance: only حاضر، غائب، مستأذن, owner or supervisor with attendance permission, server timestamp in Saudi time, historical event log retained, no automatic absence. Existing student states unchanged. Non-owner attendance history masks recorder identity.

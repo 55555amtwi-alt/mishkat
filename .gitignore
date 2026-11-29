@@ -6,3 +6,7 @@ dist/
 .dev.vars
 .dev.vars.*
 public/assets/surah-*.json
+
+src/lib/build-version.generated.ts
+public/app-version.json
+public/assets/mishkat-petrol-v2-*.png

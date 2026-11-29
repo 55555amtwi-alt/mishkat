@@ -16,3 +16,13 @@ db.exec("BEGIN; DELETE FROM mishkat_palette_preferences WHERE scope_id<>'*';");s
 assert.equal(get('main'),'p11');assert.equal(get('c_0000000000000001'),'p11');assert.equal(get('c_0000000000000002'),'p11');set.run('main','p9',4);assert.equal(get('main'),'p9');assert.equal(get('c_0000000000000001'),'p11');db.close();
 const api=source('src/lib/palette.functions.ts');assert.ok(api.includes("if(a.role!=='owner')"));assert.ok(api.includes("await owner();"));assert.ok(api.includes('refine(validPalette)'));
 console.log('36 paired palettes, contrast, default p11, scope isolation and all-complex inheritance passed.');
+
+const tokenData=JSON.parse(source('src/lib/palette-tokens.json'));for(const p of palettes)for(const mode of ['light','dark']){const row=source('src/palettes.css').split('\n').find(l=>l.startsWith('html[data-mishkat-palette="'+p.id+'"][data-mishkat-appearance="'+mode+'"]{'));const expected=Object.fromEntries([...row.matchAll(/--brand-([\w-]+):(#\w{6});/g)].map(m=>[m[1],m[2].toUpperCase()]));assert.equal(Object.keys(expected).length,11);assert.deepEqual(tokenData[p.id][mode],expected);}
+
+assert.equal(palettes.find(p=>p.id==='p7').name,'العاجي والبنفسجي الملكي');assert.equal(palettes.find(p=>p.id==='p19').name,'الوردي الباهت والتوتي');assert.equal(palettes.find(p=>p.id==='p36').name,'السكري والأرجواني');assert.ok(source('src/lib/palette-details.ts').includes("id==='p11'?"));for(const mode of ['light','dark'])assert.ok(source('src/mishkat.css').includes('html[data-mishkat-palette="p11"][data-mishkat-appearance="'+mode+'"] .mishkat'));
+
+const toastCss=source('src/mishkat.css');assert.ok(!/\.toast-track i\{[^}]*background:#e8b94e/i.test(toastCss));assert.ok(toastCss.includes('.operation-toast.toast-error{--toast-status-color:var(--danger)}'));assert.ok(toastCss.includes('.operation-toast.toast-success{--toast-status-color:var(--success)}'));
+
+for(const mode of ['light','dark']){const c=tokenData.p11[mode];for(const [fg,bg] of [['ink','panel'],['muted','panel'],['ink','input'],['on-accent','accent'],['ink','soft']])assert.ok(contrast(c[fg],c[bg])>=4.5,'p11 '+mode+' '+fg+'/'+bg);assert.ok(contrast(c.line,c.panel)>=3,'p11 '+mode+' control border');}
+
+for(const p of palettes)for(const mode of ['light','dark']){const c=tokenData[p.id][mode];for(const [fg,bg] of [['ink','panel'],['muted','panel'],['ink','input'],['on-accent','accent'],['ink','soft']])assert.ok(contrast(c[fg],c[bg])>=4.5,p.id+' '+mode+' '+fg+'/'+bg);assert.ok(contrast(c.line,c.panel)>=3,p.id+' '+mode+' border');}

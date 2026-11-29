@@ -1,0 +1,7 @@
+
+/app-version.json
+  Cache-Control: no-store
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate

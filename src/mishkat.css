@@ -700,3 +700,123 @@ html[data-mishkat-palette] .mishkat :is(.plain,.mode):not(.danger):not(.selected
 html[data-mishkat-palette] .mishkat :is(.staff-tab.active,.selected,.workspace nav button.active){background:var(--button-selected);color:var(--button-selected-text);border-color:var(--button-selected-border)}
 html[data-mishkat-palette] .mishkat .remember input{accent-color:var(--accent)}
 .palette-library{display:grid;gap:14px}.palette-library .palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}.mishkat .palette-option{display:grid;gap:8px;width:100%;text-align:start;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);min-width:0}.mishkat .palette-option[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;background:var(--surface-hover)}.palette-preview-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}.palette-preview{display:grid;gap:6px;border:1px solid var(--preview-line);border-radius:11px;padding:8px;background:var(--preview-bg);color:var(--preview-ink);min-width:0}.palette-preview .sample-stat{background:var(--preview-panel);border:1px solid var(--preview-line);border-radius:8px;padding:7px;font-size:12px}.palette-preview .sample-stat strong{display:block;font-size:23px;color:var(--preview-accent)}.palette-preview .sample-action{background:var(--preview-accent);color:var(--preview-bg);border-radius:7px;padding:5px;text-align:center;font-size:12px;font-weight:bold}.palette-swatches{display:flex;gap:3px}.palette-swatches i{flex:1;height:12px;border-radius:3px;border:1px solid var(--preview-line)}.palette-selection-summary{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--input)}.palette-option>strong{font-size:14px}.palette-library .palette-pagination{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.palette-preview>small{color:var(--preview-ink)}.palette-option[aria-pressed=true] .palette-preview{animation:mishkat-reveal .3s var(--motion-ease)}
+
+/* Gallery: paired full-height mockups, day right / night left. */
+.palette-library .palette-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.mishkat .palette-option{padding:12px;gap:12px;border-radius:20px}
+.mishkat .palette-option.palette-chosen{outline:2px solid var(--accent);outline-offset:1px}
+.palette-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.palette-card-heading strong{font-size:1rem;line-height:1.45}
+.mishkat .palette-card-heading button{flex-shrink:0;min-height:38px;padding:6px 10px;font-size:.78rem}
+.palette-preview-pair{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.palette-preview{gap:8px;padding:10px;border-radius:15px}
+.palette-preview .preview-mode{display:flex;justify-content:space-between;align-items:center}
+.palette-preview .preview-mode .ui-icon,.palette-preview .preview-brand .ui-icon{width:18px;height:18px;color:var(--preview-accent)}
+.palette-preview .preview-brand{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--preview-accent);font-size:clamp(15px,3.5vw,24px);padding:6px 0}
+.palette-preview .sample-stat{padding:8px;font-size:clamp(10px,2.5vw,14px)}
+.palette-preview .sample-stat span{color:var(--preview-muted)}
+.palette-preview .sample-stat strong{font-size:clamp(25px,5vw,36px);line-height:1.3}
+.preview-progress{height:6px;border-radius:99px;background:var(--preview-line);overflow:hidden;margin-top:6px}
+.preview-progress i{display:block;width:70%;height:100%;background:var(--preview-accent);border-radius:99px}
+.palette-preview .sample-action{background:var(--preview-accent);color:var(--preview-on-accent);padding:9px 3px;font-size:clamp(10px,2.4vw,14px);border-radius:9px}
+.preview-nav{display:flex;justify-content:space-between;align-items:center;gap:3px;background:var(--preview-panel);padding:8px 5px;border-radius:8px}
+.preview-nav .ui-icon{width:clamp(13px,3vw,19px);height:clamp(13px,3vw,19px);color:var(--preview-ink)}
+.preview-nav .ui-icon:first-child{color:var(--preview-accent)}
+.palette-swatches i{height:clamp(14px,4vw,27px);border-radius:6px;min-width:0}
+.palette-details{border-top:1px solid var(--line);padding-top:8px;min-width:0}
+.palette-details summary{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.84rem;cursor:pointer;list-style:none}
+.palette-details summary::-webkit-details-marker{display:none}
+.palette-details[open] summary .ui-icon{rotate:180deg}
+.palette-details summary .ui-icon{transition:rotate .25s var(--motion-ease)}
+.palette-color-table-wrap{overflow-x:auto;margin-block:8px}
+.palette-color-table{width:100%;border-collapse:collapse;font-size:.75rem;table-layout:fixed}
+.palette-color-table th,.palette-color-table td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle;overflow-wrap:anywhere}
+.palette-color-table th:first-child{width:40%;font-weight:500}
+.palette-code{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.palette-code i{width:14px;height:14px;flex:0 0 14px;border:1px solid var(--line);border-radius:4px}
+.palette-code code{font-size:10px;white-space:nowrap;user-select:all}
+.palette-semantic-heading{background:var(--soft-gold);color:var(--ink)}
+@media(max-width:680px){.palette-library .palette-grid{grid-template-columns:minmax(0,1fr)}.palette-preview{padding:8px}.palette-selection-summary{padding:8px}}
+@media(prefers-reduced-motion:reduce){.palette-details summary .ui-icon{transition:none}}
+
+/* Petrol p11 only: neutral earth-red errors and slate milestone indicators. */
+html[data-mishkat-palette="p11"][data-mishkat-appearance="light"] .mishkat{--danger:#9A2C20;}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="light"] .mishkat :is(.recitation-state.milestone,.recitation-person.milestone>.expand-button){background:#E5EDF1;color:#38546A;border-color:#658397}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="light"] .mishkat :is(.stats .stat-absent,.status-select.absent,.status-pill.absent,.attendance-state.absent,.plain.danger){background:#F4EDE1!important;color:#9A2C20!important;border-color:#A64B35!important}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="light"] .mishkat :is(.stats .stat-absent strong,.stats .stat-absent small){color:#9A2C20!important}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="light"] .mishkat .bulk-attendance .status-select.absent:disabled{background-color:#F4EDE1!important;color:#9A2C20!important;border-color:#A64B35!important}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat{--danger:#FFAA91;}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat :is(.recitation-state.milestone,.recitation-person.milestone>.expand-button){background:#293D49;color:#C3DAE8;border-color:#87A9BE}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat :is(.stats .stat-absent,.status-select.absent,.status-pill.absent,.attendance-state.absent,.plain.danger){background:#3D2C25!important;color:#FFAA91!important;border-color:#C27E59!important}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat :is(.stats .stat-absent strong,.stats .stat-absent small){color:#FFAA91!important}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat .bulk-attendance .status-select.absent:disabled{background-color:#3D2C25!important;color:#FFAA91!important;border-color:#C27E59!important}
+
+/* Toast countdown uses the active semantic color, without the fixed yellow strip. */
+.mishkat .transfer-accordion{display:grid;gap:8px;max-height:none}
+.mishkat .transfer-result{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden;transition:border-color .2s,background .2s}
+.mishkat .transfer-result .student-result{width:100%;border:0;border-radius:0;background:transparent;box-shadow:none}
+.mishkat .transfer-result.transfer-expanded{border-color:var(--accent);background:var(--soft-gold)}
+.mishkat .transfer-result.transfer-expanded .student-result>.ui-icon:last-child{transform:rotate(180deg)}
+.mishkat .transfer-expanded-body{padding:8px 12px 12px;display:grid;gap:8px;animation:mishkat-reveal .26s var(--motion-ease)}
+.mishkat .transfer-expanded-body .student-info-details{margin:0}
+.mishkat .owner-login-info{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--input)}
+@media(prefers-reduced-motion:reduce){.mishkat .transfer-expanded-body{animation:none}}
+
+/* UI Moments / gallery/originals/interaction.css — shared timing.
+   RTL and reduced-motion adaptation; do not dim text on pointer press. */
+.mishkat{--press-ease:cubic-bezier(.2,.8,.2,1);--return-ease:cubic-bezier(.2,.9,.34,1.16);--press-duration:45ms}
+.mishkat :where(button:not(:disabled,[aria-disabled=true]),summary,a[href],label[for]){cursor:pointer}
+.mishkat :where(button:not(:disabled,[aria-disabled=true]),summary,a[href],label[for]){transition:scale .3s var(--return-ease),background-color .24s var(--motion-ease),border-color .24s,color .24s,box-shadow .24s}
+.mishkat :where(button:not(:disabled,[aria-disabled=true]),summary,a[href],label[for]):active{scale:.97;transition:scale var(--press-duration) var(--press-ease)}
+.mishkat :where(button,summary,a[href],label[for],[role=slider],[tabindex="0"]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mishkat :where(.expand-icon,.private-category-chevron,.transfer-result .student-result>.ui-icon:last-child){transition:transform .32s var(--return-ease)}
+.mishkat :where(.student-info-details,.transfer-expanded-body,.owner-login-info){animation:mishkat-reveal .28s var(--motion-ease) both}
+@media(prefers-reduced-motion:reduce){.mishkat{--press-duration:0s}.mishkat :where(button,summary,a[href],label[for],.expand-icon,.private-category-chevron,.student-info-details,.transfer-expanded-body,.owner-login-info){transition:none!important;animation:none!important;scale:1!important}}
+
+/* UI Moments: shared press/return and selected-control feedback for teacher attendance. */
+.mishkat .teacher-attendance-options,.mishkat .teacher-attendance-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mishkat .teacher-attendance-options button{padding:8px 3px;min-height:44px;justify-content:center;font-size:.88rem;white-space:normal;transition:scale .3s var(--return-ease),background-color .24s,border-color .24s,color .24s}
+.mishkat .teacher-attendance-options button:not(:disabled):active{scale:.96;transition:scale var(--press-duration) var(--press-ease)}
+.mishkat .teacher-attendance-options button.teacher-marked{animation:mishkat-check-pop .4s var(--motion-spring);opacity:1}
+.mishkat .teacher-attendance-options button.teacher-marked .ui-icon{width:16px;height:16px}
+.mishkat .teacher-history-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-control);padding:10px;background:var(--panel);animation:mishkat-reveal .24s var(--motion-ease)}
+.mishkat .teacher-history-row>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.mishkat .teacher-history-row .status-pill{flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.mishkat .teacher-attendance-options button,.mishkat .teacher-history-row{animation:none!important;transition:none!important;scale:1!important}}
+
+/* Retain readable selected teacher status even while controls are locked. */
+.mishkat .teacher-attendance-options button.teacher-marked:disabled{color:var(--ink);background:var(--soft-gold);border-color:var(--accent);opacity:1}
+.mishkat .teacher-attendance-options button.teacher-marked.present:disabled{color:var(--success);border-color:var(--success)}
+.mishkat .teacher-attendance-options button.teacher-marked.absent:disabled{color:var(--danger);border-color:var(--danger)}
+
+/* p11 only: stronger separation between the canvas, cards, fields and actions. */
+html[data-mishkat-palette="p11"] .mishkat :is(.staff-person,.staff-form,.dashboard-group,.dashboard-metrics article){background:var(--panel);border-color:var(--line)}
+html[data-mishkat-palette="p11"] .mishkat .staff-person .staff-form{background:var(--bg)}
+html[data-mishkat-palette="p11"] .mishkat :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--input);color:var(--ink);border-color:var(--line)}
+html[data-mishkat-palette="p11"] .mishkat :is(input,select,textarea):focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+html[data-mishkat-palette="p11"] .mishkat :is(.plain,.mode):not(.danger,.selected,.staff-tab,.student-result,.toast-close):not(:disabled){background:var(--input);color:var(--ink)}
+html[data-mishkat-palette="p11"] .mishkat :is(.plain,.mode):not(.danger,.selected,.staff-tab,.student-result,.toast-close):not(:disabled):hover{background:var(--surface-hover)}
+html[data-mishkat-palette="p11"] .mishkat .workspace nav button:not(.active){color:var(--muted)}
+html[data-mishkat-palette="p11"] .mishkat :is(.staff-person,.staff-form,.dashboard-group) small:not([role=alert],.field-error){color:var(--muted)}
+html[data-mishkat-palette="p11"] .mishkat .staff-person .field-error{color:var(--danger)}
+html[data-mishkat-palette="p11"] .mishkat .workspace nav button.active{color:var(--ink);background:var(--soft-gold)}
+
+/* All palettes: clear inputs, opaque surfaces, visible active controls. UI Moments shared reveal and return timing. */
+html[data-mishkat-palette] .mishkat :is(.staff-person,.staff-form,.dashboard-group,.dashboard-metrics article){background:var(--panel);border-color:var(--line)}
+html[data-mishkat-palette] .mishkat .staff-person .staff-form{background:var(--bg)}
+html[data-mishkat-palette] .mishkat :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--input);color:var(--ink);border-color:var(--line)}
+html[data-mishkat-palette] .mishkat .workspace nav button:not(.active){color:var(--muted)}
+.mishkat .palette-details-toggle{width:100%;justify-content:space-between;min-height:44px}
+.mishkat .palette-details-toggle .ui-icon{transition:transform .32s var(--return-ease)}
+.mishkat .palette-details-toggle[aria-expanded=true] .ui-icon{transform:rotate(180deg)}
+.palette-detail-expand{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .34s var(--motion-ease),opacity .24s,visibility .34s}
+.palette-detail-expand.open{grid-template-rows:1fr;opacity:1;visibility:visible}
+.palette-detail-inner{min-height:0;overflow:hidden}
+.palette-detail-inner h3{font-size:.9rem;margin:12px 0}
+.palette-contrast{display:grid;gap:5px;color:var(--muted);font-size:.8rem}
+html[data-mishkat-palette] .mishkat .workspace aside{background:var(--panel)}
+@media(max-width:680px){html[data-mishkat-palette] .mishkat .workspace aside{padding-bottom:calc(11px + env(safe-area-inset-bottom));box-shadow:0 8px 0 8px var(--panel)}}
+@media(prefers-reduced-motion:reduce){.palette-detail-expand,.mishkat .palette-details-toggle .ui-icon{transition:none!important}}
+.pwa-update{position:fixed;z-index:1800;inset-inline:12px;inset-block-start:calc(10px + env(safe-area-inset-top));margin-inline:auto;max-width:430px;background:var(--brand-panel,#FFFDF7);color:var(--brand-ink,#172E2D);border:1px solid var(--brand-line,#638580);border-radius:16px;padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 8px 24px #0003;animation:toast-in .24s cubic-bezier(.16,1,.3,1)}
+.pwa-update button{background:var(--brand-accent,#165557);color:var(--brand-on-accent,#FFFDF7);border:0;border-radius:10px;padding:9px 12px;min-height:44px}
+.pwa-update button:active{scale:.97}
