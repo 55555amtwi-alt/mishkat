@@ -35,4 +35,12 @@ assert.equal(db.prepare(scopeSql('SELECT username FROM mishkat_sessions WHERE id
 assert.equal(db.prepare(scopeSql('SELECT username FROM mishkat_sessions WHERE id=?','main')).get('test-session'),undefined);
 db.prepare(scopeSql('INSERT INTO mishkat_daily_report_delivery(circle_id,student_id,day,sent_hash) VALUES(?,?,?,?)',A)).run('circle','student-1','2026-11-28','hash');
 assert.equal(db.prepare(scopeSql('SELECT COUNT(*) n FROM mishkat_daily_report_delivery',B)).get().n,0);
+db.prepare(scopeSql('INSERT INTO mishkat_account_freezes VALUES(?,?)',A)).run('student-1',Date.now());
+assert.equal(db.prepare(scopeSql('SELECT person_id FROM mishkat_account_freezes WHERE person_id=?',A)).get('student-1').person_id,'student-1');
+assert.equal(db.prepare(scopeSql('SELECT person_id FROM mishkat_account_freezes WHERE person_id=?',B)).get('student-1'),undefined);
+const loginSql='INSERT INTO mishkat_sessions SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM mishkat_roster r WHERE r.username=? AND NOT EXISTS (SELECT 1 FROM mishkat_account_freezes f WHERE f.person_id=r.id))';
+assert.equal(db.prepare(scopeSql(loginSql,A)).run('blocked','same-user',Date.now()+60000,'same-user').changes,0);
+assert.equal(db.prepare(scopeSql(loginSql,B)).run('allowed','same-user',Date.now()+60000,'same-user').changes,1);
+db.prepare(scopeSql('DELETE FROM mishkat_account_freezes WHERE person_id=?',A)).run('student-1');
+assert.equal(db.prepare(scopeSql(loginSql,A)).run('unfrozen','same-user',Date.now()+60000,'same-user').changes,1);
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

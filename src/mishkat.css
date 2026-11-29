@@ -632,3 +632,5 @@ html[data-mishkat-appearance=dark] .mishkat.theme-booting{--bg:#10243d;--panel:#
 .mishkat .dashboard-circle progress::-webkit-progress-value{background:linear-gradient(90deg,var(--button-main-end),var(--button-main));border-radius:999px;transition:width .55s var(--motion-spring)}
 .mishkat .dashboard-circle progress::-moz-progress-bar{background:linear-gradient(90deg,var(--button-main-end),var(--button-main));border-radius:999px}
 @media(prefers-reduced-motion:reduce){.mishkat input::before,.mishkat input::after,.mishkat .staff-groups>button,.mishkat .dashboard-metrics article,.mishkat progress::-webkit-progress-value{animation:none!important;transition:none!important}}
+
+.mishkat .freeze-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:12px;border-radius:var(--radius-control);background:var(--input)}.mishkat .freeze-row>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.mishkat .freeze-row button{flex-shrink:0;min-height:44px}
