@@ -750,3 +750,17 @@ html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat :is(.r
 html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat :is(.stats .stat-absent,.status-select.absent,.status-pill.absent,.attendance-state.absent,.plain.danger){background:#3D2C25!important;color:#FFAA91!important;border-color:#C27E59!important}
 html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat :is(.stats .stat-absent strong,.stats .stat-absent small){color:#FFAA91!important}
 html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"] .mishkat .bulk-attendance .status-select.absent:disabled{background-color:#3D2C25!important;color:#FFAA91!important;border-color:#C27E59!important}
+
+/* Toast countdown uses the active semantic color, without the fixed yellow strip. */
+html[data-mishkat-palette] .mishkat .operation-toast .toast-track{height:3px;background:color-mix(in srgb,var(--line) 25%,var(--panel))}
+html[data-mishkat-palette] .mishkat .operation-toast.toast-success .toast-track i{background:var(--success)}
+html[data-mishkat-palette] .mishkat .operation-toast.toast-error .toast-track i{background:var(--danger)}
+.mishkat .transfer-accordion{display:grid;gap:8px;max-height:none}
+.mishkat .transfer-result{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden;transition:border-color .2s,background .2s}
+.mishkat .transfer-result .student-result{width:100%;border:0;border-radius:0;background:transparent;box-shadow:none}
+.mishkat .transfer-result.transfer-expanded{border-color:var(--accent);background:var(--soft-gold)}
+.mishkat .transfer-result.transfer-expanded .student-result>.ui-icon:last-child{transform:rotate(180deg)}
+.mishkat .transfer-expanded-body{padding:8px 12px 12px;display:grid;gap:8px;animation:mishkat-reveal .26s var(--motion-ease)}
+.mishkat .transfer-expanded-body .student-info-details{margin:0}
+.mishkat .owner-login-info{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--input)}
+@media(prefers-reduced-motion:reduce){.mishkat .transfer-expanded-body{animation:none}}

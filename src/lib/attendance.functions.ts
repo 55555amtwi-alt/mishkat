@@ -124,7 +124,8 @@ export const personDetails=createServerFn({method:'POST'}).validator(z.object({i
  const info=p.role==='student'?await d.prepare('SELECT age,grade,memorized,guardian_consent,guardian_last4 FROM mishkat_student_details WHERE student_id=?').bind(x.id).first<{age:number;grade:string;memorized:string;guardian_consent:number;guardian_last4:string|null}>():null;
  const staff=p.role!=='student'?await d.prepare('SELECT age FROM mishkat_staff_details WHERE person_id=?').bind(x.id).first<{age:number}>():null;
  await ensureSecurity();const contact=await d.prepare('SELECT identity_number,phone FROM mishkat_person_contacts WHERE person_id=?').bind(x.id).first<{identity_number:string|null;phone:string|null}>();
- return {...p,identityNumber:contact?.identity_number??null,phone:contact?.phone??null,age:info?.age??staff?.age??null,grade:info?.grade??'',memorized:info?.memorized??'',guardianConsent:!!info?.guardian_consent,guardianLast4:info?.guardian_last4??null};
+ const credentialChange=a.role==='owner'?await d.prepare("SELECT MAX(l.recorded_at) AS changed FROM mishkat_admin_audit l LEFT JOIN mishkat_audit_details v ON v.audit_id=l.id WHERE l.target_id=? AND (l.action='changeOwnCredentials' OR (l.action='editPerson' AND instr(COALESCE(v.detail,''),'تغيير رمز الدخول')>0))").bind(x.id).first<{changed:number|null}>():null;
+ return {...p,lastCredentialChange:credentialChange?.changed??null,identityNumber:contact?.identity_number??null,phone:contact?.phone??null,age:info?.age??staff?.age??null,grade:info?.grade??'',memorized:info?.memorized??'',guardianConsent:!!info?.guardian_consent,guardianLast4:info?.guardian_last4??null};
 });
 export const setSubstitute=createServerFn({method:'POST'}).validator(z.object({circle:id,teacher:id})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
