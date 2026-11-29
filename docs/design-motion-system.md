@@ -1,0 +1,7 @@
+# Mishkat design and motion system
+
+Source: [Web Artifacts Builder](https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder) (reviewed SKILL.md, existing React/Vite SSR preserved; new-project initialization and single-HTML bundling not used). Design principles: clear hierarchy, restrained card styling, purpose-driven layout, Arabic Tajawal, no generic decorative purple gradients. Existing 36 palette identities, 4 layout choices, PWA and business logic retained.
+
+Actual integrated libraries: Motion 12.23.24 (MIT), for shared click feedback, view transitions, invalid-field shake and dashboard number updates; Anime.js 4.2.2 (MIT), for toast icon entrance. Both loaded on the client when used. Existing UI Moments CSS timings, accordions, assistant right-side reveal and countdown semantic colors retained. Reduced motion respected. References: https://motion.dev/docs/animate and https://animejs.com/documentation/ and https://github.com/guanmo-ai/ui-moments.
+
+The other supplied libraries are not installed in the production interface: Shifty, Ola and TweenJS overlap with the selected engine; Two.js/Konva/Lume/Babylon.js/Three.js are specialized rendering; Proton is particle effects; gifenc/Remotion Skills/Motion Canvas/Manim/Lottie/Blender/Godot are primarily relevant to generated media, specialized scenes or playback. Consider a targeted use only when a feature needs it and after review. Do not imply the entire gallery or every UI has been visually validated.

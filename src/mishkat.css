@@ -866,3 +866,30 @@ html[data-mishkat-layout=minimal] .mishkat .staff-tab{min-height:48px;justify-co
 .mishkat .design-save-dock button{min-height:44px}
 @media(max-width:680px){.mishkat .design-save-dock{bottom:calc(166px + env(safe-area-inset-bottom));inset-inline:12px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.mishkat .design-save-dock{animation:none!important}}
+
+/* Unified interface polish: no new brand colors, no changes to report or account logic. */
+.mishkat .signed-in-header{border-block-end:1px solid var(--line)}
+.mishkat .signed-in-header .brand{gap:10px}
+.mishkat .dashboard-heading h1,.mishkat .staff-panel>h1{letter-spacing:0;line-height:1.35}
+.mishkat .dashboard-heading p,.mishkat .staff-panel>p{line-height:1.65}
+.mishkat .dashboard-metrics article{position:relative;overflow:hidden;border-inline-start:3px solid var(--accent)}
+.mishkat .dashboard-metrics .animated-metric{font-variant-numeric:tabular-nums}
+.mishkat .dashboard-metrics article small{color:var(--muted)}
+.mishkat .staff-form>h2,.mishkat .dashboard-group>h2{padding-bottom:9px;border-bottom:1px solid var(--line);line-height:1.45}
+.mishkat .staff-form label{line-height:1.5}
+.mishkat .staff-tabs>.staff-tab{gap:7px;min-width:0}
+.mishkat .staff-tabs>.staff-tab .ui-icon{transition:transform .25s var(--return-ease)}
+.mishkat .staff-tabs>.staff-tab.active .ui-icon{transform:translateY(-2px)}
+.mishkat .workspace nav button.active{position:relative}
+.mishkat .workspace nav button.active::after{content:'';position:absolute;inset-inline:30%;bottom:3px;height:3px;background:var(--accent);border-radius:99px}
+.mishkat .workspace nav button .ui-icon{transition:transform .26s var(--return-ease)}
+.mishkat .workspace nav button.active .ui-icon{transform:translateY(-2px)}
+.mishkat .design-current{display:flex;align-items:center;gap:12px;background:var(--input);border:1px solid var(--line);border-radius:var(--radius-control);padding:12px}
+.mishkat .design-current>.ui-icon{color:var(--accent);flex-shrink:0}
+.mishkat .design-current>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.mishkat .palette-readonly h3{margin:6px 0;font-size:1rem}
+.mishkat .design-catalogue{display:grid;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.mishkat .design-catalogue>summary{font-weight:700;color:var(--accent);cursor:pointer;padding-block:10px}
+.mishkat .design-catalogue>summary:focus-visible{outline:2px solid var(--accent)}
+@media(hover:hover) and (pointer:fine){.mishkat :is(.staff-tab,.palette-option,.layout-choice){transition:border-color .24s,box-shadow .24s,background-color .24s}.mishkat :is(.staff-tab,.palette-option,.layout-choice):hover{border-color:var(--accent)}}
+@media(prefers-reduced-motion:reduce){.mishkat .workspace nav button .ui-icon,.mishkat .staff-tabs>.staff-tab .ui-icon{transition:none!important;transform:none!important}}
