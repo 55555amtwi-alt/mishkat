@@ -4,3 +4,5 @@ export function validLayout(x:unknown):x is SiteLayout{return siteLayouts.some(l
 export function resolveLayout(x:unknown,fallback:unknown='classic'):SiteLayout{return validLayout(x)?x:validLayout(fallback)?fallback:'classic';}
 export function canCustomize(role:string,appointed:boolean){return role==='owner'||(role==='supervisor'&&appointed);}
 export function canCustomizeTarget(owner:boolean,current:string,target:string){return owner||target===current;}
+
+export function canViewDesign(role:string){return role==='owner'||role==='supervisor'||role==='teacher';}
