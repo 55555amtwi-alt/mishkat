@@ -9,7 +9,7 @@ export function AnimatedMetric({value}:{value:string|number}){
  if(!t||!motionAllowed()){setShown(value);current.current=t?.n??0;started.current=!!t;return;}
  const from=started.current?current.current:0;started.current=true;
  if(from===t.n){setShown(value);return;}
- void import('motion').then(({animate})=>{if(!live)return;if(!motionAllowed()){current.current=t.n;setShown(value);return;}const a=animate(from,t.n,{duration:.95,ease:[.16,1,.3,1],onUpdate:n=>{if(live){current.current=n;setShown(n.toFixed(t.digits)+t.suffix);}},onComplete:()=>{if(live){current.current=t.n;setShown(value);}}});stop=()=>a.stop();}).catch(()=>{if(live){current.current=t.n;setShown(value);}});
+ void import('motion').then(({animate})=>{if(!live)return;if(!motionAllowed()){current.current=t.n;setShown(value);return;}const a=animate(from,t.n,{duration:1.15,ease:[.16,1,.3,1],onUpdate:n=>{if(live){current.current=n;setShown(n.toFixed(t.digits)+t.suffix);}},onComplete:()=>{if(live){current.current=t.n;setShown(value);}}});stop=()=>a.stop();}).catch(()=>{if(live){current.current=t.n;setShown(value);}});
  return()=>{live=false;stop?.();};},[value]);
  return <strong className="animated-metric" aria-label={String(value)}><span aria-hidden="true">{shown}</span></strong>;
 }
