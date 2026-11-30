@@ -1089,3 +1089,18 @@ html[data-mishkat-palette] .mishkat .dashboard-refresh:disabled{background:var(-
 
 /* Login header: only the brand and appearance toggle, no duplicate banner copy. */
 .mishkat .login-header{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:12px;align-items:center}.mishkat .login-header>.brand{grid-column:1;grid-row:1;justify-self:start;min-width:0}.mishkat .login-header>.mode{grid-column:2;grid-row:1;justify-self:end}
+
+/* Desktop uses the same horizontal crop as phone, beside the login form at a larger width. */
+@media(min-width:900px){.mishkat .login-wrap.login-full-layout{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);max-width:1240px;align-items:start;gap:clamp(24px,3vw,44px)}.mishkat .login-journey-art{max-width:none;width:100%;aspect-ratio:2.15/1}.mishkat .login-journey-art img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 69%}.mishkat .login-journey-art figcaption{inset:0;align-content:center;justify-items:start;background:linear-gradient(270deg,rgba(12,20,17,.84),rgba(12,20,17,.53) 38%,rgba(12,20,17,.08) 80%,transparent)}.mishkat .login-journey-art figcaption>span:last-child{padding-block-end:0}}
+@media(max-width:899px){.mishkat .login-journey-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+.mishkat .hifz-study,.mishkat .role-preview{display:grid;gap:14px;min-width:0}.mishkat .hifz-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mishkat .hifz-study .quran-text{line-height:2.25;overflow-wrap:normal;word-break:normal;white-space:normal}.mishkat .hifz-study .quran-text span{font:inherit;display:inline}.mishkat .hifz-study details summary{cursor:pointer;font-weight:700}.mishkat .hifz-study details p{margin:7px 0}.mishkat .role-preview-warning{display:flex;gap:8px;align-items:center;border:1px solid var(--accent);background:var(--soft-gold);color:var(--ink);padding:12px;border-radius:var(--radius-card)}.mishkat .role-preview-warning .ui-icon{flex:none}
+.mishkat{--tj-orange:#ffb16b;--tj-green:#83e0a8;--tj-olive:#b9d78c;--tj-purple:#e2a9ff;--tj-red:#ff9caa;--tj-cyan:#8ce0f3;--tj-blue:#a9c7ff;--tj-navy:#aeb6ff;--tj-gray:#b9c0ca}.mishkat.light{--tj-orange:#ad4500;--tj-green:#087449;--tj-olive:#4d6700;--tj-purple:#7b159b;--tj-red:#b31832;--tj-cyan:#086f88;--tj-blue:#285caf;--tj-navy:#30399e;--tj-gray:#61656c}
+.mishkat .tajweed-orange{color:var(--tj-orange)}
+.mishkat .tajweed-green{color:var(--tj-green)}
+.mishkat .tajweed-olive{color:var(--tj-olive)}
+.mishkat .tajweed-purple{color:var(--tj-purple)}
+.mishkat .tajweed-red{color:var(--tj-red)}
+.mishkat .tajweed-cyan{color:var(--tj-cyan)}
+.mishkat .tajweed-blue{color:var(--tj-blue)}
+.mishkat .tajweed-navy{color:var(--tj-navy)}
+.mishkat .tajweed-gray{color:var(--tj-gray)}
