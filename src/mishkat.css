@@ -1106,3 +1106,8 @@ html[data-mishkat-palette] .mishkat .dashboard-refresh:disabled{background:var(-
 .mishkat .tajweed-gray{color:var(--tj-gray)}
 
 .mishkat .role-preview-shell{max-width:1000px;width:100%;box-sizing:border-box;margin:0 auto;padding:clamp(12px,3vw,30px);min-height:65vh}
+
+/* Keep Arabic search direction and alignment consistent on desktop, mobile and installed PWA. */
+.mishkat .smart-search .search-shell{direction:rtl}
+.mishkat .smart-search .search-shell input[type=search]{direction:rtl;text-align:right;unicode-bidi:plaintext}
+.mishkat .smart-search .search-shell input[type=search]::placeholder{direction:rtl;text-align:right}
