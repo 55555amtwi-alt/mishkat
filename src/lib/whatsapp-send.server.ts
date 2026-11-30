@@ -2,7 +2,7 @@ import {env} from 'cloudflare:workers';
 import {database} from './mishkat.server';
 import {batchTemplateName,batchTemplateLanguage} from './batch-report-template';
 const decode=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-export async function reportSender(){try{
+export async function reportSender(){if((env as {MISHKAT_ENVIRONMENT?:string}).MISHKAT_ENVIRONMENT==='preview')return null;try{
  const row=await database().prepare('SELECT phone_id,token_cipher,token_iv FROM mishkat_whatsapp_config WHERE id=1').first<{phone_id:string;token_cipher:string;token_iv:string}>();
  if(!row||!/^\d{5,32}$/.test(row.phone_id))return null;
  const bytes=decode((env as {MISHKAT_WHATSAPP_ENCRYPTION_KEY?:string}).MISHKAT_WHATSAPP_ENCRYPTION_KEY?.trim()||'');if(bytes.length!==32)return null;
