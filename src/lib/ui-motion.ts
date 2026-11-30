@@ -2,7 +2,6 @@
 export function motionAllowed(){return typeof window!=='undefined'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
 type Playback={cancel:()=>void;stop:()=>void};
 const presses=new WeakMap<HTMLElement,Playback>();
-const ease:[number,number,number,number]=[.16,1,.3,1];
 export function pressControl(el:HTMLElement){if(!motionAllowed()||el.classList.contains('palette-preview-hit'))return;void import('motion').then(({animate})=>{if(!motionAllowed()||!el.isConnected)return;presses.get(el)?.cancel();const a=animate(el,{scale:[.94,1.035,1]},{duration:.4,ease:[.2,.9,.34,1]});presses.set(el,a);void a.then(()=>{if(presses.get(el)===a){presses.delete(el);a.cancel();}});}).catch(()=>{});}
 export function revealView(el:HTMLElement){if(!motionAllowed()||!el.isConnected||typeof el.animate!=='function')return;const a=el.animate([{opacity:.35,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'cubic-bezier(.16,1,.3,1)'});return()=>a.cancel();}
 // Scroll the outgoing page before changing sections to avoid browser height clamping.
