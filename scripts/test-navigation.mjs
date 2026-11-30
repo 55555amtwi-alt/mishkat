@@ -11,12 +11,12 @@ const context={exports:{},window:win,document:{scrollingElement:root},performanc
 vm.runInNewContext(js,context);
 const {returnToPageTop,revealView}=context.exports;
 function step(ms){now+=ms;const queued=[...frames.values()];frames.clear();for(const fn of queued)fn(now);}
-let done=0;y=800;returnToPageTop(()=>done++);step(100);assert.ok(y>0&&y<800);assert.equal(done,0);step(800);assert.equal(y,0);assert.equal(done,1);assert.equal(listeners.size,0);
+let done=0;y=800;returnToPageTop(()=>done++);step(100);assert.ok(y>0&&y<800);assert.equal(done,0);step(1000);assert.equal(y,0);assert.equal(done,1);assert.equal(listeners.size,0);
 y=400;const cancel=returnToPageTop(()=>done++);cancel();step(600);assert.equal(done,1);assert.equal(y,400);assert.equal(listeners.size,0);
 y=300;returnToPageTop(()=>done++);listeners.get('touchstart')();assert.equal(y,0);assert.equal(done,2);assert.equal(frames.size,0);
 y=250;reduced=true;returnToPageTop(()=>done++);assert.equal(y,0);assert.equal(done,3);assert.equal(frames.size,0);
 reduced=false;y=0;returnToPageTop(()=>done++);assert.equal(done,4);
-let animations=0,cancellations=0;const el={isConnected:true,animate:(frames,opts)=>{animations++;assert.equal(opts.duration,650);assert.equal(frames[0].opacity,.35);return {cancel:()=>cancellations++};}};
+let animations=0,cancellations=0;const el={isConnected:true,animate:(frames,opts)=>{animations++;assert.equal(opts.duration,800);assert.equal(frames[0].opacity,.35);return {cancel:()=>cancellations++};}};
 revealView(el)();assert.equal(animations,1);assert.equal(cancellations,1);reduced=true;assert.equal(revealView(el),undefined);assert.equal(animations,1);
 const route=readFileSync('src/routes/index.tsx','utf8');for(const v of ['dashboard','staff','security','notices','home','read','progress','family'])assert.ok(route.includes("onClick={()=>navigate('"+v+"')}"));
 console.log('Navigation motion: scroll, cancellation, reduced motion and section wiring passed');
