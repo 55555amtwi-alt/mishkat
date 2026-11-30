@@ -37,3 +37,5 @@ assert.ok(accountsMarkup.indexOf('onClick={()=>toggleAccountInfo(p.id)}')<accoun
 assert.ok(accountsMarkup.indexOf('onClick={()=>toggleAccountEdit(p.id)}')<accountsMarkup.indexOf('editing===p.id&&can(\'accounts\')&&<div className="account-inline-expand">'));
 assert.ok(accountsMarkup.indexOf('حفظ التعديل')<accountsMarkup.indexOf('حذف الحساب'));
 console.log('Inline disclosure order checks passed');
+
+assert.ok(route.includes('className="login-input-shell"'));assert.ok(route.includes('className="login-input-shell login-password-shell"'));assert.ok(route.includes('className="login-eye"'));assert.ok(accountPanel.includes("selectedPeople.length>20"));assert.ok(accountPanel.includes("await deletePerson({data:{id:p.id}})"));assert.ok(accountPanel.includes("bulkReview"));console.log('Login field and explicit bulk deletion wiring passed');
