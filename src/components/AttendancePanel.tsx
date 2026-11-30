@@ -1,3 +1,4 @@
+import {revealView} from '../lib/ui-motion';
 import {draftKey,readDraft,writeDraft,clearDraft,attendanceBaseline,validAttendanceDraft,type AttendanceDraft} from '../lib/drafts';
 import {notifySuccess,notifyError} from '../lib/toasts';
 import {ArchivePanel} from './ArchivePanel';
@@ -44,7 +45,7 @@ export function AttendancePanel({complexId}:{complexId:string}){
  const [tab,setTab]=useState<'teacherAttendance'|'attendance'|'recitation'|'people'|'accountList'|'classes'|'reports'|'dismissal'|'milestones'|'audit'|'attendanceHistory'|'supervisorReports'|'whatsapp'|'notifications'|'announcements'|'privateMessages'|'summons'|'workloads'|'archive'|'export'|null>(null);
  const sectionContent=useRef<HTMLDivElement|null>(null);
  const [scrollRequest,setScrollRequest]=useState(0);
- useEffect(()=>{const el=sectionContent.current;if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const animation=el.animate([{opacity:.45,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'});return()=>animation.cancel();},[tab]);
+ useEffect(()=>{const el=sectionContent.current;if(el)return revealView(el);},[tab]);
  function openSection(next:NonNullable<typeof tab>){setTab(next);setScrollRequest(n=>n+1);}
  useEffect(()=>{if(!scrollRequest)return;const frame=requestAnimationFrame(()=>{const target=sectionContent.current;if(!target)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;target.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});});return()=>cancelAnimationFrame(frame);},[scrollRequest]);
  const [menuGroup,setMenuGroup]=useState('all');
