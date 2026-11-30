@@ -8,7 +8,7 @@ import {canAsk,canRequest,safeQuestion,validPreparedRef} from './assistant-acces
 import {guide,faq} from './assistant-guide';
 import {saudiToday} from './school';
 const id=z.string().uuid();
-const config=()=>env as {MISHKAT_AI_API_KEY?:string;MISHKAT_AI_MODEL?:string};
+const config=():{MISHKAT_AI_API_KEY?:string;MISHKAT_AI_MODEL?:string}=>(env as {MISHKAT_ENVIRONMENT?:string}).MISHKAT_ENVIRONMENT==='preview'?{}:env as {MISHKAT_AI_API_KEY?:string;MISHKAT_AI_MODEL?:string};
 async function staff(){const a=await actor();if(!canAsk(a.role))throw Error('Unauthorized');await ensureSecurity();return a;}
 async function owner(){const a=await staff();if(a.role!=='owner')throw Error('Unauthorized');return a;}
 const permission=(a:Awaited<ReturnType<typeof staff>>)=>canRequest(a.role,JSON.parse(a.permissions));
