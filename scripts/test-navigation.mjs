@@ -31,3 +31,9 @@ console.log('Confirmed-save slow scroll timing passed');
 const dashboard=readFileSync('src/components/ManagementDashboard.tsx','utf8');assert.ok(dashboard.includes("returnToPageTop(finish,'save')"));assert.ok(dashboard.includes("notifySuccess('تم حفظ ترتيب بطاقاتي.',5000,false)"));assert.ok(dashboard.includes("className=\"primary save-motion-button\" disabled={prefBusy} aria-busy={prefBusy}"));console.log('Dashboard preferences: retain form until slow scroll completes and show pending state');
 
 const accountPanel=readFileSync('src/components/AttendancePanel.tsx','utf8'),complexSettings=readFileSync('src/components/ComplexSettings.tsx','utf8'),directorApi=readFileSync('src/lib/director.functions.ts','utf8');assert.ok(route.includes('className="mode appearance-icon-only"'));assert.ok(!route.includes("<span>{theme==='dark'?'الوضع النهاري':'الوضع الليلي'}</span>"));assert.ok(accountPanel.includes("p.role===accountRole&&matchesAccount(p)"));assert.ok(accountPanel.includes("accountRows.map(p=>"));assert.ok(!accountPanel.includes('appointDirector'));assert.ok(complexSettings.includes('{owner&&<DirectorSettings/>}'));assert.ok(directorApi.includes("if(a.role!=='owner')throw Error('Unauthorized')"));console.log('Header icons, role-separated accounts and owner-only director settings wiring passed');
+
+const accountsMarkup=accountPanel.slice(accountPanel.indexOf('accountRows.map(p=>'),accountPanel.indexOf("{tab==='classes'&&can('classes')"));
+assert.ok(accountsMarkup.indexOf('onClick={()=>toggleAccountInfo(p.id)}')<accountsMarkup.indexOf('editing!==p.id&&<div className="account-inline-expand">'));
+assert.ok(accountsMarkup.indexOf('onClick={()=>toggleAccountEdit(p.id)}')<accountsMarkup.indexOf('editing===p.id&&can(\'accounts\')&&<div className="account-inline-expand">'));
+assert.ok(accountsMarkup.indexOf('حفظ التعديل')<accountsMarkup.indexOf('حذف الحساب'));
+console.log('Inline disclosure order checks passed');
