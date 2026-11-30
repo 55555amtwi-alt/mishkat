@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/prepare-assets.mjs && vite dev",
-    "build": "npm run check:preview-target && npm run test:navigation && npm run check:framework && npm run test:complexes && npm run test:milestone-notices && npm run test:owner-identity && npm run test:recovery && npm run test:trash && npm run test:operations && npm run test:diagnostics && npm run test:assistant && npm run test:palettes && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
+    "build": "npm run check:preview-target && npm run test:navigation && npm run test:missing-recitation && npm run check:framework && npm run test:complexes && npm run test:milestone-notices && npm run test:owner-identity && npm run test:recovery && npm run test:trash && npm run test:operations && npm run test:diagnostics && npm run test:assistant && npm run test:palettes && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
     "db:migrate": "npm run check:preview-target && wrangler d1 migrations apply mishkat-preview-db --remote --config wrangler.jsonc",
@@ -20,7 +20,8 @@
     "test:assistant": "node scripts/test-assistant.mjs",
     "test:palettes": "node scripts/test-palettes.mjs",
     "check:preview-target": "node -e \"const c=JSON.parse(require('node:fs').readFileSync('wrangler.jsonc','utf8'));const b=c.d1_databases; if(c.name!=='mishkat-preview'||c.vars?.MISHKAT_ENVIRONMENT!=='preview'||!Array.isArray(b)||b.length!==1||b[0].binding!=='DB'||b[0].database_name!=='mishkat-preview-db'||b[0].database_id!=='75ffd006-c213-43af-9932-5f6f9a629235'||(process.env.WORKERS_CI==='1'&&process.env.WORKERS_CI_BRANCH!=='preview'))throw Error('Unsafe preview deployment target'); console.log('Preview Worker and isolated D1 target verified');\"",
-    "test:navigation": "node scripts/test-navigation.mjs"
+    "test:navigation": "node scripts/test-navigation.mjs",
+    "test:missing-recitation": "node scripts/test-missing-recitation.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.83.0",
