@@ -1,4 +1,4 @@
-import {pressControl,revealView,invalidControl,returnToPageTop} from '../lib/ui-motion';
+import {pressControl,revealView,invalidControl,returnToPageTop,cancelSaveScroll} from '../lib/ui-motion';
 import {PaletteSettings} from '../components/PaletteSettings';
 import {MishkatAssistant} from '../components/MishkatAssistant';
 import {AccountFreezePanel} from '../components/AccountFreezePanel';
@@ -48,8 +48,8 @@ function Index(){
  const [view,setView]=useState<'home'|'read'|'progress'|'staff'|'security'|'settings'|'dashboard'|'notices'|'family'|'recovery'>('home'),[surah,setSurah]=useState(1),[verses,setVerses]=useState<Verse[]>([]),[verse,setVerse]=useState(1),[hidden,setHidden]=useState(false),[repeat,setRepeat]=useState(1),[playing,setPlaying]=useState(false),[search,setSearch]=useState('');
  const audio=useRef<HTMLAudioElement|null>(null), repetitions=useRef(0), viewContent=useRef<HTMLDivElement|null>(null);
  const navigationCancel=useRef<(()=>void)|undefined>(undefined),navRef=useRef<HTMLElement|null>(null),navIndicator=useRef<HTMLSpanElement|null>(null);
- function navigate(next:typeof view){navigationCancel.current?.();navigationCancel.current=returnToPageTop(()=>{setView(next);});}
- useEffect(()=>()=>{navigationCancel.current?.();},[user?.complexId,user?.username]);
+ function navigate(next:typeof view){cancelSaveScroll();navigationCancel.current?.();navigationCancel.current=returnToPageTop(()=>{setView(next);});}
+ useEffect(()=>()=>{navigationCancel.current?.();cancelSaveScroll();},[user?.complexId,user?.username,view]);
  useEffect(()=>{const el=viewContent.current;if(el)return revealView(el);},[view,loading,user?.username]);
  useEffect(()=>{const nav=navRef.current,indicator=navIndicator.current;if(!nav||!indicator)return;const update=()=>{const active=nav.querySelector<HTMLButtonElement>('button[aria-current="page"]');if(!active){indicator.style.opacity='0';indicator.dataset.ready='false';return;}const width=Math.max(12,Math.min(40,active.offsetWidth*.46));indicator.style.width=width+'px';indicator.style.transform='translate('+Math.round(active.offsetLeft+(active.offsetWidth-width)/2)+'px,'+Math.round(active.offsetTop+active.offsetHeight-5)+'px)';indicator.style.opacity='1';};update();const frame=requestAnimationFrame(()=>{indicator.dataset.ready='true';});const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(update);observer?.observe(nav);nav.querySelectorAll('button').forEach(b=>observer?.observe(b));return()=>{cancelAnimationFrame(frame);observer?.disconnect();};},[view,loading,user?.username,user?.role,user?.isDirector,user?.policyAccepted,user?.complexId]);
  const [menuOpen,setMenuOpen]=useState(false),[themeBusy,setThemeBusy]=useState(false),[globalSearchOpen,setGlobalSearchOpen]=useState(false),[globalQuery,setGlobalQuery]=useState(''),[staffSearchRequest,setStaffSearchRequest]=useState<{query:string;seq:number}|null>(null);

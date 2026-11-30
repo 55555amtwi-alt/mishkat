@@ -1,3 +1,4 @@
+import {notifySuccess} from '../lib/toasts';
 import {dashboardPreferences,saveDashboardPreferences} from '../lib/dashboard-preferences.functions';
 import {AnimatedMetric} from './AnimatedMetric';
 import {useEffect,useRef,useState} from 'react';
@@ -16,7 +17,7 @@ export function ManagementDashboard({owner,current,onManage,active=true}:{owner:
  const defaults:MetricKey[]=['organizations','students','teachers','supervisors','circles','attendance','closed','reports'];
  const [prefs,setPrefs]=useState<MetricKey[]|null>(null),[draft,setDraft]=useState<MetricKey[]>(defaults),[custom,setCustom]=useState(false),[prefBusy,setPrefBusy]=useState(false),[prefNote,setPrefNote]=useState('');
  useEffect(()=>{let live=true;dashboardPreferences().then(v=>{if(live){setPrefs(v);setDraft(v);}}).catch(()=>{if(live)setPrefNote('تعذر تحميل تفضيلات البطاقات.');});return()=>{live=false;};},[]);
- async function savePrefs(){setPrefBusy(true);setPrefNote('');try{const v=await saveDashboardPreferences({data:draft});setPrefs(v);setCustom(false);}catch{setPrefNote('تعذر حفظ ترتيب البطاقات.');}finally{setPrefBusy(false);}}
+ async function savePrefs(){setPrefBusy(true);setPrefNote('');try{const v=await saveDashboardPreferences({data:draft});setPrefs(v);setCustom(false);notifySuccess('تم حفظ ترتيب بطاقاتي.');}catch{setPrefNote('تعذر حفظ ترتيب البطاقات.');}finally{setPrefBusy(false);}}
  function moveMetric(k:MetricKey,delta:number){setDraft(old=>{const at=old.indexOf(k),to=at+delta;if(at<0||to<0||to>=old.length)return old;const next=[...old];[next[at],next[to]]=[next[to],next[at]];return next;});}
 
  async function load(){if(inFlight.current)return;inFlight.current=true;const id=++generation.current;setBusy(true);setNote('');let timeout:ReturnType<typeof setTimeout>|undefined;try{const result=await Promise.race([managementDashboard(),new Promise<never>((_,reject)=>{timeout=setTimeout(()=>reject(Error('Timeout')),20000);})]);if(generation.current===id)setData(result);}catch{if(generation.current===id){setData(null);setNote('تعذر تحميل لوحة الإدارة. حاول التحديث مجددًا.');}}finally{if(timeout)clearTimeout(timeout);if(generation.current===id){inFlight.current=false;setBusy(false);}}}
