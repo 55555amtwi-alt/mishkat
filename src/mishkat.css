@@ -1104,3 +1104,5 @@ html[data-mishkat-palette] .mishkat .dashboard-refresh:disabled{background:var(-
 .mishkat .tajweed-blue{color:var(--tj-blue)}
 .mishkat .tajweed-navy{color:var(--tj-navy)}
 .mishkat .tajweed-gray{color:var(--tj-gray)}
+
+.mishkat .role-preview-shell{max-width:1000px;width:100%;box-sizing:border-box;margin:0 auto;padding:clamp(12px,3vw,30px);min-height:65vh}
