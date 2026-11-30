@@ -49,3 +49,5 @@ assert.equal(originalArtwork.length,217562);
 assert.equal(originalArtwork.subarray(0,4).toString(),'RIFF');
 assert.equal(originalArtwork.subarray(8,12).toString(),'WEBP');
 console.log('Full original Quran artwork and responsive layout wiring passed');
+
+const noticeSource=readFileSync('src/lib/use-notice-indicator.ts','utf8');const noticeApi=readFileSync('src/lib/notification-center.functions.ts','utf8');const noticePanel=readFileSync('src/components/NotificationCenter.tsx','utf8');const bannerCss=readFileSync('src/mishkat.css','utf8');assert.ok(route.includes('notice-unread-badge'));assert.ok(route.includes('useNoticeIndicator(noticeScope)'));assert.ok(noticeApi.includes('const items=await notices(a)'));assert.ok(noticeSource.includes('30000'));assert.ok(noticePanel.includes('mark([n.id])'));assert.ok(bannerCss.includes('aspect-ratio:2.05/1'));console.log('Responsive banner and scoped unread notification wiring passed');
