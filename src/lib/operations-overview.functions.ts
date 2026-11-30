@@ -41,3 +41,9 @@ export const operationsOverview=createServerFn({method:'GET'}).handler(async()=>
  if(owner)flags=(await d.prepare(`SELECT r.id,r.full_name,t.day,c.name circle_name,t.kind FROM mishkat_recitations t JOIN mishkat_roster r ON r.id=t.student_id JOIN mishkat_classes c ON c.id=t.circle_id JOIN mishkat_attendance at ON at.student_id=t.student_id AND at.circle_id=t.circle_id AND at.day=t.day AND at.state='غائب' WHERE t.day BETWEEN date(?,'-29 days') AND ? AND t.from_surah IS NOT NULL AND t.to_surah IS NOT NULL ORDER BY t.day DESC LIMIT 100`).bind(today,today).all<Flag>()).results;
  return {today,tasks,risks,weeks,flags,manage,owner};
 });
+
+export const studentTodayTasks=createServerFn({method:'GET'}).handler(async()=>{
+ const a=await actor();if(a.role!=='student')throw Error('Unauthorized');const d=database(),today=saudiToday();
+ const exams=(await d.prepare("SELECT e.number,e.exam_day FROM mishkat_milestone_exams e LEFT JOIN mishkat_exam_results r ON r.exam_id=e.id WHERE e.student_id=? AND e.cancelled_at IS NULL AND r.exam_id IS NULL AND e.exam_day>=? ORDER BY e.exam_day LIMIT 10").bind(a.id,today).all<{number:number;exam_day:string}>()).results;
+ return {today,exams};
+});
