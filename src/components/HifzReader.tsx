@@ -22,13 +22,14 @@ const rules:Record<string,{name:string;description:string;color:string}>={
  l:{name:'اللام الشمسية',description:'تدغم اللام في الحرف الشمسي التالي.',color:'gray'},
  c:{name:'الإخفاء الشفوي',description:'إخفاء الميم الساكنة عند الباء مع الغنة.',color:'purple'},
  w:{name:'الإدغام الشفوي',description:'إدغام الميم الساكنة في الميم التالية مع الغنة.',color:'green'},
+ d:{name:'إدغام المتجانسين',description:'إدغام الحرفين المتجانسين في مواضعه المروية.',color:'gray'},
  b:{name:'إدغام المتقاربين',description:'إدغام الحرفين المتقاربين في مواضعه المروية.',color:'gray'},
 };
 type Part={text:string;rule?:string};
 // Decode only documented provider tags. Never insert HTML or alter canonical text.
 export function parseTajweed(markup:string,canonical:string):Part[]|null{
  const parts:Part[]=[];const re=/\[([a-z])(?::\d+)?\[([^\[\]]+)\]/g;let end=0;
- for(const m of markup.matchAll(re)){const at=m.index!;if(at>end)parts.push({text:markup.slice(end,at)});parts.push({text:m[2],rule:rules[m[1]]?m[1]:undefined});end=at+m[0].length;}
+ for(const m of markup.matchAll(re)){const at=m.index!;if(at>end)parts.push({text:markup.slice(end,at)});parts.push({text:m[2],rule:Object.hasOwn(rules,m[1])?m[1]:undefined});end=at+m[0].length;}
  if(end<markup.length)parts.push({text:markup.slice(end)});
  if(parts.some(p=>/[\[\]]/.test(p.text))||parts.map(p=>p.text).join('')!==canonical)return null;
  return parts;
@@ -40,7 +41,7 @@ export function HifzReader({initialSurah=1,initialAyah=1,onMark,demo=false}:{ini
  const parts=current&&annotations[verse]?parseTajweed(annotations[verse],current.text):null;
  function stop(){run.current++;audio.current?.pause();setPlaying(false);}
  useEffect(()=>{live.current=true;const player=audio.current;return()=>{live.current=false;run.current++;player?.pause();};},[]);
- useEffect(()=>{let valid=true;setVerses([]);setAnnotations({});setError('');fetch('/assets/surah-'+surah+'.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(valid&&d.number===surah&&d.ayahs.length===max)setVerses(d.ayahs);else if(valid)setError('تعذر التحقق من السورة.');}).catch(()=>{if(valid)setError('تعذر تحميل السورة.');});
+ useEffect(()=>{let valid=true;setVerses([]);setAnnotations({});setError('');fetch('/assets/surah-'+surah+'.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(valid&&d.number===surah&&Array.isArray(d.ayahs)&&d.ayahs.length===max&&d.ayahs.every((v:Verse,i:number)=>v.numberInSurah===i+1&&v.number===surahs.slice(0,surah-1).reduce((sum,s)=>sum+s.count,0)+i+1&&typeof v.text==='string'&&v.text.length>0))setVerses(d.ayahs);else if(valid)setError('تعذر التحقق من السورة.');}).catch(()=>{if(valid)setError('تعذر تحميل السورة.');});
  fetch('https://api.alquran.cloud/v1/surah/'+surah+'/quran-tajweed').then(r=>{if(!r.ok)throw Error();return r.json();}).then(r=>{if(valid&&r.data?.number===surah&&r.data?.ayahs?.length===max)setAnnotations(Object.fromEntries(r.data.ayahs.map((a:Verse)=>[a.numberInSurah,a.text])));}).catch(()=>{});
  return()=>{valid=false;};},[surah,max]);
  function chooseSurah(n:number){stop();setStarted(false);setSurah(n);setFrom(1);setTo(surahs[n-1].count);setVerse(1);setHidden(false);}
