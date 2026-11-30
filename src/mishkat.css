@@ -173,7 +173,7 @@
 
 .milestone-exams{margin-block:20px}.exam-selected,.exam-durations{display:flex;gap:8px;flex-wrap:wrap}.exam-selected .plain{font-size:.8rem;min-height:38px}.exam-durations .plain{flex:1;min-width:88px}.exam-card .status-pill{align-self:flex-start}.exam-message{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--input)}.exam-message p{white-space:pre-wrap;margin:0;line-height:1.8;overflow-wrap:anywhere}.exam-message small{color:var(--muted)}
 
-.footer-whatsapp{display:flex;align-items:center;justify-content:center;gap:8px 10px;flex-wrap:wrap;margin:10px auto 2px;padding:11px 16px;border-radius:14px;border:1px solid #348b62;color:#83d8aa;text-decoration:none;background:#31976a14;max-width:100%;font-weight:600}.mishkat.light .footer-whatsapp{color:#17633d}.footer-whatsapp small{color:inherit;font-variant-numeric:tabular-nums}.footer-whatsapp:hover{background:#31976a25}.designer-signature{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto;color:#d6b785}.designer-credit{font-family:'Aref Ruqaa','Traditional Arabic','Arabic Typesetting',serif;font-size:1.5rem;line-height:1.7;letter-spacing:0}.designer-credit b{font-size:1.85rem;font-weight:700}.mishkat.light .designer-signature{color:#80602b}.designer-signature>span[aria-hidden]{font-size:.85rem;opacity:.8}.wa-status{display:flex;align-items:center;gap:10px;padding:14px;background:var(--input);border:1px solid var(--line);border-radius:13px}.wa-status>div{display:grid;gap:4px}.wa-status.connected{border-color:#31976a;color:var(--success)}.whatsapp-settings a{color:var(--gold)}.whatsapp-tab .ui-icon{color:var(--success)}
+.footer-whatsapp{display:flex;align-items:center;justify-content:center;gap:8px 10px;flex-wrap:wrap;margin:10px auto 2px;padding:11px 16px;border-radius:14px;border:1px solid #348b62;color:#83d8aa;text-decoration:none;background:#31976a14;max-width:100%;font-weight:600}.mishkat.light .footer-whatsapp{color:#17633d}.footer-whatsapp small{color:inherit;font-variant-numeric:tabular-nums}.footer-whatsapp:hover{background:#31976a25}.designer-signature{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto;color:#d6b785}.designer-credit{font-family:'Aref Ruqaa','Traditional Arabic','Arabic Typesetting',serif;font-size:1.5rem;line-height:1.7;letter-spacing:0}.mishkat.light .designer-signature{color:#80602b}.designer-signature>span[aria-hidden]{font-size:.85rem;opacity:.8}.wa-status{display:flex;align-items:center;gap:10px;padding:14px;background:var(--input);border:1px solid var(--line);border-radius:13px}.wa-status>div{display:grid;gap:4px}.wa-status.connected{border-color:#31976a;color:var(--success)}.whatsapp-settings a{color:var(--gold)}.whatsapp-tab .ui-icon{color:var(--success)}
 
 .exam-message textarea{display:block;width:100%;min-height:170px;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;line-height:1.8;resize:vertical}.exam-message textarea:focus{outline:2px solid var(--focus);outline-offset:2px}.exam-message .actions{margin:0;flex-wrap:wrap}
 
@@ -953,3 +953,81 @@ html[data-mishkat-palette] .mishkat .quick-attendance-options button:is(:active:
 @media(prefers-reduced-motion:reduce){.mishkat .missing-recitation-days,.mishkat .missing-recitation-toggle .ui-icon,.mishkat .quick-attendance-options button{animation:none!important;transition:none!important}}
 
 .mishkat .global-search-trigger{min-width:44px;min-height:44px;padding:6px;justify-content:center}.mishkat .global-search-panel{max-width:960px;margin:10px auto;padding:12px;display:grid;gap:8px;animation:mishkat-product-card .64s var(--motion-ease) both}@media(max-width:680px){.mishkat .global-search-panel{margin:8px}.mishkat .header-actions{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.mishkat .global-search-panel{animation:none!important}}
+
+/* Developer signature: one typographic run, accessible palette-specific metallic tones. */
+.mishkat .policy-footer .designer-signature{color:var(--developer-signature,#E9CA87)}
+.mishkat.light .policy-footer .designer-signature{color:var(--developer-signature,#78551B)}
+.mishkat .policy-footer .designer-credit{font-family:'Aref Ruqaa','Traditional Arabic','Arabic Typesetting',serif;font-size:1.85rem;font-weight:700;line-height:1.7;letter-spacing:0;color:inherit;white-space:nowrap;text-align:center}
+.mishkat .policy-footer .designer-signature>span[aria-hidden]{color:inherit}
+html[data-mishkat-palette="p1"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p1"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p2"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p2"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p3"][data-mishkat-appearance="light"]{--developer-signature:#782F42}
+html[data-mishkat-palette="p3"][data-mishkat-appearance="dark"]{--developer-signature:#F0C0C7}
+html[data-mishkat-palette="p4"][data-mishkat-appearance="light"]{--developer-signature:#535D26}
+html[data-mishkat-palette="p4"][data-mishkat-appearance="dark"]{--developer-signature:#D9E2A1}
+html[data-mishkat-palette="p5"][data-mishkat-appearance="light"]{--developer-signature:#784622}
+html[data-mishkat-palette="p5"][data-mishkat-appearance="dark"]{--developer-signature:#E9B98F}
+html[data-mishkat-palette="p6"][data-mishkat-appearance="light"]{--developer-signature:#884B36}
+html[data-mishkat-palette="p6"][data-mishkat-appearance="dark"]{--developer-signature:#F0C0A5}
+html[data-mishkat-palette="p7"][data-mishkat-appearance="light"]{--developer-signature:#64447B}
+html[data-mishkat-palette="p7"][data-mishkat-appearance="dark"]{--developer-signature:#DFC4F3}
+html[data-mishkat-palette="p8"][data-mishkat-appearance="light"]{--developer-signature:#535D26}
+html[data-mishkat-palette="p8"][data-mishkat-appearance="dark"]{--developer-signature:#D9E2A1}
+html[data-mishkat-palette="p9"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p9"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p10"][data-mishkat-appearance="light"]{--developer-signature:#884B36}
+html[data-mishkat-palette="p10"][data-mishkat-appearance="dark"]{--developer-signature:#F0C0A5}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p11"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p12"][data-mishkat-appearance="light"]{--developer-signature:#784622}
+html[data-mishkat-palette="p12"][data-mishkat-appearance="dark"]{--developer-signature:#E9B98F}
+html[data-mishkat-palette="p13"][data-mishkat-appearance="light"]{--developer-signature:#784622}
+html[data-mishkat-palette="p13"][data-mishkat-appearance="dark"]{--developer-signature:#E9B98F}
+html[data-mishkat-palette="p14"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p14"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p15"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p15"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p16"][data-mishkat-appearance="light"]{--developer-signature:#354F7D}
+html[data-mishkat-palette="p16"][data-mishkat-appearance="dark"]{--developer-signature:#C2D8FF}
+html[data-mishkat-palette="p17"][data-mishkat-appearance="light"]{--developer-signature:#49585D}
+html[data-mishkat-palette="p17"][data-mishkat-appearance="dark"]{--developer-signature:#D4E2E5}
+html[data-mishkat-palette="p18"][data-mishkat-appearance="light"]{--developer-signature:#64447B}
+html[data-mishkat-palette="p18"][data-mishkat-appearance="dark"]{--developer-signature:#DFC4F3}
+html[data-mishkat-palette="p19"][data-mishkat-appearance="light"]{--developer-signature:#824353}
+html[data-mishkat-palette="p19"][data-mishkat-appearance="dark"]{--developer-signature:#F1C2D2}
+html[data-mishkat-palette="p20"][data-mishkat-appearance="light"]{--developer-signature:#49585D}
+html[data-mishkat-palette="p20"][data-mishkat-appearance="dark"]{--developer-signature:#D4E2E5}
+html[data-mishkat-palette="p21"][data-mishkat-appearance="light"]{--developer-signature:#535D26}
+html[data-mishkat-palette="p21"][data-mishkat-appearance="dark"]{--developer-signature:#D9E2A1}
+html[data-mishkat-palette="p22"][data-mishkat-appearance="light"]{--developer-signature:#17615C}
+html[data-mishkat-palette="p22"][data-mishkat-appearance="dark"]{--developer-signature:#B7E7DB}
+html[data-mishkat-palette="p23"][data-mishkat-appearance="light"]{--developer-signature:#784622}
+html[data-mishkat-palette="p23"][data-mishkat-appearance="dark"]{--developer-signature:#E9B98F}
+html[data-mishkat-palette="p24"][data-mishkat-appearance="light"]{--developer-signature:#64447B}
+html[data-mishkat-palette="p24"][data-mishkat-appearance="dark"]{--developer-signature:#DFC4F3}
+html[data-mishkat-palette="p25"][data-mishkat-appearance="light"]{--developer-signature:#782F42}
+html[data-mishkat-palette="p25"][data-mishkat-appearance="dark"]{--developer-signature:#F0C0C7}
+html[data-mishkat-palette="p26"][data-mishkat-appearance="light"]{--developer-signature:#784622}
+html[data-mishkat-palette="p26"][data-mishkat-appearance="dark"]{--developer-signature:#E9B98F}
+html[data-mishkat-palette="p27"][data-mishkat-appearance="light"]{--developer-signature:#17615C}
+html[data-mishkat-palette="p27"][data-mishkat-appearance="dark"]{--developer-signature:#B7E7DB}
+html[data-mishkat-palette="p28"][data-mishkat-appearance="light"]{--developer-signature:#354F7D}
+html[data-mishkat-palette="p28"][data-mishkat-appearance="dark"]{--developer-signature:#C2D8FF}
+html[data-mishkat-palette="p29"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p29"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p30"][data-mishkat-appearance="light"]{--developer-signature:#824353}
+html[data-mishkat-palette="p30"][data-mishkat-appearance="dark"]{--developer-signature:#F1C2D2}
+html[data-mishkat-palette="p31"][data-mishkat-appearance="light"]{--developer-signature:#17615C}
+html[data-mishkat-palette="p31"][data-mishkat-appearance="dark"]{--developer-signature:#B7E7DB}
+html[data-mishkat-palette="p32"][data-mishkat-appearance="light"]{--developer-signature:#78551B}
+html[data-mishkat-palette="p32"][data-mishkat-appearance="dark"]{--developer-signature:#E9CA87}
+html[data-mishkat-palette="p33"][data-mishkat-appearance="light"]{--developer-signature:#884B36}
+html[data-mishkat-palette="p33"][data-mishkat-appearance="dark"]{--developer-signature:#F0C0A5}
+html[data-mishkat-palette="p34"][data-mishkat-appearance="light"]{--developer-signature:#535D26}
+html[data-mishkat-palette="p34"][data-mishkat-appearance="dark"]{--developer-signature:#D9E2A1}
+html[data-mishkat-palette="p35"][data-mishkat-appearance="light"]{--developer-signature:#354F7D}
+html[data-mishkat-palette="p35"][data-mishkat-appearance="dark"]{--developer-signature:#C2D8FF}
+html[data-mishkat-palette="p36"][data-mishkat-appearance="light"]{--developer-signature:#64447B}
+html[data-mishkat-palette="p36"][data-mishkat-appearance="dark"]{--developer-signature:#DFC4F3}
