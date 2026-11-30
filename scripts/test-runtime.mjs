@@ -18,25 +18,17 @@ try {
   if(!res.ok || !html.includes('جارٍ التحميل') || html.includes('تعذر تحميل الصفحة') || html.includes("This page didn't load")){
     throw new Error('Homepage smoke test failed: HTTP '+res.status+'; expected initial Mishkat interface not present');
   }
-  if(!html.includes('منصة تحفيظ القرآن الكريم')||/name="robots" content="noindex/i.test(html)||!res.headers.get('X-Robots-Tag')?.includes('index, follow'))throw Error('Public SEO smoke test failed');
+  if(!html.includes('بيئة مشكاة التجريبية')||!res.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Preview banner or noindex missing');
   if(!html.includes('document.documentElement.dataset.mishkatPalette="p11"'))throw Error('Default palette bootstrap missing');
   const privatePage=await fetch(url+'?complex=main');
   if(!privatePage.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Scoped page must not be indexed');
   const robots=await (await fetch(url+'robots.txt')).text();
-  if(!robots.includes('Allow: /')||/^Disallow: \/$/m.test(robots))throw Error('Robots file blocks public homepage');
-  for(const path of ['sitemap.xml','sitemap.xml/']){
-    const sitemapRes=await fetch(url+path,{redirect:'manual',headers:{'User-Agent':'Googlebot'}});
-    const sitemap=await sitemapRes.text();
-    if(sitemapRes.status!==200||!sitemapRes.headers.get('content-type')?.includes('application/xml')||!sitemap.includes('<loc>'+url+'</loc>')||!sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')||sitemapRes.headers.has('location'))throw Error('Invalid public sitemap: '+path+' HTTP '+sitemapRes.status);
-    const headRes=await fetch(url+path,{method:'HEAD',redirect:'manual'});
-    if(headRes.status!==200||!headRes.headers.get('content-type')?.includes('application/xml'))throw Error('Sitemap HEAD failed');
+  if(!/^Disallow: \/$/m.test(robots))throw Error('Preview robots must block crawling');
+  for(const path of ['sitemap.xml','sitemap.xml/','googlea386f87ff77e3972.html']){
+    const r=await fetch(url+path,{redirect:'manual'});
+    if(r.status!==404||!r.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Preview must not expose production SEO resource: '+path);
   }
-  const robotRes=await fetch(url+'robots.txt',{redirect:'manual',headers:{'User-Agent':'Googlebot'}});
-  if(robotRes.status!==200||!(await robotRes.text()).includes('Sitemap: '+url+'sitemap.xml'))throw Error('Crawler robots response failed');
-  console.log('Sitemap and robots served directly to crawler: HTTP 200, XML, no redirect');
-  const verification=await fetch(url+'googlea386f87ff77e3972.html',{redirect:'manual'});
-  if(verification.status!==200||await verification.text()!=="google-site-verification: googlea386f87ff77e3972.html")throw Error('Google verification file not served exactly at the public root');
-  console.log('Google Search Console verification file served exactly: HTTP 200');
+  console.log('Preview crawler isolation checks passed');
   const manifest=await fetch(url+'manifest.webmanifest',{redirect:'manual'});
   if(manifest.status!==200)throw Error('Manifest not available');
   const m=await manifest.json();if(m.display!=='standalone'||m.start_url!=='/'||m.icons.length!==2)throw Error('Invalid app manifest');
