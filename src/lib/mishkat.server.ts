@@ -1,3 +1,4 @@
+import {loginClientMetadata} from './login-client-metadata';
 import {ownerName,ownerLoginAllowed} from './owner-identity';
 import {ownerLoginName} from './owner-identity.server';
 import {ensureSecurity,ownerMfaRequired,ownerMfaTag,verifyOwnerTotp,personKey,accepted,audit} from './security.server';
@@ -5,7 +6,7 @@ import {idleSeconds} from './security-policy';
 import {normalizeDigits} from './normalize';
 import {complexes,currentComplex,globalDatabase,scopedDatabase,runInComplex,scopeSql} from './complex-scope.server';
 import { env } from 'cloudflare:workers';
-import { getCookie, setCookie, deleteCookie } from '@tanstack/react-start/server';
+import { getCookie, setCookie, deleteCookie, getRequestHeader } from '@tanstack/react-start/server';
 const cookieName = 'mishkat_session';
 const encode = (s:string) => new TextEncoder().encode(s);
 async function digest(s:string) {
@@ -47,7 +48,8 @@ export async function signIn(username:string,code:string,remember:boolean,otp:st
  await db.prepare('DELETE FROM mishkat_attempts WHERE id=?').bind(key).run();await signOut();
  const token=crypto.randomUUID()+crypto.randomUUID(),sessionId=await digest(token),duration=idleSeconds;
  const active:typeof all=[],sessionUsername=owner?ownerName:username;
- for(const c of matches)await runInComplex(c.id,async()=>{await ensureSecurity();const d=database();const writes=[owner?d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,sessionUsername,now+duration*1000):d.prepare('INSERT INTO mishkat_sessions SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM mishkat_roster r WHERE r.username=? AND NOT EXISTS (SELECT 1 FROM mishkat_account_freezes f WHERE f.person_id=r.id))').bind(sessionId,sessionUsername,now+duration*1000,username)];if(mfa)writes.push(d.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?)').bind(sessionId,now+duration*1000,await ownerMfaTag()));writes.push(d.prepare('DELETE FROM mishkat_sessions WHERE expires<=?').bind(now),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE expires<=? OR session_id NOT IN (SELECT id FROM mishkat_sessions)').bind(now));const result=await d.batch(writes);if(result[0].meta.changes===1)active.push(c);});
+ const metadata=loginClientMetadata(getRequestHeader('user-agent')??'',getRequestHeader('cf-connecting-ip')??'');
+ for(const c of matches)await runInComplex(c.id,async()=>{await ensureSecurity();const d=database();const writes=[owner?d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,sessionUsername,now+duration*1000):d.prepare('INSERT INTO mishkat_sessions SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM mishkat_roster r WHERE r.username=? AND NOT EXISTS (SELECT 1 FROM mishkat_account_freezes f WHERE f.person_id=r.id))').bind(sessionId,sessionUsername,now+duration*1000,username)];if(!owner)writes.push(d.prepare('INSERT INTO mishkat_login_history SELECT ?,r.id,?,?,?,? FROM mishkat_roster r JOIN mishkat_sessions s ON s.username=r.username AND s.id=? WHERE r.username=?').bind(sessionId,now,metadata.device,metadata.browser,metadata.network,sessionId,username));if(mfa)writes.push(d.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?)').bind(sessionId,now+duration*1000,await ownerMfaTag()));writes.push(d.prepare('DELETE FROM mishkat_sessions WHERE expires<=?').bind(now),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE expires<=? OR session_id NOT IN (SELECT id FROM mishkat_sessions)').bind(now));const result=await d.batch(writes);if(result[0].meta.changes===1)active.push(c);});
  if(!active.length)return {ok:false as const,message:'الحساب غير متاح. يرجى التواصل مع الإدارة.'};
  const options={httpOnly:true,secure:true,sameSite:'strict' as const,path:'/',...(remember?{maxAge:duration}:{})};setCookie('mishkat_remember',remember?'1':'0',options);setCookie(cookieName,token,options);
  return {ok:true as const,message:'',complexes:active,isOwner:owner};

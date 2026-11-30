@@ -1106,3 +1106,8 @@ html[data-mishkat-palette] .mishkat .dashboard-refresh:disabled{background:var(-
 .mishkat .tajweed-gray{color:var(--tj-gray)}
 
 .mishkat .role-preview-shell{max-width:1000px;width:100%;box-sizing:border-box;margin:0 auto;padding:clamp(12px,3vw,30px);min-height:65vh}
+
+/* Shared Arabic search controls: fixed RTL alignment including empty placeholders. */
+.mishkat .smart-search,.mishkat .search-shell{direction:rtl;text-align:right}.mishkat .search-shell input[type=search]{direction:rtl;text-align:right!important}.mishkat .search-shell input[type=search]::placeholder{direction:rtl;text-align:right}.mishkat .account-session-panel{display:grid;gap:10px}.mishkat .session-row{display:grid;gap:8px;min-width:0}.mishkat .session-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}.mishkat .session-meta>span{overflow-wrap:anywhere}.mishkat .session-row .actions{flex-wrap:wrap}
+
+.mishkat .role-preview-shell{max-width:none;padding:0;width:100%;min-height:75vh}.mishkat .role-preview{display:block}.mishkat .role-preview-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:5}.mishkat .role-preview-topbar b{display:flex;align-items:center;gap:6px}.mishkat .role-preview-topbar .actions{flex-wrap:wrap}.mishkat .role-preview>.staff-form{max-width:850px;margin:16px auto}.mishkat .role-preview .content{min-width:0}
