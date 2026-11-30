@@ -39,3 +39,13 @@ assert.ok(accountsMarkup.indexOf('حفظ التعديل')<accountsMarkup.indexOf
 console.log('Inline disclosure order checks passed');
 
 assert.ok(route.includes('className="login-input-shell"'));assert.ok(route.includes('className="login-input-shell login-password-shell"'));assert.ok(route.includes('className="login-eye"'));assert.ok(accountPanel.includes("selectedPeople.length>20"));assert.ok(accountPanel.includes("await deletePerson({data:{id:p.id}})"));assert.ok(accountPanel.includes("bulkReview"));console.log('Login field and explicit bulk deletion wiring passed');
+
+assert.ok(route.includes('src="/assets/mishkat-login-original.webp" width={1122} height={1402}')||route.includes('width={1122} height={1402} fetchPriority="high"'));
+assert.ok(route.includes('className="login-wrap login-full-layout"'));
+assert.ok(route.includes('className="login-journey-art"'));
+assert.ok(!route.includes('src="/assets/mishkat-login-journey.webp"'));
+const originalArtwork=readFileSync('public/assets/mishkat-login-original.webp');
+assert.equal(originalArtwork.length,217562);
+assert.equal(originalArtwork.subarray(0,4).toString(),'RIFF');
+assert.equal(originalArtwork.subarray(8,12).toString(),'WEBP');
+console.log('Full original Quran artwork and responsive layout wiring passed');
