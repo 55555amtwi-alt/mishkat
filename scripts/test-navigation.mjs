@@ -27,3 +27,5 @@ console.log('Global product motion wiring and attendance color safeguards passed
 
 reduced=false;y=1000;returnToPageTop(()=>done++,'save');step(500);assert.ok(y>0&&y<1000);assert.equal(done,4);step(1000);assert.equal(y,0);assert.equal(done,5);
 console.log('Confirmed-save slow scroll timing passed');
+
+const dashboard=readFileSync('src/components/ManagementDashboard.tsx','utf8');assert.ok(dashboard.includes("returnToPageTop(finish,'save')"));assert.ok(dashboard.includes("notifySuccess('تم حفظ ترتيب بطاقاتي.',5000,false)"));assert.ok(dashboard.includes("className=\"primary save-motion-button\" disabled={prefBusy} aria-busy={prefBusy}"));console.log('Dashboard preferences: retain form until slow scroll completes and show pending state');

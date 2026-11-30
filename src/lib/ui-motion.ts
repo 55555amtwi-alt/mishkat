@@ -11,7 +11,7 @@ export function returnToPageTop(done:()=>void,mode:'navigation'|'save'='navigati
  let frame=0,finished=false;const duration=mode==='save'?Math.min(1350,Math.max(900,650+Math.sqrt(start)*15)):Math.min(800,Math.max(400,300+Math.sqrt(start)*12)),begin=performance.now();
  const cleanup=()=>{cancelAnimationFrame(frame);window.removeEventListener('wheel',interrupt);window.removeEventListener('touchstart',interrupt);};
  const finish=()=>{if(finished)return;finished=true;cleanup();window.scrollTo({top:0,behavior:'instant'});done();};
- const interrupt=()=>finish();
+ const interrupt=()=>{if(mode==='navigation')finish();};
  const tick=(now:number)=>{if(finished)return;if(!motionAllowed()){finish();return;}const t=Math.min(1,(now-begin)/duration);const remaining=Math.round(start*Math.pow(1-t,3));if(root)root.scrollTop=remaining;else window.scrollTo({top:remaining,behavior:'instant'});if(t===1)finish();else frame=requestAnimationFrame(tick);};
  window.addEventListener('wheel',interrupt,{passive:true});window.addEventListener('touchstart',interrupt,{passive:true});
  frame=requestAnimationFrame(tick);
