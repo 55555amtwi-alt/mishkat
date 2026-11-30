@@ -951,3 +951,5 @@ html[data-mishkat-palette] .mishkat .quick-attendance-options button:is(:active:
 .mishkat .dashboard-preference-row button{min-width:44px;min-height:44px}
 @media(max-width:560px){.mishkat .attendance-row:has(.quick-attendance-options){grid-template-columns:1fr;display:grid;gap:8px}.mishkat .quick-attendance-options{grid-template-columns:repeat(4,minmax(0,1fr))}.mishkat .missing-recitation-toggle{grid-template-columns:1fr 20px}.mishkat .missing-recitation-toggle small{grid-row:2;grid-column:1}}
 @media(prefers-reduced-motion:reduce){.mishkat .missing-recitation-days,.mishkat .missing-recitation-toggle .ui-icon,.mishkat .quick-attendance-options button{animation:none!important;transition:none!important}}
+
+.mishkat .global-search-trigger{min-width:44px;min-height:44px;padding:6px;justify-content:center}.mishkat .global-search-panel{max-width:960px;margin:10px auto;padding:12px;display:grid;gap:8px;animation:mishkat-product-card .64s var(--motion-ease) both}@media(max-width:680px){.mishkat .global-search-panel{margin:8px}.mishkat .header-actions{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.mishkat .global-search-panel{animation:none!important}}
