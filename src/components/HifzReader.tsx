@@ -20,6 +20,7 @@ const rules:Record<string,{name:string;description:string;color:string}>={
  h:{name:'همزة الوصل',description:'تثبت في الابتداء وتسقط في الوصل.',color:'gray'},
  s:{name:'حرف لا ينطق في هذا الموضع',description:'يراعى الرسم العثماني ووجه الأداء.',color:'gray'},
  l:{name:'اللام الشمسية',description:'تدغم اللام في الحرف الشمسي التالي.',color:'gray'},
+ c:{name:'الإخفاء الشفوي',description:'إخفاء الميم الساكنة عند الباء مع الغنة.',color:'purple'},
  w:{name:'الإدغام الشفوي',description:'إدغام الميم الساكنة في الميم التالية مع الغنة.',color:'green'},
  b:{name:'إدغام المتقاربين',description:'إدغام الحرفين المتقاربين في مواضعه المروية.',color:'gray'},
 };
