@@ -49,3 +49,7 @@ assert.equal(originalArtwork.length,217562);
 assert.equal(originalArtwork.subarray(0,4).toString(),'RIFF');
 assert.equal(originalArtwork.subarray(8,12).toString(),'WEBP');
 console.log('Full original Quran artwork and responsive layout wiring passed');
+
+const noticeHook=readFileSync('src/lib/use-unread-notices.ts','utf8'),noticeApi=readFileSync('src/lib/notification-center.functions.ts','utf8'),noticeCenter=readFileSync('src/components/NotificationCenter.tsx','utf8'),noticeCss=readFileSync('src/mishkat.css','utf8');
+assert.ok(route.includes('nav-unread-badge'));assert.ok(route.includes('incoming-notice-popup'));assert.ok(route.includes('revision={unread.revision}'));assert.ok(noticeApi.includes('ids:(await notices(a)).filter(n=>!n.read)'));assert.ok(noticeHook.includes('result.scope!==scope'));assert.ok(noticeHook.includes('30000'));assert.ok(noticeCenter.includes('noticeChanged();await load()'));assert.ok(noticeCss.includes('aspect-ratio:2.15/1'));assert.ok(noticeCss.includes('object-position:50% 69%'));
+console.log('Responsive cropped login banner and scoped unread notification wiring passed');
