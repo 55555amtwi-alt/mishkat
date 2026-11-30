@@ -1,6 +1,8 @@
 import type {ReactNode} from 'react';
-export type IconName='search'|'close'|'check'|'users'|'userPlus'|'book'|'calendar'|'chart'|'shield'|'layers'|'home'|'sun'|'moon'|'logout'|'eye'|'eyeOff'|'save'|'trash'|'edit'|'download'|'print'|'chevron'|'plus'|'refresh'|'play'|'pause'|'more'|'alert';
+export type IconName='user'|'lock'|'search'|'close'|'check'|'users'|'userPlus'|'book'|'calendar'|'chart'|'shield'|'layers'|'home'|'sun'|'moon'|'logout'|'eye'|'eyeOff'|'save'|'trash'|'edit'|'download'|'print'|'chevron'|'plus'|'refresh'|'play'|'pause'|'more'|'alert';
 const paths:Record<IconName,ReactNode>={
+ user:<><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></>,
+ lock:<><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></>,
  alert:<><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></>,
  search:<><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></>,
  close:<path d="m6 6 12 12M18 6 6 18"/>,

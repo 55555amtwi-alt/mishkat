@@ -45,3 +45,7 @@ The project owner's instructions in current and previous conversations remain cu
 - Production rollout: preserve production Worker and database binding, all messaging and AI configuration. Test changes before publishing; no destructive migrations or real messages during testing.
 
 - Confirmed save operations should show progress and a success animation, followed by a smooth 900–1350 ms scroll to the page top; never scroll on save failure. Explicit fast next-student mode takes precedence. Preserve semantic colors and reduced-motion preference.
+
+- Header appearance switch is icon-only (sun/moon), accessible name retained; keep logo, organization name, search and account menu within viewport. Manage directors only from current organization settings, owner-only with server checks. Account management opens student-only list by default with independent teacher and supervisor tabs, role-scoped search and counts.
+
+- Bulk account deletion must be opt-in, category-specific, explicitly selected, with a review of names and a separate confirmation. Reuse authorized per-account 30-day trash and audit workflow, never bypass owner-only supervisor deletion. Maximum 20 per operation, report partial failures accurately; do not execute deletions in tests against production. Login username/password fields have equal dimensions with visibility icon inside password field.
