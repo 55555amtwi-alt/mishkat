@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mishkat",
+  "name": "mishkat-preview",
   "main": "src/server.ts",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": [
@@ -13,9 +13,13 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "mishkat-db",
-      "database_id": "9235196e-4c89-45a2-bb43-3aea4ca162e0",
+      "database_name": "mishkat-preview-db",
+      "database_id": "75ffd006-c213-43af-9932-5f6f9a629235",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "preview_urls": false,
+  "vars": {
+    "MISHKAT_ENVIRONMENT": "preview"
+  }
 }
