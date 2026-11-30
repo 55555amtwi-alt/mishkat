@@ -21,5 +21,6 @@
   "preview_urls": false,
   "vars": {
     "MISHKAT_ENVIRONMENT": "preview"
-  }
+  },
+  "keep_vars": true
 }
