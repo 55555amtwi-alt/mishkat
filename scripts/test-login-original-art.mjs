@@ -5,7 +5,22 @@ const source=readFileSync(new URL('../src/routes/index.tsx',import.meta.url),'ut
 const art=readFileSync(new URL('../public/assets/mishkat-login-original.webp',import.meta.url));
 const hash=createHash('sha1').update('blob '+art.length+'\0').update(art).digest('hex');
 assert.equal(hash,'5c083bdba651a55a22ce19a8d2b7734eba54e9a6');
-assert.ok(source.includes('<figure className="login-original-art"><img src="/assets/mishkat-login-original.webp"'));
+assert.ok(source.includes('<figure className="login-journey-art"><img src="/assets/mishkat-login-original.webp"'));
 assert.ok(source.includes('بيئة مشكاة التجريبية'));
 assert.ok(source.includes('demo-entry-button'));
 console.log('Original login artwork matches production byte for byte.');
+
+const css=readFileSync(new URL('../src/mishkat.css',import.meta.url),'utf8');
+const login=source.match(/:!user\?<div className="login-shell">[\s\S]*?<\/section><\/div><\/div>:!user\.policyAccepted\?/)[0];
+assert.ok(!login.includes('className="login-identity"'));
+assert.ok(login.includes('<figcaption><span className="journey-rule" aria-hidden="true"/><strong>رحلتك مع القرآن</strong><span>تبدأ بآية</span></figcaption>'));
+assert.ok(login.includes('className="login-wrap login-full-layout"'));
+assert.ok(login.includes('className="login-password-shell"')||login.includes('className="login-input-shell login-password-shell"'));
+assert.ok(login.includes('className="login-eye"'));
+assert.ok(source.includes('className="mode appearance-icon-only"'));
+assert.ok(css.includes('grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)'));
+assert.ok(css.includes('aspect-ratio:2.15/1'));
+assert.ok(css.includes('object-position:50% 69%'));
+assert.ok(css.includes('@media(max-width:899px)'));
+assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
+console.log('Login parity: header, image, caption, responsive layout and accessible controls verified.');
