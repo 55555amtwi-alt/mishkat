@@ -1,3 +1,4 @@
+import {parseLearningStart} from './learning-plan';
 import {validLoginCode,phoneLoginCode} from './credential-policy';
 import {operationBatch} from './operation-history.server';
 import {snapshotDeletion,purgeExpiredTrash} from './trash.server';
@@ -77,7 +78,7 @@ export const createPerson=createServerFn({method:'POST'}).validator(z.object({ro
  if(student&&!x.guardianProcessing)throw Error('Guardian authorization required');
  const loginCode=phoneLoginCode(x.phone);
  if(!validLoginCode(x.role,loginCode))throw Error('Invalid login code');
- if(student&&(x.full_name.split(/\s+/).length<3||!x.birthDate||!validBirthDate(x.birthDate)||!x.nationality||!x.grade||!validGrades.includes(x.grade)||!x.memorizationStart||!x.reviewStart))throw Error('Invalid student details');
+ if(student&&(x.full_name.split(/\s+/).length<3||!x.birthDate||!validBirthDate(x.birthDate)||!x.nationality||!x.grade||!validGrades.includes(x.grade)||!parseLearningStart(x.memorizationStart)||!parseLearningStart(x.reviewStart)||!x.memorizationDirection||!x.reviewDirection))throw Error('Invalid student details');
  const salt=crypto.randomUUID().replaceAll('-',''),memberId=crypto.randomUUID();
  const insert=d.prepare('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)').bind(memberId,x.username,x.full_name,x.role,JSON.stringify(x.role==='supervisor'?x.permissions:[]),student?x.circle??null:null,salt,await deriveCode(loginCode,salt),Date.now());
  const contact=d.prepare('INSERT INTO mishkat_person_contacts(person_id,identity_number,phone) VALUES(?,?,?)').bind(memberId,x.username,x.phone);
