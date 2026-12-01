@@ -13,9 +13,10 @@ async function staff(){const a=await actor();if(!canAsk(a.role))throw Error('Una
 async function owner(){const a=await staff();if(a.role!=='owner')throw Error('Unauthorized');return a;}
 const permission=(a:Awaited<ReturnType<typeof staff>>)=>canRequest(a.role,JSON.parse(a.permissions));
 type RequestRow={id:string;requester_id:string;requester_name:string;description:string;created_at:number;state:'submitted'|'prepared'|'approved'|'rejected';prepared_ref:string|null;prepared_sha:string|null;prepared_at:number|null;decision_at:number|null;decision_note:string|null};
-export const assistantStatus=createServerFn({method:'GET'}).handler(async()=>{const a=await staff(),c=config();return {canRequest:permission(a),owner:a.role==='owner',aiConfigured:!!(c.MISHKAT_AI_API_KEY&&c.MISHKAT_AI_MODEL)};});
+export const assistantStatus=createServerFn({method:'GET'}).handler(async()=>{const a=await staff(),c=config();return {canRequest:permission(a),owner:a.role==='owner',aiConfigured:currentComplex()!=='demo'&&!!(c.MISHKAT_AI_API_KEY&&c.MISHKAT_AI_MODEL)};});
 export const askMishkat=createServerFn({method:'POST'}).validator(z.object({question:z.string().trim().min(2).max(1200),useAI:z.boolean()})).handler(async({data:x})=>{
  const a=await staff();if(!safeQuestion(x.question))return {answer:'احذف أرقام الهوية والجوال والبريد ومفاتيح الدخول من السؤال، ثم أعد المحاولة.',source:'guide' as const};
+ if(currentComplex()==='demo')return {answer:faq.find(r=>r.terms.test(x.question))?.answer??'هذه إجابة محلية تجريبية؛ لم يتم الاتصال بخدمة ذكاء اصطناعي خارجية.',source:'guide' as const};
  const c=config();if(!x.useAI||!c.MISHKAT_AI_API_KEY||!c.MISHKAT_AI_MODEL){return {answer:faq.find(r=>r.terms.test(x.question))?.answer??'لا توجد إجابة مطابقة في دليل مشكاة المحلي. خدمة الذكاء الاصطناعي تحتاج تفعيلًا من المالك.',source:'guide' as const};}
  const d=database(),day=saudiToday();
  const quota=await d.prepare('INSERT INTO mishkat_ai_usage(actor_id,day,used) SELECT ?,?,1 WHERE (SELECT COALESCE(SUM(used),0) FROM mishkat_ai_usage WHERE day=?)<50 ON CONFLICT(actor_id,day) DO UPDATE SET used=used+1 WHERE used<8 AND (SELECT COALESCE(SUM(used),0) FROM mishkat_ai_usage WHERE day=?)<50').bind(a.id,day,day,day).run();
