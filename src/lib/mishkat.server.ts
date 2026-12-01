@@ -2,7 +2,7 @@ import {loginClientMetadata} from './login-client-metadata';
 import {ensureDemoSchema,seedDemoData} from './demo.server';
 import {ownerName,ownerLoginAllowed} from './owner-identity';
 import {ownerLoginName} from './owner-identity.server';
-import {ensureSecurity,ownerMfaRequired,ownerMfaTag,verifyOwnerTotp,personKey,accepted,audit} from './security.server';
+import {ensureSecurity,ownerMfaRequired,ownerMfaTag,verifyOwnerTotp,personKey,accepted,audit,resetSecurityCache} from './security.server';
 import {idleSeconds,policyVersion} from './security-policy';
 import {normalizeDigits} from './normalize';
 import {complexes,currentComplex,globalDatabase,scopedDatabase,runInComplex,scopeSql} from './complex-scope.server';
@@ -81,6 +81,7 @@ export async function resetDemoSignIn(role:'student'|'teacher'|'supervisor',perm
  const db=globalDatabase(),rows=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'demo_mishkat_%'").all<{name:string}>();
  const drops=rows.results.filter(r=>/^demo_mishkat_[A-Za-z0-9_]+$/.test(r.name)).map(r=>db.prepare('DROP TABLE IF EXISTS "'+r.name.replaceAll('"','""')+'"'));
  if(drops.length)await db.batch(drops);
+ resetSecurityCache('demo');
  return demoSignIn(role,permissions);
 }
 export async function availableComplexes(){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await complexes();if(a.person==='owner')return all;const value=getCookie(sessionCookieName());if(!value)return [];const id=await digest(value),now=Date.now();const list:typeof all=[];for(const c of all){if(await scopedDatabase(c.id).prepare('SELECT id FROM mishkat_sessions WHERE id=? AND expires>?').bind(id,now).first())list.push(c);}return list;}
