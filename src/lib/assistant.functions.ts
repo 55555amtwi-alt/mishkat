@@ -3,6 +3,7 @@ import {z} from 'zod';
 import {env} from 'cloudflare:workers';
 import {actor} from './attendance.server';
 import {database} from './mishkat.server';
+import {currentComplex} from './complex-scope.server';
 import {ensureSecurity,auditStatements} from './security.server';
 import {canAsk,canRequest,safeQuestion,validPreparedRef} from './assistant-access';
 import {guide,faq} from './assistant-guide';
