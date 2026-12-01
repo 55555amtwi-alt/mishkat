@@ -3,9 +3,9 @@ import {globalDatabase,scopedDatabase} from './complex-scope.server';
 import {saudiToday} from './school';
 import {policyVersion} from './security-policy';
 
-export async function ensureDemoSchema(){
+export async function ensureDemoSchema(scope:string){
  const db=globalDatabase();
- await db.batch(schema.map(sql=>db.prepare(scopeSql(sql,'demo'))));
+ await db.batch(schema.map(sql=>db.prepare(scopeSql(sql,scope))));
 }
 function dayOffset(base:string,offset:number){
  const [y,m,d]=base.split('-').map(Number);
@@ -15,8 +15,8 @@ function ageAt(date:string){
  const [y,m,d]=date.split('-').map(Number),now=new Date(),n=now.getUTCFullYear()-y;
  return n-(now.getUTCMonth()+1<m||now.getUTCMonth()+1===m&&now.getUTCDate()<d?1:0);
 }
-export async function seedDemoData(){
- const d=scopedDatabase('demo');
+export async function seedDemoData(scope:string){
+ const d=scopedDatabase(scope);
  if(await d.prepare('SELECT id FROM mishkat_roster LIMIT 1').first())return;
  const today=saudiToday(),now=Date.now();
  const supervisors=[
