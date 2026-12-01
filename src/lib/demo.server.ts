@@ -114,6 +114,6 @@ export async function seedDemoData(){
   statements.push(d.prepare('INSERT INTO mishkat_admin_audit(id,actor_id,action,target_id,recorded_at) VALUES(?,?,?,?,?)').bind(id,actor.id,i%2?'saveRecitation':'putAttendance',target.id,now-i*7200000));
   statements.push(d.prepare('INSERT INTO mishkat_audit_details(audit_id,actor_name,actor_role,target_name,target_role,detail) VALUES(?,?,?,?,?,?)').bind(id,actor.full_name,actor===teachers[0]?'teacher':'supervisor',target.full_name,'student','سجل توضيحي تجريبي'));
  }
- await d.batch(statements.slice(0,40));
- for(let i=40;i<statements.length;i+=40)await d.batch(statements.slice(i,i+40));
+ await d.batch(statements.slice(0,80));
+ for(let i=80;i<statements.length;i+=80)await d.batch(statements.slice(i,i+80));
 }
