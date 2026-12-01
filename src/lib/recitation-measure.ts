@@ -33,3 +33,19 @@ export function nextRange(last:Verse,pages:number,descending=false,limit?:{min:n
  for(let n=from.surah;n>=(limit?.min??1);n--){let k=layout.surahFirst[n-1]+(n===from.surah?from.ayah-1:0),end=layout.surahFirst[n-1]+layout.surahCounts[n-1];for(;k<end;k++){const p=boundary(layout.pageStarts,layout.ayahStarts[k]);if(p!==prevPage){if(remaining===0)return {from,to:lastVerse};remaining--;prevPage=p;}lastVerse=fromIndex(k);}}
  return {from,to:lastVerse};
 }
+
+ // Count distinct physical Mushaf lines, not faces or screen wrapping. Keep complete verses;
+ // a long boundary verse may exceed the target, and the final range may be shorter.
+ export function nextRangeLines(last:Verse,lines:number,descending=false,limit?:{min:number;max:number}):Range|null{
+ if(!Number.isInteger(lines)||lines<1||lines>9060)return null;
+ let start=verseIndex(last)+1;
+ if(descending&&last.ayah===layout.surahCounts[last.surah-1]){if(last.surah<=1)return null;start=layout.surahFirst[last.surah-2];}
+ if(start>=layout.ayahStarts.length)return null;
+ const from=fromIndex(start);if(limit&&(from.surah<limit.min||from.surah>limit.max))return null;
+ const seen=new Set<number>();let to=from;
+ const add=(i:number)=>{const [a,b]=wordInterval(i,i);for(let n=boundary(layout.lineStarts,a);n<=boundary(layout.lineStarts,b-1);n++)seen.add(n);to=fromIndex(i);return seen.size>=lines;};
+ if(!descending){const end=limit?layout.surahFirst[limit.max-1]+layout.surahCounts[limit.max-1]:layout.ayahStarts.length;for(let i=start;i<end;i++)if(add(i))break;}
+ else {outer:for(let surah=from.surah;surah>=(limit?.min??1);surah--){const first=layout.surahFirst[surah-1];for(let i=surah===from.surah?start:first;i<first+layout.surahCounts[surah-1];i++)if(add(i))break outer;}}
+ return {from,to};
+ }
+ 
