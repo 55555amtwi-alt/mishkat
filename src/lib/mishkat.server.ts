@@ -76,6 +76,13 @@ export async function demoSignIn(role:'student'|'teacher'|'supervisor',permissio
  const options={httpOnly:true,secure:true,sameSite:'strict' as const,path:'/',maxAge:idleSeconds};
  setCookie('mishkat_demo_remember','1',options);setCookie(demoCookieName,token,options);return true;
 }
+export async function resetDemoSignIn(role:'student'|'teacher'|'supervisor',permissions:string[]=[]){
+ if(currentComplex()!=='demo')throw Error('Demo mode only');
+ const db=globalDatabase(),rows=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'demo_mishkat_%'").all<{name:string}>();
+ const drops=rows.results.filter(r=>/^demo_mishkat_[A-Za-z0-9_]+$/.test(r.name)).map(r=>db.prepare('DROP TABLE IF EXISTS "'+r.name.replaceAll('"','""')+'"'));
+ if(drops.length)await db.batch(drops);
+ return demoSignIn(role,permissions);
+}
 export async function availableComplexes(){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await complexes();if(a.person==='owner')return all;const value=getCookie(sessionCookieName());if(!value)return [];const id=await digest(value),now=Date.now();const list:typeof all=[];for(const c of all){if(await scopedDatabase(c.id).prepare('SELECT id FROM mishkat_sessions WHERE id=? AND expires>?').bind(id,now).first())list.push(c);}return list;}
 export async function authorizeComplex(target:string){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await availableComplexes();if(!all.some(c=>c.id===target))throw Error('Unauthorized');if(a.person==='owner'){const value=getCookie(sessionCookieName());if(!value)throw Error('Unauthorized');const id=await digest(value),expires=Date.now()+idleSeconds*1000;await runInComplex(target,async()=>{await ensureSecurity();const d=database(),writes=[d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET expires=excluded.expires').bind(id,a.username,expires)];if(ownerMfaRequired())writes.push(d.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?) ON CONFLICT(session_id) DO UPDATE SET expires=excluded.expires,secret_tag=excluded.secret_tag').bind(id,expires,await ownerMfaTag()));await d.batch(writes);});}return true;}
 export function clearSessionCookies(){deleteCookie(sessionCookieName(),{path:'/'});deleteCookie(rememberCookieName(),{path:'/'});}
