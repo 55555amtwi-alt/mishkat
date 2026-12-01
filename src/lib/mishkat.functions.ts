@@ -1,7 +1,7 @@
 import {effectivePalette,readPalette} from './palette-store.server';
 import {ensureDemoSchema} from './demo.server';
 import {ownerLoginName} from './owner-identity.server';
-import {currentComplex,complexes} from './complex-scope.server';
+import {currentComplex,complexes,isDemoScope} from './complex-scope.server';
 import {accepted,ensureSecurity,ownerMfaRequired} from './security.server';
 import {policyVersion} from './security-policy';
 import { createServerFn } from '@tanstack/react-start';
@@ -16,13 +16,13 @@ export const logout = createServerFn({method:'POST'}).handler(async()=>{await si
 export const mySessionCount=createServerFn({method:'GET'}).handler(async()=>({count:await activeSessionCount()}));
 export const logoutAll=createServerFn({method:'POST'}).handler(async()=>{await signOutAll();return true;});
 export const profile = createServerFn({method:'GET'}).handler(async()=>{
- if(currentComplex()==='demo')await ensureDemoSchema();
+ if(isDemoScope(currentComplex())&&currentComplex()!=='demo')await ensureDemoSchema(currentComplex());
  const a=await rawAccount();if(!a)return null;
  const db=database();const member=a.person==='owner'?{role:'owner' as const,full_name:'خالد'}:await db.prepare('SELECT role,full_name FROM mishkat_roster WHERE id=?').bind(a.person).first<{role:'supervisor'|'teacher'|'student';full_name:string}>();if(!member)return null;
  const policyAccepted=await accepted(a.person);
  const pref=await db.prepare('SELECT theme FROM mishkat_preferences WHERE username=?').bind(a.username).first<{theme:string}>();
  const progress=policyAccepted&&member.role==='student'?await db.prepare('SELECT surah,ayah,state,changed FROM mishkat_progress WHERE username=? ORDER BY changed DESC').bind(a.username).all<{surah:number;ayah:number;state:string;changed:number}>():{results:[]};
- const complexId=currentComplex(),complexName=complexId==='demo'?'مشكاة التجريبية':(await complexes()).find(c=>c.id===complexId)?.name??'جهة التحفيظ';
+ const complexId=currentComplex(),complexName=isDemoScope(complexId)?'مشكاة التجريبية':(await complexes()).find(c=>c.id===complexId)?.name??'جهة التحفيظ';
  const director=await db.prepare('SELECT person_id FROM mishkat_director WHERE id=1').first<{person_id:string}>();
  const [palette,organizationPalette]=policyAccepted?await Promise.all([effectivePalette(complexId,a.person),readPalette(complexId)]):[await readPalette(complexId),await readPalette(complexId)];
  return {palette,organizationPalette,complexId,complexName,isDirector:member.role==='supervisor'&&director?.person_id===a.person,policyAccepted,mfaEnabled:a.person==='owner'&&ownerMfaRequired(),username:a.person==='owner'?(ownerLoginName()??a.username):a.username,role:member.role,full_name:member.full_name,theme:pref?.theme==='dark'?'dark' as const:'light' as const,progress:progress.results};
