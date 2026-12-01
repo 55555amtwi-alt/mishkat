@@ -57,6 +57,32 @@ try{
    assert.match(icons[1].shape,/<rect/);
   }
   console.log('Step 7: user and lock icons verified in light and dark at '+width+'px');
+  // Step 8: icon-only theme control, usable on narrow screens and persisted on reload.
+  const toggle=page.locator('.login-header .mode.appearance-icon-only');
+  for(const theme of ['light','dark']){
+   const root=page.locator('html');
+   if(await root.getAttribute('data-mishkat-appearance')!==theme){
+    await toggle.click();
+    await page.waitForFunction(t=>document.documentElement.dataset.mishkatAppearance===t,theme);
+   }
+   const expected=theme==='dark'?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي';
+   await page.waitForFunction(label=>document.querySelector('.login-header .mode')?.getAttribute('aria-label')===label,expected);
+   assert.equal(await toggle.getAttribute('title'),expected);
+   assert.equal((await toggle.innerText()).trim(),'');
+   const dimensions=await toggle.evaluate(el=>{
+    const a=el.getBoundingClientRect(),b=el.querySelector('svg').getBoundingClientRect();
+    return {w:a.width,h:a.height,iw:b.width,ih:b.height,inside:a.left>=0&&a.right<=document.documentElement.clientWidth+1,circle:!!el.querySelector('svg circle')};
+   });
+   assert.ok(dimensions.inside&&dimensions.w>=44&&dimensions.h>=44,'Theme button touch target or viewport failed');
+   assert.ok(Math.abs(dimensions.iw-22)<1&&Math.abs(dimensions.ih-22)<1,'Theme icon size failed');
+   assert.equal(dimensions.circle,theme==='dark','Sun/moon icon mismatch');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('mishkat-display-theme')),theme);
+   await page.reload();
+   await page.locator('.login-journey-art').waitFor({state:'visible',timeout:25000});
+   await page.waitForFunction(t=>document.documentElement.dataset.mishkatAppearance===t,theme);
+   assert.equal(await toggle.getAttribute('aria-label'),expected);
+  }
+  console.log('Step 8: icon-only theme toggle and reload persistence verified at '+width+'px');
   await page.locator('#code').fill('synthetic-test-only');
   await page.locator('.login-eye').click();
   assert.equal(await page.locator('#code').getAttribute('type'),'text');
