@@ -1,8 +1,9 @@
 import {loginClientMetadata} from './login-client-metadata';
+import {ensureDemoSchema,seedDemoData} from './demo.server';
 import {ownerName,ownerLoginAllowed} from './owner-identity';
 import {ownerLoginName} from './owner-identity.server';
 import {ensureSecurity,ownerMfaRequired,ownerMfaTag,verifyOwnerTotp,personKey,accepted,audit} from './security.server';
-import {idleSeconds} from './security-policy';
+import {idleSeconds,policyVersion} from './security-policy';
 import {normalizeDigits} from './normalize';
 import {complexes,currentComplex,globalDatabase,scopedDatabase,runInComplex,scopeSql} from './complex-scope.server';
 import { env } from 'cloudflare:workers';
@@ -54,12 +55,30 @@ export async function signIn(username:string,code:string,remember:boolean,otp:st
  const options={httpOnly:true,secure:true,sameSite:'strict' as const,path:'/',...(remember?{maxAge:duration}:{})};setCookie('mishkat_remember',remember?'1':'0',options);setCookie(cookieName,token,options);
  return {ok:true as const,message:'',complexes:active,isOwner:owner};
 }
+export async function demoSignIn(role:'student'|'teacher'|'supervisor',permissions:string[]=[]){
+ if(currentComplex()!=='demo')throw Error('Demo mode only');
+ await ensureDemoSchema();
+ await signOut();
+ await runInComplex('demo',async()=>{await ensureSecurity();await seedDemoData();});
+ const username=role==='student'?'demo-student':role==='teacher'?'demo-teacher':'demo-supervisor';
+ const now=Date.now(),token=crypto.randomUUID()+crypto.randomUUID(),sessionId=await digest(token),expires=now+idleSeconds*1000;
+ await runInComplex('demo',async()=>{
+  const d=database(),member=await d.prepare('SELECT id FROM mishkat_roster WHERE username=? AND role=?').bind(username,role).first<{id:string}>();
+  if(!member)throw Error('Demo account unavailable');
+  if(role==='supervisor')await d.prepare('UPDATE mishkat_roster SET permissions=? WHERE id=?').bind(JSON.stringify([...new Set(permissions)]),member.id).run();
+  await d.batch([d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,username,expires),d.prepare('INSERT OR IGNORE INTO mishkat_policy_acceptance VALUES(?,?,?)').bind(member.id,policyVersion,now)]);
+  const metadata=loginClientMetadata(getRequestHeader('user-agent')??'',getRequestHeader('cf-connecting-ip')??'');
+  await d.prepare('INSERT OR REPLACE INTO mishkat_login_history(session_id,person_id,logged_at,device,browser,network) VALUES(?,?,?,?,?,?)').bind(sessionId,member.id,now,metadata.device,metadata.browser,metadata.network).run();
+ });
+ const options={httpOnly:true,secure:true,sameSite:'strict' as const,path:'/',maxAge:idleSeconds};
+ setCookie('mishkat_remember','1',options);setCookie(cookieName,token,options);return true;
+}
 export async function availableComplexes(){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await complexes();if(a.person==='owner')return all;const value=getCookie(cookieName);if(!value)return [];const id=await digest(value),now=Date.now();const list:typeof all=[];for(const c of all){if(await scopedDatabase(c.id).prepare('SELECT id FROM mishkat_sessions WHERE id=? AND expires>?').bind(id,now).first())list.push(c);}return list;}
 export async function authorizeComplex(target:string){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await availableComplexes();if(!all.some(c=>c.id===target))throw Error('Unauthorized');if(a.person==='owner'){const value=getCookie(cookieName);if(!value)throw Error('Unauthorized');const id=await digest(value),expires=Date.now()+idleSeconds*1000;await runInComplex(target,async()=>{await ensureSecurity();const d=database(),writes=[d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET expires=excluded.expires').bind(id,a.username,expires)];if(ownerMfaRequired())writes.push(d.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?) ON CONFLICT(session_id) DO UPDATE SET expires=excluded.expires,secret_tag=excluded.secret_tag').bind(id,expires,await ownerMfaTag()));await d.batch(writes);});}return true;}
 export function clearSessionCookies(){deleteCookie(cookieName,{path:'/'});deleteCookie('mishkat_remember',{path:'/'});}
 export async function signOut() {
   const value=getCookie(cookieName);
-  if(value){const id=await digest(value);for(const c of await complexes())await runInComplex(c.id,async()=>{await ensureSecurity();const d=database();await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);});}
+  if(value){const id=await digest(value),scopes=[...new Set([...(await complexes()).map(c=>c.id),currentComplex()])];for(const scope of scopes)await runInComplex(scope,async()=>{await ensureSecurity();const d=database();await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);});}
   clearSessionCookies();
 }
 
@@ -78,7 +97,7 @@ export async function signOutAll(){
  const a=await rawAccount();if(!a)throw Error('Unauthorized');
  const owner=a.person==='owner',current=currentComplex(),value=getCookie(cookieName);
  if(!value)throw Error('Unauthorized');
- const tokenId=await digest(value),all=await complexes();
+ const tokenId=await digest(value),all=await complexes();if(!all.some(c=>c.id===current))all.push({id:current,name:current==='demo'?'مشكاة التجريبية':'جهة التحفيظ'});
  // One atomic D1 batch. Non-owner usernames are independent in each organization.
  // In other organizations remove only the current browser's session, as ordinary logout does.
  const writes=all.flatMap(c=>{const d=scopedDatabase(c.id);
