@@ -1,6 +1,6 @@
 import {draftKey,readDraft,writeDraft,clearDraft} from '../lib/drafts';
 import {notifySuccess,notifyError} from '../lib/toasts';
-import {measureRecitation,rangeForPages,pageForVerse} from '../lib/recitation-measure';
+import {measureRecitation,rangeForPages,pageForVerse,parseMushafPage} from '../lib/recitation-measure';
 import {RecitationMushaf,verseLabel} from './RecitationMushaf';
 import {normalizeDigits} from '../lib/normalize';
 import {UiIcon} from './Ui';
@@ -33,11 +33,11 @@ function EntryForm({circle,date,student,kind,entry,onSaved,range,draftScope}:{dr
  const [pending,setPending]=useState<Draft|null>(()=>readDraft(key,baseline,(v):v is Draft=>{if(!v||typeof v!=='object')return false;const d=v as Draft;return typeof d.none==='boolean'&&validVerse(d.from)&&validVerse(d.to)&&(d.grade===''||grades.includes(d.grade));}));
  function change(next:Draft){setNone(next.none);setFrom(next.from);setTo(next.to);setGrade(next.grade);setPending(null);setNote(writeDraft(key,baseline,next)?'مسودة محفوظة على هذا الجهاز، لم تُعتمد.':'تعذر حفظ المسودة محليًا.');}
  
- const pageRange=mode==='pages'?rangeForPages(Number(startPage),Number(endPage)):null;
+ const pageRange=mode==='pages'?rangeForPages(parseMushafPage(startPage),parseMushafPage(endPage)):null;
  const chosen=mode==='pages'?pageRange:{from,to};
  let amount:{lines:number;pages:number}|null=null;
  if(!none&&chosen&&valid(chosen.from.surah)&&valid(chosen.to.surah)){try{amount=measureRecitation(chosen);}catch{}}
- function setPages(a:string,b:string){setStartPage(a);setEndPage(b);const r=rangeForPages(Number(a),Number(b));if(r&&valid(r.from.surah)&&valid(r.to.surah))change({none,from:r.from,to:r.to,grade});}
+ function setPages(a:string,b:string){setStartPage(a);setEndPage(b);const r=rangeForPages(parseMushafPage(a),parseMushafPage(b));if(r&&valid(r.from.surah)&&valid(r.to.surah))change({none,from:r.from,to:r.to,grade});}
  function switchMode(next:'verses'|'pages'){if(next==='pages'){const a=pageForVerse(from),b=pageForVerse(to);setPages(String(Math.min(a,b)),String(Math.max(a,b)));}setMode(next);}
  function choose(v:Verse,end:'from'|'to'){const base=chosen??{from,to};setMode('verses');change({none:false,from:end==='from'?v:base.from,to:end==='to'?v:base.to,grade});}
 
