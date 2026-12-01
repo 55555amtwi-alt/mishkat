@@ -24,6 +24,9 @@ assert.ok(auth.includes("if(currentComplex()!=='demo')throw Error('Demo mode onl
 assert.ok(auth.includes("const demoCookieName = 'mishkat_demo_session'"));
 assert.ok(auth.includes("currentComplex()==='demo'?demoCookieName:cookieName"));
 assert.ok(auth.includes("scopes=currentComplex()==='demo'?['demo']"));
+assert.ok(auth.includes('resetDemoSignIn'));
+assert.ok(api.includes('resetDemoLogin'));
+assert.ok(route.includes('إعادة ضبط البيانات الافتراضية'));
 assert.ok(auth.includes('ensureDemoSchema()'));
 assert.ok(api.includes("if(currentComplex()==='demo')await ensureDemoSchema()"));
 const scopes=read('src/lib/complex-scope.server.ts');
