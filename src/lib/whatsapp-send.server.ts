@@ -1,9 +1,9 @@
 import {env} from 'cloudflare:workers';
 import {database} from './mishkat.server';
-import {currentComplex} from './complex-scope.server';
+import {currentComplex,isDemoScope} from './complex-scope.server';
 import {batchTemplateName,batchTemplateLanguage} from './batch-report-template';
 const decode=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-export async function reportSender(){if(currentComplex()==='demo')return async()=>({state:'accepted' as const,messageId:'demo-'+crypto.randomUUID(),code:null});try{
+export async function reportSender(){if(isDemoScope(currentComplex()))return async()=>({state:'accepted' as const,messageId:'demo-'+crypto.randomUUID(),code:null});try{
  const row=await database().prepare('SELECT phone_id,token_cipher,token_iv FROM mishkat_whatsapp_config WHERE id=1').first<{phone_id:string;token_cipher:string;token_iv:string}>();
  if(!row||!/^\d{5,32}$/.test(row.phone_id))return null;
  const bytes=decode((env as {MISHKAT_WHATSAPP_ENCRYPTION_KEY?:string}).MISHKAT_WHATSAPP_ENCRYPTION_KEY?.trim()||'');if(bytes.length!==32)return null;
