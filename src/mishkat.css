@@ -1111,3 +1111,16 @@ html[data-mishkat-palette] .mishkat .dashboard-refresh:disabled{background:var(-
 .mishkat .smart-search,.mishkat .search-shell{direction:rtl;text-align:right}.mishkat .search-shell input[type=search]{direction:rtl;text-align:right!important}.mishkat .search-shell input[type=search]::placeholder{direction:rtl;text-align:right}.mishkat .account-session-panel{display:grid;gap:10px}.mishkat .session-row{display:grid;gap:8px;min-width:0}.mishkat .session-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}.mishkat .session-meta>span{overflow-wrap:anywhere}.mishkat .session-row .actions{flex-wrap:wrap}
 
 .mishkat .role-preview-shell{max-width:none;padding:0;width:100%;min-height:75vh}.mishkat .role-preview{display:block}.mishkat .role-preview-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:5}.mishkat .role-preview-topbar b{display:flex;align-items:center;gap:6px}.mishkat .role-preview-topbar .actions{flex-wrap:wrap}.mishkat .role-preview>.staff-form{max-width:850px;margin:16px auto}.mishkat .role-preview .content{min-width:0}
+
+/* Shared full-site demo entry and sandbox banner */
+.mishkat .demo-launcher{width:min(100%,860px);margin:18px auto;gap:14px}
+.mishkat .demo-launcher>h2{margin-bottom:2px}
+.mishkat .demo-launcher .demo-permission-grid{max-height:min(54vh,560px);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px}
+.mishkat .demo-launcher .demo-permission-grid .actions{display:flex;flex-wrap:wrap;gap:8px}
+.mishkat .demo-launcher .permission-card{min-width:0}
+.mishkat .demo-launch-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px}
+.mishkat .demo-mode-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 16px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+.mishkat .demo-mode-banner>div:first-child{display:grid;gap:4px;min-width:0}
+.mishkat .demo-mode-banner small{color:var(--muted);line-height:1.6}
+.mishkat .demo-mode-banner .actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.mishkat .demo-mode-banner{align-items:stretch}.mishkat .demo-mode-banner .actions{display:grid;grid-template-columns:1fr 1fr}.mishkat .demo-launcher{padding:14px}.mishkat .demo-launcher .demo-permission-grid{max-height:48vh}}
