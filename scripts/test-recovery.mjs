@@ -13,7 +13,7 @@ const run=(q,...args)=>database().prepare(q).bind(...args).run(),get=(q,...args)
 const sup={id:'s1',role:'supervisor',full_name:'Supervisor A'},sup2={id:'s2',role:'supervisor',full_name:'Supervisor B'},owner={id:'owner',role:'owner',full_name:'Owner'};let current=owner;
 const actor=async()=>current,ensureSecurity=async()=>{},audit=async()=>{};
 const createServerFn=()=>({validator:()=>({handler:fn=>fn})});
-const workloadWrites=new Function('database',compile('src/lib/workload-history.server.ts',true).replaceAll('export ','')+';return workloadWrites')(database);
+const {workloadWrites,lineWorkloadWrites}=new Function('database',compile('src/lib/workload-history.server.ts',true).replaceAll('export ','')+';return {workloadWrites,lineWorkloadWrites}')(database);
 const {recoveryView,undoSupervisorChange,restoreRetractedNotice}=new Function('database','actor','ensureSecurity','audit','createServerFn','z',compile('src/lib/recovery.functions.ts',true).replaceAll('export ','')+';return {recoveryView,undoSupervisorChange,restoreRetractedNotice}')(database,actor,ensureSecurity,audit,createServerFn,z);
 for(const id of ['main',other]){scope=id;for(const p of [{id:'student',role:'student',full_name:'Student'},sup,sup2])run('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)',p.id,p.id,p.full_name,p.role,'[]',null,'salt','verifier',0);}
 scope='main';
@@ -34,4 +34,25 @@ run('INSERT INTO mishkat_site_notices VALUES(?,?,?,?,?,?,?)','notice2','Owner no
 const view=await recoveryView({data:{supervisor:sup.id,offset:0}});assert.ok(view.changes.some(r=>r.id==='notice1'&&r.can_undo));assert.ok(!view.changes.some(r=>r.id==='notice2'||r.actor_id===sup2.id));
 assert.equal(await undo('notice2','notice'),false);run('INSERT INTO mishkat_site_notices VALUES(?,?,?,?,?,?,?)','owner-new','Owner notice','Text','all',null,'owner',Date.now());assert.equal(await undo('owner-new','notice'),true);assert.equal(await restoreRetractedNotice({data:'owner-new'}),true);assert.equal(await undo('notice1','notice'),true);assert.ok(get('SELECT id FROM mishkat_site_notices WHERE id=?','notice1'));assert.ok(get('SELECT notice_id FROM mishkat_notice_retractions WHERE notice_id=?','notice1'));assert.equal(await undo('notice1','notice'),false);assert.equal(await restoreRetractedNotice({data:'notice1'}),true);
 assert.equal(await undo(fourth),true);
+// New line assignments: independent targets, old page fallback, undo, and complex isolation.
+const effective=(kind)=>get("SELECT COALESCE((SELECT after_value FROM mishkat_workload_changes WHERE student_id=r.id AND kind=? AND id LIKE 'lines-%' AND reverted_at IS NULL ORDER BY seq DESC LIMIT 1), CASE WHEN ?='memorization' THEN w.memorization_pages*15 ELSE rw.pages*15 END,30) n FROM mishkat_roster r LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_review_workload rw ON rw.student_id=r.id WHERE r.id='student'",kind,kind).n;
+const lineChange=(kind,n,initial=false)=>{database().batch(lineWorkloadWrites(sup,'student',kind,n,initial));return get('SELECT id FROM mishkat_workload_changes ORDER BY seq DESC LIMIT 1').id;};
+scope=other;assert.equal(effective('memorization'),30);assert.equal(effective('review'),30);
+const init=lineChange('memorization',30,true);lineChange('review',30,true);assert.equal(await undo(init),false);
+const l1=lineChange('memorization',12),l2=lineChange('review',47),l3=lineChange('memorization',21);
+assert.equal(effective('memorization'),21);assert.equal(effective('review'),47);
+assert.equal(await undo(l1),false);assert.equal(await undo(l3),true);assert.equal(effective('memorization'),12);
+assert.equal(await undo(l1),true);assert.equal(effective('memorization'),30);
+scope='main';assert.equal(effective('memorization'),135);assert.equal(await undo(l2),false);
+scope=other;assert.equal(await undo(l2),true);assert.equal(effective('review'),30);
+const layout=JSON.parse(source('src/quran-layout.json'));
+const recitation=new Function('layout',compile('src/lib/recitation-measure.ts',true).replaceAll('export ','')+';return {nextRangeLines,measureRecitation}')(layout);
+for(const [last,descending] of [[{surah:2,ayah:1},false],[{surah:114,ayah:1},true],[{surah:78,ayah:1},true]])for(const amount of [1,12,30,47]){
+ const range=recitation.nextRangeLines(last,amount,descending);assert.ok(range);
+ assert.ok(recitation.measureRecitation(range).lines>=amount);
+}
+assert.equal(recitation.nextRangeLines({surah:114,ayah:6},30),null);
+assert.equal(recitation.nextRangeLines({surah:1,ayah:7},30,true),null);
+assert.equal(recitation.nextRangeLines({surah:2,ayah:1},0),null);
+console.log('Line workload: independent targets, legacy conversion, scoped rollback and actual Mushaf line ranges passed');
 sql.close();console.log('Recovery SQL: before-value restoration, later-edit protection, owner-only access, scoped isolation and notice retraction passed');
