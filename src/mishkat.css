@@ -1061,3 +1061,10 @@ html[data-mishkat-palette="p36"][data-mishkat-appearance="dark"]{--developer-sig
 .mishkat .login-header{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:12px;align-items:center}.mishkat .login-header>.brand{grid-column:1;grid-row:1;justify-self:start;min-width:0}.mishkat .login-header>.mode{grid-column:2;grid-row:1;justify-self:end}
 @media(min-width:900px){.mishkat .login-wrap.login-full-layout{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);max-width:1240px;align-items:start;gap:clamp(24px,3vw,44px)}.mishkat .login-journey-art{max-width:none;width:100%;aspect-ratio:2.15/1}.mishkat .login-journey-art img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 69%}.mishkat .login-journey-art figcaption{inset:0;align-content:center;justify-items:start;background:linear-gradient(270deg,rgba(12,20,17,.84),rgba(12,20,17,.53) 38%,rgba(12,20,17,.08) 80%,transparent)}.mishkat .login-journey-art figcaption>span:last-child{padding-block-end:0}}
 @media(max-width:899px){.mishkat .login-journey-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+
+/* Confirmed-save motion — same rules as production. */
+html[data-mishkat-palette] .mishkat .save-motion-button[aria-busy=true]{background:var(--button-main);color:var(--button-main-text);border-color:var(--button-main);cursor:wait;opacity:.85}
+.mishkat .save-motion-button[aria-busy=true] .ui-icon{animation:dashboard-refresh-spin 1.1s linear infinite}
+.mishkat .save-motion-button:not(:disabled):active{scale:.95}
+@media(prefers-reduced-motion:reduce){.mishkat .save-motion-button[aria-busy=true] .ui-icon{animation:none!important}}
+html[data-mishkat-palette] .mishkat .save-motion-button[aria-busy=true]{background:var(--button-main)!important;color:var(--button-main-text)!important;border-color:var(--button-main)!important;filter:none!important;opacity:1!important;transition:scale .64s var(--return-ease)!important}
