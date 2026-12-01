@@ -8,6 +8,7 @@ if(surahs.length!==114||surahs.reduce((n,s)=>n+s.ayahs.length,0)!==6236)throw Er
 const folder=new URL('../public/assets/',import.meta.url);
 mkdirSync(folder,{recursive:true});
 for(const s of surahs)writeFileSync(new URL('surah-'+s.number+'.json',folder),JSON.stringify(s));
+writeFileSync(new URL('quran-search.json',folder),JSON.stringify(surahs.flatMap(s=>s.ayahs.map(a=>({surah:s.number,ayah:a.numberInSurah,text:a.text})))));
 console.log('Prepared 114 surahs / 6236 ayahs');
 
 // Generate exact square install icons from the existing Mishkat brand mark.
@@ -17,7 +18,7 @@ for(const size of [192,512]){const out=new PNG({width:size,height:size});const f
 
 // Stable content version, shared by installed and browser clients. No user data.
 const root=new URL('../',import.meta.url),hash=createHash('sha256');
-function hashDir(relative){for(const item of readdirSync(new URL(relative+'/',root),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const p=relative+'/'+item.name;if(item.isDirectory())hashDir(p);else if(!/^(build-version\.generated\.ts|app-version\.json|mishkat-(?:icon|petrol-v2)-\d+\.png|surah-\d+\.json)$/.test(item.name)){hash.update(p);hash.update(readFileSync(new URL(p,root)));}}}
+function hashDir(relative){for(const item of readdirSync(new URL(relative+'/',root),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const p=relative+'/'+item.name;if(item.isDirectory())hashDir(p);else if(!/^(build-version\.generated\.ts|app-version\.json|mishkat-(?:icon|petrol-v2)-\d+\.png|quran-search\.json|surah-\d+\.json)$/.test(item.name)){hash.update(p);hash.update(readFileSync(new URL(p,root)));}}}
 for(const dir of ['src','scripts','migrations','public','data'])hashDir(dir);
 for(const p of ['public/sw.js','public/manifest.webmanifest','package.json','wrangler.jsonc'])hash.update(readFileSync(new URL(p,root)));
 const version=hash.digest('hex').slice(0,20);

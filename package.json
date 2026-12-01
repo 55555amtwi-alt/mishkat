@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/prepare-assets.mjs && vite dev",
-    "build": "npm run test:appearance-offline && npm run test:navigation && npm run test:missing-recitation && npm run check:framework && npm run test:complexes && npm run test:milestone-notices && npm run test:owner-identity && npm run test:recovery && npm run test:trash && npm run test:operations && npm run test:diagnostics && npm run test:assistant && npm run test:palettes && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
+    "build": "node scripts/test-recitation-pages.mjs && npm run test:appearance-offline && npm run test:navigation && npm run test:missing-recitation && npm run check:framework && npm run test:complexes && npm run test:milestone-notices && npm run test:owner-identity && npm run test:recovery && npm run test:trash && npm run test:operations && npm run test:diagnostics && npm run test:assistant && npm run test:palettes && node scripts/prepare-assets.mjs && vite build && npm run test:runtime",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply mishkat-db --remote",
