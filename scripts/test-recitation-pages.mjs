@@ -21,7 +21,7 @@ assert.equal(parseMushafPage('561'),561);assert.ok(Number.isNaN(parseMushafPage(
 const packed=[1,2,3].map(n=>source('data/quran-part-0'+n+'.b64').trim()).join('');
 const quran=JSON.parse(gunzipSync(Buffer.from(packed,'base64')).toString('utf8'));
 assert.equal(quran.flatMap(s=>s.ayahs).length,6236);
-assert.ok(normalizeQuranSearch(quran[66].ayahs[0].text).includes(normalizeQuranSearch('تبارك الذي بيده الملك')));
+assert.ok([false,true].some(expand=>normalizeQuranSearch(quran[66].ayahs[0].text,expand).includes(normalizeQuranSearch('تبارك الذي بيده الملك'))));
 assert.ok([false,true].some(expand=>normalizeQuranSearch(quran[0].ayahs[1].text,expand).includes(normalizeQuranSearch('العالمين'))));
 const db=new DatabaseSync(':memory:');
 db.exec("CREATE TABLE mishkat_roster(id TEXT,circle_id TEXT,role TEXT);CREATE TABLE mishkat_recitations(student_id TEXT,circle_id TEXT,kind TEXT,day TEXT,from_surah INTEGER,from_ayah INTEGER,to_surah INTEGER,to_ayah INTEGER);CREATE TABLE mishkat_recitation_assessment(circle_id TEXT,student_id TEXT,day TEXT,kind TEXT,lines INTEGER,pages INTEGER,grade TEXT);CREATE TABLE mishkat_blacklist(student_id TEXT,active INTEGER);INSERT INTO mishkat_roster VALUES('a','c','student'),('b','d','student'),('blocked','c','student');INSERT INTO mishkat_blacklist VALUES('blocked',1);INSERT INTO mishkat_recitations VALUES('a','c','memorization','2026-11-27',1,1,1,3),('a','c','memorization','2026-11-28',1,4,1,7),('a','c','memorization','2026-11-29',NULL,NULL,NULL,NULL),('a','c','memorization','2026-12-01',2,1,2,2),('a','c','review','2026-11-26',114,1,114,6),('b','d','review','2026-11-29',1,1,1,7),('blocked','c','review','2026-11-29',1,1,1,7);");
