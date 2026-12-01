@@ -89,6 +89,30 @@ try{
   await page.locator('.login-eye').click();
   assert.equal(await page.locator('#code').getAttribute('type'),'password');
   await page.locator('#code').clear();
+  // Step 10: verify actual spacing and the original entrance motion, including reduced-motion access.
+  const layout=await page.evaluate(()=>{
+   const wrap=document.querySelector('.login-full-layout'),art=wrap.querySelector('.login-journey-art'),panel=wrap.querySelector('.login-panel');
+   const a=art.getBoundingClientRect(),p=panel.getBoundingClientRect(),w=wrap.getBoundingClientRect(),style=getComputedStyle(wrap);
+   return {gap:parseFloat(style.gap),grid:style.display,columns:style.gridTemplateColumns.split(' ').length,within:[a,p].every(b=>b.left>=w.left-1&&b.right<=w.right+1),actualGap:Math.max(a.left-p.right,p.left-a.right,p.top-a.bottom,a.top-p.bottom),reduced:[art,panel].every(el=>getComputedStyle(el).animationName==='none')};
+  });
+  assert.equal(layout.grid,'grid');
+  assert.equal(layout.columns,width>=900?2:1);
+  assert.ok(layout.within&&layout.reduced,'Layout overflow or reduced-motion preference ignored');
+  assert.ok(Math.abs(layout.actualGap-layout.gap)<2,'Unexpected spacing at '+width+'px');
+  assert.ok(width>=900?layout.gap>=24&&layout.gap<=44:Math.abs(layout.gap-14)<1);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.reload();
+  await page.locator('.login-journey-art').waitFor({state:'visible',timeout:25000});
+  const motions=await page.evaluate(()=>['.login-journey-art','.login-full-layout>.login-panel'].map(s=>{
+   const el=document.querySelector(s),cs=getComputedStyle(el);
+   return {name:cs.animationName,duration:parseFloat(cs.animationDuration),delay:parseFloat(cs.animationDelay),fill:cs.animationFillMode};
+  }));
+  for(const m of motions){assert.equal(m.name,'mishkat-journey-arrive');assert.ok(Math.abs(m.duration-.8)<.001);assert.equal(m.fill,'both');}
+  assert.ok(Math.abs(motions[1].delay-.07)<.001);
+  await page.waitForFunction(()=>['.login-journey-art','.login-full-layout>.login-panel'].every(s=>Number(getComputedStyle(document.querySelector(s)).opacity)===1));
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.ok(await page.evaluate(()=>['.login-journey-art','.login-full-layout>.login-panel'].every(s=>getComputedStyle(document.querySelector(s)).animationName==='none')));
+  console.log('Step 10: spacing, entrance motion and reduced-motion support verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
