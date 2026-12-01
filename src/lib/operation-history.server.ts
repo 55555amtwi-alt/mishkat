@@ -7,6 +7,7 @@ type Spec={table:string;columns:string[];keys:string[];order:string[];partial?:b
 const specs={
  circle:{table:'mishkat_classes',columns:['id','name','teacher_id','created'],keys:['id'],order:['id']},
  personName:{table:'mishkat_roster',columns:['id','full_name'],keys:['id'],order:['id'],partial:true},
+ learningDirection:{table:'mishkat_student_details',columns:['student_id','memorization_start','review_start','memorization_direction','review_direction'],keys:['student_id'],order:['student_id'],partial:true},
  learning:{table:'mishkat_student_details',columns:['student_id','age','grade','memorized'],keys:['student_id'],order:['student_id'],partial:true},
  staffDetails:{table:'mishkat_staff_details',columns:['person_id','age'],keys:['person_id'],order:['person_id']},
  permissions:{table:'mishkat_roster',columns:['id','permissions'],keys:['id'],order:['id'],partial:true},

@@ -1,0 +1,3 @@
+type Direction=''|'ascending'|'descending';
+export function directionLabel(value:string|null|undefined){return value==='descending'?'من سورة الناس إلى سورة البقرة':value==='ascending'?'من سورة البقرة إلى سورة الناس':'غير محدد (السلوك السابق)';}
+export function DirectionSelect({title,value,onChange,required=false}:{title:string;value:Direction;onChange:(value:Direction)=>void;required?:boolean}){return <label>{title}<select required={required} value={value} onChange={e=>onChange(e.target.value as Direction)}><option value="">{required?'اختر الاتجاه':'غير محدد (السلوك السابق)'}</option><option value="descending">من سورة الناس إلى سورة البقرة</option><option value="ascending">من سورة البقرة إلى سورة الناس</option></select></label>;}
