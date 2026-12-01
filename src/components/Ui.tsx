@@ -1,6 +1,8 @@
 import type {ReactNode} from 'react';
-export type IconName='search'|'close'|'check'|'users'|'userPlus'|'book'|'calendar'|'chart'|'shield'|'layers'|'home'|'sun'|'moon'|'logout'|'eye'|'eyeOff'|'save'|'trash'|'edit'|'download'|'print'|'chevron'|'plus'|'refresh'|'play'|'pause'|'more'|'alert';
+export type IconName='user'|'lock'|'search'|'close'|'check'|'users'|'userPlus'|'book'|'calendar'|'chart'|'shield'|'layers'|'home'|'sun'|'moon'|'logout'|'eye'|'eyeOff'|'save'|'trash'|'edit'|'download'|'print'|'chevron'|'plus'|'refresh'|'play'|'pause'|'more'|'alert';
 const paths:Record<IconName,ReactNode>={
+ user:<><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></>,
+ lock:<><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></>,
  alert:<><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></>,
  search:<><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></>,
  close:<path d="m6 6 12 12M18 6 6 18"/>,
@@ -31,4 +33,4 @@ const paths:Record<IconName,ReactNode>={
  more:<><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></>
 };
 export function UiIcon({name}:{name:IconName}){return <svg className="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{paths[name]}</svg>;}
-export function SearchField({value,onChange,placeholder='ابحث بالاسم',count}:{value:string;onChange:(v:string)=>void;placeholder?:string;count?:number}){return <div className="smart-search"><div className="search-shell"><UiIcon name="search"/><input type="search" inputMode="search" dir="auto" maxLength={120} aria-label={placeholder} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} autoComplete="off"/>{value&&<button type="button" className="search-clear" aria-label="مسح البحث" title="مسح البحث" onClick={()=>onChange('')}><UiIcon name="close"/></button>}</div>{count!==undefined&&<small className="search-count" aria-live="polite">{value.trim()?'نتائج البحث: ':'العدد: '}{count.toLocaleString('ar-SA')}</small>}</div>;}
+export function SearchField({value,onChange,placeholder='ابحث بالاسم',count}:{value:string;onChange:(v:string)=>void;placeholder?:string;count?:number}){return <div className="smart-search"><div className="search-shell"><UiIcon name="search"/><input type="search" inputMode="search" dir="rtl" maxLength={120} aria-label={placeholder} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} autoComplete="off"/>{value&&<button type="button" className="search-clear" aria-label="مسح البحث" title="مسح البحث" onClick={()=>onChange('')}><UiIcon name="close"/></button>}</div>{count!==undefined&&<small className="search-count" aria-live="polite">{value.trim()?'نتائج البحث: ':'العدد: '}{count.toLocaleString('ar-SA')}</small>}</div>;}
