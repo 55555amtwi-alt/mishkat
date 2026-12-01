@@ -49,3 +49,18 @@ export function nextRange(last:Verse,pages:number,descending=false,limit?:{min:n
  return {from,to};
  }
  
+export type QuranVerse={surah:number;ayah:number};
+export type QuranRange={from:QuranVerse;to:QuranVerse};
+export function pageForVerse(v:QuranVerse){return boundary(layout.pageStarts,layout.ayahStarts[verseIndex(v)])+1;}
+export function rangeForPages(from:number,to:number):QuranRange|null{
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to>layout.pageStarts.length||from>to)return null;
+ return {from:fromIndex(boundary(layout.ayahStarts,layout.pageStarts[from-1])),to:fromIndex(boundary(layout.ayahStarts,(layout.pageStarts[to]??layout.wordCount)-1))};
+}
+export function verseInRange(v:QuranVerse,r:QuranRange){
+ const i=verseIndex(v),a=verseIndex(r.from),b=verseIndex(r.to);
+ if(r.from.surah<=r.to.surah)return i>=a&&i<=b;
+ return v.surah<=r.from.surah&&v.surah>=r.to.surah&&(v.surah!==r.from.surah||v.ayah>=r.from.ayah)&&(v.surah!==r.to.surah||v.ayah<=r.to.ayah);
+}
+export function normalizeQuranSearch(s:string){
+ return s.normalize('NFKD').replace(/[\p{M}\u0610-\u061A\u0640\u06D6-\u06ED\u08D3-\u08FF]/gu,'').replace(/[أإآٱ]/g,'ا').replace(/[ىی]/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+}

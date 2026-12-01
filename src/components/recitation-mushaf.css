@@ -1,0 +1,26 @@
+
+.recitation-mode,.recitation-page-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recitation-mode{padding:6px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:14px}
+.recitation-mode button,.recitation-page-nav button{min-height:44px;white-space:normal}
+.recitation-selection-summary,.recitation-last,.recitation-mushaf{display:grid;gap:12px;padding:14px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:18px;min-width:0;background:color-mix(in srgb,currentColor 3%,transparent)}
+.recitation-last{gap:6px;padding:10px 12px;font-size:.9rem}
+.recitation-last small,.recitation-selection-summary small{line-height:1.7;overflow-wrap:anywhere}
+.recitation-mushaf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.recitation-mushaf-head>div{display:grid;gap:6px;min-width:0}
+.recitation-mushaf-head b{display:flex;align-items:center;gap:7px}
+.recitation-mushaf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.recitation-page-verses,.recitation-search-results{display:grid;gap:9px;min-width:0;max-height:660px;overflow:auto;overscroll-behavior:contain;padding:4px}
+.recitation-search-results{max-height:300px}
+.recitation-page-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,.6fr) minmax(0,1fr);gap:8px;align-items:end}
+.recitation-search-result,.recitation-verse{display:grid;gap:7px;text-align:right;min-width:0;padding:12px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:12px;background:transparent;color:inherit}
+.recitation-search-result{cursor:pointer;width:100%;font:inherit}
+.recitation-verse p,.recitation-search-result mark{font-family:serif;font-size:1.35rem;line-height:2.05;margin:0;white-space:normal;overflow-wrap:anywhere}
+.recitation-verse .actions{display:flex;flex-wrap:wrap;gap:6px}
+.recitation-verse .actions button{flex:1;min-height:40px;white-space:normal}
+.recitation-verse.in-range{border-color:#36876b;background:color-mix(in srgb,#36876b 15%,transparent)}
+.recitation-verse.search-hit,.recitation-search-result.selected{border:2px solid #d6a62d}
+.recitation-mushaf mark{background:#f9e6a4;color:#332707;border-radius:4px;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.recitation-mushaf .mushaf-page{margin:0;max-width:none;min-width:0}
+.recitation-mushaf select,.recitation-page-range input{width:100%;min-width:0}
+@media(max-width:720px){.recitation-mushaf-grid{grid-template-columns:minmax(0,1fr)}.recitation-mushaf{padding:10px}.recitation-page-verses{max-height:460px}.recitation-page-nav button{font-size:.8rem;padding:7px}.recitation-verse p,.recitation-search-result mark{font-size:1.2rem}}
+@media(max-width:360px){.recitation-page-range{grid-template-columns:1fr}.recitation-mode button{font-size:.82rem}}
