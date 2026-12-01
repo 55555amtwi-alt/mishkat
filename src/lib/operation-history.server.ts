@@ -7,6 +7,7 @@ type Spec={table:string;columns:string[];keys:string[];order:string[];partial?:b
 const specs={
  circle:{table:'mishkat_classes',columns:['id','name','teacher_id','created'],keys:['id'],order:['id']},
  personName:{table:'mishkat_roster',columns:['id','full_name'],keys:['id'],order:['id'],partial:true},
+ learningDirection:{table:'mishkat_student_details',columns:['student_id','memorization_start','review_start','memorization_direction','review_direction'],keys:['student_id'],order:['student_id'],partial:true},
  learning:{table:'mishkat_student_details',columns:['student_id','age','grade','memorized'],keys:['student_id'],order:['student_id'],partial:true},
  staffDetails:{table:'mishkat_staff_details',columns:['person_id','age'],keys:['person_id'],order:['person_id']},
  permissions:{table:'mishkat_roster',columns:['id','permissions'],keys:['id'],order:['id'],partial:true},
@@ -59,7 +60,7 @@ export async function revertOperation(id:string,now=Date.now()){
   if(!prior.length){for(const table of ['mishkat_roster','mishkat_attendance','mishkat_recitations','mishkat_substitutes','mishkat_site_notices','mishkat_admin_summons','mishkat_daily_report_delivery','mishkat_exam_results','mishkat_session_closure','mishkat_attendance_days','mishkat_attendance_saved_by','mishkat_attendance_mark_time','mishkat_recitation_assessment','mishkat_daily_report_history','mishkat_report_api_attempts']){checks.push('NOT EXISTS(SELECT 1 FROM '+table+' WHERE circle_id=?)');args.push(keys[0]);}}
  }
  if(part.kind==='personName'||part.kind==='staffDetails'){checks.push('EXISTS(SELECT 1 FROM mishkat_roster WHERE id=?)');args.push(keys[0]);}
- if(part.kind==='learning'){if(prior.length!==1)return false;checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
+ if(part.kind==='learning'||part.kind==='learningDirection'){if(prior.length!==1)return false;checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
  if(part.kind==='plan'||part.kind==='milestones'){checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
  if(part.kind==='milestones'){checks.push('NOT EXISTS(SELECT 1 FROM mishkat_milestone_exams WHERE student_id=? AND created_at>?)');args.push(keys[0],item.created_at);checks.push("NOT EXISTS(SELECT 1 FROM mishkat_admin_audit WHERE target_id=? AND action='saveRecitation' AND recorded_at>?)");args.push(keys[0],item.created_at);}
  if(part.kind==='substitute'){checks.push('EXISTS(SELECT 1 FROM mishkat_classes WHERE id=?) AND EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role=\'teacher\')');args.push(...keys);}

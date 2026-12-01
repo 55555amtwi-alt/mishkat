@@ -24,7 +24,10 @@ export function nextRange(last:Verse,pages:number,descending=false,limit?:{min:n
  if(!Number.isInteger(pages)||pages<1||pages>604)return null;
  const first=verseIndex(last);let start=first+1;
  if(descending&&last.ayah===layout.surahCounts[last.surah-1]){if(last.surah<=1)return null;start=layout.surahFirst[last.surah-2];}
- if(start>=layout.ayahStarts.length)return null;const from=fromIndex(start);
+ if(start>=layout.ayahStarts.length)return null;return rangeFromStart(fromIndex(start),pages,descending,limit);
+}
+export function rangeFromStart(from:Verse,pages:number,descending=false,limit?:{min:number;max:number}):Range|null{
+ if(!Number.isInteger(pages)||pages<1||pages>604)return null;const start=verseIndex(from);
  if(limit&&(from.surah<limit.min||from.surah>limit.max))return null;
  // A target of N faces means N consecutive physical pages from the first assigned verse.
  if(!descending){const target=Math.min(layout.pageStarts.length-1,boundary(layout.pageStarts,layout.ayahStarts[start])+pages-1);const endWord=layout.pageStarts[target+1]??layout.wordCount;let end=boundary(layout.ayahStarts,endWord-1);if(limit)end=Math.min(end,layout.surahFirst[limit.max-1]+layout.surahCounts[limit.max-1]-1);return {from,to:fromIndex(Math.max(start,end))};}
