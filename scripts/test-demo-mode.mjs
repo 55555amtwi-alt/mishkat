@@ -7,7 +7,7 @@ const compiled=ts.transpileModule(schemaSource,{compilerOptions:{target:ts.Scrip
 const {valid,scopeSql,schema}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
 assert.equal(valid('demo'),true);
 assert.equal(scopeSql('SELECT * FROM mishkat_roster WHERE id=?','demo'),'SELECT * FROM demo_mishkat_roster WHERE id=?');
-assert.ok(schema.some(s=>s.includes('CREATE TABLE IF NOT EXISTS demo_mishkat_student_profile_v2')===false&&s.includes('mishkat_student_profile_v2')));
+assert.ok(schema.some(s=>s.includes('CREATE TABLE IF NOT EXISTS mishkat_student_profile_v2')));
 const route=read('src/routes/index.tsx'),demo=read('src/lib/demo.server.ts'),auth=read('src/lib/mishkat.server.ts'),api=read('src/lib/mishkat.functions.ts');
 assert.ok(route.includes("searchParams.get('complex')==='demo'"));
 assert.ok(route.includes('demoLogin({data:{role:demoRole,permissions:'));
