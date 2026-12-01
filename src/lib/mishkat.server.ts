@@ -5,13 +5,13 @@ import {ownerLoginName} from './owner-identity.server';
 import {ensureSecurity,ownerMfaRequired,ownerMfaTag,verifyOwnerTotp,personKey,accepted,audit,resetSecurityCache} from './security.server';
 import {idleSeconds,policyVersion} from './security-policy';
 import {normalizeDigits} from './normalize';
-import {complexes,currentComplex,globalDatabase,scopedDatabase,runInComplex,scopeSql} from './complex-scope.server';
+import {complexes,currentComplex,globalDatabase,scopedDatabase,runInComplex,scopeSql,isDemoScope} from './complex-scope.server';
 import { env } from 'cloudflare:workers';
 import { getCookie, setCookie, deleteCookie, getRequestHeader } from '@tanstack/react-start/server';
 const cookieName = 'mishkat_session';
 const demoCookieName = 'mishkat_demo_session';
-const sessionCookieName=()=>currentComplex()==='demo'?demoCookieName:cookieName;
-const rememberCookieName=()=>currentComplex()==='demo'?'mishkat_demo_remember':'mishkat_remember';
+const sessionCookieName=()=>isDemoScope(currentComplex())?demoCookieName:cookieName;
+const rememberCookieName=()=>isDemoScope(currentComplex())?'mishkat_demo_remember':'mishkat_remember';
 const encode = (s:string) => new TextEncoder().encode(s);
 async function digest(s:string) {
   const v = await crypto.subtle.digest('SHA-256', encode(s));
@@ -20,6 +20,7 @@ async function digest(s:string) {
 export async function deriveCode(code:string,salt:string){const key=await crypto.subtle.importKey('raw',encode(code),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encode(salt),iterations:100000},key,256);return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');}
 export function database(){return scopedDatabase();}
 export async function rawAccount(){
+ if(currentComplex()==='demo')return null;
  const value=getCookie(sessionCookieName());if(!value||value.length>150)return null;
  const d=database(),id=await digest(value),now=Date.now();
  const row=await d.prepare('SELECT username,expires FROM mishkat_sessions WHERE id=? AND expires>?').bind(id,now).first<{username:string;expires:number}>();if(!row)return null;
@@ -58,38 +59,41 @@ export async function signIn(username:string,code:string,remember:boolean,otp:st
  const options={httpOnly:true,secure:true,sameSite:'strict' as const,path:'/',...(remember?{maxAge:duration}:{})};setCookie('mishkat_remember',remember?'1':'0',options);setCookie(cookieName,token,options);
  return {ok:true as const,message:'',complexes:active,isOwner:owner};
 }
-export async function demoSignIn(role:'student'|'teacher'|'supervisor',permissions:string[]=[]){
- if(currentComplex()!=='demo')throw Error('Demo mode only');
- await ensureDemoSchema();
- await signOut();
- await runInComplex('demo',async()=>{await ensureSecurity();await seedDemoData();});
- const username=role==='student'?'demo-student':role==='teacher'?'demo-teacher':'demo-supervisor';
+export async function demoSignIn(role:'student'|'teacher'|'supervisor',permissions:string[]=[],forcedScope?:string){
+ const current=currentComplex(),tenant=getCookie('mishkat_demo_tenant');
+ const scope=forcedScope??(isDemoScope(current)&&current!=='demo'?current:/^d_[a-f0-9]{16}$/.test(tenant??'')?tenant!:'d_'+crypto.randomUUID().replaceAll('-','').slice(0,16));
+ if(!isDemoScope(scope)||scope==='demo')throw Error('Demo mode only');
+ await ensureDemoSchema(scope);
  const now=Date.now(),token=crypto.randomUUID()+crypto.randomUUID(),sessionId=await digest(token),expires=now+idleSeconds*1000;
- await runInComplex('demo',async()=>{
+ const username=role==='student'?'demo-student':role==='teacher'?'demo-teacher':'demo-supervisor';
+ await runInComplex(scope,async()=>{
+  await signOut();
+  await ensureSecurity();await seedDemoData(scope);
   const d=database(),member=await d.prepare('SELECT id FROM mishkat_roster WHERE username=? AND role=?').bind(username,role).first<{id:string}>();
   if(!member)throw Error('Demo account unavailable');
   if(role==='supervisor')await d.prepare('UPDATE mishkat_roster SET permissions=? WHERE id=?').bind(JSON.stringify([...new Set(permissions)]),member.id).run();
-  await d.batch([d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,username,expires),d.prepare('INSERT OR IGNORE INTO mishkat_policy_acceptance VALUES(?,?,?)').bind(member.id,policyVersion,now)]);
+  await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE expires<=?').bind(now),d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?)').bind(sessionId,username,expires),d.prepare('INSERT OR IGNORE INTO mishkat_policy_acceptance VALUES(?,?,?)').bind(member.id,policyVersion,now)]);
   const metadata=loginClientMetadata(getRequestHeader('user-agent')??'',getRequestHeader('cf-connecting-ip')??'');
   await d.prepare('INSERT OR REPLACE INTO mishkat_login_history(session_id,person_id,logged_at,device,browser,network) VALUES(?,?,?,?,?,?)').bind(sessionId,member.id,now,metadata.device,metadata.browser,metadata.network).run();
  });
  const options={httpOnly:true,secure:true,sameSite:'strict' as const,path:'/',maxAge:idleSeconds};
- setCookie('mishkat_demo_remember','1',options);setCookie(demoCookieName,token,options);return true;
+ setCookie('mishkat_demo_tenant',scope,options);setCookie('mishkat_demo_remember','1',options);setCookie(demoCookieName,token,options);return {scope};
 }
 export async function resetDemoSignIn(role:'student'|'teacher'|'supervisor',permissions:string[]=[]){
- if(currentComplex()!=='demo')throw Error('Demo mode only');
- const db=globalDatabase(),rows=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'demo_mishkat_%'").all<{name:string}>();
- const drops=rows.results.filter(r=>/^demo_mishkat_[A-Za-z0-9_]+$/.test(r.name)).map(r=>db.prepare('DROP TABLE IF EXISTS "'+r.name.replaceAll('"','""')+'"'));
+ const current=currentComplex(),tenant=getCookie('mishkat_demo_tenant'),scope=isDemoScope(current)&&current!=='demo'?current:/^d_[a-f0-9]{16}$/.test(tenant??'')?tenant!:'d_'+crypto.randomUUID().replaceAll('-','').slice(0,16);
+ if(!isDemoScope(scope)||scope==='demo')throw Error('Demo mode only');
+ const db=globalDatabase(),rows=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE ?").bind(scope+'_mishkat_%').all<{name:string}>();
+ const drops=rows.results.filter(r=>r.name.startsWith(scope+'_mishkat_')&&/^[a-zA-Z0-9_]+$/.test(r.name)).map(r=>db.prepare('DROP TABLE IF EXISTS "'+r.name.replaceAll('"','""')+'"'));
  if(drops.length)await db.batch(drops);
- resetSecurityCache('demo');
- return demoSignIn(role,permissions);
+ resetSecurityCache(scope);
+ return demoSignIn(role,permissions,scope);
 }
 export async function availableComplexes(){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await complexes();if(a.person==='owner')return all;const value=getCookie(sessionCookieName());if(!value)return [];const id=await digest(value),now=Date.now();const list:typeof all=[];for(const c of all){if(await scopedDatabase(c.id).prepare('SELECT id FROM mishkat_sessions WHERE id=? AND expires>?').bind(id,now).first())list.push(c);}return list;}
 export async function authorizeComplex(target:string){const a=await rawAccount();if(!a)throw Error('Unauthorized');const all=await availableComplexes();if(!all.some(c=>c.id===target))throw Error('Unauthorized');if(a.person==='owner'){const value=getCookie(sessionCookieName());if(!value)throw Error('Unauthorized');const id=await digest(value),expires=Date.now()+idleSeconds*1000;await runInComplex(target,async()=>{await ensureSecurity();const d=database(),writes=[d.prepare('INSERT INTO mishkat_sessions VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET expires=excluded.expires').bind(id,a.username,expires)];if(ownerMfaRequired())writes.push(d.prepare('INSERT INTO mishkat_owner_mfa_sessions_v2 VALUES(?,?,?) ON CONFLICT(session_id) DO UPDATE SET expires=excluded.expires,secret_tag=excluded.secret_tag').bind(id,expires,await ownerMfaTag()));await d.batch(writes);});}return true;}
-export function clearSessionCookies(){deleteCookie(sessionCookieName(),{path:'/'});deleteCookie(rememberCookieName(),{path:'/'});}
+export function clearSessionCookies(){deleteCookie(sessionCookieName(),{path:'/'});deleteCookie(rememberCookieName(),{path:'/'});if(isDemoScope(currentComplex()))deleteCookie('mishkat_demo_tenant',{path:'/'});}
 export async function signOut() {
   const value=getCookie(sessionCookieName());
-  if(value){const id=await digest(value),scopes=currentComplex()==='demo'?['demo']:[...new Set([...(await complexes()).map(c=>c.id),currentComplex()])];for(const scope of scopes)await runInComplex(scope,async()=>{await ensureSecurity();const d=database();await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);});}
+  if(value){const id=await digest(value),scopes=isDemoScope(currentComplex())?[currentComplex()]:[...new Set([...(await complexes()).map(c=>c.id),currentComplex()])];for(const scope of scopes)await runInComplex(scope,async()=>{await ensureSecurity();const d=database();await d.batch([d.prepare('DELETE FROM mishkat_sessions WHERE id=?').bind(id),d.prepare('DELETE FROM mishkat_owner_mfa_sessions_v2 WHERE session_id=?').bind(id)]);});}
   clearSessionCookies();
 }
 
@@ -108,7 +112,7 @@ export async function signOutAll(){
  const a=await rawAccount();if(!a)throw Error('Unauthorized');
  const owner=a.person==='owner',current=currentComplex(),value=getCookie(sessionCookieName());
  if(!value)throw Error('Unauthorized');
- const tokenId=await digest(value),all=current==='demo'?[{id:'demo',name:'مشكاة التجريبية'}]:await complexes();if(!all.some(c=>c.id===current))all.push({id:current,name:'جهة التحفيظ'});
+ const tokenId=await digest(value),all=isDemoScope(current)?[{id:current,name:'مشكاة التجريبية'}]:await complexes();if(!all.some(c=>c.id===current))all.push({id:current,name:'جهة التحفيظ'});
  // One atomic D1 batch. Non-owner usernames are independent in each organization.
  // In other organizations remove only the current browser's session, as ordinary logout does.
  const writes=all.flatMap(c=>{const d=scopedDatabase(c.id);
