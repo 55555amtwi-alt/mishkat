@@ -1040,3 +1040,10 @@ html[data-mishkat-palette="p36"][data-mishkat-appearance="dark"]{--developer-sig
 /* Preview step 1: original login art only; layout and caption are separate requested steps. */
 .mishkat .login-original-art{margin:0 0 16px;max-width:100%;overflow:hidden;border-radius:var(--radius-card,18px)}
 .mishkat .login-original-art img{display:block;width:100%;height:auto}
+
+/* Preview step 2: exact production caption; keep step 1's image geometry until layout steps. */
+.mishkat .login-original-art{position:relative}
+.mishkat .login-original-art figcaption{position:absolute;inset:0 0 auto 0;display:grid;justify-items:start;gap:4px;padding:clamp(16px,4vw,32px);background:linear-gradient(180deg,rgba(12,20,17,.78),rgba(12,20,17,.46) 62%,transparent);color:#FFFDF6;text-shadow:0 2px 12px rgba(0,0,0,.65);text-align:start;pointer-events:none}
+.mishkat .login-original-art figcaption strong{font-size:clamp(1.35rem,3.2vw,2.35rem);line-height:1.45;font-weight:700}
+.mishkat .login-original-art figcaption>span:last-child{font-size:clamp(1.15rem,2.6vw,1.85rem);line-height:1.5;color:#F6DFB2;font-weight:600;padding-block-end:16px}
+.mishkat .login-original-art .journey-rule{width:36px;height:2px;background:#E9CA87;border-radius:2px;margin-block-end:4px}

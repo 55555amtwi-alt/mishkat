@@ -9,3 +9,9 @@ assert.ok(source.includes('<figure className="login-original-art"><img src="/ass
 assert.ok(source.includes('بيئة مشكاة التجريبية'));
 assert.ok(source.includes('demo-entry-button'));
 console.log('Original login artwork matches production byte for byte.');
+
+assert.ok(source.includes("<figcaption><span className=\"journey-rule\" aria-hidden=\"true\"/><strong>رحلتك مع القرآن</strong><span>تبدأ بآية</span></figcaption>"));
+const css=readFileSync(new URL('../src/mishkat.css',import.meta.url),'utf8');
+assert.ok(css.includes('.mishkat .login-original-art figcaption{position:absolute'));
+assert.ok(css.includes('.mishkat .login-original-art{position:relative}'));
+console.log('Original login caption markup and overlay verified.');
