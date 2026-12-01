@@ -2,10 +2,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
+import {gunzipSync} from 'node:zlib';
+import {DatabaseSync} from 'node:sqlite';
 const source=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const layout=JSON.parse(source('src/quran-layout.json'));
 const js=ts.transpileModule(source('src/lib/recitation-measure.ts').replace(/^import .*;$/gm,''),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText.replaceAll('export ','');
-const {rangeForPages,pageForVerse,measureRecitation,verseInRange,normalizeQuranSearch}=new Function('layout',js+';return {rangeForPages,pageForVerse,measureRecitation,verseInRange,normalizeQuranSearch}')(layout);
+const {rangeForPages,pageForVerse,measureRecitation,verseInRange,normalizeQuranSearch,parseMushafPage}=new Function('layout',js+';return {rangeForPages,pageForVerse,measureRecitation,verseInRange,normalizeQuranSearch,parseMushafPage}')(layout);
 for(let p=1;p<=604;p++){const r=rangeForPages(p,p);assert.equal(pageForVerse(r.from),p);assert.equal(pageForVerse(r.to),p);assert.equal(measureRecitation(r).pages,1);assert.ok(measureRecitation(r).lines>0);assert.ok(verseInRange(r.from,r)&&verseInRange(r.to,r));}
 const example=rangeForPages(561,570);assert.equal(measureRecitation(example).lines,140);assert.equal(measureRecitation(example).pages,10);
 assert.equal(rangeForPages(570,561),null);assert.equal(rangeForPages(0,2),null);assert.equal(rangeForPages(601,605),null);assert.equal(rangeForPages(1.2,2),null);
@@ -15,4 +17,14 @@ assert.ok(source('src/components/RecitationPanel.tsx').includes('listPreviousRec
 assert.ok(source('src/components/RecitationPanel.tsx').includes('rangeForPages'));
 assert.ok(source('src/components/RecitationMushaf.tsx').includes('search-hit'));
 assert.ok(source('scripts/prepare-assets.mjs').includes('quran-search.json'));
+assert.equal(parseMushafPage('561'),561);assert.ok(Number.isNaN(parseMushafPage('1e2')));assert.ok(Number.isNaN(parseMushafPage('605')));
+const packed=[1,2,3].map(n=>source('data/quran-part-0'+n+'.b64').trim()).join('');
+const quran=JSON.parse(gunzipSync(Buffer.from(packed,'base64')).toString('utf8'));
+assert.equal(quran.flatMap(s=>s.ayahs).length,6236);
+assert.ok(normalizeQuranSearch(quran[66].ayahs[0].text).includes(normalizeQuranSearch('تبارك الذي بيده الملك')));
+assert.ok([false,true].some(expand=>normalizeQuranSearch(quran[0].ayahs[1].text,expand).includes(normalizeQuranSearch('العالمين'))));
+const db=new DatabaseSync(':memory:');
+db.exec("CREATE TABLE mishkat_roster(id TEXT,circle_id TEXT,role TEXT);CREATE TABLE mishkat_recitations(student_id TEXT,circle_id TEXT,kind TEXT,day TEXT,from_surah INTEGER,from_ayah INTEGER,to_surah INTEGER,to_ayah INTEGER);CREATE TABLE mishkat_recitation_assessment(circle_id TEXT,student_id TEXT,day TEXT,kind TEXT,lines INTEGER,pages INTEGER,grade TEXT);CREATE TABLE mishkat_blacklist(student_id TEXT,active INTEGER);INSERT INTO mishkat_roster VALUES('a','c','student'),('b','d','student'),('blocked','c','student');INSERT INTO mishkat_blacklist VALUES('blocked',1);INSERT INTO mishkat_recitations VALUES('a','c','memorization','2026-11-27',1,1,1,3),('a','c','memorization','2026-11-28',1,4,1,7),('a','c','memorization','2026-11-29',NULL,NULL,NULL,NULL),('a','c','memorization','2026-12-01',2,1,2,2),('a','c','review','2026-11-26',114,1,114,6),('b','d','review','2026-11-29',1,1,1,7),('blocked','c','review','2026-11-29',1,1,1,7);");
+const prior=source('src/lib/attendance.functions.ts').split('export const listPreviousRecitations=')[1].split('const sql="')[1].split('";')[0];
+const history=db.prepare(prior).all('c','2026-12-01');assert.equal(history.length,2);assert.equal(history.find(v=>v.kind==='memorization').day,'2026-11-28');assert.equal(history.find(v=>v.kind==='review').day,'2026-11-26');assert.ok(history.every(v=>v.student_id==='a'));db.close();
 console.log('Recitation: all 604 page boundaries, exact lines, search normalization and range wiring passed');

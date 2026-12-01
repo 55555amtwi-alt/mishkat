@@ -24,3 +24,5 @@
 .recitation-mushaf select,.recitation-page-range input{width:100%;min-width:0}
 @media(max-width:720px){.recitation-mushaf-grid{grid-template-columns:minmax(0,1fr)}.recitation-mushaf{padding:10px}.recitation-page-verses{max-height:460px}.recitation-page-nav button{font-size:.8rem;padding:7px}.recitation-verse p,.recitation-search-result mark{font-size:1.2rem}}
 @media(max-width:360px){.recitation-page-range{grid-template-columns:1fr}.recitation-mode button{font-size:.82rem}}
+
+.recitation-page-hit{border:2px solid #d6a62d;border-radius:14px;padding:6px;min-width:0;background:color-mix(in srgb,#d6a62d 11%,transparent)}

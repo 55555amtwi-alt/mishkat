@@ -61,6 +61,8 @@ export function verseInRange(v:QuranVerse,r:QuranRange){
  if(r.from.surah<=r.to.surah)return i>=a&&i<=b;
  return v.surah<=r.from.surah&&v.surah>=r.to.surah&&(v.surah!==r.from.surah||v.ayah>=r.from.ayah)&&(v.surah!==r.to.surah||v.ayah<=r.to.ayah);
 }
-export function normalizeQuranSearch(s:string){
- return s.normalize('NFKD').replace(/[\p{M}\u0610-\u061A\u0640\u06D6-\u06ED\u08D3-\u08FF]/gu,'').replace(/[أإآٱ]/g,'ا').replace(/[ىی]/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+export function normalizeQuranSearch(s:string,expandAlef=false){
+ return (expandAlef?s.replace(/\u0670/g,'ا'):s).normalize('NFKD').replace(/[\p{M}\u0610-\u061A\u0640\u06D6-\u06ED\u08D3-\u08FF]/gu,'').replace(/[أإآٱ]/g,'ا').replace(/[ىی]/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 }
+
+export function parseMushafPage(s:string){return /^\d{1,3}$/.test(s)&&Number(s)>=1&&Number(s)<=604?Number(s):NaN;}
