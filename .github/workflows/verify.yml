@@ -19,3 +19,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
         if: success() || failure()
+      - name: Install Chromium for responsive preview checks
+        if: success() && (github.base_ref == 'preview' || github.ref == 'refs/heads/preview')
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check actual preview login on desktop and phone
+        if: success() && (github.base_ref == 'preview' || github.ref == 'refs/heads/preview')
+        run: node scripts/test-login-browser.mjs
