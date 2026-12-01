@@ -125,9 +125,10 @@ export const personDetails=createServerFn({method:'POST'}).validator(z.object({i
  const a=await actor(),d=database();if(!permit(a,'accounts'))throw Error('Unauthorized');
  const p=await d.prepare('SELECT id,role,full_name,username,circle_id,created FROM mishkat_roster WHERE id=?').bind(x.id).first<{id:string;role:string;full_name:string;username:string;circle_id:string|null;created:number}>();
  if(!p||(p.role==='supervisor'&&a.role!=='owner'))throw Error('Unauthorized');
+ await ensureSecurity();
  const info=p.role==='student'?await d.prepare('SELECT birth_date,nationality,grade,memorization_start,review_start,guardian_consent,guardian_last4 FROM mishkat_student_details WHERE student_id=?').bind(x.id).first<{birth_date:string|null;nationality:string|null;grade:string;memorization_start:string|null;review_start:string|null;guardian_consent:number;guardian_last4:string|null}>():null;
  const staff=p.role!=='student'?await d.prepare('SELECT age FROM mishkat_staff_details WHERE person_id=?').bind(x.id).first<{age:number}>():null;
- await ensureSecurity();const contact=await d.prepare('SELECT identity_number,phone FROM mishkat_person_contacts WHERE person_id=?').bind(x.id).first<{identity_number:string|null;phone:string|null}>();
+ const contact=await d.prepare('SELECT identity_number,phone FROM mishkat_person_contacts WHERE person_id=?').bind(x.id).first<{identity_number:string|null;phone:string|null}>();
  const credentialChange=a.role==='owner'?await d.prepare("SELECT MAX(l.recorded_at) AS changed FROM mishkat_admin_audit l LEFT JOIN mishkat_audit_details v ON v.audit_id=l.id WHERE l.target_id=? AND (l.action='changeOwnCredentials' OR (l.action='editPerson' AND instr(COALESCE(v.detail,''),'تغيير رمز الدخول')>0))").bind(x.id).first<{changed:number|null}>():null;
  return {...p,lastCredentialChange:credentialChange?.changed??null,identityNumber:contact?.identity_number??null,phone:contact?.phone??null,birthDate:info?.birth_date??'',nationality:info?.nationality??'',grade:info?.grade??'',memorizationStart:info?.memorization_start??'',reviewStart:info?.review_start??'',guardianConsent:!!info?.guardian_consent,guardianLast4:info?.guardian_last4??null};
 });
