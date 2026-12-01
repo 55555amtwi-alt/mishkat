@@ -15,7 +15,6 @@ function ageAt(date:string){
  const [y,m,d]=date.split('-').map(Number),now=new Date(),n=now.getUTCFullYear()-y;
  return n-(now.getUTCMonth()+1<m||now.getUTCMonth()+1===m&&now.getUTCDate()<d?1:0);
 }
-async function batch(db:ReturnType<typeof scopedDatabase>,items:Parameters<ReturnType<typeof db.prepare>['bind']> extends never?never:unknown[]){}
 export async function seedDemoData(){
  const d=scopedDatabase('demo');
  if(await d.prepare('SELECT id FROM mishkat_roster LIMIT 1').first())return;
