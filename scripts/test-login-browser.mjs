@@ -34,6 +34,29 @@ try{
   assert.equal(result.mode,'');
   if(width>=900)assert.ok(Math.abs(art.y-panel.y)<5&&Math.abs(art.x-panel.x)>100,'Desktop columns missing');
   else assert.ok(panel.y>=art.bottom-1,'Mobile artwork must precede form');
+  // Step 7: the original user and lock icons stay inside their own RTL fields
+  // without obscuring the editable text, in both appearance modes.
+  for(const theme of ['light','dark']){
+   const root=page.locator('html');
+   if(await root.getAttribute('data-mishkat-appearance')!==theme){
+    await page.locator('.login-header .mode').click();
+    await page.waitForFunction(t=>document.documentElement.dataset.mishkatAppearance===t,theme);
+   }
+   const icons=await page.evaluate(()=>Array.from(document.querySelectorAll('.login-panel .login-input-shell')).map(shell=>{
+    const icon=shell.querySelector('.login-input-icon svg'),input=shell.querySelector('input'),wrap=shell.querySelector('.login-input-icon');
+    if(!icon||!input||!wrap)throw Error('Missing login field icon');
+    const a=shell.getBoundingClientRect(),b=icon.getBoundingClientRect(),style=getComputedStyle(input),ws=getComputedStyle(wrap);
+    return {id:input.id,w:b.width,h:b.height,inside:b.left>=a.left&&b.right<=a.right&&b.top>=a.top&&b.bottom<=a.bottom,rtl:style.direction==='rtl',reserved:parseFloat(style.paddingRight)>=a.right-b.left,nonBlocking:ws.pointerEvents==='none',shape:icon.innerHTML};
+   }));
+   assert.deepEqual(icons.map(i=>i.id),['username','code']);
+   for(const icon of icons){
+    assert.ok(icon.inside&&icon.rtl&&icon.reserved&&icon.nonBlocking,'Icon layout failed: '+icon.id+' '+width+' '+theme);
+    assert.ok(Math.abs(icon.w-20)<1&&Math.abs(icon.h-20)<1,'Icon size mismatch: '+icon.id);
+   }
+   assert.match(icons[0].shape,/<circle/);
+   assert.match(icons[1].shape,/<rect/);
+  }
+  console.log('Step 7: user and lock icons verified in light and dark at '+width+'px');
   await page.locator('#code').fill('synthetic-test-only');
   await page.locator('.login-eye').click();
   assert.equal(await page.locator('#code').getAttribute('type'),'text');
