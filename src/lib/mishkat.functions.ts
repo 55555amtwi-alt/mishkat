@@ -1,4 +1,5 @@
 import {effectivePalette,readPalette} from './palette-store.server';
+import {ensureDemoSchema} from './demo.server';
 import {ownerLoginName} from './owner-identity.server';
 import {currentComplex,complexes} from './complex-scope.server';
 import {accepted,ensureSecurity,ownerMfaRequired} from './security.server';
@@ -14,6 +15,7 @@ export const logout = createServerFn({method:'POST'}).handler(async()=>{await si
 export const mySessionCount=createServerFn({method:'GET'}).handler(async()=>({count:await activeSessionCount()}));
 export const logoutAll=createServerFn({method:'POST'}).handler(async()=>{await signOutAll();return true;});
 export const profile = createServerFn({method:'GET'}).handler(async()=>{
+ if(currentComplex()==='demo')await ensureDemoSchema();
  const a=await rawAccount();if(!a)return null;
  const db=database();const member=a.person==='owner'?{role:'owner' as const,full_name:'خالد'}:await db.prepare('SELECT role,full_name FROM mishkat_roster WHERE id=?').bind(a.person).first<{role:'supervisor'|'teacher'|'student';full_name:string}>();if(!member)return null;
  const policyAccepted=await accepted(a.person);
