@@ -138,18 +138,41 @@ try{
   console.log('Step 11: isolated demo account role tabs verified at '+width+'px');
   // Step 12: ordinary reopening always selects students, even after another role and a search.
   const accountSection=page.locator('.role-preview .staff-tab').filter({hasText:'إدارة الحسابات'});
-  await page.getByPlaceholder('ابحث في نوع الحساب المحدد').fill('لا توجد نتيجة');
+  await page.locator('.account-type-search input').fill('لا توجد نتيجة');
   assert.equal(await page.locator('[data-demo-account-role]').count(),0);
   await page.locator('.role-preview .staff-tab').filter({hasText:'إنشاء الحسابات وتوزيع الطلاب'}).click();
   await accountSection.click();
   assert.equal(await tabs.getByRole('button',{name:/الطلاب/}).getAttribute('aria-pressed'),'true');
-  assert.equal(await page.getByPlaceholder('ابحث في نوع الحساب المحدد').inputValue(),'');
+  assert.equal(await page.locator('.account-type-search input').inputValue(),'');
   assert.equal(await page.locator('[data-demo-account-role="student"]').count(),12);
   assert.equal(await page.locator('[data-demo-account-role]').count(),12);
   await tabs.getByRole('button',{name:/الشيوخ/}).click();
   await accountSection.click();
   assert.equal(await tabs.getByRole('button',{name:/الطلاب/}).getAttribute('aria-pressed'),'true');
   console.log('Step 12: default students and account re-entry verified at '+width+'px');
+  // Step 13: scoped search cannot reveal accounts belonging to another role.
+  const scoped=page.locator('.account-type-search'),field=scoped.locator('input');
+  const globalField=page.getByPlaceholder('ابحث عن قسم إداري أو اسم');
+  for(const [role,label,needle,other,total] of [
+   ['student','الطلاب','يوسف','الشيخ الأول',12],
+   ['teacher','الشيوخ','الشيخ الأول','يوسف',3],
+   ['supervisor','المشرفون','المشرف الأول','الشيخ الأول',2]
+  ]){
+   await tabs.getByRole('button',{name:new RegExp(label)}).click();
+   assert.equal(await scoped.getAttribute('data-account-search-role'),role);
+   assert.equal(await field.inputValue(),'');
+   await field.fill(needle);
+   assert.equal(await page.locator('[data-demo-account-role]').count(),1);
+   assert.equal(await page.locator('[data-demo-account-role="'+role+'"]').count(),1);
+   assert.equal(await globalField.inputValue(),'');
+   await field.fill(other);
+   assert.equal(await page.locator('[data-demo-account-role]').count(),0);
+   await scoped.getByRole('button',{name:'مسح البحث'}).click();
+   assert.equal(await page.locator('[data-demo-account-role]').count(),total);
+   const fit=await scoped.evaluate(el=>{const s=el.querySelector('.search-shell').getBoundingClientRect();return s.left>=0&&s.right<=document.documentElement.clientWidth+1&&s.height>=50;});
+   assert.ok(fit,'Scoped account search overflow at '+width+'px');
+  }
+  console.log('Step 13: role-scoped search, empty results, clear and independent global field verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
