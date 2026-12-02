@@ -1,0 +1,2 @@
+import {learningDirection,directionLabel,type LearningDirection} from '../lib/recitation-measure';
+export function LearningDirectionSelect({title,value,onChange}:{title:string;value:LearningDirection;onChange:(value:LearningDirection)=>void}){return <label>{title}<select value={value} onChange={e=>onChange(learningDirection(e.target.value))}><option value="legacy">{directionLabel('legacy')}</option><option value="ascending">{directionLabel('ascending')}</option><option value="descending">{directionLabel('descending')}</option></select></label>;}
