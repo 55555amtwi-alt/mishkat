@@ -200,6 +200,33 @@ try{
   assert.equal(await page.locator('[data-demo-account-role="supervisor"]').count(),2);
   assert.equal(await page.getByRole('button',{name:'حذف جماعي للحسابات'}).count(),0);
   console.log('Step 14: selected-only simulated deletion, review, cancellation and role protection verified at '+width+'px');
+  // Step 15: shared inline information region pushes subsequent cards down and collapses cleanly.
+  await tabs.getByRole('button',{name:/الطلاب/}).click();
+  const accounts=page.locator('[data-demo-account-role="student"]');
+  const first=accounts.nth(0),second=accounts.nth(1),info=first.locator('.account-info-button');
+  const nextTop=await second.evaluate(el=>el.getBoundingClientRect().top+window.scrollY);
+  await info.click();
+  assert.equal(await info.getAttribute('aria-expanded'),'true');
+  const region=first.getByRole('region',{name:'معلومات الحساب'});
+  await region.waitFor();
+  assert.equal(await info.getAttribute('aria-controls'),await region.getAttribute('id'));
+  const geometry=await region.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.previousElementSibling.getBoundingClientRect();return {adjacent:el.previousElementSibling.classList.contains('account-info-button'),below:a.top>=b.bottom-1,within:a.left>=0&&a.right<=document.documentElement.clientWidth+1,animation:getComputedStyle(el).animationName};});
+  assert.ok(geometry.adjacent&&geometry.below&&geometry.within);
+  assert.equal(geometry.animation,'none');
+  assert.ok(await second.evaluate(el=>el.getBoundingClientRect().top+window.scrollY)>nextTop+20);
+  await second.locator('.account-info-button').click();
+  assert.equal(await first.locator('.account-info-region').count(),0);
+  assert.equal(await second.locator('.account-info-region').count(),1);
+  await second.locator('.account-info-button').click();
+  assert.equal(await page.locator('.account-info-region').count(),0);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await info.click();
+  assert.match(await region.evaluate(el=>getComputedStyle(el).animationName),/^mishkat-inline-(grow|open)$/);
+  await region.evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{}))));
+  await info.click();
+  assert.equal(await first.locator('.account-info-region').count(),0);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  console.log('Step 15: adjacent inline information, document flow, collapse and motion verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
