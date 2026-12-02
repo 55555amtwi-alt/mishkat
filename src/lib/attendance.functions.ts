@@ -170,7 +170,7 @@ export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({
 
 export const deletePerson=createServerFn({method:'POST'}).validator(z.object({id,creationAudit:id.optional()})).handler(async({data:x})=>{
  const a=await actor(),d=database();const p=await d.prepare('SELECT role,username FROM mishkat_roster WHERE id=? AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)').bind(x.id).first<{role:string;username:string}>();
- if(!p||p.username===ownerName||(x.creationAudit&&a.role!=='owner')||(p.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
+ if(!p||x.id===a.id||p.username===ownerName||(x.creationAudit&&a.role!=='owner')||(p.role==='supervisor'?a.role!=='owner':!permit(a,'accounts')))throw Error('Unauthorized');
  await ensureSecurity();await purgeExpiredTrash();
  const history=await auditStatements(a.id,'deletePerson',x.id,{detail:x.creationAudit?'التراجع عن إنشاء الحساب؛ محفوظ في سلة المحذوفات':''});
  await d.batch([

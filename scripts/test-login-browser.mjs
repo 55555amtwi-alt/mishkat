@@ -173,6 +173,33 @@ try{
    assert.ok(fit,'Scoped account search overflow at '+width+'px');
   }
   console.log('Step 13: role-scoped search, empty results, clear and independent global field verified at '+width+'px');
+  // Step 14: test only fictional local accounts; no server delete request.
+  await tabs.getByRole('button',{name:/الطلاب/}).click();
+  await page.getByRole('button',{name:'حذف جماعي للحسابات'}).click();
+  const bulkRows=page.locator('.bulk-account-row'),bulkPanel=page.locator('.bulk-account-panel');
+  assert.equal(await bulkRows.count(),12);
+  await bulkRows.nth(0).locator('input').check();
+  await bulkRows.nth(1).locator('input').check();
+  await bulkPanel.getByRole('button',{name:'مراجعة حذف المحدد'}).click();
+  const review=page.getByRole('group',{name:'مراجعة الحسابات المحددة'});
+  assert.equal(await review.locator('li').count(),2);
+  assert.equal(await bulkRows.count(),12);
+  assert.ok(await bulkRows.nth(0).locator('input').isDisabled());
+  await review.getByRole('button',{name:'رجوع للتحديد'}).click();
+  assert.equal(await bulkRows.locator('input:checked').count(),2);
+  await bulkPanel.getByRole('button',{name:'مراجعة حذف المحدد'}).click();
+  assert.equal(await review.locator('li').count(),2);
+  assert.ok(await review.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1;}));
+  await review.getByRole('button',{name:'تأكيد حذف 2 حساب'}).click();
+  await page.locator('[data-demo-account-role="student"]').first().waitFor();
+  assert.equal(await page.locator('[data-demo-account-role="student"]').count(),10);
+  assert.match(await bulkPanel.innerText(),/المحاكاة فقط/);
+  await tabs.getByRole('button',{name:/الشيوخ/}).click();
+  assert.equal(await page.locator('[data-demo-account-role="teacher"]').count(),3);
+  await tabs.getByRole('button',{name:/المشرفون/}).click();
+  assert.equal(await page.locator('[data-demo-account-role="supervisor"]').count(),2);
+  assert.equal(await page.getByRole('button',{name:'حذف جماعي للحسابات'}).count(),0);
+  console.log('Step 14: selected-only simulated deletion, review, cancellation and role protection verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
