@@ -7,6 +7,7 @@ type Spec={table:string;columns:string[];keys:string[];order:string[];partial?:b
 const specs={
  circle:{table:'mishkat_classes',columns:['id','name','teacher_id','created'],keys:['id'],order:['id']},
  personName:{table:'mishkat_roster',columns:['id','full_name'],keys:['id'],order:['id'],partial:true},
+ learningDirection:{table:'mishkat_learning_directions',columns:['student_id','memorization_direction','review_direction'],keys:['student_id'],order:['student_id']},
  learning:{table:'mishkat_student_details',columns:['student_id','age','grade','memorized'],keys:['student_id'],order:['student_id'],partial:true},
  staffDetails:{table:'mishkat_staff_details',columns:['person_id','age'],keys:['person_id'],order:['person_id']},
  permissions:{table:'mishkat_roster',columns:['id','permissions'],keys:['id'],order:['id'],partial:true},
@@ -60,7 +61,7 @@ export async function revertOperation(id:string,now=Date.now()){
  }
  if(part.kind==='personName'||part.kind==='staffDetails'){checks.push('EXISTS(SELECT 1 FROM mishkat_roster WHERE id=?)');args.push(keys[0]);}
  if(part.kind==='learning'){if(prior.length!==1)return false;checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
- if(part.kind==='plan'||part.kind==='milestones'){checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
+ if(part.kind==='learningDirection'||part.kind==='plan'||part.kind==='milestones'){checks.push("EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role='student')");args.push(keys[0]);}
  if(part.kind==='milestones'){checks.push('NOT EXISTS(SELECT 1 FROM mishkat_milestone_exams WHERE student_id=? AND created_at>?)');args.push(keys[0],item.created_at);checks.push("NOT EXISTS(SELECT 1 FROM mishkat_admin_audit WHERE target_id=? AND action='saveRecitation' AND recorded_at>?)");args.push(keys[0],item.created_at);}
  if(part.kind==='substitute'){checks.push('EXISTS(SELECT 1 FROM mishkat_classes WHERE id=?) AND EXISTS(SELECT 1 FROM mishkat_roster WHERE id=? AND role=\'teacher\')');args.push(...keys);}
  if(part.kind==='examSchedule'){
