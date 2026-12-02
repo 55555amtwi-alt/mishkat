@@ -28,3 +28,15 @@ db.exec("CREATE TABLE mishkat_roster(id TEXT,circle_id TEXT,role TEXT);CREATE TA
 const prior=source('src/lib/attendance.functions.ts').split('export const listPreviousRecitations=')[1].split('const sql="')[1].split('";')[0];
 const history=db.prepare(prior).all('c','2026-12-01');assert.equal(history.length,2);assert.equal(history.find(v=>v.kind==='memorization').day,'2026-11-28');assert.equal(history.find(v=>v.kind==='review').day,'2026-11-26');assert.ok(history.every(v=>v.student_id==='a'));db.close();
 console.log('Recitation: all 604 page boundaries, exact lines, search normalization and range wiring passed');
+const directionSource=js+';return {directionIsDescending,learningDirection,nextRangeLines,measureRecitation}';
+const direction=new Function('layout',directionSource)(layout);
+assert.equal(direction.directionIsDescending('ascending',114,114),false);
+assert.equal(direction.directionIsDescending('descending',2,2),true);
+assert.equal(direction.directionIsDescending('legacy',67,67),true);
+assert.equal(direction.directionIsDescending('ascending',2,2,true),true);
+assert.equal(direction.learningDirection('bad'),'legacy');
+const down=direction.nextRangeLines({surah:114,ayah:6},30,true);assert.equal(down.from.surah,113);assert.ok(direction.measureRecitation(down).lines>=30);
+const up=direction.nextRangeLines({surah:113,ayah:5},30,false);assert.equal(up.from.surah,114);
+for(const p of ['src/lib/daily-report.functions.ts','src/lib/reports.functions.ts'])assert.ok(source(p).includes('directionIsDescending'));
+assert.ok(source('src/lib/attendance.functions.ts').includes('learningDirection'));
+console.log('Independent recitation directions retain line targets and milestone priority');
