@@ -1072,3 +1072,6 @@ html[data-mishkat-palette] .mishkat .save-motion-button[aria-busy=true]{backgrou
 /* Step 11: production account role tabs. */
 .mishkat .account-role-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-block:8px 14px}.mishkat .account-role-tabs button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:78px;gap:5px;white-space:normal;overflow-wrap:anywhere}.mishkat .account-role-tabs button small{color:inherit}.mishkat .account-role-tabs .selected{background:var(--soft-gold);color:var(--ink);border-color:var(--accent)}
 @media(max-width:380px){.mishkat .account-role-tabs button{padding:6px 3px;font-size:12px}}
+
+/* Step 13: scoped account search, aligned with the existing search component. */
+.mishkat .account-type-search{display:grid;gap:6px;min-width:0;width:100%;text-align:start;margin-block:8px 12px}.mishkat .account-type-search>strong{font-size:.9rem;color:var(--ink)}.mishkat .account-type-search .smart-search{margin:0}.mishkat .account-type-search .search-count{text-align:start}.mishkat .account-type-search .search-clear{min-width:44px;min-height:44px}
