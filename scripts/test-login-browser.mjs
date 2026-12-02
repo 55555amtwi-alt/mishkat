@@ -121,6 +121,9 @@ try{
   await page.locator('.role-preview .staff-tab').filter({hasText:'إدارة الحسابات'}).click();
   const tabs=page.getByRole('group',{name:'نوع الحساب'});
   await tabs.waitFor({state:'visible'});
+  assert.equal(await tabs.getByRole('button',{name:/الطلاب/}).getAttribute('aria-pressed'),'true','Students must be selected before any tab click');
+  assert.equal(await page.locator('[data-demo-account-role="student"]').count(),12);
+  assert.equal(await page.locator('[data-demo-account-role]').count(),12);
   for(const [role,label,count] of [['student','الطلاب',12],['teacher','الشيوخ',3],['supervisor','المشرفون',2]]){
    const button=tabs.getByRole('button',{name:new RegExp(label)});
    await button.click();
@@ -133,6 +136,20 @@ try{
   assert.ok(bounds.within&&bounds.buttons.every(b=>b.w>44&&b.h>=78),'Account tabs overflow or small target');
   assert.ok(bounds.buttons.every(b=>Math.abs(b.y-bounds.buttons[0].y)<2),'Account tabs wrap unexpectedly');
   console.log('Step 11: isolated demo account role tabs verified at '+width+'px');
+  // Step 12: ordinary reopening always selects students, even after another role and a search.
+  const accountSection=page.locator('.role-preview .staff-tab').filter({hasText:'إدارة الحسابات'});
+  await page.getByPlaceholder('ابحث في نوع الحساب المحدد').fill('لا توجد نتيجة');
+  assert.equal(await page.locator('[data-demo-account-role]').count(),0);
+  await page.locator('.role-preview .staff-tab').filter({hasText:'إنشاء الحسابات وتوزيع الطلاب'}).click();
+  await accountSection.click();
+  assert.equal(await tabs.getByRole('button',{name:/الطلاب/}).getAttribute('aria-pressed'),'true');
+  assert.equal(await page.getByPlaceholder('ابحث في نوع الحساب المحدد').inputValue(),'');
+  assert.equal(await page.locator('[data-demo-account-role="student"]').count(),12);
+  assert.equal(await page.locator('[data-demo-account-role]').count(),12);
+  await tabs.getByRole('button',{name:/الشيوخ/}).click();
+  await accountSection.click();
+  assert.equal(await tabs.getByRole('button',{name:/الطلاب/}).getAttribute('aria-pressed'),'true');
+  console.log('Step 12: default students and account re-entry verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
