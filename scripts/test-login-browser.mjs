@@ -113,6 +113,26 @@ try{
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.ok(await page.evaluate(()=>['.login-journey-art','.login-full-layout>.login-panel'].every(s=>getComputedStyle(document.querySelector(s)).animationName==='none')));
   console.log('Step 10: spacing, entrance motion and reduced-motion support verified at '+width+'px');
+  // Step 11: public demo exercises the same account role tab component without credentials.
+  await page.locator('.demo-entry-button').click();
+  await page.locator('.role-preview select').first().selectOption('supervisor');
+  await page.getByLabel('إدارة الحسابات',{exact:true}).check();
+  await page.getByRole('button',{name:'بدء المحاكاة'}).click();
+  await page.locator('.role-preview .staff-tab').filter({hasText:'إدارة الحسابات'}).click();
+  const tabs=page.getByRole('group',{name:'نوع الحساب'});
+  await tabs.waitFor({state:'visible'});
+  for(const [role,label,count] of [['student','الطلاب',12],['teacher','الشيوخ',3],['supervisor','المشرفون',2]]){
+   const button=tabs.getByRole('button',{name:new RegExp(label)});
+   await button.click();
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('[data-demo-account-role="'+role+'"]').count(),count);
+   assert.equal(await page.locator('[data-demo-account-role]').count(),count);
+   assert.equal(await tabs.locator('[aria-pressed="true"]').count(),1);
+  }
+  const bounds=await tabs.evaluate(el=>{const a=el.getBoundingClientRect();return {within:a.left>=0&&a.right<=document.documentElement.clientWidth+1,buttons:Array.from(el.querySelectorAll('button')).map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})};});
+  assert.ok(bounds.within&&bounds.buttons.every(b=>b.w>44&&b.h>=78),'Account tabs overflow or small target');
+  assert.ok(bounds.buttons.every(b=>Math.abs(b.y-bounds.buttons[0].y)<2),'Account tabs wrap unexpectedly');
+  console.log('Step 11: isolated demo account role tabs verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
