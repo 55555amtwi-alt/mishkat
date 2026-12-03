@@ -66,3 +66,9 @@ export function normalizeQuranSearch(s:string,expandAlef=false){
 }
 
 export function parseMushafPage(s:string){return /^\d{1,3}$/.test(s)&&Number(s)>=1&&Number(s)<=604?Number(s):NaN;}
+
+export type LearningDirection='legacy'|'ascending'|'descending';
+export function learningDirection(value:unknown):LearningDirection{return value==='ascending'||value==='descending'?value:'legacy';}
+// A milestone keeps its existing reverse-surah sequence. Old accounts retain the previous inference until explicitly configured.
+export function directionIsDescending(value:unknown,from:number,to:number,milestone=false){return milestone||learningDirection(value)==='descending'||(learningDirection(value)==='legacy'&&(from>to||to>=67));}
+export function directionLabel(value:unknown){return learningDirection(value)==='ascending'?'من البقرة إلى الناس':learningDirection(value)==='descending'?'من الناس إلى البقرة':'غير محدد (السلوك السابق)';}
