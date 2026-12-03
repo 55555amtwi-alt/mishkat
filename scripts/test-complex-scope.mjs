@@ -119,4 +119,18 @@ assert.ok(!transferSource.includes('personDetails'));
 const transferUI=readFileSync(new URL('../src/components/AttendancePanel.tsx',import.meta.url),'utf8');
 assert.ok(transferUI.includes("can('accounts')&&<TransferStudentContact"));
 console.log('Step 23: minimal scoped contact query, student-only rows and permission guards verified');
+// Step 24: the authenticated route uses HifzReader, not the old reader or demo writer.
+const hifzRoute=readFileSync(new URL('../src/routes/index.tsx',import.meta.url),'utf8');
+assert.ok(hifzRoute.includes("user.role==='student'&&view==='read'&&<HifzReader"));
+assert.ok(hifzRoute.includes('onMark={saveHifzMark}')&&hifzRoute.includes('await progressSave({data:{surah:s,ayah:a,state}})'));
+assert.ok(!hifzRoute.includes('<MushafPage')&&!hifzRoute.includes('<audio ref={audio}'));
+const progressSource=readFileSync(new URL('../src/lib/mishkat.functions.ts',import.meta.url),'utf8');
+const progressHandler=progressSource.slice(progressSource.indexOf('export const progressSave'),progressSource.indexOf('export const acceptPolicy'));
+assert.ok(progressHandler.includes("a.role!=='student'")&&progressHandler.includes('a.username')&&progressHandler.includes('database()'));
+const saveSQL="INSERT INTO mishkat_progress VALUES(?,?,?,?,?) ON CONFLICT(username,surah,ayah) DO UPDATE SET state=excluded.state,changed=excluded.changed";
+assert.ok(progressHandler.includes(saveSQL));
+db.prepare(scopeSql(saveSQL,A)).run('same-user',114,2,'memorized',1);
+assert.equal(db.prepare(scopeSql('SELECT state FROM mishkat_progress WHERE username=? AND surah=? AND ayah=?',A)).get('same-user',114,2).state,'memorized');
+assert.equal(db.prepare(scopeSql('SELECT state FROM mishkat_progress WHERE username=? AND surah=? AND ayah=?',B)).get('same-user',114,2),undefined);
+console.log('Step 24: authenticated reader route, existing progress writer and isolated scoped storage verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

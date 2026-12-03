@@ -420,6 +420,30 @@ try{
   assert.equal(await page.locator('.student-profile-details').count(),1);
   assert.equal(await page.locator('.transfer-contact-fields').count(),0);
   console.log('Step 23: two-field transfer disclosure, responsive fit and full profile isolation verified at '+width+'px');
+  // Step 24: real shared HifzReader in isolated student simulation.
+  await page.getByRole('button',{name:'تغيير الحساب أو الصلاحيات'}).click();
+  await page.locator('.role-preview select').first().selectOption('student');
+  await page.getByRole('button',{name:'بدء المحاكاة'}).click();
+  const studentNav=page.getByRole('navigation',{name:'أقسام الحساب التجريبي'});
+  await studentNav.getByRole('button',{name:'المصحف والحفظ'}).click();
+  const hifz=page.locator('.hifz-study[data-hifz-mode="demo"]');
+  await hifz.waitFor();
+  const startHifz=hifz.getByRole('button',{name:/ابدأ الحفظ/});
+  await startHifz.waitFor();
+  await hifz.getByLabel('السورة',{exact:true}).selectOption('114');
+  await hifz.getByLabel('من آية',{exact:true}).selectOption('2');
+  await hifz.getByLabel('إلى آية',{exact:true}).selectOption('3');
+  assert.ok(await hifz.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1&&el.scrollWidth<=el.clientWidth+1;}));
+  await startHifz.click();
+  assert.equal(await hifz.locator('.reader').count(),1);
+  assert.equal(await hifz.locator('audio').count(),1);
+  await hifz.getByRole('button',{name:'تم الحفظ',exact:true}).click();
+  await hifz.getByText('تمت المحاكاة فقط — لم يحفظ أي سجل.',{exact:true}).waitFor();
+  await studentNav.getByRole('button',{name:'تقدمي ومراجعتي'}).click();
+  assert.equal(await page.locator('.hifz-study').count(),0);
+  assert.equal(await page.locator('.role-preview audio').count(),0);
+  assert.match(await page.locator('.role-preview .content').innerText(),/114/);
+  console.log('Step 24: shared reader, verse selection, local mark and navigation cleanup verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
