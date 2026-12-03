@@ -1,0 +1,12 @@
+/* M10 — confirmation only after the server accepts credentials; UI Moments stroke reveal. */
+.mishkat .login-m10-success{position:fixed;z-index:90;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:var(--bg);color:var(--ink);pointer-events:none;animation:mishkat-m10-arrive .24s var(--press-ease,ease-out) 1 both}
+.mishkat .login-m10-symbol{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;color:var(--success);background:color-mix(in srgb,var(--success) 12%,var(--panel));animation:mishkat-m10-symbol .55s var(--return-ease,ease-out) 1 both}
+.mishkat .login-m10-symbol svg{width:48px;height:48px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mishkat .login-m10-symbol circle{opacity:.45}
+.mishkat .login-m10-symbol path{stroke-dasharray:1;stroke-dashoffset:0;animation:mishkat-m10-check .42s .12s var(--press-ease,ease-out) 1 both}
+.mishkat .login-m10-success strong{font-size:clamp(18px,4vw,25px);color:var(--success)}
+.mishkat .login-m10-success small{color:var(--muted)}
+@keyframes mishkat-m10-arrive{from{opacity:0}to{opacity:1}}
+@keyframes mishkat-m10-symbol{0%{transform:scale(.78)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes mishkat-m10-check{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.mishkat .login-m10-success,.mishkat .login-m10-symbol,.mishkat .login-m10-symbol path{animation:none!important;transform:none!important;opacity:1;stroke-dashoffset:0}}
