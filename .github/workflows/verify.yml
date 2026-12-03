@@ -33,3 +33,6 @@ jobs:
       - name: Check M04 Arabic caption motion at phone and desktop sizes
         if: success()
         run: node scripts/test-m04-journey-words.mjs
+      - name: Check M07 eye motion at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m07-secret-eye.mjs
