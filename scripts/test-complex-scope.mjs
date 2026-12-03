@@ -99,4 +99,9 @@ db.prepare(scopeSql('UPDATE mishkat_student_details SET nationality=? WHERE stud
 assert.equal(db.prepare(scopeSql('SELECT nationality FROM mishkat_student_details WHERE student_id=?',A)).get('student-1').nationality,'مصري');
 assert.equal(db.prepare(scopeSql('SELECT nationality FROM mishkat_student_details WHERE student_id=?',B)).get('student-1'),undefined);
 console.log('Step 20: isolated nationality storage verified');
+db.prepare(scopeSql('UPDATE mishkat_student_details SET memorization_start=?,review_start=? WHERE student_id=?',A)).run('الناس: 1','البقرة: 5','student-1');
+assert.equal(db.prepare(scopeSql('SELECT memorization_start FROM mishkat_student_details WHERE student_id=?',A)).get('student-1').memorization_start,'الناس: 1');
+assert.equal(db.prepare(scopeSql('SELECT review_start FROM mishkat_student_details WHERE student_id=?',A)).get('student-1').review_start,'البقرة: 5');
+assert.equal(db.prepare(scopeSql('SELECT memorization_start FROM mishkat_student_details WHERE student_id=?',B)).get('student-1'),undefined);
+console.log('Step 21: independent start fields and isolated storage verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

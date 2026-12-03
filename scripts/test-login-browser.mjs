@@ -343,6 +343,10 @@ try{
   const nationalityInput=page.locator('.student-nationality input');
   await nationalityInput.fill(' ');assert.equal(await nationalityInput.evaluate(el=>el.validity.valid),false);
   await nationalityInput.fill('مصري');assert.ok(await nationalityInput.evaluate(el=>{const r=el.getBoundingClientRect();return el.validity.valid&&r.left>=0&&r.right<=document.documentElement.clientWidth+1;}));
+  const starts=page.getByRole('group',{name:'نقطتا بداية الحفظ والمراجعة'});
+  await starts.getByLabel('بداية الحفظ',{exact:true}).fill('الناس: 1');
+  await starts.getByLabel('بداية المراجعة',{exact:true}).fill('البقرة: 5');
+  assert.ok(await starts.evaluate(el=>Array.from(el.querySelectorAll('input')).every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1&&r.height>=44;})));
   await page.getByRole('button',{name:'إضافة بيانات وهمية'}).click();
   await selectSection('إدارة الحسابات');
   const created=page.locator('[data-demo-account-role="student"]').filter({hasText:'طالب ميلاد تجريبي'});
@@ -360,6 +364,18 @@ try{
   assert.match(await created.innerText(),/الجنسية: يمني/);
   assert.match(await created.innerText(),/2014-02-01/);
   console.log('Step 20: nationality creation, editing and preserved birth date verified at '+width+'px');
+  // Step 21: verify separate saved starts and independent edits.
+  assert.match(await created.innerText(),/بداية الحفظ: الناس: 1/);
+  assert.match(await created.innerText(),/بداية المراجعة: البقرة: 5/);
+  await created.locator('.account-edit-button').click();
+  const startRegion=created.getByRole('region',{name:'تعديل الحساب'});
+  assert.equal(await startRegion.getByLabel('بداية الحفظ',{exact:true}).inputValue(),'الناس: 1');
+  await startRegion.getByLabel('بداية الحفظ',{exact:true}).fill('الفلق: 2');
+  await startRegion.getByRole('button',{name:'حفظ التعديل'}).click();
+  await created.locator('.account-info-button').click();
+  assert.match(await created.innerText(),/بداية الحفظ: الفلق: 2/);
+  assert.match(await created.innerText(),/بداية المراجعة: البقرة: 5/);
+  console.log('Step 21: independent memorization and review starts, create and edit verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
