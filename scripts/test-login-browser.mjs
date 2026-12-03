@@ -137,6 +137,7 @@ try{
   await drawer.waitFor({state:'visible'});
   assert.equal(await drawer.getAttribute('data-gsap-rows'),'true','GSAP must animate the drawer rows, not merely be installed');
   assert.equal(await drawer.locator('.staff-tab').first().evaluate(el=>getComputedStyle(el).animationName),'none','Do not run CSS and GSAP row animations together');
+  assert.ok(await drawer.locator('.staff-drawer-brand,.staff-drawer-footer').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')),'M11: GSAP owns brand and footer too');
   assert.equal(await trigger.getAttribute('aria-expanded'),'true');
   assert.ok(await drawer.evaluate(el=>el.matches(':modal')));
   await page.waitForFunction(()=>{const el=document.querySelector('.role-preview .staff-section-drawer');return el.getBoundingClientRect().right<=innerWidth+1&&Number(getComputedStyle(el).opacity)>.99;});
@@ -148,6 +149,7 @@ try{
   await page.emulateMedia({reducedMotion:'reduce'});
   await trigger.click();
   assert.equal(await drawer.getAttribute('data-gsap-rows'),null,'Reduced motion must not start GSAP drawer tweens');
+  assert.ok(await drawer.locator('.staff-drawer-brand,.staff-drawer-footer').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')));
   assert.equal(await drawer.evaluate(el=>getComputedStyle(el).animationName),'none');
   assert.equal(await drawer.locator('.staff-tab').first().evaluate(el=>getComputedStyle(el).animationName),'none');
   await drawer.getByRole('button',{name:'إغلاق قائمة الأقسام'}).click();
