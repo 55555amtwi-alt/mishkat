@@ -28,3 +28,6 @@ Same reader, range/repetition helpers and GSAP hook on main and preview. UI Mome
 
 ## M01 — login background
 Original inline SVG eight-point geometric rosettes, palette-token glow and finite 4.4s CSS entrance inspired by the already documented UI Moments interaction easing. No copied gallery code, remote asset or new runtime library. Decorative layer is isolated, clipped, aria-hidden and cannot intercept touch or keyboard input. Reduced-motion preference removes motion; the original Quran photo, logo, login form, route logic, PWA cache and data remain unchanged. Dedicated Playwright test covers 320, 390, 768, 1024 and 1440px in light/dark and reduced motion; real installed-device and deployment checks remain separate.
+
+## M02 — login logo
+Original image preserved; independently drawn geometric SVG frame, animated stroke and short sparkle plus a finite image reveal. UI Moments interaction easing is reused as a reference, with CSS rather than a redundant runtime engine. Decoration is aria-hidden, pointer-transparent and scoped to the login header. Reduced motion leaves a static logo and frame. Existing responsive Playwright checks also assert original asset, finite motion, no overlap with theme control, both themes and reduced motion. No data, authentication, logo asset or deployment changes.
