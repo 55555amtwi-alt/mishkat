@@ -21,6 +21,13 @@ try{
    await page.locator('#username').click();await page.locator('#username').fill('synthetic-test');assert.equal(await page.locator('#username').inputValue(),'synthetic-test');await page.locator('#username').clear();
    await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.login-m01-rosette').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));await page.emulateMedia({reducedMotion:'no-preference'});
    console.log('M01 decorative background, login interaction and reduced motion: '+width+'px '+theme);
+   // M02: original logo, non-interactive ornament and finite, reduced-motion-safe reveal.
+   const logo=await page.evaluate(()=>{const b=document.querySelector('.login-m02-brand'),img=b.querySelector('img'),frame=b.querySelector('.login-m02-frame'),trace=frame.querySelector('.login-m02-trace'),spark=frame.querySelector('.login-m02-spark'),mode=document.querySelector('.login-header .mode');const a=b.getBoundingClientRect(),m=mode.getBoundingClientRect();return {src:img.getAttribute('src'),frameHidden:frame.getAttribute('aria-hidden'),frameFocus:frame.getAttribute('focusable'),pointer:getComputedStyle(frame).pointerEvents,logoAnimation:getComputedStyle(img).animationName,traceAnimation:getComputedStyle(trace).animationName,sparkAnimation:getComputedStyle(spark).animationName,finite:[img,trace,spark].every(el=>getComputedStyle(el).animationIterationCount==='1'),noOverlap:a.right<=m.left+1||m.right<=a.left+1,viewport:a.left>=0&&a.right<=innerWidth+1};});
+   assert.equal(logo.src,'/assets/mishkat-mark.png');assert.equal(logo.frameHidden,'true');assert.equal(logo.frameFocus,'false');assert.equal(logo.pointer,'none');
+   assert.equal(logo.logoAnimation,'mishkat-m02-logo');assert.equal(logo.traceAnimation,'mishkat-m02-trace');assert.equal(logo.sparkAnimation,'mishkat-m02-spark');assert.ok(logo.finite&&logo.noOverlap&&logo.viewport,'M02 header layout or animation');
+   await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.login-m02-brand>img,.login-m02-trace,.login-m02-spark').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));await page.emulateMedia({reducedMotion:'no-preference'});
+   console.log('M02 original logo, traced frame, sparkle, layout and reduced motion: '+width+'px '+theme);
+
   }
   await page.close();
  }
