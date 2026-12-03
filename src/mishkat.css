@@ -1268,3 +1268,12 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 @keyframes mishkat-m03-camera{0%{transform:scale(1.045)}100%{transform:scale(1)}}
 @keyframes mishkat-m03-light{0%{opacity:0;transform:translateX(-35%)}25%{opacity:.65}70%{opacity:.3}100%{opacity:0;transform:translateX(35%)}}
 @media(prefers-reduced-motion:reduce){.mishkat .login-journey-art>img{animation:none!important;transform:none!important}.mishkat .login-journey-art::before{animation:none!important;opacity:0;transform:none}}
+
+/* M07 — UI Moments Secret Eye-inspired feedback; native masking remains immediate. */
+.mishkat .login-panel .login-eye>.ui-icon{transform-origin:center}
+.mishkat .login-panel .login-eye[aria-pressed="true"]>.ui-icon{animation:mishkat-m07-reveal .34s var(--return-ease,ease-out) 1 both}
+.mishkat .login-panel .login-eye[aria-pressed="false"]:focus>.ui-icon{animation:mishkat-m07-conceal .34s var(--return-ease,ease-out) 1 both}
+.mishkat .login-panel .login-eye:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@keyframes mishkat-m07-reveal{0%{transform:scale(.84,.72);opacity:.72}65%{transform:scale(1.08,1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes mishkat-m07-conceal{0%{transform:scale(.92,.68);opacity:.72}65%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.mishkat .login-panel .login-eye>.ui-icon{animation:none!important;transform:none!important;opacity:1}}
