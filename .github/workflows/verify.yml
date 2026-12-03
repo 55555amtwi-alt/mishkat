@@ -24,6 +24,9 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Check M13 section icon feedback at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m13-section-icons.mjs
       - name: Check M10 confirmed-login transition visuals and failure exclusion
         if: success()
         run: node scripts/test-m10-login-success.mjs
