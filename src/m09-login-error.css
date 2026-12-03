@@ -1,0 +1,7 @@
+/* M09 — existing real error alert drives a short UI Moments-inspired shake; no authentication changes. */
+.mishkat .login-panel form>.notice[role="alert"]{color:var(--danger);border-inline-start-color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--panel));animation:mishkat-m09-notice .36s var(--press-ease,ease-out) 1 both}
+.mishkat .login-panel form:has(>.notice[role="alert"]):not(:has(#otp))>.login-input-shell{animation:mishkat-m09-shake .42s var(--press-ease,ease-out) 1 both}
+.mishkat .login-panel form:has(>.notice[role="alert"]):not(:has(#otp))>.login-input-shell:not(:focus-within){border-color:var(--danger)}
+@keyframes mishkat-m09-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+@keyframes mishkat-m09-notice{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.mishkat .login-panel form>.notice[role="alert"],.mishkat .login-panel form:has(>.notice[role="alert"])>.login-input-shell{animation:none!important;transform:none!important;opacity:1}}
