@@ -37,3 +37,6 @@ Scoped CSS uses the existing UI Moments press/return easing tokens and accent pa
 
 ## M06 — password field and lock
 UI Moments press/return easing tokens applied to a finite focus halo and gentle closed-lock bounce/rotation. Focus remains visibly outlined in reduced motion. The existing closed-lock drawing, native password masking, eye toggle, login handlers and layout remain unchanged; no lock-open state is implied. Scope to login password shell, no animation on typing. Shared Playwright checks test real keyboard/touch focus, masking and eye toggle with synthetic values, dimensions, reduced motion and both themes at five widths. No added dependencies or data changes.
+
+## M08 — login submit motion
+UI Moments shared press/return easing and existing GSAP pressControl retain the button compression/rebound, while a finite clipped CSS radial ripple runs on press and actual pending state. Native disabled and aria-busy reflect the existing request; a synchronous ref guard prevents duplicate submission before React paints. No fake success or authentication changes. Browser test intercepts and aborts synthetic local POSTs, checks actual busy state and one request, reduced motion and keyboard/touch across five widths and both themes. No added dependency or database access.
