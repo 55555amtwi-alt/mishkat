@@ -1,0 +1,9 @@
+/* M13 — section icon feedback, with no movement of the interactive hit target. */
+.mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab) .ui-icon{transform-origin:center}
+.mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab):not(:disabled):active .ui-icon{scale:.9}
+.mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab):not(:disabled):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .staff-section-drawer button.staff-tab.active .ui-icon{animation:mishkat-m13-icon .46s var(--return-ease,ease-out) 1 both}
+.mishkat .workspace .mishkat-main-nav button[aria-current=page] .ui-icon{animation:mishkat-m13-icon .46s var(--return-ease,ease-out) 1 both}
+.mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab) .ui-icon[data-m13-motion=gsap]{animation:none!important;transition:none!important;translate:none!important;scale:1!important}
+@keyframes mishkat-m13-icon{0%{scale:.9;rotate:-6deg}50%{scale:1.12;rotate:4deg}100%{scale:1;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){.mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab) .ui-icon{animation:none!important;transition:none!important;transform:none!important;translate:none!important;scale:1!important;rotate:none!important}}
