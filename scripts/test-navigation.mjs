@@ -44,3 +44,16 @@ assert.ok(readFileSync('src/routes/index.tsx','utf8').includes('data-motion-engi
 assert.ok(readFileSync('src/components/AnimatedMetric.tsx','utf8').includes('preloadGSAP().then'));
 assert.ok(drawerSource.includes('animateDrawerRows(el)'));assert.ok(drawerCss.includes('data-gsap-rows=true'));
 console.log('GSAP dependency, official skills, scope cleanup and shared motion wiring passed');
+
+const productSource=readFileSync('src/lib/ui-motion.ts','utf8');
+for(const token of ['installProductPolish','MutationObserver','observer.disconnect()','active=new Map','focusin','aria-pressed','data-polish','scopedGSAP'])assert.ok(productSource.includes(token)||drawerCss.includes(token),token);
+assert.ok(readFileSync('src/routes/index.tsx','utf8').includes('installProductPolish(el)'));
+assert.ok(drawerCss.includes('.account-role-tabs button[aria-pressed=true]::after'));
+assert.ok(readFileSync('src/components/Ui.tsx','utf8').includes('search-clear'));
+console.log('Product polish wiring, accessible selection and scoped cleanup passed');
+const supportSource=readFileSync('src/lib/support-contact.ts','utf8');
+assert.ok(supportSource.includes("55555amtwi@gmail.com"));assert.ok(supportSource.includes("encodeURIComponent(SUPPORT_SUBJECT)"));
+const supportRoute=readFileSync('src/routes/index.tsx','utf8');assert.ok(supportRoute.includes('<PublicIntro/><SupportContact/><InstallApp/>'));assert.ok(supportRoute.includes('<InstallApp/><SupportContact/></>}'));assert.ok(supportRoute.includes('<SupportLink compact/>'));assert.ok(drawerSource.includes('<SupportLink compact/>'));
+assert.ok(drawerCss.includes('.support-link:focus-visible'));assert.ok(drawerCss.includes('.support-email'));
+
+console.log('Support contact: shared mailto, login, account settings and drawer verified');

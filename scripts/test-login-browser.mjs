@@ -48,6 +48,12 @@ try{
     const a=shell.getBoundingClientRect(),b=icon.getBoundingClientRect(),style=getComputedStyle(input),ws=getComputedStyle(wrap);
     return {id:input.id,w:b.width,h:b.height,inside:b.left>=a.left&&b.right<=a.right&&b.top>=a.top&&b.bottom<=a.bottom,rtl:style.direction==='rtl',reserved:parseFloat(style.paddingRight)>=a.right-b.left,nonBlocking:ws.pointerEvents==='none',shape:icon.innerHTML};
    }));
+   const support=page.locator('.login-panel .support-contact');
+   assert.equal(await support.locator('.support-email').innerText(),'55555amtwi@gmail.com');
+   const mailto=await support.locator('.support-link').getAttribute('href');
+   assert.ok(mailto.startsWith('mailto:55555amtwi@gmail.com?subject='));
+   assert.match(decodeURIComponent(mailto),/الدعم والتواصل/);
+   assert.ok(await support.evaluate(el=>{const r=el.getBoundingClientRect(),a=el.querySelector('.support-link').getBoundingClientRect();return r.left>=-1&&r.right<=document.documentElement.clientWidth+1&&a.height>=44&&a.left>=r.left-1&&a.right<=r.right+1;}),'Support overflow or small touch target '+width+' '+theme);
    assert.deepEqual(icons.map(i=>i.id),['username','code']);
    for(const icon of icons){
     assert.ok(icon.inside&&icon.rtl&&icon.reserved&&icon.nonBlocking,'Icon layout failed: '+icon.id+' '+width+' '+theme);
@@ -125,6 +131,7 @@ try{
   const selectSection=async(name)=>{
    if(!await drawer.evaluate(el=>el.open))await trigger.click();
    await drawer.waitFor({state:'visible'});
+  assert.ok((await drawer.locator('.staff-drawer-footer .support-link').getAttribute('href')).startsWith('mailto:55555amtwi@gmail.com?subject='));
    await drawer.locator('.staff-tab').filter({hasText:name}).click();
    await page.waitForFunction(()=>!document.querySelector('.role-preview .staff-section-drawer')?.open);
    assert.equal(await trigger.getAttribute('aria-expanded'),'false');
@@ -261,6 +268,29 @@ try{
   assert.equal(await first.locator('.account-info-region').count(),0);
   await page.emulateMedia({reducedMotion:'reduce'});
   console.log('Step 15: adjacent inline information, document flow, collapse and motion verified at '+width+'px');
+  // Polish regression: actual shared GSAP interaction polish (no data mutation).
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.waitForFunction(()=>{const root=document.querySelector('.mishkat');return root?.getAttribute('data-motion-engine')==='gsap'&&root?.getAttribute('data-polish-ready')==='true';});
+  const teacherTab=tabs.getByRole('button',{name:/الشيوخ/});
+  await teacherTab.scrollIntoViewIfNeeded();
+  await teacherTab.click();
+  assert.equal(await teacherTab.getAttribute('aria-pressed'),'true');
+  assert.equal(await teacherTab.getAttribute('data-polish-motion'),'selection');
+  await page.waitForFunction(()=>{const el=document.querySelector('.account-role-tabs button[aria-pressed=true]');return el&&getComputedStyle(el,'::after').opacity==='1';});
+  const searchShell=page.locator('.account-type-search .search-shell');
+  const searchInput=searchShell.locator('input');
+  await searchInput.scrollIntoViewIfNeeded();
+  await searchInput.focus();
+  assert.equal(await searchShell.getAttribute('data-polish-motion'),'search');
+  await searchInput.fill('الشيخ الأول');
+  assert.equal(await page.locator('[data-demo-account-role="teacher"]').count(),1);
+  assert.equal(await searchInput.inputValue(),'الشيخ الأول');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>!document.querySelector('[data-polish-motion]'));
+  await tabs.getByRole('button',{name:/الطلاب/}).click();
+  assert.equal(await tabs.getByRole('button',{name:/الطلاب/}).getAttribute('data-polish-motion'),null);
+  assert.equal(await page.locator('[data-demo-account-role="student"]').count(),10);
+  console.log('Polish regression: GSAP role selection, focus feedback, search integrity and motion cancellation verified at '+width+'px');
   // Step 16: actual shared edit region in the isolated demo.
   const editButton=first.locator('.account-edit-button');
   const original=await first.locator('b').first().innerText();
