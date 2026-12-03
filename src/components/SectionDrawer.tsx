@@ -1,3 +1,4 @@
+import {SupportLink} from './SupportContact';
 import {useEffect,useId,useRef,useState,type ReactNode,type MouseEvent} from 'react';
 import {UiIcon} from './Ui';
 import {animateDrawerRows,animateSectionCards} from '../lib/ui-motion';
@@ -19,7 +20,7 @@ export function SectionDrawer({children,activeLabel,disabled=false}:{children:Re
  <dialog id={id} ref={dialog} className="staff-section-drawer" aria-labelledby={id+'-title'} onCancel={e=>{e.preventDefault();close();}} onClose={()=>{rowsMotion.current?.();rowsMotion.current=undefined;setOpen(false);}} onClick={handleClick}>
   <div className="staff-drawer-header"><div className="staff-drawer-brand"><img src="/assets/mishkat-mark.png" alt=""/><div><small>مِشْكَاة</small><h2 id={id+'-title'}>أقسام الإدارة</h2></div></div><button type="button" className="plain staff-drawer-close" aria-label="إغلاق قائمة الأقسام" onClick={close}><UiIcon name="close"/></button></div>
   <div className="staff-drawer-scroll" role="navigation" aria-label="الأقسام المتاحة">{children}</div>
-  <footer className="staff-drawer-footer">رحلتك مع القرآن تبدأ بآية</footer>
+  <footer className="staff-drawer-footer">رحلتك مع القرآن تبدأ بآية<SupportLink compact/></footer>
  </dialog></>;
 }
 
