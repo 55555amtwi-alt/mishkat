@@ -33,6 +33,7 @@ import surahs from '../surahs.json';
 import {HifzReader} from '../components/HifzReader';
 import '../mishkat.css';
 import '../m04-journey-motion.css';
+import '../m05-username-focus.css';
 import {StudentDashboard} from '../components/ReportsPanel';
 import {AttendancePanel} from '../components/AttendancePanel';
 export const Route=createFileRoute('/')({component:Index});
