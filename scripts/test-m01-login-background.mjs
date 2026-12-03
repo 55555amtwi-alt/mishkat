@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {setTimeout as delay} from 'node:timers/promises';
+import {chromium} from 'playwright';
+const url='http://127.0.0.1:4182/';
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4182','--strictPort'],{stdio:'inherit'});
+let browser;
+try{
+ let ready=false;
+ for(let i=0;i<60;i++){try{if((await fetch(url,{signal:AbortSignal.timeout(1500)})).ok){ready=true;break;}}catch{}await delay(500);}
+ assert.ok(ready,'M01 preview server unavailable');
+ browser=await chromium.launch({headless:true});
+ for(const width of [1440,1024,768,390,320]){
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+  await page.goto(url);await page.locator('.login-journey-art').waitFor({state:'visible',timeout:25000});
+  for(const theme of ['light','dark']){
+   if(await page.locator('html').getAttribute('data-mishkat-appearance')!==theme){await page.locator('.login-header .mode').click();await page.waitForFunction(t=>document.documentElement.dataset.mishkatAppearance===t,theme);}
+   const info=await page.evaluate(()=>{const layer=document.querySelector('.login-m01-backdrop'),shell=layer.parentElement;const style=getComputedStyle(layer);const motifs=[...layer.querySelectorAll('svg')].map(el=>{const s=getComputedStyle(el);return {animation:s.animationName,count:s.animationIterationCount,width:el.getBoundingClientRect().width,focus:el.getAttribute('focusable'),color:s.color};});return {aria:layer.getAttribute('aria-hidden'),pointer:style.pointerEvents,overflow:style.overflow,isolated:getComputedStyle(shell).isolation,scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,motifs};});
+   assert.equal(info.aria,'true');assert.equal(info.pointer,'none');assert.equal(info.overflow,'hidden');assert.equal(info.isolated,'isolate');assert.ok(info.scroll<=info.viewport+1,'Horizontal overflow');
+   assert.equal(info.motifs.length,2);for(const m of info.motifs){assert.equal(m.animation,'mishkat-m01-rosette');assert.equal(m.count,'1');assert.equal(m.focus,'false');assert.ok(m.width>0);}
+   await page.locator('#username').click();await page.locator('#username').fill('synthetic-test');assert.equal(await page.locator('#username').inputValue(),'synthetic-test');await page.locator('#username').clear();
+   await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.login-m01-rosette').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));await page.emulateMedia({reducedMotion:'no-preference'});
+   console.log('M01 decorative background, login interaction and reduced motion: '+width+'px '+theme);
+  }
+  await page.close();
+ }
+}finally{await browser?.close();server.kill();}
