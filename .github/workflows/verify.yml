@@ -39,3 +39,6 @@ jobs:
       - name: Check M07 eye motion at phone and desktop sizes
         if: success()
         run: node scripts/test-m07-secret-eye.mjs
+      - name: Check M11 drawer choreography at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m11-drawer-motion.mjs
