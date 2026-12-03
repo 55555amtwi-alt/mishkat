@@ -89,4 +89,12 @@ for(const [org,document,phone] of [[A,'DEMO-A','PHONE-A'],[B,'DEMO-B','PHONE-B']
  assert.deepEqual({...db.prepare(scopeSql(transferSQL,org)).get('student-1')},{identityNumber:document,phone});
 }
 console.log('Main profile recovery and minimal transfer isolation checked');
+const reciterSource=readFileSync(new URL('../src/lib/hifz-reciters.ts',import.meta.url),'utf8');
+const {HIFZ_RECITERS,DEFAULT_HIFZ_RECITER,getHifzReciter,hifzAudioUrl}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(reciterSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+assert.equal(DEFAULT_HIFZ_RECITER,'ar.husary');assert.equal(HIFZ_RECITERS.length,2);
+assert.equal(hifzAudioUrl('ar.husary',1),'https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3');
+assert.equal(hifzAudioUrl('ar.alafasy',6236),'https://cdn.islamic.network/quran/audio/128/ar.alafasy/6236.mp3');
+for(const ayah of [0,6237,1.5,NaN])assert.equal(hifzAudioUrl(DEFAULT_HIFZ_RECITER,ayah),null);
+assert.equal(getHifzReciter('unregistered'),undefined);assert.equal(hifzAudioUrl('https://example.invalid',1),null);
+console.log('Step 28: approved reciter sources, correct bitrate and canonical ayah bounds verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');
