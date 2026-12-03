@@ -11,7 +11,7 @@ try{
  assert.ok(ready,'M04 preview server unavailable');
  browser=await chromium.launch({headless:true});
  for(const width of [320,390,768,1024,1440]){
-  const page=await browser.newPage({viewport:{width,height:900},hasTouch:width<=390,reducedMotion:'no-preference'});
+  const page=await browser.newPage({viewport:{width,height:900},hasTouch:width<=390,serviceWorkers:'block',reducedMotion:'no-preference'});
   await page.goto(url);await page.locator('.login-journey-art').waitFor({state:'visible',timeout:25000});
   for(const theme of ['light','dark']){
    if(await page.locator('html').getAttribute('data-mishkat-appearance')!==theme){await page.locator('.login-header .mode').click();await page.waitForFunction(t=>document.documentElement.dataset.mishkatAppearance===t,theme);}
@@ -53,6 +53,30 @@ try{
    await page.emulateMedia({reducedMotion:'reduce'});const codeStill=await password.evaluate(e=>{const s=e.parentElement,i=s.querySelector('.login-input-icon .ui-icon');return [getComputedStyle(s,'::before').animationName,getComputedStyle(i).animationName,getComputedStyle(s).outlineStyle,e.type];});assert.deepEqual(codeStill,['none','none','solid','password']);
    await username.focus();await page.emulateMedia({reducedMotion:'no-preference'});
    console.log('M06 lock and password focus, masking, eye toggle, touch/keyboard and reduced motion: '+width+'px '+theme);
+   // M08: intercept all local server-function POSTs; no real credentials or login attempt.
+   const submit=page.locator('.login-panel form>button.primary');
+   await username.fill('synthetic-only');await password.fill('synthetic-only');
+   assert.equal(await submit.getAttribute('aria-busy'),'false');
+   let requests=0,release;
+   const gate=new Promise(resolve=>{release=resolve});
+   const handler=async route=>{if(route.request().method()!=='POST')return route.continue();requests++;await gate;await route.abort();};
+   await page.route('**/_serverFn/**',handler);
+   try{
+    const layout=await submit.evaluate(e=>({w:e.offsetWidth,h:e.offsetHeight,pointer:getComputedStyle(e,'::after').pointerEvents,overflow:getComputedStyle(e).overflow}));
+    assert.ok(layout.w>0&&layout.h>=44);assert.equal(layout.pointer,'none');assert.equal(layout.overflow,'hidden');
+    if(width<=390)await submit.tap();else{await submit.focus();await page.keyboard.press('Enter');}
+    await page.waitForFunction(()=>{const e=document.querySelector('.login-panel form>button.primary');return e.disabled&&e.getAttribute('aria-busy')==='true';});
+    assert.match(await submit.innerText(),/جارٍ الدخول/);
+    assert.equal(await submit.evaluate(e=>getComputedStyle(e,'::after').animationName),'mishkat-m08-ripple');
+    await submit.evaluate(e=>{e.click();e.form.requestSubmit();});
+    await delay(150);assert.equal(requests,1,'Duplicate login request');
+    await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await submit.evaluate(e=>getComputedStyle(e,'::after').animationName),'none');
+   }finally{release();}
+   await page.waitForFunction(()=>{const e=document.querySelector('.login-panel form>button.primary');return e&&!e.disabled&&e.getAttribute('aria-busy')==='false';});
+   await page.unroute('**/_serverFn/**',handler);await page.emulateMedia({reducedMotion:'no-preference'});
+   await username.clear();await password.clear();
+   console.log('M08 submit ripple, actual busy state, single intercepted request, keyboard/touch and reduced motion: '+width+'px '+theme);
+
 
 
   }
