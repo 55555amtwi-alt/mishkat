@@ -40,3 +40,22 @@ const up=direction.nextRangeLines({surah:113,ayah:5},30,false);assert.equal(up.f
 for(const p of ['src/lib/daily-report.functions.ts','src/lib/reports.functions.ts'])assert.ok(source(p).includes('directionIsDescending'));
 assert.ok(source('src/lib/attendance.functions.ts').includes('learningDirection'));
 console.log('Independent recitation directions retain line targets and milestone priority');
+
+const readerSource=source('src/components/HifzReader.tsx');
+const rulesAndParser=readerSource.slice(readerSource.indexOf('const rules:'),readerSource.indexOf('export function HifzReader'));
+const readerJs=ts.transpileModule(rulesAndParser,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText.replaceAll('export ','');
+const {parseTajweed,verifiedAnnotations,hifzAudioUrl}=new Function(readerJs+';return {parseTajweed,verifiedAnnotations,hifzAudioUrl}')();
+assert.deepEqual(parseTajweed('[g:42[نّ]','نّ'),[{text:'نّ',rule:'g'}]);
+assert.equal(parseTajweed('[z[نّ]','نّ'),null);
+assert.equal(parseTajweed('[g[نّ]','مّ'),null);
+assert.equal(parseTajweed('[g[نّ','نّ'),null);
+assert.deepEqual(parseTajweed('نّ','نّ'),[{text:'نّ'}]);
+const annotated={number:2,edition:{identifier:'quran-tajweed'},ayahs:[{number:2,numberInSurah:1,text:'[g[نّ]'}]};
+assert.deepEqual(verifiedAnnotations(annotated,2,[1,1]),{1:'[g[نّ]'});
+assert.deepEqual(verifiedAnnotations({...annotated,ayahs:[{...annotated.ayahs[0],number:1}]},2,[1,1]),{});
+assert.deepEqual(verifiedAnnotations({...annotated,edition:{identifier:'quran-uthmani'}},2,[1,1]),{});
+assert.equal(hifzAudioUrl('minshawi-muallim',114,6,6236),'https://everyayah.com/data/Minshawy_Teacher_128kbps/114006.mp3');
+assert.equal(hifzAudioUrl('ar.husary',1,1,1),'https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3');
+assert.equal(hifzAudioUrl('educational-playlist',1,1,1),null);
+assert.equal(hifzAudioUrl('minshawi-muallim',0,1,1),null);
+console.log('Task 29: strict tajweed matching and reciter routing passed');
