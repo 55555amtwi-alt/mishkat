@@ -11,7 +11,7 @@ try{
  assert.ok(ready,'M04 preview server unavailable');
  browser=await chromium.launch({headless:true});
  for(const width of [320,390,768,1024,1440]){
-  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+  const page=await browser.newPage({viewport:{width,height:900},hasTouch:width<=390,reducedMotion:'no-preference'});
   await page.goto(url);await page.locator('.login-journey-art').waitFor({state:'visible',timeout:25000});
   for(const theme of ['light','dark']){
    if(await page.locator('html').getAttribute('data-mishkat-appearance')!==theme){await page.locator('.login-header .mode').click();await page.waitForFunction(t=>document.documentElement.dataset.mishkatAppearance===t,theme);}
@@ -22,6 +22,21 @@ try{
    assert.ok(await page.locator('.journey-word').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e);return s.animationName==='none'&&s.opacity==='1'&&s.transform==='none'})));
    await page.emulateMedia({reducedMotion:'no-preference'});
    console.log('M04: intact Arabic words, stagger, RTL, bounds and reduced motion at '+width+'px '+theme);
+   // M05: actual focus only, native typing, stable field size and pointer-transparent decoration.
+   const username=page.locator('#username'),password=page.locator('#code');
+   await password.focus();
+   const before=await username.evaluate(e=>{const s=e.parentElement,r=s.getBoundingClientRect();return {w:r.width,h:r.height,animation:getComputedStyle(s,'::after').animationName};});
+   assert.equal(before.animation,'none');
+   await page.keyboard.press('Shift+Tab');assert.ok(await username.evaluate(e=>document.activeElement===e));
+   const focused=await username.evaluate(e=>{const s=e.parentElement,r=s.getBoundingClientRect(),a=getComputedStyle(s),b=getComputedStyle(s,'::before'),c=getComputedStyle(s,'::after');return {w:r.width,h:r.height,outline:a.outlineStyle,outlineWidth:a.outlineWidth,border:a.borderTopColor,accent:a.getPropertyValue('--accent').trim(),halo:b.animationName,trace:c.animationName,finite:b.animationIterationCount==='1'&&c.animationIterationCount==='1',transparent:b.pointerEvents==='none'&&c.pointerEvents==='none'};});
+   assert.ok(Math.abs(focused.w-before.w)<1&&Math.abs(focused.h-before.h)<1);
+   assert.equal(focused.outline,'solid');assert.equal(focused.outlineWidth,'2px');assert.equal(focused.halo,'mishkat-m05-halo');assert.equal(focused.trace,'mishkat-m05-trace');assert.ok(focused.finite&&focused.transparent);
+   await username.fill('synthetic-test');assert.equal(await username.inputValue(),'synthetic-test');await username.clear();
+   await password.focus();assert.equal(await username.evaluate(e=>getComputedStyle(e.parentElement,'::after').animationName),'none');assert.equal(await password.evaluate(e=>getComputedStyle(e.parentElement,'::after').animationName),'none');
+   if(width<=390)await username.tap();else await username.click();assert.ok(await username.evaluate(e=>document.activeElement===e));
+   await page.emulateMedia({reducedMotion:'reduce'});const reduced=await username.evaluate(e=>{const s=e.parentElement;return [getComputedStyle(s,'::before').animationName,getComputedStyle(s,'::after').animationName,getComputedStyle(s).outlineStyle]});assert.deepEqual(reduced,['none','none','solid']);await password.focus();await page.emulateMedia({reducedMotion:'no-preference'});
+   console.log('M05 username focus, keyboard/touch, stable geometry and reduced motion: '+width+'px '+theme);
+
   }
   await page.close();
  }
