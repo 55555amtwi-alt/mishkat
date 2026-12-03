@@ -30,3 +30,6 @@ jobs:
       - name: Check M01 login background at phone and desktop sizes
         if: success()
         run: node scripts/test-m01-login-background.mjs
+      - name: Check M04 Arabic caption motion at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m04-journey-words.mjs
