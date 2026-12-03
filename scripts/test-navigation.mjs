@@ -79,3 +79,9 @@ assert.ok(readFileSync('src/routes/index.tsx','utf8').includes('installProductPo
 assert.ok(drawerCss.includes('.account-role-tabs button[aria-pressed=true]::after'));
 assert.ok(readFileSync('src/components/Ui.tsx','utf8').includes('search-clear'));
 console.log('Product polish wiring, accessible selection and scoped cleanup passed');
+const supportSource=readFileSync('src/lib/support-contact.ts','utf8');
+assert.ok(supportSource.includes("55555amtwi@gmail.com"));assert.ok(supportSource.includes("encodeURIComponent(SUPPORT_SUBJECT)"));
+const supportRoute=readFileSync('src/routes/index.tsx','utf8');assert.ok(supportRoute.includes('<PublicIntro/><SupportContact/><InstallApp/>'));assert.ok(supportRoute.includes('<InstallApp/><SupportContact/></>}'));assert.ok(supportRoute.includes('<SupportLink compact/>'));assert.ok(drawerSource.includes('<SupportLink compact/>'));
+assert.ok(drawerCss.includes('.support-link:focus-visible'));assert.ok(drawerCss.includes('.support-email'));
+assert.ok(readFileSync('src/lib/public-seo.ts','utf8').includes('escapeHtml(SUPPORT_MAILTO)'));
+console.log('Support contact: shared mailto, login, account settings and drawer verified');
