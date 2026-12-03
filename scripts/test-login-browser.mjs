@@ -118,6 +118,7 @@ try{
   await page.locator('.role-preview select').first().selectOption('supervisor');
   await page.getByLabel('إدارة الحسابات',{exact:true}).check();
   await page.getByLabel('إدارة الحلقات',{exact:true}).check();
+  await page.getByLabel('توزيع الطلاب',{exact:true}).check();
   await page.getByRole('button',{name:'بدء المحاكاة'}).click();
   const drawer=page.locator('.role-preview .staff-section-drawer');
   const trigger=page.locator('.role-preview .staff-drawer-trigger');
@@ -401,6 +402,24 @@ try{
   await page.locator('[data-demo-account-role="teacher"]').first().locator('.account-info-button').click();
   assert.equal(await page.locator('.student-profile-details').count(),0);
   console.log('Step 22: shared student profile, prefilled edit, local save and role separation verified at '+width+'px');
+  // Step 23: transfer summary reveals exactly two fictional contact fields.
+  await selectSection('إنشاء الحسابات وتوزيع الطلاب');
+  const transferRow=page.locator('[data-demo-account-role="student"]').first();
+  await transferRow.locator('.account-info-button').click();
+  const transferSummary=transferRow.getByRole('group',{name:'بيانات التحقق من الطالب'});
+  assert.equal(await transferSummary.locator(':scope > div').count(),2);
+  assert.match(await transferSummary.innerText(),/رقم الهوية أو الجواز/);
+  assert.match(await transferSummary.innerText(),/جوال ولي الأمر/);
+  assert.equal(await transferRow.locator('.student-profile-details').count(),0);
+  assert.equal(await transferRow.getByText('اسم المستخدم',{exact:true}).count(),0);
+  assert.ok(await transferSummary.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1&&el.scrollWidth<=el.clientWidth+1;}));
+  await transferRow.locator('.account-info-button').click();
+  assert.equal(await transferSummary.count(),0);
+  await selectSection('إدارة الحسابات');
+  await page.locator('[data-demo-account-role="student"]').first().locator('.account-info-button').click();
+  assert.equal(await page.locator('.student-profile-details').count(),1);
+  assert.equal(await page.locator('.transfer-contact-fields').count(),0);
+  console.log('Step 23: two-field transfer disclosure, responsive fit and full profile isolation verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }

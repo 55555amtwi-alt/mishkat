@@ -104,4 +104,19 @@ assert.equal(db.prepare(scopeSql('SELECT memorization_start FROM mishkat_student
 assert.equal(db.prepare(scopeSql('SELECT review_start FROM mishkat_student_details WHERE student_id=?',A)).get('student-1').review_start,'البقرة: 5');
 assert.equal(db.prepare(scopeSql('SELECT memorization_start FROM mishkat_student_details WHERE student_id=?',B)).get('student-1'),undefined);
 console.log('Step 21: independent start fields and isolated storage verified');
+// Step 23: execute the exact minimal query against two synthetic complex databases.
+const transferSource=readFileSync(new URL('../src/lib/transfer-contact.functions.ts',import.meta.url),'utf8');
+assert.ok(transferSource.includes("!permit(a,'accounts')||!permit(a,'enroll')"));
+const transferSQL=transferSource.match(/\.prepare\("([^"]+)"\)/)?.[1];
+assert.ok(transferSQL);
+for(const [org,document,phone] of [[A,'DEMO-A','PHONE-A'],[B,'DEMO-B','PHONE-B']]){
+ db.prepare(scopeSql('INSERT INTO mishkat_person_contacts(person_id,identity_number,phone) VALUES(?,?,?)',org)).run('student-1',document,phone);
+ const result=db.prepare(scopeSql(transferSQL,org)).get('student-1');
+ assert.deepEqual({...result},{identityNumber:document,phone});
+ assert.equal(db.prepare(scopeSql(transferSQL,org)).get('director-synthetic'),undefined);
+}
+assert.ok(!transferSource.includes('personDetails'));
+const transferUI=readFileSync(new URL('../src/components/AttendancePanel.tsx',import.meta.url),'utf8');
+assert.ok(transferUI.includes("can('accounts')&&<TransferStudentContact"));
+console.log('Step 23: minimal scoped contact query, student-only rows and permission guards verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');
