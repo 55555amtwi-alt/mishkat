@@ -39,3 +39,6 @@ jobs:
       - name: Check M07 eye motion at phone and desktop sizes
         if: success()
         run: node scripts/test-m07-secret-eye.mjs
+      - name: Check M12 drawer toggle at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m12-drawer-toggle.mjs
