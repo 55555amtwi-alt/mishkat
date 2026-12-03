@@ -20,7 +20,7 @@ try{
    assert.equal(await trigger.getAttribute('aria-expanded'),'true');await page.waitForFunction(()=>document.querySelector('.account-menu-panel')?.dataset.m16Motion==='gsap');
    assert.equal(await panel.evaluate(e=>getComputedStyle(e).animationName),'none');
    await page.waitForFunction(()=>document.querySelector('.account-menu-panel')?.dataset.m16Motion==='settled');
-   assert.ok(await panel.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&[...e.querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=44);}));
+   const fit=await panel.evaluate(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,bottom:r.bottom,width:innerWidth,height:innerHeight,targets:[...e.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)};});assert.ok(fit.left>=-1&&fit.right<=fit.width+1&&fit.bottom<=fit.height+1&&fit.targets.every(h=>h>=44),'M16 viewport/targets: '+JSON.stringify(fit));
    await page.keyboard.press('Escape');assert.equal(await panel.count(),0);assert.equal(await trigger.getAttribute('aria-expanded'),'false');assert.equal(await trigger.evaluate(e=>document.activeElement===e),true);
    await trigger.click();await page.locator('#outside').click();assert.equal(await panel.count(),0);
    await trigger.click();await panel.locator('button').first().click();assert.equal(await panel.count(),0);
