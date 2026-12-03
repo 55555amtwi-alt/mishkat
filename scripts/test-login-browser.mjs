@@ -483,7 +483,7 @@ try{
   await page.evaluate(()=>{HTMLMediaElement.prototype.play=function(){return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){};});
   await startHifz.click();
   const listen=hifz.getByRole('button',{name:'استمع للتلاوة',exact:true}),stopListen=hifz.getByRole('button',{name:'إيقاف التلاوة',exact:true});
-  const player=hifz.locator('audio'),endAudio=()=>player.dispatchEvent('ended');
+  const player=hifz.locator('audio'),endAudio=async()=>{await player.dispatchEvent('ended');await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));};
   await listen.click();
   const firstSrc=await player.getAttribute('src');
   for(let i=0;i<3;i++)await endAudio();
@@ -497,8 +497,10 @@ try{
   await listen.click();
   for(let i=0;i<3;i++)await endAudio();
   assert.notEqual(await player.getAttribute('src'),firstSrc);
+  await page.waitForFunction(()=>document.querySelector('.hifz-study .reader')?.querySelector('button:disabled')?.textContent?.includes('التالية')||Array.from(document.querySelectorAll('.hifz-study .reader button')).some(b=>b.textContent.trim()==='التالية'&&b.disabled));
   assert.ok(await hifz.getByRole('button',{name:'التالية',exact:true}).isDisabled());
   for(let i=0;i<3;i++)await endAudio();
+  await hifz.getByText('اكتمل الاستماع إلى النطاق المحدد.',{exact:true}).waitFor();
   await listen.waitFor();
   assert.equal(await hifz.getByText('اكتمل الاستماع إلى النطاق المحدد.',{exact:true}).count(),1);
   await hifz.getByRole('button',{name:'إعادة النطاق من البداية'}).click();
@@ -541,6 +543,15 @@ try{
   await listen.click();await stopListen.click();
   assert.equal(await completed.getAttribute('data-completed-repeats'),'0');
   console.log('Step 27: repeat bounds, presets, per-ayah completion, reset and responsive fit verified at '+width+'px');
+  // Same shared component as main. Check finite GSAP motion and reduced-motion cleanup.
+  await hifz.getByRole('button',{name:'تعديل خطة الحفظ'}).click();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await startHifz.click();
+  await page.waitForFunction(()=>document.querySelector('.hifz-study')?.getAttribute('data-hifz-motion')==='gsap');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>!document.querySelector('.hifz-study')?.hasAttribute('data-hifz-motion'));
+  assert.ok(await hifz.locator('.quran-text').evaluate(el=>el.style.transform===''&&el.style.opacity===''));
+  console.log('Shared Hifz GSAP and reduced-motion cleanup verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
