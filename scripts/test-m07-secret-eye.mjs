@@ -19,15 +19,16 @@ try{
    await code.fill('synthetic-only');
    assert.equal(await code.getAttribute('type'),'password');assert.equal(await eye.getAttribute('aria-pressed'),'false');assert.equal(await eye.getAttribute('aria-label'),'إظهار رمز الدخول');
    assert.equal(await icon.locator('circle').count(),1);
+   await page.waitForFunction(()=>{const e=document.querySelector('.login-eye'),r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=p.left-1&&r.right<=p.right+1;},null,{timeout:5000});
    const bounds=await eye.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {inside:r.left>=p.left-1&&r.right<=p.right+1,w:r.width,h:r.height};});
    assert.ok(bounds.inside&&bounds.w>=44&&bounds.h>=44,'M07 touch target');
    if(width<=390)await eye.tap();else await eye.click();
    assert.equal(await code.getAttribute('type'),'text');assert.equal(await eye.getAttribute('aria-pressed'),'true');assert.equal(await eye.getAttribute('aria-label'),'إخفاء رمز الدخول');assert.equal(await icon.locator('circle').count(),0);
    assert.equal(await icon.evaluate(e=>getComputedStyle(e).animationName),'mishkat-m07-reveal');
-   await eye.focus();await page.keyboard.press('Space');
+   await eye.focus();await page.keyboard.press('Space');await page.waitForFunction(()=>document.querySelector('#code')?.type==='password'&&document.querySelector('.login-eye')?.getAttribute('aria-pressed')==='false',null,{timeout:5000});
    assert.equal(await code.getAttribute('type'),'password');assert.equal(await eye.getAttribute('aria-pressed'),'false');assert.equal(await icon.locator('circle').count(),1);assert.equal(await icon.evaluate(e=>getComputedStyle(e).animationName),'mishkat-m07-conceal');assert.equal(await code.inputValue(),'synthetic-only');
-   await page.emulateMedia({reducedMotion:'reduce'});await page.keyboard.press('Enter');assert.equal(await code.getAttribute('type'),'text');assert.equal(await icon.evaluate(e=>getComputedStyle(e).animationName),'none');
-   await page.keyboard.press('Enter');assert.equal(await code.getAttribute('type'),'password');assert.equal(await icon.evaluate(e=>getComputedStyle(e).animationName),'none');
+   await page.emulateMedia({reducedMotion:'reduce'});await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#code')?.type==='text');assert.equal(await code.getAttribute('type'),'text');assert.equal(await icon.evaluate(e=>getComputedStyle(e).animationName),'none');
+   await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#code')?.type==='password');assert.equal(await code.getAttribute('type'),'password');assert.equal(await icon.evaluate(e=>getComputedStyle(e).animationName),'none');
    await code.clear();await page.emulateMedia({reducedMotion:'no-preference'});
    console.log('M07 eye animation, immediate mask state, label, keyboard/touch and reduced motion: '+width+'px '+theme);
   }
