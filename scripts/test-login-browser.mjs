@@ -474,6 +474,41 @@ try{
   assert.equal(await fromSelect.inputValue(),'2');
   assert.equal(await toSelect.inputValue(),'3');
   console.log('Step 25: all surahs, bounded range, shortcuts, mobile fit and navigation limits verified at '+width+'px');
+  // Step 26: deterministic simulated media lifecycle; no external audio dependency.
+  const mode=hifz.getByRole('group',{name:'طريقة الاستماع'});
+  assert.ok(await mode.getByRole('radio',{name:'آية آية',exact:true}).isChecked());
+  assert.ok(await mode.evaluate(el=>[...el.querySelectorAll('label')].every(x=>{const r=x.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=document.documentElement.clientWidth+1;})));
+  // Fake playback only, while the actual component handles ended events and range navigation.
+  await page.route('https://cdn.islamic.network/**',route=>route.fulfill({status:200,contentType:'audio/wav',body:Buffer.from('524946462600000057415645666d74201000000001000100401f0000803e00000200100064617461020000000000','hex')}));
+  await page.evaluate(()=>{HTMLMediaElement.prototype.play=function(){return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){};});
+  await startHifz.click();
+  const listen=hifz.getByRole('button',{name:'استمع للتلاوة',exact:true}),stopListen=hifz.getByRole('button',{name:'إيقاف التلاوة',exact:true});
+  const player=hifz.locator('audio'),endAudio=()=>player.dispatchEvent('ended');
+  await listen.click();
+  const firstSrc=await player.getAttribute('src');
+  for(let i=0;i<3;i++)await endAudio();
+  await listen.waitFor();
+  assert.equal(await player.getAttribute('src'),firstSrc);
+  assert.ok(await hifz.getByRole('button',{name:'السابقة',exact:true}).isDisabled());
+  assert.equal(await hifz.getByText('اكتمل الاستماع إلى الآية الحالية.',{exact:true}).count(),1);
+  await hifz.getByRole('button',{name:'تعديل خطة الحفظ'}).click();
+  await mode.getByRole('radio',{name:'استماع متتابع',exact:true}).check();
+  await startHifz.click();
+  await listen.click();
+  for(let i=0;i<3;i++)await endAudio();
+  assert.notEqual(await player.getAttribute('src'),firstSrc);
+  assert.ok(await hifz.getByRole('button',{name:'التالية',exact:true}).isDisabled());
+  for(let i=0;i<3;i++)await endAudio();
+  await listen.waitFor();
+  assert.equal(await hifz.getByText('اكتمل الاستماع إلى النطاق المحدد.',{exact:true}).count(),1);
+  await hifz.getByRole('button',{name:'إعادة النطاق من البداية'}).click();
+  await listen.click();await stopListen.click();
+  for(let i=0;i<4;i++)await endAudio();
+  assert.equal(await player.getAttribute('src'),firstSrc);
+  assert.ok(await hifz.getByRole('button',{name:'السابقة',exact:true}).isDisabled());
+  await studentNav.getByRole('button',{name:'تقدمي ومراجعتي'}).click();
+  assert.equal(await hifz.count(),0);
+  console.log('Step 26: both listening modes, range completion, stop and responsive controls verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
