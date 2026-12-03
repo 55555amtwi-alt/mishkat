@@ -322,6 +322,12 @@ try{
   assert.equal(await circleFirst.locator('b').innerText(),'حلقة معدلة تجريبية');
   await page.emulateMedia({reducedMotion:'reduce'});
   console.log('Step 17: circle inline edit, flow, cancellation, motion and local save verified at '+width+'px');
+  // Step 18: non-owner simulation must not expose appointment.
+  await selectSection('إدارة الحسابات');
+  await page.getByRole('group',{name:'نوع الحساب'}).getByRole('button',{name:/المشرفون/}).click();
+  assert.equal(await page.locator('.director-settings-card').count(),0);
+  assert.equal(await page.getByText('تعيين مدير التحفيظ',{exact:true}).count(),0);
+  console.log('Step 18: non-owner simulation cannot access director appointment at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }

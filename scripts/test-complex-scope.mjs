@@ -60,4 +60,25 @@ assert.throws(()=>db.prepare(scopeSql(markSql,A)).run('teacher1','Teacher','2026
 assert.equal(db.prepare(scopeSql('SELECT COUNT(*) n FROM mishkat_teacher_attendance',B)).get().n,0);
 assert.equal(db.prepare(scopeSql('SELECT COUNT(*) n FROM mishkat_teacher_attendance',A)).get().n,3);
 assert.equal(db.prepare(scopeSql('SELECT recorded_at FROM mishkat_teacher_attendance WHERE teacher_id=? ORDER BY seq DESC LIMIT 1',A)).get('teacher1').recorded_at,300);
+// Step 18: scoped synthetic director queries; no live database.
+const directorFile=readFileSync(new URL('../src/lib/director.functions.ts',import.meta.url),'utf8');
+const readDirector=directorFile.slice(directorFile.indexOf('export const directorSettings='));
+assert.ok(readDirector.includes("a.role!=='owner'")&&readDirector.includes('database()'));
+const lookupDirector='SELECT person_id FROM mishkat_director WHERE id=1';
+const lookupSupervisors="SELECT id,full_name FROM mishkat_roster WHERE role='supervisor' ORDER BY full_name,id";
+assert.ok(readDirector.includes(lookupDirector)&&readDirector.includes(lookupSupervisors));
+for(const [org,name] of [[A,'Supervisor A'],[B,'Supervisor B']]){
+ db.prepare(scopeSql(insert,org)).run('director-synthetic','supervisor-synthetic',name,'supervisor','[]',null,'salt','hash',0);
+ db.prepare(scopeSql('INSERT INTO mishkat_director VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET person_id=excluded.person_id,appointed_at=excluded.appointed_at',org)).run('director-synthetic',1);
+ assert.equal(db.prepare(scopeSql(lookupSupervisors,org)).all().find(p=>p.id==='director-synthetic')?.full_name,name);
+ assert.equal(db.prepare(scopeSql(lookupDirector,org)).get().person_id,'director-synthetic');
+}
+db.prepare(scopeSql('DELETE FROM mishkat_director WHERE id=1',A)).run();
+assert.equal(db.prepare(scopeSql(lookupDirector,A)).get(),undefined);
+assert.equal(db.prepare(scopeSql(lookupDirector,B)).get().person_id,'director-synthetic');
+const directorUI=readFileSync(new URL('../src/components/ComplexSettings.tsx',import.meta.url),'utf8');
+const staffUI=readFileSync(new URL('../src/components/AttendancePanel.tsx',import.meta.url),'utf8');
+assert.ok(directorUI.includes('owner&&list&&current&&<DirectorSettings')&&directorUI.includes('await appointDirector'));
+assert.ok(!staffUI.includes('appointDirector'));
+console.log('Step 18: owner-only director settings and scoped synthetic queries verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

@@ -1145,3 +1145,6 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 
 /* Step 17: circle disclosure uses the same inline layout and reduced-motion fallback. */
 .mishkat .circle-edit-button{min-height:44px;white-space:normal}.mishkat .circle-edit-region{width:100%;min-width:0;max-width:100%}
+
+/* Step 18: responsive director settings. */
+.mishkat .director-settings-heading{display:flex;align-items:center;gap:12px;min-width:0}.mishkat .director-settings-heading>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}.mishkat .director-settings-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:var(--radius-control);background:var(--soft-gold);color:var(--accent)}.mishkat .director-settings-icon .ui-icon{width:22px;height:22px}.mishkat .director-settings-card{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.mishkat .director-settings-card select{min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}.mishkat .director-settings-card button{min-height:44px;white-space:normal}.mishkat .director-current .ui-icon{color:var(--accent)}
