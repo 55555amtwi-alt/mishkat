@@ -27,6 +27,12 @@ try{
    assert.equal(logo.logoAnimation,'mishkat-m02-logo');assert.equal(logo.traceAnimation,'mishkat-m02-trace');assert.equal(logo.sparkAnimation,'mishkat-m02-spark');assert.ok(logo.finite&&logo.noOverlap&&logo.viewport,'M02 header layout or animation');
    await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.login-m02-brand>img,.login-m02-trace,.login-m02-spark').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));await page.emulateMedia({reducedMotion:'no-preference'});
    console.log('M02 original logo, traced frame, sparkle, layout and reduced motion: '+width+'px '+theme);
+   // M03: animate the existing photograph, not its caption or container geometry.
+   const camera=await page.evaluate(()=>{const art=document.querySelector('.login-journey-art'),img=art.querySelector('img'),caption=art.querySelector('figcaption');const i=getComputedStyle(img),l=getComputedStyle(art,'::before'),c=getComputedStyle(caption),r=art.getBoundingClientRect();return {src:img.getAttribute('src'),animation:i.animationName,iterations:i.animationIterationCount,origin:i.transformOrigin,fit:i.objectFit,position:i.objectPosition,light:l.animationName,lightCount:l.animationIterationCount,lightPointer:l.pointerEvents,lightZ:Number(l.zIndex),captionZ:Number(c.zIndex),captionAnimation:c.animationName,aspect:r.width/r.height,clip:getComputedStyle(art).overflow};});
+   assert.equal(camera.src,'/assets/mishkat-login-original.webp');assert.equal(camera.animation,'mishkat-m03-camera');assert.equal(camera.iterations,'1');assert.equal(camera.light,'mishkat-m03-light');assert.equal(camera.lightCount,'1');assert.equal(camera.lightPointer,'none');assert.ok(camera.captionZ>camera.lightZ);assert.equal(camera.captionAnimation,'none');assert.equal(camera.fit,'cover');assert.equal(camera.position,'50% 69%');assert.ok(Math.abs(camera.aspect-2.15)<.08);assert.equal(camera.clip,'hidden');
+   await page.emulateMedia({reducedMotion:'reduce'});const still=await page.evaluate(()=>{const a=document.querySelector('.login-journey-art'),i=getComputedStyle(a.querySelector('img')),l=getComputedStyle(a,'::before');return [i.animationName,i.transform,l.animationName,l.opacity]});assert.deepEqual(still,['none','none','none','0']);await page.emulateMedia({reducedMotion:'no-preference'});
+   console.log('M03 original photo, camera/light motion, caption layering, responsive crop and reduced motion: '+width+'px '+theme);
+
 
   }
   await page.close();
