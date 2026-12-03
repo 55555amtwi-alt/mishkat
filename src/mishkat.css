@@ -1139,3 +1139,9 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 .mishkat .staff-section-drawer[data-gsap-rows=true] .staff-tab{animation:none!important}
 @media(prefers-reduced-motion:reduce){.mishkat [data-gsap-rows=true] .staff-tab{opacity:1!important;transform:none!important;translate:none!important}}
 @media(max-width:480px){.mishkat .staff-section-drawer::backdrop{backdrop-filter:none}}
+
+/* Step 16: editable account region remains in document flow. */
+.mishkat .account-edit-button{min-height:44px;white-space:normal}.mishkat .account-edit-region{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}.mishkat .account-edit-region>.staff-form{width:100%;max-width:100%;box-sizing:border-box}.mishkat .account-edit-region :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}.mishkat .account-edit-region button{min-height:44px}
+
+/* Step 17: circle disclosure uses the same inline layout and reduced-motion fallback. */
+.mishkat .circle-edit-button{min-height:44px;white-space:normal}.mishkat .circle-edit-region{width:100%;min-width:0;max-width:100%}
