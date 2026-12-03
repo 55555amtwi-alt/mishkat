@@ -60,4 +60,33 @@ assert.throws(()=>db.prepare(scopeSql(markSql,A)).run('teacher1','Teacher','2026
 assert.equal(db.prepare(scopeSql('SELECT COUNT(*) n FROM mishkat_teacher_attendance',B)).get().n,0);
 assert.equal(db.prepare(scopeSql('SELECT COUNT(*) n FROM mishkat_teacher_attendance',A)).get().n,3);
 assert.equal(db.prepare(scopeSql('SELECT recorded_at FROM mishkat_teacher_attendance WHERE teacher_id=? ORDER BY seq DESC LIMIT 1',A)).get('teacher1').recorded_at,300);
+const rangeSource=readFileSync(new URL('../src/lib/hifz-range.ts',import.meta.url),'utf8');
+const {validHifzRange,initialHifzRange}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(rangeSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+const counts=JSON.parse(readFileSync(new URL('../src/surahs.json',import.meta.url),'utf8')).map(s=>s.count);
+assert.equal(counts.length,114);
+for(let s=1;s<=114;s++){const max=counts[s-1];assert.ok(validHifzRange(1,max,max));assert.ok(validHifzRange(max,max,max));assert.equal(validHifzRange(1,max+1,max),false);assert.equal(validHifzRange(0,1,max),false);assert.deepEqual(initialHifzRange(s,max,counts),{surah:s,from:max,to:max});}
+assert.equal(validHifzRange(3,2,4),false);
+assert.equal(validHifzRange(1.5,3,4),false);
+assert.deepEqual(initialHifzRange(999,999,counts),{surah:1,from:1,to:7});
+console.log('Step 25: range validation across all 114 surahs verified');
+const listeningSource=readFileSync(new URL('../src/lib/hifz-listening.ts',import.meta.url),'utf8');
+const {nextHifzAudio,validHifzRepeat,boundedHifzRepeat}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(listeningSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+assert.deepEqual(nextHifzAudio('single',2,3,3,3),{action:'repeat',remaining:2});
+assert.deepEqual(nextHifzAudio('single',2,3,1,3),{action:'stop'});
+assert.deepEqual(nextHifzAudio('sequence',2,3,1,3),{action:'advance',ayah:3,remaining:3});
+assert.deepEqual(nextHifzAudio('sequence',3,3,1,3),{action:'stop'});
+assert.deepEqual(nextHifzAudio('sequence',3,2,1,3),{action:'stop'});
+console.log('Step 26: listening sequence and stop boundaries verified');
+for(const n of [0,21,2.5,NaN,Infinity])assert.equal(validHifzRepeat(n),false);
+for(let n=1;n<=20;n++){assert.ok(validHifzRepeat(n));let remaining=n;for(let completed=1;completed<=n;completed++){const step=nextHifzAudio('sequence',2,3,remaining,n);if(completed<n){assert.equal(step.action,'repeat');remaining=step.remaining;}else assert.deepEqual(step,{action:'advance',ayah:3,remaining:n});}}
+assert.equal(boundedHifzRepeat(0),1);assert.equal(boundedHifzRepeat(21),20);assert.equal(boundedHifzRepeat(NaN),3);
+console.log('Step 27: all repeat counts 1–20 and per-ayah boundaries verified');
+const transferSource=readFileSync(new URL('../src/lib/transfer-contact.functions.ts',import.meta.url),'utf8');
+assert.ok(transferSource.includes("!permit(a,'accounts')||!permit(a,'enroll')"));
+const transferSQL=transferSource.match(/\.prepare\("([^"]+)"\)/)?.[1];assert.ok(transferSQL);
+for(const [org,document,phone] of [[A,'DEMO-A','PHONE-A'],[B,'DEMO-B','PHONE-B']]){
+ db.prepare(scopeSql('INSERT OR REPLACE INTO mishkat_person_contacts(person_id,identity_number,phone) VALUES(?,?,?)',org)).run('student-1',document,phone);
+ assert.deepEqual({...db.prepare(scopeSql(transferSQL,org)).get('student-1')},{identityNumber:document,phone});
+}
+console.log('Main profile recovery and minimal transfer isolation checked');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

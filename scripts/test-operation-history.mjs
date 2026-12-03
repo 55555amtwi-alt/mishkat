@@ -41,4 +41,8 @@ run('INSERT INTO mishkat_roster VALUES(?,?,?,?,?,?,?,?,?)','new-account','new-ac
 run('INSERT INTO mishkat_admin_audit VALUES(?,?,?,?,?)','creation','owner','createPerson','new-account',Date.now());
 assert.equal(get('SELECT '+unusedCreationCheck+' n','creation','new-account',Date.now()-retentionMs).n,1);
 run('INSERT INTO mishkat_sessions VALUES(?,?,?)','new-session','new-account',Date.now()+1000);assert.equal(get('SELECT '+unusedCreationCheck+' n','creation','new-account',Date.now()-retentionMs).n,0);
+run('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4) VALUES(?,?,?,?,?,?)','student',12,'أول متوسط','جزء عم',1,'1234');
+const profileEdit=await op(owner,'editPerson','student',[{kind:'studentBirthDate',keys:['student']},{kind:'studentNationality',keys:['student']},{kind:'studentMemorizationStart',keys:['student']},{kind:'studentReviewStart',keys:['student']}],[d.prepare('UPDATE mishkat_student_details SET birth_date=?,nationality=?,memorization_start=?,review_start=? WHERE student_id=?').bind('2014-02-01','مصري','الناس: 1','البقرة: 5','student')]);
+assert.equal(await revertOperation(profileEdit),true);
+assert.deepEqual({...get('SELECT birth_date,nationality,memorization_start,review_start FROM mishkat_student_details WHERE student_id=?','student')},{birth_date:null,nationality:null,memorization_start:null,review_start:null});
 sql.close();console.log('Administrative operation journal: owner and supervisor rollback, later edits, attendance, isolation, dependencies and expiry passed');
