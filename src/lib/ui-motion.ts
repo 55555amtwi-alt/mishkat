@@ -77,7 +77,7 @@ export function scrollAfterSave(){if(typeof window==='undefined')return;cancelSa
 export function installProductPolish(root:HTMLElement){
  if(typeof MutationObserver==='undefined')return()=>{};
  const active=new Map<HTMLElement,()=>void>();
- const surfaces='.account-menu-panel,.global-search-panel,.assistant-dialog,.assistant-answer,.operation-toast';
+ const surfaces='.account-menu-panel:not([data-m16-menu]),.global-search-panel,.assistant-dialog,.assistant-answer,.operation-toast';
  const selections='.account-role-tabs button[aria-pressed=true],.staff-groups button.selected';
  const within=(el:HTMLElement)=>{const b=el.getBoundingClientRect();return el.isConnected&&b.width>0&&b.height>0&&b.bottom>0&&b.top<window.innerHeight;};
  function play(el:HTMLElement,kind:'panel'|'selection'|'search'|'disclosure'){
