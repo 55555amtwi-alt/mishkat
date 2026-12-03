@@ -1163,3 +1163,7 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 @keyframes mishkat-drawer-content{from{opacity:.15;translate:0 14px}to{opacity:1;translate:0 0}}
 @media(max-width:480px){.mishkat .staff-section-toolbar{gap:8px;padding:8px;top:5px}.mishkat .staff-drawer-trigger{min-width:94px;padding:8px 10px}.mishkat .staff-section-drawer{width:min(360px,calc(100vw - 18px));border-radius:18px 0 0 18px}.mishkat .staff-drawer-scroll{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.mishkat .staff-section-drawer,.mishkat .staff-section-drawer::backdrop,.mishkat .staff-section-drawer .staff-tab,.mishkat .staff-section-drawer .staff-tab::before,.mishkat .staff-simulation-section{animation:none!important;transition:none!important}.mishkat .staff-section-drawer[open]{transform:none!important;opacity:1}.mishkat .staff-section-drawer[open]::backdrop{opacity:1}}
+/* GSAP drives only the drawer rows when ready; keep native panel open/close and CSS fallback. */
+.mishkat .staff-section-drawer[data-gsap-rows=true] .staff-tab{animation:none!important}
+@media(prefers-reduced-motion:reduce){.mishkat [data-gsap-rows=true] .staff-tab{opacity:1!important;transform:none!important;translate:none!important}}
+@media(max-width:480px){.mishkat .staff-section-drawer::backdrop{backdrop-filter:none}}
