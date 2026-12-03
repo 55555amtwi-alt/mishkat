@@ -28,3 +28,6 @@ Original inline SVG eight-point geometric rosettes, palette-token glow and finit
 
 ## M02 — login logo
 Original image preserved; independently drawn geometric SVG frame, animated stroke and short sparkle plus a finite image reveal. UI Moments interaction easing is reused as a reference, with CSS rather than a redundant runtime engine. Decoration is aria-hidden, pointer-transparent and scoped to the login header. Reduced motion leaves a static logo and frame. Existing responsive Playwright checks also assert original asset, finite motion, no overlap with theme control, both themes and reduced motion. No data, authentication, logo asset or deployment changes.
+
+## M03 — cinematic Quran photograph
+Preserve the exact existing local image and caption; finite 4.2s transform-only camera settling from scale 1.045 to 1 and a finite subtle light sweep behind the caption. Inspired by the existing UI Moments interaction easing, CSS only for this decorative effect (no redundant engine). Clip effects within the current figure, keep the responsive 2.15:1 crop and 50% 69% position, no text deformation, no perpetual animation, static photo for reduced motion. Shared PWA code; browser assertions cover the original asset path, layering, crop, five viewport widths and light/dark themes. No database, authentication, or environment changes.
