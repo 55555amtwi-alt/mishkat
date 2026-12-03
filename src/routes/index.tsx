@@ -31,6 +31,7 @@ import type { FormEvent } from 'react';
 import { login, logout, logoutAll, mySessionCount, profile, themeSave, progressSave, acceptPolicy, keepAlive } from '../lib/mishkat.functions';
 import surahs from '../surahs.json';
 import {HifzReader} from '../components/HifzReader';
+import '../m09-login-error.css';
 import '../mishkat.css';
 import '../m04-journey-motion.css';
 import '../m05-username-focus.css';
