@@ -444,6 +444,36 @@ try{
   assert.equal(await page.locator('.role-preview audio').count(),0);
   assert.match(await page.locator('.role-preview .content').innerText(),/114/);
   console.log('Step 24: shared reader, verse selection, local mark and navigation cleanup verified at '+width+'px');
+  // Step 25: canonical counts, bounds, single/full shortcuts and range change.
+  await studentNav.getByRole('button',{name:'المصحف والحفظ'}).click();
+  const rangeCard=hifz.getByRole('group',{name:'اختيار السورة ونطاق الآيات'});
+  const surahSelect=rangeCard.getByLabel('السورة',{exact:true}),fromSelect=rangeCard.getByLabel('من آية',{exact:true}),toSelect=rangeCard.getByLabel('إلى آية',{exact:true});
+  assert.equal(await surahSelect.locator('option').count(),114);
+  await surahSelect.selectOption('2');
+  assert.equal(await fromSelect.locator('option').count(),286);
+  await fromSelect.selectOption('286');
+  assert.equal(await toSelect.inputValue(),'286');
+  assert.equal(await toSelect.locator('option').count(),1);
+  await surahSelect.selectOption('112');
+  assert.equal(await fromSelect.inputValue(),'1');
+  assert.equal(await toSelect.inputValue(),'4');
+  await fromSelect.selectOption('3');
+  await rangeCard.getByRole('button',{name:'آية واحدة'}).click();
+  assert.equal(await toSelect.inputValue(),'3');
+  await rangeCard.getByRole('button',{name:'السورة كاملة'}).click();
+  assert.equal(await fromSelect.inputValue(),'1');
+  assert.equal(await toSelect.inputValue(),'4');
+  await fromSelect.selectOption('2');
+  await toSelect.selectOption('3');
+  assert.ok(await rangeCard.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1&&[...el.querySelectorAll('select,button')].every(x=>{const b=x.getBoundingClientRect();return b.height>=44&&b.left>=0&&b.right<=document.documentElement.clientWidth+1;});}));
+  await startHifz.click();
+  assert.ok(await hifz.getByRole('button',{name:'السابقة',exact:true}).isDisabled());
+  await hifz.getByRole('button',{name:'التالية',exact:true}).click();
+  assert.ok(await hifz.getByRole('button',{name:'التالية',exact:true}).isDisabled());
+  await hifz.getByRole('button',{name:'تعديل خطة الحفظ'}).click();
+  assert.equal(await fromSelect.inputValue(),'2');
+  assert.equal(await toSelect.inputValue(),'3');
+  console.log('Step 25: all surahs, bounded range, shortcuts, mobile fit and navigation limits verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }

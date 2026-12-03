@@ -133,4 +133,13 @@ db.prepare(scopeSql(saveSQL,A)).run('same-user',114,2,'memorized',1);
 assert.equal(db.prepare(scopeSql('SELECT state FROM mishkat_progress WHERE username=? AND surah=? AND ayah=?',A)).get('same-user',114,2).state,'memorized');
 assert.equal(db.prepare(scopeSql('SELECT state FROM mishkat_progress WHERE username=? AND surah=? AND ayah=?',B)).get('same-user',114,2),undefined);
 console.log('Step 24: authenticated reader route, existing progress writer and isolated scoped storage verified');
+const rangeSource=readFileSync(new URL('../src/lib/hifz-range.ts',import.meta.url),'utf8');
+const {validHifzRange,initialHifzRange}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(rangeSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+const counts=JSON.parse(readFileSync(new URL('../src/surahs.json',import.meta.url),'utf8')).map(s=>s.count);
+assert.equal(counts.length,114);
+for(let s=1;s<=114;s++){const max=counts[s-1];assert.ok(validHifzRange(1,max,max));assert.ok(validHifzRange(max,max,max));assert.equal(validHifzRange(1,max+1,max),false);assert.equal(validHifzRange(0,1,max),false);assert.deepEqual(initialHifzRange(s,max,counts),{surah:s,from:max,to:max});}
+assert.equal(validHifzRange(3,2,4),false);
+assert.equal(validHifzRange(1.5,3,4),false);
+assert.deepEqual(initialHifzRange(999,999,counts),{surah:1,from:1,to:7});
+console.log('Step 25: range validation across all 114 surahs verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');
