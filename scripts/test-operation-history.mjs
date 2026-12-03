@@ -44,4 +44,6 @@ run('INSERT INTO mishkat_sessions VALUES(?,?,?)','new-session','new-account',Dat
 run('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,guardian_consent,guardian_last4,birth_date) VALUES(?,?,?,?,?,?,?)','student',12,'أول متوسط','جزء عم',1,'1234',null);
 const birthEdit=await op(owner,'editPerson','student',[{kind:'learning',keys:['student']},{kind:'studentBirthDate',keys:['student']}],[d.prepare('UPDATE mishkat_student_details SET birth_date=? WHERE student_id=?').bind('2014-02-01','student')]);
 assert.equal(await revertOperation(birthEdit),true);assert.equal(get('SELECT birth_date FROM mishkat_student_details WHERE student_id=?','student').birth_date,null);
+const natEdit=await op(owner,'editPerson','student',[{kind:'studentNationality',keys:['student']}],[d.prepare('UPDATE mishkat_student_details SET nationality=? WHERE student_id=?').bind('يمني','student')]);
+assert.equal(await revertOperation(natEdit),true);assert.equal(get('SELECT nationality FROM mishkat_student_details WHERE student_id=?','student').nationality,null);
 sql.close();console.log('Administrative operation journal: owner and supervisor rollback, later edits, attendance, isolation, dependencies and expiry passed');
