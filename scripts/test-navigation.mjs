@@ -66,3 +66,10 @@ const drawerSource=readFileSync('src/components/SectionDrawer.tsx','utf8'),drawe
 for(const token of ['showModal()','aria-haspopup="dialog"','aria-expanded={open}','onClose','button.staff-tab'])assert.ok(drawerSource.includes(token),token);
 for(const path of ['src/components/AttendancePanel.tsx','src/components/RolePreview.tsx'])assert.ok(readFileSync(path,'utf8').includes('<SectionDrawer'));
 assert.ok(drawerCss.includes('mishkat-drawer-in'));assert.ok(drawerCss.includes('mishkat-drawer-row'));assert.ok(drawerCss.includes('prefers-reduced-motion:reduce'));console.log('Accessible RTL section drawer wiring verified');
+const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.dependencies.gsap,'3.15.1');
+for(const skill of ['gsap-core','gsap-react','gsap-performance','gsap-timeline'])assert.ok(readFileSync('.agents/skills/'+skill+'/SKILL.md','utf8').includes('name: '+skill));
+for(const token of ["import('gsap')",'engine.context','ctx?.revert()','g.timeline','stagger','preloadGSAP','animateDrawerRows','animateSectionCards'])assert.ok(source.includes(token),token);
+assert.ok(readFileSync('src/routes/index.tsx','utf8').includes('data-motion-engine={motionEngine}'));
+assert.ok(readFileSync('src/components/AnimatedMetric.tsx','utf8').includes('preloadGSAP().then'));
+assert.ok(drawerSource.includes('animateDrawerRows(el)'));assert.ok(drawerCss.includes('data-gsap-rows=true'));
+console.log('GSAP dependency, official skills, scope cleanup and shared motion wiring passed');
