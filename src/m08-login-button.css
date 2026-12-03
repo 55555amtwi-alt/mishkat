@@ -1,0 +1,9 @@
+/* M08 — independent decorative ripple; existing GSAP pressControl owns button scale. */
+.mishkat .login-panel form>button.primary{position:relative;isolation:isolate;overflow:hidden;touch-action:manipulation}
+.mishkat .login-panel form>button.primary::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(ellipse at center,color-mix(in srgb,currentColor 24%,transparent) 0%,transparent 72%);transform:scale(.15)}
+.mishkat .login-panel form>button.primary:not(:disabled):active::after{animation:mishkat-m08-press .46s var(--press-ease,ease-out) 1 both}
+.mishkat .login-panel form>button.primary[aria-busy=true]::after{animation:mishkat-m08-ripple .68s var(--return-ease,ease-out) 1 both}
+.mishkat .login-panel form>button.primary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@keyframes mishkat-m08-press{0%{opacity:0;transform:scale(.15)}40%{opacity:.75}100%{opacity:0;transform:scale(1.5)}}
+@keyframes mishkat-m08-ripple{0%{opacity:.6;transform:scale(.15)}100%{opacity:0;transform:scale(1.65)}}
+@media(prefers-reduced-motion:reduce){.mishkat .login-panel form>button.primary::after{animation:none!important;transform:none!important;opacity:0}}
