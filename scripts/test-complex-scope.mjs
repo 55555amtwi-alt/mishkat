@@ -154,4 +154,12 @@ for(const n of [0,21,2.5,NaN,Infinity])assert.equal(validHifzRepeat(n),false);
 for(let n=1;n<=20;n++){assert.ok(validHifzRepeat(n));let remaining=n;for(let completed=1;completed<=n;completed++){const step=nextHifzAudio('sequence',2,3,remaining,n);if(completed<n){assert.equal(step.action,'repeat');remaining=step.remaining;}else assert.deepEqual(step,{action:'advance',ayah:3,remaining:n});}}
 assert.equal(boundedHifzRepeat(0),1);assert.equal(boundedHifzRepeat(21),20);assert.equal(boundedHifzRepeat(NaN),3);
 console.log('Step 27: all repeat counts 1–20 and per-ayah boundaries verified');
+const reciterSource=readFileSync(new URL('../src/lib/hifz-reciters.ts',import.meta.url),'utf8');
+const {HIFZ_RECITERS,DEFAULT_HIFZ_RECITER,getHifzReciter,hifzAudioUrl}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(reciterSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+assert.equal(DEFAULT_HIFZ_RECITER,'ar.husary');assert.equal(HIFZ_RECITERS.length,2);
+assert.equal(hifzAudioUrl('ar.husary',1),'https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3');
+assert.equal(hifzAudioUrl('ar.alafasy',6236),'https://cdn.islamic.network/quran/audio/128/ar.alafasy/6236.mp3');
+for(const ayah of [0,6237,1.5,NaN])assert.equal(hifzAudioUrl(DEFAULT_HIFZ_RECITER,ayah),null);
+assert.equal(getHifzReciter('unregistered'),undefined);assert.equal(hifzAudioUrl('https://example.invalid',1),null);
+console.log('Step 28: approved reciter sources, correct bitrate and canonical ayah bounds verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

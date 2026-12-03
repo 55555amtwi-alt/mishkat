@@ -22,3 +22,6 @@ The official GreenSock core, React, timeline and performance agent skills are ve
 
 ## Hifz shared UI synchronization — 2026-12-03
 Same reader, range/repetition helpers and GSAP hook on main and preview. UI Moments `gallery/originals/interaction.css` (previously documented blob cd04af6dd5ff5527258a92628d71d5c82b05f344) inspected again; adapted focus and return timing, no copied gallery JS. Animate bounded setup cards, stats, selected icon and repetition number, not Quran text. Context cleanup on unmount, reduced motion cancels animations, native fallback. Existing server progress writer, role and scope remain authoritative. Browser tests use fictional data and simulated audio; live CDN and installed device verification remain separate.
+
+## Step 28 — reciter selection
+Use the existing UI Moments selection/focus treatment and shared GSAP hook, with a bounded selected-icon motion. Only the two existing registered Islamic Network sources; do not invent audio or switch reciters on failure. Tests verify exact source URLs using simulated media, not external recording availability. Local recordings require an authorized upload and ayah mapping before registration.
