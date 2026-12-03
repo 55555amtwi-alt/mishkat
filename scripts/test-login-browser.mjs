@@ -552,6 +552,28 @@ try{
   await page.waitForFunction(()=>!document.querySelector('.hifz-study')?.hasAttribute('data-hifz-motion'));
   assert.ok(await hifz.locator('.quran-text').evaluate(el=>el.style.transform===''&&el.style.opacity===''));
   console.log('Shared Hifz GSAP and reduced-motion cleanup verified at '+width+'px');
+  // Step 28: choose the actual approved source, preserve repeat/range and stop prior playback.
+  await hifz.getByRole('button',{name:'تعديل خطة الحفظ'}).click();
+  const reciters=hifz.getByRole('group',{name:'اختر القارئ'});
+  const husary=reciters.getByRole('radio',{name:'محمود خليل الحصري',exact:true}),afasy=reciters.getByRole('radio',{name:'مشاري راشد العفاسي',exact:true});
+  assert.ok(await husary.isChecked());
+  assert.equal(await reciters.getByRole('radio').count(),2);
+  assert.ok(await reciters.evaluate(el=>[...el.querySelectorAll('label')].every(x=>{const r=x.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=document.documentElement.clientWidth+1;})));
+  await afasy.check();
+  assert.equal(await repeatValue.getAttribute('data-repeat-value'),'2');
+  assert.equal(await fromSelect.inputValue(),'2');assert.equal(await toSelect.inputValue(),'3');
+  await startHifz.click();await listen.click();
+  assert.match(await player.getAttribute('src'),/\/128\/ar\.alafasy\/[0-9]+\.mp3$/);
+  assert.equal(await hifz.locator('.hifz-active-reciter').getAttribute('data-reciter'),'ar.alafasy');
+  await hifz.getByRole('button',{name:'تعديل خطة الحفظ'}).click();
+  assert.ok(await afasy.isChecked());await husary.check();
+  await startHifz.click();await listen.click();
+  assert.match(await player.getAttribute('src'),/\/64\/ar\.husary\/[0-9]+\.mp3$/);
+  await player.dispatchEvent('error');
+  await hifz.getByRole('alert').filter({hasText:'تعذر تحميل التلاوة.'}).waitFor();
+  await listen.waitFor();
+  assert.equal(await hifz.locator('.hifz-active-reciter').getAttribute('data-reciter'),'ar.husary');
+  console.log('Step 28: both approved reciters, correct source, retained range/repeats, error handling and responsive fit verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
