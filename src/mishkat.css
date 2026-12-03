@@ -1184,3 +1184,19 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 .mishkat .staff-drawer-scroll{overscroll-behavior:contain}
 @media(hover:hover) and (pointer:fine){.mishkat .account-role-tabs button:not(:disabled):hover .ui-icon{color:var(--focus)}}
 @media(prefers-reduced-motion:reduce){.mishkat .account-role-tabs button::after,.mishkat .search-shell>.ui-icon{transition:none!important}.mishkat [data-polish-motion]{animation:none!important}}
+
+/* Public support: native mailto, theme tokens, readable LTR address in RTL layout. */
+.mishkat .support-contact{display:grid;gap:8px;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin-block:16px;padding:clamp(14px,3vw,22px);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:var(--radius-card,16px);background:var(--panel);color:var(--ink);text-align:start}
+.mishkat .support-contact h2,.mishkat .support-contact p{margin:0;line-height:1.65}
+.mishkat .support-eyebrow{font-size:.78rem;color:var(--muted)}
+.mishkat .support-email{display:block;max-width:100%;width:fit-content;min-height:44px;padding-block:10px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;unicode-bidi:isolate;box-sizing:border-box;font-size:.95rem}
+.mishkat .support-link{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;max-width:100%;min-width:0;padding:10px 12px;border:1px solid var(--button-selected-border);border-radius:12px;background:var(--button-main);color:var(--button-main-text);text-decoration:none;line-height:1.5;box-sizing:border-box;font-weight:600;text-align:start;overflow-wrap:anywhere;transition:transform .24s var(--return-ease),background .2s}
+.mishkat .support-link .ui-icon{width:20px;height:20px;flex:none}
+.mishkat .support-link-compact{justify-content:flex-start;background:var(--panel);color:var(--ink);border-color:var(--line);font-size:.86rem}
+.mishkat .support-contact small{color:var(--muted);overflow-wrap:anywhere}
+.mishkat .staff-drawer-footer .support-link{margin-top:8px}
+.mishkat .workspace aside>.support-link{margin-top:10px}
+.mishkat .support-link:focus-visible,.mishkat .support-email:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.mishkat .support-link:hover{transform:translateY(-2px)}}
+@media(max-width:480px){.mishkat .support-contact{padding:14px}.mishkat .support-link{width:100%}}
+@media(prefers-reduced-motion:reduce){.mishkat .support-link{transition:none!important;transform:none!important}}
