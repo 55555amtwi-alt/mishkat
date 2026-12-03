@@ -34,3 +34,6 @@ Original image preserved; independently drawn geometric SVG frame, animated stro
 
 ## M03 — cinematic Quran photograph
 Preserve the exact existing local image and caption; finite 4.2s transform-only camera settling from scale 1.045 to 1 and a finite subtle light sweep behind the caption. Inspired by the existing UI Moments interaction easing, CSS only for this decorative effect (no redundant engine). Clip effects within the current figure, keep the responsive 2.15:1 crop and 50% 69% position, no text deformation, no perpetual animation, static photo for reduced motion. Shared PWA code; browser assertions cover the original asset path, layering, crop, five viewport widths and light/dark themes. No database, authentication, or environment changes.
+
+## M05 — username field focus
+Scoped CSS uses the existing UI Moments press/return easing tokens and accent palette. Finite focus halo and expanding bottom trace, native focus-within and visible solid outline even with reduced motion. No login markup, input values, password field, authentication, or PWA changes. Shared Playwright suite checks keyboard and touch focus, dimensions, typing, blur, both themes and five widths. No redundant animation library.
