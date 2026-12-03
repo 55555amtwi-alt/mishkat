@@ -33,6 +33,9 @@ jobs:
       - name: Check M01 login background at phone and desktop sizes
         if: success()
         run: node scripts/test-m01-login-background.mjs
+      - name: Check M15 cinematic page entrance at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m15-page-reveal.mjs
       - name: Check M09 login failure motion at phone and desktop sizes
         if: success()
         run: node scripts/test-m09-login-error.mjs
