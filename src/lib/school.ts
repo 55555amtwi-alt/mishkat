@@ -7,3 +7,13 @@ export const normalizeSearch=(value:string)=>value.normalize('NFKC').toLowerCase
 export const searchName=(name:string,query:string)=>{const normalized=normalizeSearch(name);return normalizeSearch(query).split(' ').filter(Boolean).every(part=>normalized.includes(part));};
 
 export function alphabeticalDescending<T extends {full_name:string}>(rows:T[]){return [...rows].sort((a,b)=>b.full_name.localeCompare(a.full_name,'ar',{sensitivity:'base'}));}
+
+/** Calendar age, in Saudi local date, without inventing a date for legacy accounts. */
+export function ageFromBirthDate(birthDate:string,today=saudiToday()):number|null{
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||!/^\d{4}-\d{2}-\d{2}$/.test(today)||birthDate>today)return null;
+ const date=new Date(birthDate+'T00:00:00Z');
+ if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==birthDate)return null;
+ const age=Number(today.slice(0,4))-Number(birthDate.slice(0,4))-(today.slice(5)<birthDate.slice(5)?1:0);
+ return age>=0?age:null;
+}
+export function validStudentBirthDate(value:string,today=saudiToday()){const age=ageFromBirthDate(value,today);return age!==null&&age>=3&&age<=100;}

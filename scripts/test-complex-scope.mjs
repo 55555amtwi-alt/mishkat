@@ -81,4 +81,18 @@ const staffUI=readFileSync(new URL('../src/components/AttendancePanel.tsx',impor
 assert.ok(directorUI.includes('owner&&list&&current&&<DirectorSettings')&&directorUI.includes('await appointDirector'));
 assert.ok(!staffUI.includes('appointDirector'));
 console.log('Step 18: owner-only director settings and scoped synthetic queries verified');
+const schoolSource=readFileSync(new URL('../src/lib/school.ts',import.meta.url),'utf8');
+const {ageFromBirthDate,validStudentBirthDate}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(schoolSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+assert.equal(ageFromBirthDate('2014-12-04','2026-12-03'),11);
+assert.equal(ageFromBirthDate('2014-12-03','2026-12-03'),12);
+assert.equal(ageFromBirthDate('2024-02-30','2026-12-03'),null);
+assert.equal(validStudentBirthDate('2027-01-01','2026-12-03'),false);
+assert.equal(validStudentBirthDate('2024-12-03','2026-12-03'),false);
+assert.equal(validStudentBirthDate('2000-02-29','2026-12-03'),true);
+assert.equal(validStudentBirthDate('1925-01-01','2026-12-03'),false);
+assert.equal(validStudentBirthDate('1926-12-03','2026-12-03'),true);
+for(const org of [A,B])assert.ok(db.prepare(scopeSql('PRAGMA table_info(mishkat_student_details)',org)).all().some(c=>c.name==='birth_date'));
+db.prepare(scopeSql('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,birth_date) VALUES(?,?,?,?,?)',A)).run('student-1',12,'أول متوسط','جزء عم','2014-12-03');
+assert.equal(db.prepare(scopeSql('SELECT birth_date FROM mishkat_student_details WHERE student_id=?',B)).get('student-1'),undefined);
+console.log('Step 19: calendar age, date validation and isolated birth-date storage verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');
