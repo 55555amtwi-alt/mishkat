@@ -36,6 +36,8 @@ import surahs from '../surahs.json';
 import {HifzReader} from '../components/HifzReader';
 import '../m09-login-error.css';
 import '../mishkat.css';
+import '../m14-active-indicator.css';
+import {bindActiveIndicator} from '../lib/active-indicator-motion';
 import '../m04-journey-motion.css';
 import '../m05-username-focus.css';
 import '../m06-password-focus.css';
@@ -62,7 +64,7 @@ function Index(){
  function navigate(next:typeof view){navigationCancel.current?.();navigationCancel.current=returnToPageTop(()=>{setView(next);});}
  useEffect(()=>()=>{navigationCancel.current?.();},[user?.complexId,user?.username]);
  useEffect(()=>{const el=viewContent.current;if(el)return revealView(el);},[view,loading,user?.username]);
- useEffect(()=>{const nav=navRef.current,indicator=navIndicator.current;if(!nav||!indicator)return;const update=()=>{const active=nav.querySelector<HTMLButtonElement>('button[aria-current="page"]');if(!active){indicator.style.opacity='0';indicator.dataset.ready='false';return;}const width=Math.max(12,Math.min(40,active.offsetWidth*.46));indicator.style.width=width+'px';indicator.style.transform='translate('+Math.round(active.offsetLeft+(active.offsetWidth-width)/2)+'px,'+Math.round(active.offsetTop+active.offsetHeight-5)+'px)';indicator.style.opacity='1';};update();const frame=requestAnimationFrame(()=>{indicator.dataset.ready='true';});const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(update);observer?.observe(nav);nav.querySelectorAll('button').forEach(b=>observer?.observe(b));return()=>{cancelAnimationFrame(frame);observer?.disconnect();};},[view,loading,user?.username,user?.role,user?.isDirector,user?.policyAccepted,user?.complexId]);
+ useEffect(()=>{const nav=navRef.current,indicator=navIndicator.current;if(!nav||!indicator)return;return bindActiveIndicator(nav,indicator);},[view,loading,user?.username,user?.role,user?.isDirector,user?.policyAccepted,user?.complexId]);
  const [menuOpen,setMenuOpen]=useState(false),[themeBusy,setThemeBusy]=useState(false),[globalSearchOpen,setGlobalSearchOpen]=useState(false),[globalQuery,setGlobalQuery]=useState(''),[staffSearchRequest,setStaffSearchRequest]=useState<{query:string;seq:number}|null>(null);
  useEffect(()=>{setGlobalSearchOpen(false);setGlobalQuery('');setStaffSearchRequest(null);},[user?.username,user?.complexId]);
  const [sessionCount,setSessionCount]=useState<number|null>(null),[sessionError,setSessionError]=useState(false),[sessionReload,setSessionReload]=useState(0),[leaving,setLeaving]=useState(false);const leaveLock=useRef(false);

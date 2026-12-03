@@ -7,3 +7,7 @@
 .mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab) .ui-icon[data-m13-motion=gsap]{animation:none!important;transition:none!important;translate:none!important;scale:1!important}
 @keyframes mishkat-m13-icon{0%{scale:.9;rotate:-6deg}50%{scale:1.12;rotate:4deg}100%{scale:1;rotate:0deg}}
 @media(prefers-reduced-motion:reduce){.mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab) .ui-icon{animation:none!important;transition:none!important;transform:none!important;translate:none!important;scale:1!important;rotate:none!important}}
+
+/* M13 regression: cancel shared CSS press scaling on section hit targets; the inner SVG owns feedback. Preserve M11 row translation. */
+.mishkat :is(.mishkat-main-nav button,.staff-section-drawer button.staff-tab){scale:1!important}
+.mishkat .mishkat-main-nav button{transform:none!important}

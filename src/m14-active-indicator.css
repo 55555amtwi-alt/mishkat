@@ -1,0 +1,5 @@
+/* M14 — single traveling accent, driven by the real active section. */
+.mishkat .mishkat-nav-travel[data-ready=true]{transition:transform .48s var(--return-ease,cubic-bezier(.2,.9,.34,1)),width .48s var(--return-ease,cubic-bezier(.2,.9,.34,1)),opacity .18s}
+.mishkat .mishkat-nav-travel[data-m14-motion=gsap]{transition:none!important}
+.mishkat .mishkat-nav-travel{pointer-events:none;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.mishkat .mishkat-nav-travel{display:none!important;transition:none!important}.mishkat .mishkat-main-nav button[aria-current=page]::after{display:block}}
