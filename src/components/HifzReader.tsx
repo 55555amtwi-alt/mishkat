@@ -30,8 +30,8 @@ const rules:Record<string,{name:string;description:string;color:string}>={
 };
 type Part={text:string;rule?:string};
 const RECITERS=[
- {id:'ar.husary',name:'محمود خليل الحصري — مرتل'},
- {id:'minshawi-muallim',name:'محمد صديق المنشاوي — المصحف المعلم'},
+ {id:'ar.husary',name:'محمود خليل الحصري — مرتل (حفص عن عاصم)'},
+ {id:'minshawi-muallim',name:'محمد صديق المنشاوي — المصحف المعلم (حفص عن عاصم)'},
 ] as const;
 function hifzAudioUrl(reciter:string,surah:number,ayah:number,global:number){
  if(!Number.isInteger(surah)||surah<1||surah>114||!Number.isInteger(ayah)||ayah<1||ayah>286||!Number.isInteger(global)||global<1||global>6236)return null;
