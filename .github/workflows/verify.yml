@@ -45,3 +45,6 @@ jobs:
       - name: Check M11 drawer choreography at phone and desktop sizes
         if: success()
         run: node scripts/test-m11-drawer-motion.mjs
+      - name: Check M12 drawer toggle at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m12-drawer-toggle.mjs
