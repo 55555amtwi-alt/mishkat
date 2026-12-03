@@ -3,13 +3,14 @@
 .mishkat .account-menu-trigger .ui-icon{transition:rotate .26s var(--return-ease,ease-out)}
 .mishkat .account-menu-trigger[aria-expanded=true] .ui-icon{rotate:90deg}
 .mishkat .account-menu-trigger:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.mishkat .account-menu-panel[data-m16-menu]{transform-origin:top left;max-height:min(70dvh,calc(100dvh - 96px));overflow:auto;overscroll-behavior:contain;animation:mishkat-m16-expand .32s var(--return-ease,ease-out) both}
+.mishkat .account-menu-panel[data-m16-menu]{transform-origin:top left;max-height:min(70dvh,calc(100dvh - 96px));overflow:auto;overscroll-behavior:contain;animation:mishkat-m16-expand .42s cubic-bezier(.2,.9,.34,1) both}
 .mishkat .account-menu-panel[data-m16-menu]>:is(button,a){animation:mishkat-m16-row .28s var(--return-ease,ease-out) both;animation-delay:.05s}
 .mishkat .account-menu-panel[data-m16-menu]>:is(button,a):nth-child(2){animation-delay:.085s}
 .mishkat .account-menu-panel[data-m16-menu]>:is(button,a):nth-child(3){animation-delay:.12s}
 .mishkat .account-menu-panel[data-m16-menu]>:is(button,a):nth-child(n+4){animation-delay:.155s}
 .mishkat .account-menu-panel[data-m16-motion]{animation:none!important}
 .mishkat .account-menu-panel[data-m16-motion]>:is(button,a){animation:none!important}
-@keyframes mishkat-m16-expand{from{opacity:.8;transform:translateY(-5px) scaleY(.88)}to{opacity:1;transform:none}}
+/* M17: damped CSS spring fallback, aligned with the GSAP panel entrance. */
+@keyframes mishkat-m16-expand{0%{opacity:.8;transform:translateY(-5px) scaleY(.88)}65%{opacity:1;transform:translateY(.6px) scaleY(1.015)}100%{opacity:1;transform:none}}
 @keyframes mishkat-m16-row{from{opacity:.75;translate:0 -4px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.mishkat .account-menu-trigger .ui-icon,.mishkat .account-menu-panel[data-m16-menu],.mishkat .account-menu-panel[data-m16-menu]>:is(button,a){animation:none!important;transition:none!important;transform:none!important;translate:none!important}}
