@@ -17,4 +17,4 @@
 
 /* M16 responsive regression: keep the dropdown box and its controls inside the viewport. */
 .mishkat .account-menu-panel[data-m16-menu]{box-sizing:border-box;max-width:calc(100vw - 16px)}
-.mishkat .account-menu-panel[data-m16-menu]>:is(button,a){box-sizing:border-box;min-height:44px;scale:1!important}
+.mishkat .account-menu-panel[data-m16-menu]>:is(button,a){box-sizing:border-box;min-height:46px;scale:1!important}
