@@ -59,3 +59,10 @@ assert.equal(hifzAudioUrl('ar.husary',1,1,1),'https://cdn.islamic.network/quran/
 assert.equal(hifzAudioUrl('educational-playlist',1,1,1),null);
 assert.equal(hifzAudioUrl('minshawi-muallim',0,1,1),null);
 console.log('Task 29: strict tajweed matching and reciter routing passed');
+
+assert.ok(readerSource.includes('<TajweedGuide parts={parts} showRules={showRules} hidden={hidden}/>'));
+assert.ok(readerSource.includes('showRules&&!hidden&&parts'));
+assert.ok(readerSource.includes('aria-label="شرح جميع ألوان التجويد"'));
+assert.ok(source('src/mishkat.css').includes('.hifz-tajweed-grid'));
+assert.ok(source('src/mishkat.css').includes('minmax(min(100%,220px),1fr)'));
+console.log('Task 30: guide wiring, hidden verse protection and responsive styles passed');

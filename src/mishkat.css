@@ -1222,3 +1222,18 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 /* Step 23: minimize transfer contact disclosure and keep both values readable. */
 .mishkat .transfer-contact-panel{display:grid;gap:8px;min-width:0;width:100%;box-sizing:border-box}.mishkat .transfer-contact-panel button{min-height:44px}.mishkat .transfer-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;width:100%;box-sizing:border-box}.mishkat .transfer-contact-fields>div{display:grid;gap:5px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--input);text-align:start}.mishkat .transfer-contact-fields small{color:var(--muted);overflow-wrap:anywhere}.mishkat .transfer-contact-fields b{font-weight:600;color:var(--ink);overflow-wrap:anywhere;unicode-bidi:isolate;text-align:start}@media(max-width:680px){.mishkat .transfer-contact-fields{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Task 30: accessible tajweed legend, shared by the installed PWA and web. */
+.mishkat .hifz-tajweed-guide{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .hifz-tajweed-guide summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.mishkat .hifz-tajweed-guide summary::-webkit-details-marker{display:none}
+.mishkat .hifz-tajweed-guide summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mishkat .hifz-tajweed-guide summary .ui-icon{flex:none;transition:transform .2s ease}
+.mishkat .hifz-tajweed-guide[open] summary .ui-icon{transform:rotate(180deg)}
+.mishkat .hifz-tajweed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;list-style:none;padding:0;margin:12px 0}
+.mishkat .hifz-tajweed-rule{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:start;gap:9px;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.mishkat .hifz-tajweed-rule .hifz-tajweed-swatch{width:12px;height:12px;border-radius:50%;background:currentColor;margin-top:6px;box-shadow:0 0 0 1px var(--line)}
+.mishkat .hifz-tajweed-rule small{display:block;line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.mishkat .hifz-tajweed-current{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}
+.mishkat .hifz-tajweed-current li{border:1px solid var(--line);border-radius:10px;padding:4px 9px}
+@media(prefers-reduced-motion:reduce){.mishkat .hifz-tajweed-guide summary .ui-icon{transition:none}}
