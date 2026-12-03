@@ -22,15 +22,22 @@ function scopedGSAP(el:HTMLElement,build:ScopedAnimation){
  return finish;
 }
 export function animateDrawerRows(el:HTMLDialogElement){
- if(!gsapReady())return;
- const rows=Array.from(el.querySelectorAll<HTMLElement>('.staff-tab')).filter(x=>x.getClientRects().length&&x.getBoundingClientRect().top<el.getBoundingClientRect().bottom).slice(0,12);
+ if(!gsapReady()||!el.open)return;
+ const bottom=el.getBoundingClientRect().bottom;
+ const rows=Array.from(el.querySelectorAll<HTMLElement>('.staff-tab')).filter(x=>x.getClientRects().length&&x.getBoundingClientRect().top<bottom).slice(0,12);
  if(!rows.length)return;
+ const brand=el.querySelector<HTMLElement>('.staff-drawer-brand');
+ const footer=el.querySelector<HTMLElement>('.staff-drawer-footer');
  el.dataset.gsapRows='true';
  const stop=scopedGSAP(el,(g,finish)=>{
   const tl=g.timeline({defaults:{ease:'power3.out',overwrite:'auto'},onComplete:finish});
-  tl.fromTo(rows,{x:18,opacity:.15},{x:0,opacity:1,duration:.42,stagger:{each:.035,from:'start'}},0);
+  tl.addLabel('drawer-content',0);
+  if(brand)tl.fromTo(brand,{x:14,opacity:.35},{x:0,opacity:1,duration:.36},'drawer-content+=0.06');
+  tl.fromTo(rows,{x:24,opacity:.2},{x:0,opacity:1,duration:.40,stagger:{amount:Math.min(.24,(rows.length-1)*.045),from:'start'}},'drawer-content+=0.12');
+  if(footer)tl.fromTo(footer,{y:8,opacity:.4},{y:0,opacity:1,duration:.36},'drawer-content+=0.30');
  });
- return ()=>{stop?.();delete el.dataset.gsapRows;};
+ if(!stop){delete el.dataset.gsapRows;return;}
+ return ()=>{stop();delete el.dataset.gsapRows;};
 }
 export function animateSectionCards(root:HTMLElement){
  if(!gsapReady())return;
@@ -42,7 +49,7 @@ export function animateSectionCards(root:HTMLElement){
 type Playback={cancel:()=>void;stop:()=>void};
 const presses=new WeakMap<HTMLElement,Playback>();
 const gsapPresses=new WeakMap<HTMLElement,()=>void>(),gsapInvalid=new WeakMap<HTMLElement,()=>void>();
-export function pressControl(el:HTMLElement){if(!motionAllowed()||el.classList.contains('palette-preview-hit'))return;if(gsapReady()){presses.get(el)?.cancel();gsapPresses.get(el)?.();const stop=scopedGSAP(el,(g,finish)=>{g.to(el,{keyframes:[{scale:.94,duration:.12},{scale:1.035,duration:.24},{scale:1,duration:.28}],ease:'power2.out',overwrite:'auto',onComplete:()=>{gsapPresses.delete(el);finish();}});});if(stop)gsapPresses.set(el,stop);return;}void import('motion').then(({animate})=>{if(!motionAllowed()||!el.isConnected||gsapReady())return;presses.get(el)?.cancel();const a=animate(el,{scale:[.94,1.035,1]},{duration:.64,ease:[.2,.9,.34,1]});presses.set(el,a);void a.then(()=>{if(presses.get(el)===a){presses.delete(el);a.cancel();}});}).catch(()=>{});}
+export function pressControl(el:HTMLElement){if(!motionAllowed()||el.classList.contains('palette-preview-hit')||el.classList.contains('login-eye'))return;if(gsapReady()){presses.get(el)?.cancel();gsapPresses.get(el)?.();const stop=scopedGSAP(el,(g,finish)=>{g.to(el,{keyframes:[{scale:.94,duration:.12},{scale:1.035,duration:.24},{scale:1,duration:.28}],ease:'power2.out',overwrite:'auto',onComplete:()=>{gsapPresses.delete(el);finish();}});});if(stop)gsapPresses.set(el,stop);return;}void import('motion').then(({animate})=>{if(!motionAllowed()||!el.isConnected||gsapReady())return;presses.get(el)?.cancel();const a=animate(el,{scale:[.94,1.035,1]},{duration:.64,ease:[.2,.9,.34,1]});presses.set(el,a);void a.then(()=>{if(presses.get(el)===a){presses.delete(el);a.cancel();}});}).catch(()=>{});}
 export function revealView(el:HTMLElement){if(!motionAllowed()||!el.isConnected)return;if(gsapReady())return scopedGSAP(el,(g,finish)=>{g.fromTo(el,{opacity:.35,y:22},{opacity:1,y:0,duration:.8,ease:'power3.out',overwrite:'auto',onComplete:finish});});if(typeof el.animate!=='function')return;const a=el.animate([{opacity:.35,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],{duration:800,easing:'cubic-bezier(.16,1,.3,1)'});return()=>a.cancel();}
 // Scroll the outgoing page before changing sections to avoid browser height clamping.
 export function returnToPageTop(done:()=>void,mode:'navigation'|'save'='navigation'){
