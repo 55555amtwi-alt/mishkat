@@ -36,6 +36,24 @@ try{
    if(width<=390)await username.tap();else await username.click();assert.ok(await username.evaluate(e=>document.activeElement===e));
    await page.emulateMedia({reducedMotion:'reduce'});const reduced=await username.evaluate(e=>{const s=e.parentElement;return [getComputedStyle(s,'::before').animationName,getComputedStyle(s,'::after').animationName,getComputedStyle(s).outlineStyle]});assert.deepEqual(reduced,['none','none','solid']);await password.focus();await page.emulateMedia({reducedMotion:'no-preference'});
    console.log('M05 username focus, keyboard/touch, stable geometry and reduced motion: '+width+'px '+theme);
+   // M06: lock and focus ornament are decorative; password masking and eye stay native.
+   await username.focus();
+   const lock=page.locator('.login-password-shell .login-input-icon .ui-icon'),eye=page.locator('.login-password-shell .login-eye');
+   const idle=await password.evaluate(e=>{const s=e.parentElement,r=s.getBoundingClientRect();return {w:r.width,h:r.height,halo:getComputedStyle(s,'::before').animationName};});
+   assert.equal(idle.halo,'none');assert.equal(await lock.evaluate(e=>getComputedStyle(e).animationName),'none');
+   await page.keyboard.press('Tab');assert.ok(await password.evaluate(e=>document.activeElement===e));
+   const codeFocus=await password.evaluate(e=>{const s=e.parentElement,r=s.getBoundingClientRect(),style=getComputedStyle(s),halo=getComputedStyle(s,'::before'),icon=getComputedStyle(s.querySelector('.login-input-icon .ui-icon'));return {w:r.width,h:r.height,outline:style.outlineStyle,halo:halo.animationName,icon:icon.animationName,finite:halo.animationIterationCount==='1'&&icon.animationIterationCount==='1',pointer:halo.pointerEvents,masked:e.type==='password'};});
+   assert.ok(Math.abs(codeFocus.w-idle.w)<1&&Math.abs(codeFocus.h-idle.h)<1);
+   assert.equal(codeFocus.outline,'solid');assert.equal(codeFocus.halo,'mishkat-m06-halo');assert.equal(codeFocus.icon,'mishkat-m06-lock');assert.ok(codeFocus.finite&&codeFocus.masked);assert.equal(codeFocus.pointer,'none');
+   await password.fill('synthetic-code');assert.equal(await password.inputValue(),'synthetic-code');assert.equal(await password.getAttribute('type'),'password');
+   await eye.click();assert.equal(await password.getAttribute('type'),'text');assert.equal(await eye.getAttribute('aria-pressed'),'true');
+   await eye.click();assert.equal(await password.getAttribute('type'),'password');assert.equal(await eye.getAttribute('aria-pressed'),'false');await password.clear();
+   await username.focus();assert.equal(await lock.evaluate(e=>getComputedStyle(e).animationName),'none');
+   if(width<=390)await password.tap();else await password.click();assert.ok(await password.evaluate(e=>document.activeElement===e));
+   await page.emulateMedia({reducedMotion:'reduce'});const codeStill=await password.evaluate(e=>{const s=e.parentElement,i=s.querySelector('.login-input-icon .ui-icon');return [getComputedStyle(s,'::before').animationName,getComputedStyle(i).animationName,getComputedStyle(s).outlineStyle,e.type];});assert.deepEqual(codeStill,['none','none','solid','password']);
+   await username.focus();await page.emulateMedia({reducedMotion:'no-preference'});
+   console.log('M06 lock and password focus, masking, eye toggle, touch/keyboard and reduced motion: '+width+'px '+theme);
+
 
   }
   await page.close();
