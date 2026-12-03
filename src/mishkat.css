@@ -1178,3 +1178,14 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 
 /* Shared Hifz polish: state-driven selection and visible progress, no motion on Quran text. */
 .mishkat .hifz-study .hifz-listening-option,.mishkat .hifz-study .hifz-repeat-presets button{transition:border-color .2s var(--return-ease),background .2s var(--return-ease),box-shadow .2s var(--return-ease)}.mishkat .hifz-study .hifz-listening-option.selected,.mishkat .hifz-study .hifz-repeat-presets button.selected{box-shadow:inset 0 0 0 1px var(--accent)}.mishkat .hifz-study .hifz-repeat-card :focus-visible,.mishkat .hifz-study .hifz-range-card :focus-visible{outline:2px solid var(--accent);outline-offset:2px}.mishkat .hifz-study .hifz-repeat-progress progress{border:0;overflow:hidden;border-radius:99px}.mishkat .hifz-study .hifz-repeat-progress progress::-webkit-progress-bar{background:var(--line);border-radius:99px}.mishkat .hifz-study .hifz-repeat-progress progress::-webkit-progress-value{background:var(--accent);border-radius:99px;transition:width .24s ease-out}.mishkat .hifz-study .hifz-repeat-progress progress::-moz-progress-bar{background:var(--accent);border-radius:99px}@media(prefers-reduced-motion:reduce){.mishkat .hifz-study .hifz-listening-option,.mishkat .hifz-study .hifz-repeat-presets button,.mishkat .hifz-study .hifz-repeat-progress progress::-webkit-progress-value{transition:none}}
+
+/* M01 — locally drawn Islamic geometry, behind login content only. */
+.mishkat .login-shell:has(>.login-m01-backdrop){position:relative;isolation:isolate}
+.mishkat .login-m01-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;background:radial-gradient(ellipse at 8% 13%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 43%),radial-gradient(ellipse at 92% 82%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 48%)}
+.mishkat .login-m01-rosette{position:absolute;display:block;width:clamp(220px,38vw,560px);height:auto;aspect-ratio:1;color:var(--accent);opacity:.17;transform-origin:center;animation:mishkat-m01-rosette 4.4s cubic-bezier(.16,1,.3,1) 1 both}
+.mishkat .login-m01-start{inset-inline-start:calc(-1 * clamp(70px,12vw,180px));top:clamp(50px,12vh,120px)}
+.mishkat .login-m01-end{inset-inline-end:calc(-1 * clamp(70px,12vw,180px));bottom:2%;animation-delay:.14s}
+.mishkat.light .login-m01-rosette{opacity:.13}
+@keyframes mishkat-m01-rosette{0%{transform:translateY(14px) rotate(-10deg) scale(.94);opacity:.04}65%{transform:translateY(-3px) rotate(3deg) scale(1.02)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@media(max-width:899px){.mishkat .login-m01-rosette{width:clamp(200px,54vw,340px)}.mishkat .login-m01-start{top:7%;inset-inline-start:-105px}.mishkat .login-m01-end{bottom:1%;inset-inline-end:-100px}}
+@media(prefers-reduced-motion:reduce){.mishkat .login-m01-rosette{animation:none!important;transform:none!important}}
