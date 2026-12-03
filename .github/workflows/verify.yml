@@ -27,6 +27,9 @@ jobs:
       - name: Check actual preview login on desktop and phone
         if: success() && (github.base_ref == 'preview' || github.ref == 'refs/heads/preview')
         run: node scripts/test-login-browser.mjs
+      - name: Check M10 confirmed-login transition visuals and failure exclusion
+        if: success()
+        run: node scripts/test-m10-login-success.mjs
       - name: Check M01 login background at phone and desktop sizes
         if: success()
         run: node scripts/test-m01-login-background.mjs
