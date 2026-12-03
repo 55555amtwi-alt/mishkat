@@ -1237,3 +1237,14 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 .mishkat .hifz-tajweed-current{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}
 .mishkat .hifz-tajweed-current li{border:1px solid var(--line);border-radius:10px;padding:4px 9px}
 @media(prefers-reduced-motion:reduce){.mishkat .hifz-tajweed-guide summary .ui-icon{transition:none}}
+
+/* M01 — locally drawn Islamic geometry, behind login content only. */
+.mishkat .login-shell:has(>.login-m01-backdrop){position:relative;isolation:isolate}
+.mishkat .login-m01-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;background:radial-gradient(ellipse at 8% 13%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 43%),radial-gradient(ellipse at 92% 82%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 48%)}
+.mishkat .login-m01-rosette{position:absolute;display:block;width:clamp(220px,38vw,560px);height:auto;aspect-ratio:1;color:var(--accent);opacity:.17;transform-origin:center;animation:mishkat-m01-rosette 4.4s cubic-bezier(.16,1,.3,1) 1 both}
+.mishkat .login-m01-start{inset-inline-start:calc(-1 * clamp(70px,12vw,180px));top:clamp(50px,12vh,120px)}
+.mishkat .login-m01-end{inset-inline-end:calc(-1 * clamp(70px,12vw,180px));bottom:2%;animation-delay:.14s}
+.mishkat.light .login-m01-rosette{opacity:.13}
+@keyframes mishkat-m01-rosette{0%{transform:translateY(14px) rotate(-10deg) scale(.94);opacity:.04}65%{transform:translateY(-3px) rotate(3deg) scale(1.02)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@media(max-width:899px){.mishkat .login-m01-rosette{width:clamp(200px,54vw,340px)}.mishkat .login-m01-start{top:7%;inset-inline-start:-105px}.mishkat .login-m01-end{bottom:1%;inset-inline-end:-100px}}
+@media(prefers-reduced-motion:reduce){.mishkat .login-m01-rosette{animation:none!important;transform:none!important}}
