@@ -1,0 +1,9 @@
+/* M18: motion on the icon, not the button or the page theme. */
+.mishkat .mode.appearance-icon-only{scale:1!important;transform:none!important;min-width:44px;min-height:44px;touch-action:manipulation}
+.mishkat .mode.appearance-icon-only .theme-motion-icon{animation:none;transform-origin:center}
+.mishkat .mode.appearance-icon-only .theme-motion-icon[data-m18-motion=css]{animation:mishkat-m18-moon .46s var(--return-ease,ease-out) both}
+.mishkat .mode.appearance-icon-only .theme-motion-icon[data-m18-motion=css][data-m18-direction=sun]{animation-name:mishkat-m18-sun}
+.mishkat .mode.appearance-icon-only .theme-motion-icon[data-m18-motion=gsap]{animation:none!important}
+@keyframes mishkat-m18-sun{0%{opacity:.55;transform:rotate(-32deg) scale(.75)}52%{opacity:1;transform:rotate(4deg) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes mishkat-m18-moon{0%{opacity:.55;transform:rotate(32deg) scale(.75)}52%{opacity:1;transform:rotate(-4deg) scale(1.08)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mishkat .mode.appearance-icon-only .theme-motion-icon{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
