@@ -33,3 +33,7 @@ assert.ok(recitation.includes('<EntryForm autoNext={autoNext}'));
 assert.ok(recitation.includes('className="primary save-motion-button"'));
 assert.ok(recitation.includes('aria-busy={busy}'));
 console.log('Recitation save and fast-mode parity wiring passed');
+const drawerSource=readFileSync('src/components/SectionDrawer.tsx','utf8'),drawerCss=readFileSync('src/mishkat.css','utf8');
+for(const token of ['showModal()','aria-haspopup="dialog"','aria-expanded={open}','onClose','button.staff-tab'])assert.ok(drawerSource.includes(token),token);
+for(const path of ['src/components/AttendancePanel.tsx','src/components/RolePreview.tsx'])assert.ok(readFileSync(path,'utf8').includes('<SectionDrawer'));
+assert.ok(drawerCss.includes('mishkat-drawer-in'));assert.ok(drawerCss.includes('mishkat-drawer-row'));assert.ok(drawerCss.includes('prefers-reduced-motion:reduce'));console.log('Accessible RTL section drawer wiring verified');
