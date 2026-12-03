@@ -8,8 +8,8 @@ const enter=source.slice(source.indexOf('async function enter(e:FormEvent)'),sou
 assert.ok(enter.includes("if(!r.ok){")&&enter.indexOf("setLoginSuccess(true)")>enter.indexOf("return;}if(remember)"));
 assert.ok(enter.includes("prefers-reduced-motion: reduce")&&enter.includes("setLoginSuccess(false);if(r.complexes.length===1&&!r.isOwner)goComplex"));
 const markup="<div class=\"login-m10-success\" role=\"status\" aria-live=\"polite\"><span class=\"login-m10-symbol\" aria-hidden=\"true\"><svg viewBox=\"0 0 48 48\" fill=\"none\" focusable=\"false\"><circle cx=\"24\" cy=\"24\" r=\"21\"/><path pathLength=\"1\" d=\"m14 24 7 7 14-15\"/></svg></span><strong>تم تسجيل الدخول بنجاح</strong><small>جارٍ الانتقال...</small></div>";
-const url='http://127.0.0.1:4190/';
-const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4190','--strictPort'],{stdio:'inherit'});
+const url='http://127.0.0.1:4191/';
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4191','--strictPort'],{stdio:'inherit'});
 let browser;
 try{
  let ready=false;for(let i=0;i<60;i++){try{if((await fetch(url,{signal:AbortSignal.timeout(1500)})).ok){ready=true;break;}}catch{}await delay(500);}
