@@ -142,4 +142,16 @@ assert.equal(validHifzRange(3,2,4),false);
 assert.equal(validHifzRange(1.5,3,4),false);
 assert.deepEqual(initialHifzRange(999,999,counts),{surah:1,from:1,to:7});
 console.log('Step 25: range validation across all 114 surahs verified');
+const listeningSource=readFileSync(new URL('../src/lib/hifz-listening.ts',import.meta.url),'utf8');
+const {nextHifzAudio,validHifzRepeat,boundedHifzRepeat}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(listeningSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+assert.deepEqual(nextHifzAudio('single',2,3,3,3),{action:'repeat',remaining:2});
+assert.deepEqual(nextHifzAudio('single',2,3,1,3),{action:'stop'});
+assert.deepEqual(nextHifzAudio('sequence',2,3,1,3),{action:'advance',ayah:3,remaining:3});
+assert.deepEqual(nextHifzAudio('sequence',3,3,1,3),{action:'stop'});
+assert.deepEqual(nextHifzAudio('sequence',3,2,1,3),{action:'stop'});
+console.log('Step 26: listening sequence and stop boundaries verified');
+for(const n of [0,21,2.5,NaN,Infinity])assert.equal(validHifzRepeat(n),false);
+for(let n=1;n<=20;n++){assert.ok(validHifzRepeat(n));let remaining=n;for(let completed=1;completed<=n;completed++){const step=nextHifzAudio('sequence',2,3,remaining,n);if(completed<n){assert.equal(step.action,'repeat');remaining=step.remaining;}else assert.deepEqual(step,{action:'advance',ayah:3,remaining:n});}}
+assert.equal(boundedHifzRepeat(0),1);assert.equal(boundedHifzRepeat(21),20);assert.equal(boundedHifzRepeat(NaN),3);
+console.log('Step 27: all repeat counts 1–20 and per-ayah boundaries verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');
