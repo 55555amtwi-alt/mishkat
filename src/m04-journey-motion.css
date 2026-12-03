@@ -1,0 +1,9 @@
+/* M04: UI Moments-inspired finite word reveal. Whole words retain Arabic shaping and natural RTL reading order. */
+.mishkat .login-journey-art .journey-word{display:inline-block;white-space:nowrap;opacity:1;animation:mishkat-m04-word .62s cubic-bezier(.16,1,.3,1) 1 both}
+.mishkat .login-journey-art .journey-word-1{animation-delay:.16s}
+.mishkat .login-journey-art .journey-word-2{animation-delay:.28s}
+.mishkat .login-journey-art .journey-word-3{animation-delay:.40s}
+.mishkat .login-journey-art .journey-word-4{animation-delay:.52s}
+.mishkat .login-journey-art .journey-word-5{animation-delay:.64s}
+@keyframes mishkat-m04-word{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.mishkat .login-journey-art .journey-word{animation:none!important;opacity:1;transform:none!important}}

@@ -13,7 +13,7 @@ console.log('Original login artwork matches production byte for byte.');
 const css=readFileSync(new URL('../src/mishkat.css',import.meta.url),'utf8');
 const login=source.match(/:!user\?<div className="login-shell">[\s\S]*?<\/section><\/div><\/div>:!user\.policyAccepted\?/)[0];
 assert.ok(!login.includes('className="login-identity"'));
-assert.ok(login.includes('<figcaption><span className="journey-rule" aria-hidden="true"/><strong>رحلتك مع القرآن</strong><span>تبدأ بآية</span></figcaption>'));
+assert.ok(login.includes("<figcaption><span className=\"journey-rule\" aria-hidden=\"true\"/><strong><span className=\"journey-word journey-word-1\">رحلتك</span>{' '}<span className=\"journey-word journey-word-2\">مع</span>{' '}<span className=\"journey-word journey-word-3\">القرآن</span></strong><span><span className=\"journey-word journey-word-4\">تبدأ</span>{' '}<span className=\"journey-word journey-word-5\">بآية</span></span></figcaption>"));
 assert.ok(login.includes('className="login-wrap login-full-layout"'));
 assert.ok(login.includes('className="login-password-shell"')||login.includes('className="login-input-shell login-password-shell"'));
 assert.ok(login.includes('className="login-eye"'));
