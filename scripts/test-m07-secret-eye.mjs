@@ -19,6 +19,7 @@ try{
    await code.fill('synthetic-only');
    assert.equal(await code.getAttribute('type'),'password');assert.equal(await eye.getAttribute('aria-pressed'),'false');assert.equal(await eye.getAttribute('aria-label'),'إظهار رمز الدخول');
    assert.equal(await icon.locator('circle').count(),1);
+   await page.waitForFunction(()=>{const e=document.querySelector('.login-eye'),r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=p.left-1&&r.right<=p.right+1;},null,{timeout:5000});
    const bounds=await eye.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {inside:r.left>=p.left-1&&r.right<=p.right+1,w:r.width,h:r.height};});
    assert.ok(bounds.inside&&bounds.w>=44&&bounds.h>=44,'M07 touch target');
    if(width<=390)await eye.tap();else await eye.click();
