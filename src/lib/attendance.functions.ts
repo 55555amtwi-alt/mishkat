@@ -13,7 +13,7 @@ import {isReservedOwnerUsername} from './owner-identity.server';
 import {milestoneFor} from './milestone-ranges';
 import {evaluateDismissals} from './dismissal.server';
 import {normalizeDigits} from './normalize';
-import {saudiToday,validGrades} from './school';
+import {saudiToday,validGrades,ageFromBirthDate} from './school';
 import surahs from '../surahs.json';
 const id=z.string().min(1).max(100);
 const state=z.enum(['حاضر','غائب','متأخر','مستأذن']);
@@ -120,7 +120,7 @@ export const editPerson=createServerFn({method:'POST'}).validator(z.object({id,f
  const directionChanged=student&&(x.memorizationDirection!==undefined||x.reviewDirection!==undefined);
  if(directionChanged)statements.push(d.prepare("INSERT INTO mishkat_learning_directions(student_id,memorization_direction,review_direction) VALUES(?,COALESCE(?,'legacy'),COALESCE(?,'legacy')) ON CONFLICT(student_id) DO UPDATE SET memorization_direction=COALESCE(?,memorization_direction),review_direction=COALESCE(?,review_direction)").bind(x.id,x.memorizationDirection??null,x.reviewDirection??null,x.memorizationDirection??null,x.reviewDirection??null));
  if(student){await ensureSecurity();if(x.guardianConsent!==undefined)statements.push(guardianStatement(a.id,x.id,'reports',x.guardianConsent));if(x.guardianProcessing!==undefined)statements.push(guardianStatement(a.id,x.id,'processing',x.guardianProcessing));}
- await operationBatch(a,'editPerson',x.id,[{kind:'personName',keys:[x.id]},...(student?[{kind:'learning' as const,keys:[x.id]},...(directionChanged?[{kind:'learningDirection' as const,keys:[x.id]}]:[])]:[{kind:'staffDetails' as const,keys:[x.id]}])],[...statements,...await auditStatements(a.id,'editPerson',x.id,{targetName:x.full_name,targetRole:old.role,detail:[nextUsername!==old.username?'تغيير اسم المستخدم':'',identityChanged?'تعديل رقم الوثيقة':'',phoneChanged?'تعديل رقم الجوال':'',c?'تغيير رمز الدخول':''].filter(Boolean).join(' · ')})]);return true;
+ await operationBatch(a,'editPerson',x.id,[{kind:'personName',keys:[x.id]},...(student?[{kind:'learning' as const,keys:[x.id]},{kind:'studentBirthDate' as const,keys:[x.id]},{kind:'studentNationality' as const,keys:[x.id]},{kind:'studentMemorizationStart' as const,keys:[x.id]},{kind:'studentReviewStart' as const,keys:[x.id]},...(directionChanged?[{kind:'learningDirection' as const,keys:[x.id]}]:[])]:[{kind:'staffDetails' as const,keys:[x.id]}])],[...statements,...await auditStatements(a.id,'editPerson',x.id,{targetName:x.full_name,targetRole:old.role,detail:[nextUsername!==old.username?'تغيير اسم المستخدم':'',identityChanged?'تعديل رقم الوثيقة':'',phoneChanged?'تعديل رقم الجوال':'',c?'تغيير رمز الدخول':''].filter(Boolean).join(' · ')})]);return true;
 });
 export const editClass=createServerFn({method:'POST'}).validator(z.object({id,name:z.string().trim().min(1).max(100),teacher:id.nullable()})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');
@@ -136,11 +136,11 @@ export const personDetails=createServerFn({method:'POST'}).validator(z.object({i
  if(!p||(p.role==='supervisor'&&a.role!=='owner'))throw Error('Unauthorized');
  await ensureSecurity();
  const directions=p.role==='student'?await d.prepare('SELECT memorization_direction,review_direction FROM mishkat_learning_directions WHERE student_id=?').bind(x.id).first<{memorization_direction:string;review_direction:string}>():null;
- const info=p.role==='student'?await d.prepare('SELECT birth_date,nationality,grade,memorization_start,review_start,guardian_consent,guardian_last4 FROM mishkat_student_details WHERE student_id=?').bind(x.id).first<{birth_date:string|null;nationality:string|null;grade:string;memorization_start:string|null;review_start:string|null;guardian_consent:number;guardian_last4:string|null}>():null;
+ const info=p.role==='student'?await d.prepare('SELECT age,memorized,birth_date,nationality,grade,memorization_start,review_start,guardian_consent,guardian_last4 FROM mishkat_student_details WHERE student_id=?').bind(x.id).first<{age:number;memorized:string;birth_date:string|null;nationality:string|null;grade:string;memorization_start:string|null;review_start:string|null;guardian_consent:number;guardian_last4:string|null}>():null;
  const staff=p.role!=='student'?await d.prepare('SELECT age FROM mishkat_staff_details WHERE person_id=?').bind(x.id).first<{age:number}>():null;
  const contact=await d.prepare('SELECT identity_number,phone FROM mishkat_person_contacts WHERE person_id=?').bind(x.id).first<{identity_number:string|null;phone:string|null}>();
  const credentialChange=a.role==='owner'?await d.prepare("SELECT MAX(l.recorded_at) AS changed FROM mishkat_admin_audit l LEFT JOIN mishkat_audit_details v ON v.audit_id=l.id WHERE l.target_id=? AND (l.action='changeOwnCredentials' OR (l.action='editPerson' AND instr(COALESCE(v.detail,''),'تغيير رمز الدخول')>0))").bind(x.id).first<{changed:number|null}>():null;
- return {...p,memorizationDirection:directions?.memorization_direction??'legacy',reviewDirection:directions?.review_direction??'legacy',lastCredentialChange:credentialChange?.changed??null,age:staff?.age??null,identityNumber:contact?.identity_number??null,phone:contact?.phone??null,birthDate:info?.birth_date??'',nationality:info?.nationality??'',grade:info?.grade??'',memorizationStart:info?.memorization_start??'',reviewStart:info?.review_start??'',guardianConsent:!!info?.guardian_consent,guardianLast4:info?.guardian_last4??null};
+ return {...p,memorizationDirection:directions?.memorization_direction??'legacy',reviewDirection:directions?.review_direction??'legacy',lastCredentialChange:credentialChange?.changed??null,age:info?(info.birth_date?ageFromBirthDate(info.birth_date):info.age>0?info.age:null):staff?.age??null,memorized:info?.memorized??'',identityNumber:contact?.identity_number??null,phone:contact?.phone??null,birthDate:info?.birth_date??'',nationality:info?.nationality??'',grade:info?.grade??'',memorizationStart:info?.memorization_start??'',reviewStart:info?.review_start??'',guardianConsent:!!info?.guardian_consent,guardianLast4:info?.guardian_last4??null};
 });
 export const setSubstitute=createServerFn({method:'POST'}).validator(z.object({circle:id,teacher:id})).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!permit(a,'classes'))throw Error('Unauthorized');

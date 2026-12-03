@@ -81,4 +81,12 @@ for(const n of [0,21,2.5,NaN,Infinity])assert.equal(validHifzRepeat(n),false);
 for(let n=1;n<=20;n++){assert.ok(validHifzRepeat(n));let remaining=n;for(let completed=1;completed<=n;completed++){const step=nextHifzAudio('sequence',2,3,remaining,n);if(completed<n){assert.equal(step.action,'repeat');remaining=step.remaining;}else assert.deepEqual(step,{action:'advance',ayah:3,remaining:n});}}
 assert.equal(boundedHifzRepeat(0),1);assert.equal(boundedHifzRepeat(21),20);assert.equal(boundedHifzRepeat(NaN),3);
 console.log('Step 27: all repeat counts 1–20 and per-ayah boundaries verified');
+const transferSource=readFileSync(new URL('../src/lib/transfer-contact.functions.ts',import.meta.url),'utf8');
+assert.ok(transferSource.includes("!permit(a,'accounts')||!permit(a,'enroll')"));
+const transferSQL=transferSource.match(/\.prepare\("([^"]+)"\)/)?.[1];assert.ok(transferSQL);
+for(const [org,document,phone] of [[A,'DEMO-A','PHONE-A'],[B,'DEMO-B','PHONE-B']]){
+ db.prepare(scopeSql('INSERT OR REPLACE INTO mishkat_person_contacts(person_id,identity_number,phone) VALUES(?,?,?)',org)).run('student-1',document,phone);
+ assert.deepEqual({...db.prepare(scopeSql(transferSQL,org)).get('student-1')},{identityNumber:document,phone});
+}
+console.log('Main profile recovery and minimal transfer isolation checked');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');
