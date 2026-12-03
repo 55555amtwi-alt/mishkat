@@ -37,3 +37,6 @@ Preserve the exact existing local image and caption; finite 4.2s transform-only 
 
 ## M05 — username field focus
 Scoped CSS uses the existing UI Moments press/return easing tokens and accent palette. Finite focus halo and expanding bottom trace, native focus-within and visible solid outline even with reduced motion. No login markup, input values, password field, authentication, or PWA changes. Shared Playwright suite checks keyboard and touch focus, dimensions, typing, blur, both themes and five widths. No redundant animation library.
+
+## M06 — password field and lock
+UI Moments press/return easing tokens applied to a finite focus halo and gentle closed-lock bounce/rotation. Focus remains visibly outlined in reduced motion. The existing closed-lock drawing, native password masking, eye toggle, login handlers and layout remain unchanged; no lock-open state is implied. Scope to login password shell, no animation on typing. Shared Playwright checks test real keyboard/touch focus, masking and eye toggle with synthetic values, dimensions, reduced motion and both themes at five widths. No added dependencies or data changes.
