@@ -95,4 +95,8 @@ for(const org of [A,B])assert.ok(db.prepare(scopeSql('PRAGMA table_info(mishkat_
 db.prepare(scopeSql('INSERT INTO mishkat_student_details(student_id,age,grade,memorized,birth_date) VALUES(?,?,?,?,?)',A)).run('student-1',12,'أول متوسط','جزء عم','2014-12-03');
 assert.equal(db.prepare(scopeSql('SELECT birth_date FROM mishkat_student_details WHERE student_id=?',B)).get('student-1'),undefined);
 console.log('Step 19: calendar age, date validation and isolated birth-date storage verified');
+db.prepare(scopeSql('UPDATE mishkat_student_details SET nationality=? WHERE student_id=?',A)).run('مصري','student-1');
+assert.equal(db.prepare(scopeSql('SELECT nationality FROM mishkat_student_details WHERE student_id=?',A)).get('student-1').nationality,'مصري');
+assert.equal(db.prepare(scopeSql('SELECT nationality FROM mishkat_student_details WHERE student_id=?',B)).get('student-1'),undefined);
+console.log('Step 20: isolated nationality storage verified');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');

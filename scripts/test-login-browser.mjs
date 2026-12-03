@@ -340,12 +340,26 @@ try{
   assert.equal(await birthInput.evaluate(el=>el.validity.valid),false);
   await birthInput.fill('2014-02-01');
   await page.getByLabel('الاسم الثلاثي').fill('طالب ميلاد تجريبي');
+  const nationalityInput=page.locator('.student-nationality input');
+  await nationalityInput.fill(' ');assert.equal(await nationalityInput.evaluate(el=>el.validity.valid),false);
+  await nationalityInput.fill('مصري');assert.ok(await nationalityInput.evaluate(el=>{const r=el.getBoundingClientRect();return el.validity.valid&&r.left>=0&&r.right<=document.documentElement.clientWidth+1;}));
   await page.getByRole('button',{name:'إضافة بيانات وهمية'}).click();
   await selectSection('إدارة الحسابات');
   const created=page.locator('[data-demo-account-role="student"]').filter({hasText:'طالب ميلاد تجريبي'});
   await created.locator('.account-info-button').click();
   assert.match(await created.innerText(),/2014-02-01/);
   console.log('Step 19: date field, age preview, invalid date and fictional account creation verified at '+width+'px');
+  // Step 20: preserve actual chosen nationality through local create and edit.
+  assert.match(await created.innerText(),/الجنسية: مصري/);
+  await created.locator('.account-edit-button').click();
+  const natRegion=created.getByRole('region',{name:'تعديل الحساب'});
+  assert.equal(await natRegion.locator('.student-nationality input').inputValue(),'مصري');
+  await natRegion.locator('.student-nationality input').fill('يمني');
+  await natRegion.getByRole('button',{name:'حفظ التعديل'}).click();
+  await created.locator('.account-info-button').click();
+  assert.match(await created.innerText(),/الجنسية: يمني/);
+  assert.match(await created.innerText(),/2014-02-01/);
+  console.log('Step 20: nationality creation, editing and preserved birth date verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }

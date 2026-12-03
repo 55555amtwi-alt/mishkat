@@ -1151,3 +1151,6 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 
 /* Step 19: date picker follows the existing responsive form identity. */
 .mishkat .student-birth-date{display:grid;gap:6px;min-width:0}.mishkat .student-birth-date input[type=date]{width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box;text-align:right}.mishkat .student-birth-date input[aria-invalid=true]{border-color:var(--danger)}.mishkat .student-birth-date small{white-space:normal;overflow-wrap:anywhere}
+
+/* Step 20: nationality shares the responsive student form language. */
+.mishkat .student-nationality{display:grid;gap:6px;min-width:0}.mishkat .student-nationality input{width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box;text-align:start}.mishkat .student-nationality input[aria-invalid=true]{border-color:var(--danger)}.mishkat .student-nationality small{overflow-wrap:anywhere}
