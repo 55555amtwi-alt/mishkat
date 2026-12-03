@@ -1,0 +1,18 @@
+/* M12 — stable hit targets, state-driven three-line morph. GSAP decorates the inner close glyph only. */
+.mishkat .staff-drawer-trigger,.mishkat .staff-drawer-close{transform:none!important;scale:1!important;touch-action:manipulation;min-height:44px}
+.mishkat .staff-drawer-close{display:grid;place-items:center;min-width:44px}
+.mishkat .staff-drawer-trigger:focus-visible,.mishkat .staff-drawer-close:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .staff-drawer-trigger .staff-hamburger i{transform-origin:center;transition:transform .34s var(--return-ease,ease-out),opacity .18s var(--press-ease,ease-out)}
+.mishkat .staff-drawer-trigger[aria-expanded=true] .staff-hamburger i:nth-child(2){transform:scaleX(.15);opacity:0}
+.mishkat .m12-close-glyph{pointer-events:none}
+.mishkat .m12-close-glyph i{transform-origin:center;transition:none}
+.mishkat .m12-close-glyph i:first-child{transform:translateY(6px) rotate(45deg)}
+.mishkat .m12-close-glyph i:nth-child(2){transform:scaleX(.15);opacity:0}
+.mishkat .m12-close-glyph i:last-child{transform:translateY(-6px) rotate(-45deg)}
+.mishkat .staff-section-drawer[open] .m12-close-glyph i:first-child{animation:mishkat-m12-top .34s .06s var(--return-ease,ease-out) 1 both}
+.mishkat .staff-section-drawer[open] .m12-close-glyph i:nth-child(2){animation:mishkat-m12-middle .24s .06s var(--press-ease,ease-out) 1 both}
+.mishkat .staff-section-drawer[open] .m12-close-glyph i:last-child{animation:mishkat-m12-bottom .34s .06s var(--return-ease,ease-out) 1 both}
+@keyframes mishkat-m12-top{from{transform:none}to{transform:translateY(6px) rotate(45deg)}}
+@keyframes mishkat-m12-middle{from{transform:none;opacity:1}to{transform:scaleX(.15);opacity:0}}
+@keyframes mishkat-m12-bottom{from{transform:none}to{transform:translateY(-6px) rotate(-45deg)}}
+@media(prefers-reduced-motion:reduce){.mishkat .staff-hamburger,.mishkat .staff-hamburger i{animation:none!important;transition:none!important}}
