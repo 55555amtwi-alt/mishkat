@@ -1,6 +1,6 @@
 import {AnimatedMetric} from '../components/AnimatedMetric';
 import {RolePreview} from '../components/RolePreview';
-import {preloadGSAP,pressControl,revealView,invalidControl,returnToPageTop} from '../lib/ui-motion';
+import {preloadGSAP,pressControl,invalidControl,returnToPageTop} from '../lib/ui-motion';
 import {PaletteSettings} from '../components/PaletteSettings';
 import {MishkatAssistant} from '../components/MishkatAssistant';
 import {AccountFreezePanel} from '../components/AccountFreezePanel';
@@ -28,6 +28,7 @@ import {searchName} from '../lib/school';
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, useRef } from 'react';
 import type { FormEvent } from 'react';
+import {revealPageSections} from '../lib/page-reveal-motion';
 import '../m10-login-success.css';
 import '../m13-section-icons.css';
 import {animateSectionIcon} from '../lib/section-icon-motion';
@@ -63,7 +64,7 @@ function Index(){
  const navigationCancel=useRef<(()=>void)|undefined>(undefined),navRef=useRef<HTMLElement|null>(null),navIndicator=useRef<HTMLSpanElement|null>(null);
  function navigate(next:typeof view){navigationCancel.current?.();navigationCancel.current=returnToPageTop(()=>{setView(next);});}
  useEffect(()=>()=>{navigationCancel.current?.();},[user?.complexId,user?.username]);
- useEffect(()=>{const el=viewContent.current;if(el)return revealView(el);},[view,loading,user?.username]);
+ useEffect(()=>{const el=viewContent.current;if(el)return revealPageSections(el,view);},[view,loading,user?.username,user?.complexId]);
  useEffect(()=>{const nav=navRef.current,indicator=navIndicator.current;if(!nav||!indicator)return;return bindActiveIndicator(nav,indicator);},[view,loading,user?.username,user?.role,user?.isDirector,user?.policyAccepted,user?.complexId]);
  const [menuOpen,setMenuOpen]=useState(false),[themeBusy,setThemeBusy]=useState(false),[globalSearchOpen,setGlobalSearchOpen]=useState(false),[globalQuery,setGlobalQuery]=useState(''),[staffSearchRequest,setStaffSearchRequest]=useState<{query:string;seq:number}|null>(null);
  useEffect(()=>{setGlobalSearchOpen(false);setGlobalQuery('');setStaffSearchRequest(null);},[user?.username,user?.complexId]);
