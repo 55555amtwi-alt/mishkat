@@ -13,3 +13,7 @@
 @keyframes mishkat-m16-expand{from{opacity:.8;transform:translateY(-5px) scaleY(.88)}to{opacity:1;transform:none}}
 @keyframes mishkat-m16-row{from{opacity:.75;translate:0 -4px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.mishkat .account-menu-trigger .ui-icon,.mishkat .account-menu-panel[data-m16-menu],.mishkat .account-menu-panel[data-m16-menu]>:is(button,a){animation:none!important;transition:none!important;transform:none!important;translate:none!important}}
+
+/* M16 responsive regression: keep the dropdown box and its controls inside the viewport. */
+.mishkat .account-menu-panel[data-m16-menu]{box-sizing:border-box;max-width:calc(100vw - 16px)}
+.mishkat .account-menu-panel[data-m16-menu]>:is(button,a){box-sizing:border-box;min-height:44px;scale:1!important}
