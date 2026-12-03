@@ -22,15 +22,22 @@ function scopedGSAP(el:HTMLElement,build:ScopedAnimation){
  return finish;
 }
 export function animateDrawerRows(el:HTMLDialogElement){
- if(!gsapReady())return;
- const rows=Array.from(el.querySelectorAll<HTMLElement>('.staff-tab')).filter(x=>x.getClientRects().length&&x.getBoundingClientRect().top<el.getBoundingClientRect().bottom).slice(0,12);
+ if(!gsapReady()||!el.open)return;
+ const bottom=el.getBoundingClientRect().bottom;
+ const rows=Array.from(el.querySelectorAll<HTMLElement>('.staff-tab')).filter(x=>x.getClientRects().length&&x.getBoundingClientRect().top<bottom).slice(0,12);
  if(!rows.length)return;
+ const brand=el.querySelector<HTMLElement>('.staff-drawer-brand');
+ const footer=el.querySelector<HTMLElement>('.staff-drawer-footer');
  el.dataset.gsapRows='true';
  const stop=scopedGSAP(el,(g,finish)=>{
   const tl=g.timeline({defaults:{ease:'power3.out',overwrite:'auto'},onComplete:finish});
-  tl.fromTo(rows,{x:18,opacity:.15},{x:0,opacity:1,duration:.42,stagger:{each:.035,from:'start'}},0);
+  tl.addLabel('drawer-content',0);
+  if(brand)tl.fromTo(brand,{x:14,opacity:.35},{x:0,opacity:1,duration:.36},'drawer-content+=0.06');
+  tl.fromTo(rows,{x:24,opacity:.2},{x:0,opacity:1,duration:.40,stagger:{amount:Math.min(.24,(rows.length-1)*.045),from:'start'}},'drawer-content+=0.12');
+  if(footer)tl.fromTo(footer,{y:8,opacity:.4},{y:0,opacity:1,duration:.36},'drawer-content+=0.30');
  });
- return ()=>{stop?.();delete el.dataset.gsapRows;};
+ if(!stop){delete el.dataset.gsapRows;return;}
+ return ()=>{stop();delete el.dataset.gsapRows;};
 }
 export function animateSectionCards(root:HTMLElement){
  if(!gsapReady())return;
