@@ -1178,3 +1178,18 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 
 /* Shared Hifz polish: state-driven selection and visible progress, no motion on Quran text. */
 .mishkat .hifz-study .hifz-listening-option,.mishkat .hifz-study .hifz-repeat-presets button{transition:border-color .2s var(--return-ease),background .2s var(--return-ease),box-shadow .2s var(--return-ease)}.mishkat .hifz-study .hifz-listening-option.selected,.mishkat .hifz-study .hifz-repeat-presets button.selected{box-shadow:inset 0 0 0 1px var(--accent)}.mishkat .hifz-study .hifz-repeat-card :focus-visible,.mishkat .hifz-study .hifz-range-card :focus-visible{outline:2px solid var(--accent);outline-offset:2px}.mishkat .hifz-study .hifz-repeat-progress progress{border:0;overflow:hidden;border-radius:99px}.mishkat .hifz-study .hifz-repeat-progress progress::-webkit-progress-bar{background:var(--line);border-radius:99px}.mishkat .hifz-study .hifz-repeat-progress progress::-webkit-progress-value{background:var(--accent);border-radius:99px;transition:width .24s ease-out}.mishkat .hifz-study .hifz-repeat-progress progress::-moz-progress-bar{background:var(--accent);border-radius:99px}@media(prefers-reduced-motion:reduce){.mishkat .hifz-study .hifz-listening-option,.mishkat .hifz-study .hifz-repeat-presets button,.mishkat .hifz-study .hifz-repeat-progress progress::-webkit-progress-value{transition:none}}
+
+/* Task 30: accessible tajweed legend, shared by the installed PWA and web. */
+.mishkat .hifz-tajweed-guide{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .hifz-tajweed-guide summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.mishkat .hifz-tajweed-guide summary::-webkit-details-marker{display:none}
+.mishkat .hifz-tajweed-guide summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mishkat .hifz-tajweed-guide summary .ui-icon{flex:none;transition:transform .2s ease}
+.mishkat .hifz-tajweed-guide[open] summary .ui-icon{transform:rotate(180deg)}
+.mishkat .hifz-tajweed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;list-style:none;padding:0;margin:12px 0}
+.mishkat .hifz-tajweed-rule{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:start;gap:9px;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.mishkat .hifz-tajweed-rule .hifz-tajweed-swatch{width:12px;height:12px;border-radius:50%;background:currentColor;margin-top:6px;box-shadow:0 0 0 1px var(--line)}
+.mishkat .hifz-tajweed-rule small{display:block;line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.mishkat .hifz-tajweed-current{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}
+.mishkat .hifz-tajweed-current li{border:1px solid var(--line);border-radius:10px;padding:4px 9px}
+@media(prefers-reduced-motion:reduce){.mishkat .hifz-tajweed-guide summary .ui-icon{transition:none}}
