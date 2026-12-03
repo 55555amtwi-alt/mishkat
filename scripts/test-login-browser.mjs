@@ -509,6 +509,38 @@ try{
   await studentNav.getByRole('button',{name:'تقدمي ومراجعتي'}).click();
   assert.equal(await hifz.count(),0);
   console.log('Step 26: both listening modes, range completion, stop and responsive controls verified at '+width+'px');
+  // Step 27: choose any repeat count between 1 and 20 and observe actual completed events.
+  await studentNav.getByRole('button',{name:'المصحف والحفظ'}).click();
+  const repeatCard=hifz.getByRole('group',{name:'تكرار كل آية'});
+  const repeatValue=repeatCard.locator('[data-repeat-value]');
+  const increase=repeatCard.getByRole('button',{name:'زيادة عدد مرات التكرار'}),decrease=repeatCard.getByRole('button',{name:'تقليل عدد مرات التكرار'});
+  const preset=n=>repeatCard.getByRole('button',{name:'تكرار '+n+' مرات',exact:true});
+  assert.equal(await repeatValue.getAttribute('data-repeat-value'),'3');
+  await preset(1).click();assert.ok(await decrease.isDisabled());
+  await preset(10).click();
+  for(let n=10;n<20;n++)await increase.click();
+  assert.equal(await repeatValue.getAttribute('data-repeat-value'),'20');assert.ok(await increase.isDisabled());
+  await decrease.click();assert.equal(await repeatValue.getAttribute('data-repeat-value'),'19');
+  await preset(5).click();assert.equal(await preset(5).getAttribute('aria-pressed'),'true');
+  assert.ok(await repeatCard.evaluate(el=>[...el.querySelectorAll('button')].every(b=>{const r=b.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=document.documentElement.clientWidth+1;})));
+  await surahSelect.selectOption('112');await fromSelect.selectOption('2');await toSelect.selectOption('3');
+  await startHifz.click();await listen.click();
+  const completed=hifz.locator('[data-completed-repeats]');
+  assert.equal(await completed.getAttribute('data-completed-repeats'),'0');
+  for(let n=1;n<=5;n++){await endAudio();await page.waitForFunction(n=>document.querySelector('[data-completed-repeats]')?.getAttribute('data-completed-repeats')===String(n),n);}
+  await listen.waitFor();assert.ok(await hifz.getByRole('button',{name:'السابقة',exact:true}).isDisabled());
+  await hifz.getByRole('button',{name:'تعديل خطة الحفظ'}).click();
+  assert.equal(await repeatValue.getAttribute('data-repeat-value'),'5');
+  await preset(2).click();await mode.getByRole('radio',{name:'استماع متتابع',exact:true}).check();
+  await startHifz.click();await listen.click();
+  await endAudio();await page.waitForFunction(()=>document.querySelector('[data-completed-repeats]')?.getAttribute('data-completed-repeats')==='1');
+  await endAudio();await page.waitForFunction(()=>document.querySelector('[data-completed-repeats]')?.getAttribute('data-completed-repeats')==='0');
+  assert.ok(await hifz.getByRole('button',{name:'التالية',exact:true}).isDisabled());
+  await endAudio();await endAudio();await listen.waitFor();
+  assert.equal(await completed.getAttribute('data-completed-repeats'),'2');
+  await listen.click();await stopListen.click();
+  assert.equal(await completed.getAttribute('data-completed-repeats'),'0');
+  console.log('Step 27: repeat bounds, presets, per-ayah completion, reset and responsive fit verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
