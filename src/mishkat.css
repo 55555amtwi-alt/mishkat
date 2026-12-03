@@ -1218,3 +1218,16 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 @keyframes mishkat-m07-reveal{0%{transform:scale(.84,.72);opacity:.72}65%{transform:scale(1.08,1.04)}100%{transform:scale(1);opacity:1}}
 @keyframes mishkat-m07-conceal{0%{transform:scale(.92,.68);opacity:.72}65%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.mishkat .login-panel .login-eye>.ui-icon{animation:none!important;transform:none!important;opacity:1}}
+
+/* M11 — native RTL slide/backdrop and coordinated GSAP content, with finite CSS fallback. */
+.mishkat .staff-section-drawer[open] .staff-drawer-brand{animation:mishkat-m11-brand .36s cubic-bezier(.16,1,.3,1) .06s both}
+.mishkat .staff-section-drawer[open] .staff-drawer-footer{animation:mishkat-m11-footer .36s cubic-bezier(.16,1,.3,1) .30s both}
+.mishkat .staff-section-drawer[open] .staff-tab{animation-delay:.12s}
+.mishkat .staff-section-drawer[open] .staff-tab:nth-child(2){animation-delay:.165s}
+.mishkat .staff-section-drawer[open] .staff-tab:nth-child(3){animation-delay:.21s}
+.mishkat .staff-section-drawer[open] .staff-tab:nth-child(4){animation-delay:.255s}
+.mishkat .staff-section-drawer[open] .staff-tab:nth-child(n+5){animation-delay:.30s}
+.mishkat .staff-section-drawer[data-gsap-rows=true] :is(.staff-drawer-brand,.staff-drawer-footer,.staff-tab){animation:none!important}
+@keyframes mishkat-m11-brand{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes mishkat-m11-footer{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.mishkat .staff-section-drawer :is(.staff-drawer-brand,.staff-drawer-footer,.staff-tab){animation:none!important;transform:none!important;opacity:1!important}}
