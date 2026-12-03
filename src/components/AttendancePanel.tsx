@@ -1,4 +1,4 @@
-import {SectionDrawer} from './SectionDrawer';
+import {SectionDrawer,revealSectionCards} from './SectionDrawer';
 import {AnimatedMetric} from './AnimatedMetric';
 import {LearningDirectionSelect} from './LearningDirectionSelect';
 import {learningDirection,directionLabel,type LearningDirection} from '../lib/recitation-measure';
@@ -50,6 +50,7 @@ export function AttendancePanel({complexId,searchRequest}:{complexId:string;sear
  const sectionContent=useRef<HTMLDivElement|null>(null);
  const [scrollRequest,setScrollRequest]=useState(0);
  useEffect(()=>{const el=sectionContent.current;if(el)return revealView(el);},[tab]);
+ useEffect(()=>{const el=sectionContent.current;if(el)return revealSectionCards(el);},[tab]);
  function openSection(next:NonNullable<typeof tab>){setTab(next);setScrollRequest(n=>n+1);}
  useEffect(()=>{if(!scrollRequest)return;const frame=requestAnimationFrame(()=>{const target=sectionContent.current;if(!target)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;target.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});});return()=>cancelAnimationFrame(frame);},[scrollRequest]);
  const [menuGroup,setMenuGroup]=useState('all'),[sectionSearch,setSectionSearch]=useState(''),[quickAttendance,setQuickAttendance]=useState(false);
