@@ -328,6 +328,24 @@ try{
   assert.equal(await page.locator('.director-settings-card').count(),0);
   assert.equal(await page.getByText('تعيين مدير التحفيظ',{exact:true}).count(),0);
   console.log('Step 18: non-owner simulation cannot access director appointment at '+width+'px');
+  // Step 19: shared date control in fictional student creation.
+  await selectSection('إنشاء الحسابات وتوزيع الطلاب');
+  const birth=page.locator('.student-birth-date'),birthInput=birth.locator('input');
+  assert.equal(await birthInput.getAttribute('type'),'date');
+  assert.equal(await page.getByLabel('العمر',{exact:true}).count(),0);
+  await birthInput.fill('2014-02-01');
+  assert.match(await birth.innerText(),/العمر المحسوب/);
+  assert.ok(await birthInput.evaluate(el=>{const r=el.getBoundingClientRect();return el.validity.valid&&r.left>=0&&r.right<=document.documentElement.clientWidth+1;}));
+  await birthInput.fill('2099-01-01');
+  assert.equal(await birthInput.evaluate(el=>el.validity.valid),false);
+  await birthInput.fill('2014-02-01');
+  await page.getByLabel('الاسم الثلاثي').fill('طالب ميلاد تجريبي');
+  await page.getByRole('button',{name:'إضافة بيانات وهمية'}).click();
+  await selectSection('إدارة الحسابات');
+  const created=page.locator('[data-demo-account-role="student"]').filter({hasText:'طالب ميلاد تجريبي'});
+  await created.locator('.account-info-button').click();
+  assert.match(await created.innerText(),/2014-02-01/);
+  console.log('Step 19: date field, age preview, invalid date and fictional account creation verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
