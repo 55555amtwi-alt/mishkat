@@ -1083,3 +1083,55 @@ html[data-mishkat-palette] .mishkat .save-motion-button[aria-busy=true]{backgrou
 .mishkat .account-expand-button{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;width:100%}.mishkat .account-expand-button .expand-icon{margin-inline-start:auto;transition:rotate .64s var(--return-ease)}.mishkat .account-expand-button[aria-expanded=true] .expand-icon{rotate:180deg}.mishkat .account-inline-expand{display:grid;gap:10px;min-width:0;animation:mishkat-inline-open .75s cubic-bezier(.16,1,.3,1) both}.mishkat .account-inline-expand>.staff-form{margin:0;min-width:0}@keyframes mishkat-inline-open{from{opacity:.25;translate:0 -8px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){.mishkat .account-inline-expand,.mishkat .account-expand-button .expand-icon{animation:none!important;transition:none!important}}
 @supports (interpolate-size:allow-keywords){.mishkat .account-inline-expand{interpolate-size:allow-keywords;animation:mishkat-inline-grow .75s cubic-bezier(.16,1,.3,1) both}@keyframes mishkat-inline-grow{from{height:0;opacity:.25;overflow:clip}to{height:auto;opacity:1;overflow:visible}}}@media(prefers-reduced-motion:reduce){.mishkat .account-inline-expand{animation:none!important}}
 .mishkat .account-info-button{min-height:44px;white-space:normal}.mishkat .account-info-region{width:100%;max-width:100%;overflow-wrap:anywhere}.mishkat .account-info-region .staff-form{max-width:100%;box-sizing:border-box}
+
+/* Animated RTL section drawer — shared by administration and isolated role simulation. */
+.mishkat .staff-section-toolbar{display:flex;align-items:center;gap:12px;min-width:0;margin-block:14px 18px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:25}
+.mishkat .staff-drawer-trigger{display:flex;align-items:center;justify-content:center;gap:10px;min-width:110px;min-height:48px;padding:10px 14px;flex-shrink:0;background:var(--button-main);color:var(--button-main-text);border-color:transparent}
+.mishkat .staff-hamburger{width:22px;height:20px;display:grid;align-content:center;gap:4px;flex-shrink:0}
+.mishkat .staff-hamburger i{display:block;width:21px;height:2px;border-radius:3px;background:currentColor;transition:transform .3s var(--return-ease),opacity .2s}
+.mishkat .staff-drawer-trigger[aria-expanded=true] .staff-hamburger i:first-child{transform:translateY(6px) rotate(45deg)}
+.mishkat .staff-drawer-trigger[aria-expanded=true] .staff-hamburger i:nth-child(2){opacity:0}
+.mishkat .staff-drawer-trigger[aria-expanded=true] .staff-hamburger i:last-child{transform:translateY(-6px) rotate(-45deg)}
+.mishkat .staff-section-current{display:grid;gap:1px;min-width:0;text-align:start;line-height:1.45;overflow-wrap:anywhere}
+.mishkat .staff-section-current small{color:var(--muted);font-size:.73rem}
+.mishkat .staff-section-current b{font-size:.91rem;color:var(--ink)}
+.mishkat .staff-section-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(390px,calc(100vw - 24px));max-width:none;height:100vh;height:100dvh;max-height:none;box-sizing:border-box;padding:0;border:0;border-inline-end:1px solid var(--line);border-radius:22px 0 0 22px;background:var(--panel);color:var(--ink);font:inherit;direction:rtl;overflow:hidden;box-shadow:-18px 0 64px #0003;transform:translateX(105%);opacity:0}
+.mishkat .staff-section-drawer[open]{display:flex;flex-direction:column;transform:translateX(0);opacity:1;animation:mishkat-drawer-in .48s cubic-bezier(.16,1,.3,1) both}
+.mishkat .staff-section-drawer::backdrop{background:#071a1880;opacity:1;backdrop-filter:blur(5px)}
+@keyframes mishkat-drawer-in{from{transform:translateX(105%);opacity:.5}to{transform:translateX(0);opacity:1}}
+@supports(transition-behavior:allow-discrete){
+ .mishkat .staff-section-drawer{transition:transform .42s cubic-bezier(.22,.9,.32,1),opacity .34s,display .42s allow-discrete,overlay .42s allow-discrete}
+ .mishkat .staff-section-drawer[open]{animation:none}
+ .mishkat .staff-section-drawer::backdrop{opacity:0;transition:opacity .35s,display .42s allow-discrete,overlay .42s allow-discrete}
+ .mishkat .staff-section-drawer[open]::backdrop{opacity:1}
+ @starting-style{.mishkat .staff-section-drawer[open]{transform:translateX(105%);opacity:0}.mishkat .staff-section-drawer[open]::backdrop{opacity:0}}
+}
+html:has(.staff-section-drawer[open]){overflow:hidden}
+.mishkat .staff-drawer-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.mishkat .staff-drawer-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mishkat .staff-drawer-brand img{width:42px;height:42px;object-fit:contain}
+.mishkat .staff-drawer-brand h2{font-size:1.1rem;line-height:1.35;margin:0}
+.mishkat .staff-drawer-brand small{color:var(--gold);font-size:.78rem}
+.mishkat .staff-drawer-close{width:44px;min-height:44px;padding:8px;flex-shrink:0}
+.mishkat .staff-drawer-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px;scrollbar-width:thin}
+.mishkat .staff-section-drawer .staff-groups{display:flex;gap:6px;margin:8px 0 14px;padding:0}
+.mishkat .staff-section-drawer .staff-groups button{min-height:44px;font-size:.78rem}
+.mishkat .staff-section-drawer .staff-tabs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:8px 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.mishkat .staff-section-drawer .staff-tabs>.staff-tab{flex-direction:row;justify-content:flex-start;align-items:center;text-align:start;gap:12px;min-height:54px;padding:11px 15px;border:1px solid transparent;background:transparent;box-shadow:none;border-radius:12px;line-height:1.45;font-size:.9rem}
+.mishkat .staff-section-drawer .staff-tab .ui-icon{flex-shrink:0;font-size:21px;color:var(--gold);transition:translate .28s,scale .28s}
+.mishkat .staff-section-drawer .staff-tab span{flex:1}
+.mishkat .staff-section-drawer .staff-tab.active{color:var(--button-selected-text);background:var(--button-selected);border-color:var(--button-selected-border);box-shadow:none}
+.mishkat .staff-section-drawer .staff-tab.active::before{content:'';position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:4px;background:var(--focus);border-radius:6px;animation:mishkat-drawer-indicator .38s cubic-bezier(.16,1,.3,1) both}
+@keyframes mishkat-drawer-indicator{from{transform:scaleY(.2);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@media(hover:hover){.mishkat .staff-section-drawer .staff-tab:not(:disabled):hover{background:var(--surface-hover);border-color:var(--line)}.mishkat .staff-section-drawer .staff-tab:not(:disabled):hover .ui-icon{translate:-3px 0;scale:1.08}}
+.mishkat .staff-section-drawer[open] .staff-tab{animation:mishkat-drawer-row .42s cubic-bezier(.16,1,.3,1) both;animation-delay:.14s}
+.mishkat .staff-section-drawer[open] .staff-tab:nth-child(1){animation-delay:.04s}
+.mishkat .staff-section-drawer[open] .staff-tab:nth-child(2){animation-delay:.07s}
+.mishkat .staff-section-drawer[open] .staff-tab:nth-child(3){animation-delay:.10s}
+@keyframes mishkat-drawer-row{from{opacity:0;translate:16px 0}to{opacity:1;translate:0 0}}
+.mishkat .staff-drawer-footer{flex-shrink:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);text-align:center}
+.mishkat .staff-tab-content{scroll-margin-top:90px}
+.mishkat .staff-simulation-section{animation:mishkat-drawer-content .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes mishkat-drawer-content{from{opacity:.15;translate:0 14px}to{opacity:1;translate:0 0}}
+@media(max-width:480px){.mishkat .staff-section-toolbar{gap:8px;padding:8px;top:5px}.mishkat .staff-drawer-trigger{min-width:94px;padding:8px 10px}.mishkat .staff-section-drawer{width:min(360px,calc(100vw - 18px));border-radius:18px 0 0 18px}.mishkat .staff-drawer-scroll{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.mishkat .staff-section-drawer,.mishkat .staff-section-drawer::backdrop,.mishkat .staff-section-drawer .staff-tab,.mishkat .staff-section-drawer .staff-tab::before,.mishkat .staff-simulation-section{animation:none!important;transition:none!important}.mishkat .staff-section-drawer[open]{transform:none!important;opacity:1}.mishkat .staff-section-drawer[open]::backdrop{opacity:1}}
