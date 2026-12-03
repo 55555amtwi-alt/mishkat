@@ -259,6 +259,29 @@ try{
   assert.equal(await first.locator('.account-info-region').count(),0);
   await page.emulateMedia({reducedMotion:'reduce'});
   console.log('Step 15: adjacent inline information, document flow, collapse and motion verified at '+width+'px');
+  // Step 16: actual shared GSAP interaction polish (no data mutation).
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.waitForFunction(()=>{const root=document.querySelector('.mishkat');return root?.getAttribute('data-motion-engine')==='gsap'&&root?.getAttribute('data-polish-ready')==='true';});
+  const teacherTab=tabs.getByRole('button',{name:/الشيوخ/});
+  await teacherTab.scrollIntoViewIfNeeded();
+  await teacherTab.click();
+  assert.equal(await teacherTab.getAttribute('aria-pressed'),'true');
+  assert.equal(await teacherTab.getAttribute('data-polish-motion'),'selection');
+  await page.waitForFunction(()=>{const el=document.querySelector('.account-role-tabs button[aria-pressed=true]');return el&&getComputedStyle(el,'::after').opacity==='1';});
+  const searchShell=page.locator('.account-type-search .search-shell');
+  const searchInput=searchShell.locator('input');
+  await searchInput.scrollIntoViewIfNeeded();
+  await searchInput.focus();
+  assert.equal(await searchShell.getAttribute('data-polish-motion'),'search');
+  await searchInput.fill('الشيخ الأول');
+  assert.equal(await page.locator('[data-demo-account-role="teacher"]').count(),1);
+  assert.equal(await searchInput.inputValue(),'الشيخ الأول');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>!document.querySelector('[data-polish-motion]'));
+  await tabs.getByRole('button',{name:/الطلاب/}).click();
+  assert.equal(await tabs.getByRole('button',{name:/الطلاب/}).getAttribute('data-polish-motion'),null);
+  assert.equal(await page.locator('[data-demo-account-role="student"]').count(),10);
+  console.log('Step 16: GSAP role selection, focus feedback, search integrity and motion cancellation verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
