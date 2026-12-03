@@ -64,3 +64,55 @@ export function animateNoticeIcon(el:HTMLElement){if(gsapReady())return scopedGS
 let pendingSaveScroll:(()=>void)|undefined;
 export function cancelSaveScroll(){pendingSaveScroll?.();pendingSaveScroll=undefined;}
 export function scrollAfterSave(){if(typeof window==='undefined')return;cancelSaveScroll();let stop:(()=>void)|undefined;const frame=requestAnimationFrame(()=>{stop=returnToPageTop(()=>{pendingSaveScroll=undefined;},'save');});pendingSaveScroll=()=>{cancelAnimationFrame(frame);stop?.();};}
+
+// Progressive UI Moments polish: only opt-in UI surfaces, never Quran text,
+// whole data lists, typing, or pending/saved business state. One observer per app.
+export function installProductPolish(root:HTMLElement){
+ if(typeof MutationObserver==='undefined')return()=>{};
+ const active=new Map<HTMLElement,()=>void>();
+ const surfaces='.account-menu-panel,.global-search-panel,.assistant-dialog,.assistant-answer,.operation-toast';
+ const selections='.account-role-tabs button[aria-pressed=true],.staff-groups button.selected';
+ const within=(el:HTMLElement)=>{const b=el.getBoundingClientRect();return el.isConnected&&b.width>0&&b.height>0&&b.bottom>0&&b.top<window.innerHeight;};
+ function play(el:HTMLElement,kind:'panel'|'selection'|'search'|'disclosure'){
+  if(!gsapReady()||!within(el))return;
+  active.get(el)?.();
+  const target=kind==='panel'?el:el.querySelector<SVGElement>('.ui-icon');
+  if(!target)return;
+  if(kind==='panel')el.dataset.polishSurface='gsap';
+  el.dataset.polishMotion=kind;
+  let stop:(()=>void)|undefined;
+  const cleanup=()=>{stop?.();active.delete(el);delete el.dataset.polishMotion;};
+  stop=scopedGSAP(el,(g,finish)=>{
+   const complete=()=>{finish();active.delete(el);delete el.dataset.polishMotion;};
+   if(kind==='panel')g.fromTo(target,{opacity:.55,y:8},{opacity:1,y:0,duration:.42,ease:'power3.out',overwrite:'auto',onComplete:complete});
+   else if(kind==='selection')g.fromTo(target,{scale:.86,y:2},{scale:1,y:0,duration:.42,ease:'back.out(1.5)',overwrite:'auto',onComplete:complete});
+   else if(kind==='search')g.fromTo(target,{scale:.9,rotation:-8},{scale:1,rotation:0,duration:.35,ease:'power2.out',overwrite:'auto',onComplete:complete});
+   else g.fromTo(target,{scale:.9},{scale:1,duration:.32,ease:'power2.out',overwrite:'auto',onComplete:complete});
+  });
+  if(stop)active.set(el,cleanup);else {delete el.dataset.polishMotion;if(kind==='panel')delete el.dataset.polishSurface;}
+ }
+ const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const reduce=()=>{if(media.matches){for(const stop of [...active.values()])stop();}};
+ const focus=(e:FocusEvent)=>{if(e.target instanceof HTMLInputElement&&e.target.type==='search'){const shell=e.target.closest<HTMLElement>('.search-shell');if(shell)play(shell,'search');}};
+ const toggle=(e:Event)=>{if(e.target instanceof HTMLDetailsElement&&e.target.open){const summary=e.target.querySelector<HTMLElement>(':scope > summary');if(summary)play(summary,'disclosure');}};
+ const observer=new MutationObserver(records=>{
+  const added=new Set<HTMLElement>(),selected=new Set<HTMLElement>();
+  for(const record of records){
+   if(record.type==='attributes'&&record.target instanceof HTMLElement&&record.target.matches(selections)){
+    const isNew=record.attributeName==='aria-pressed'?record.oldValue!=='true':!(record.oldValue??'').split(/\s+/).includes('selected');
+    if(isNew)selected.add(record.target);
+   }
+   for(const node of record.addedNodes)if(node instanceof HTMLElement){
+    if(node.matches(surfaces))added.add(node);
+    for(const el of node.querySelectorAll<HTMLElement>(surfaces))added.add(el);
+   }
+  }
+  for(const [el,stop] of active)if(!root.contains(el))stop();
+  for(const el of [...added].slice(0,8))play(el,'panel');
+  for(const el of [...selected].slice(0,4))play(el,'selection');
+ });
+ observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','class'],attributeOldValue:true});
+ root.addEventListener('focusin',focus);root.addEventListener('toggle',toggle,true);media.addEventListener('change',reduce);
+ root.dataset.polishReady='true';
+ return()=>{observer.disconnect();root.removeEventListener('focusin',focus);root.removeEventListener('toggle',toggle,true);media.removeEventListener('change',reduce);for(const stop of [...active.values()])stop();delete root.dataset.polishReady;};
+}

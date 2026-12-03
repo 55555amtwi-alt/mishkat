@@ -1167,3 +1167,20 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 .mishkat .staff-section-drawer[data-gsap-rows=true] .staff-tab{animation:none!important}
 @media(prefers-reduced-motion:reduce){.mishkat [data-gsap-rows=true] .staff-tab{opacity:1!important;transform:none!important;translate:none!important}}
 @media(max-width:480px){.mishkat .staff-section-drawer::backdrop{backdrop-filter:none}}
+
+/* UI Moments progressive polish: selection, search, panels and native disclosure.
+   GSAP owns only explicitly marked panel entrances; CSS is the no-JS fallback. */
+.mishkat [data-polish-surface=gsap]{animation:none!important}
+.mishkat .account-role-tabs button{position:relative;isolation:isolate}
+.mishkat .account-role-tabs button::after{content:'';position:absolute;inset-inline:24%;inset-block-end:5px;height:3px;border-radius:999px;background:var(--focus);opacity:0;transform:scaleX(.25);pointer-events:none;transition:transform .32s var(--return-ease),opacity .22s}
+.mishkat .account-role-tabs button[aria-pressed=true]::after{opacity:1;transform:scaleX(1)}
+.mishkat .account-role-tabs button .ui-icon,.mishkat .staff-groups button .ui-icon{transform-origin:center}
+.mishkat .search-shell>.ui-icon{flex-shrink:0;transition:color .22s;transform-origin:center}
+.mishkat .search-shell:focus-within>.ui-icon{color:var(--focus)}
+.mishkat .search-clear{min-width:44px;min-height:44px;flex-shrink:0}
+.mishkat .search-count{font-variant-numeric:tabular-nums}
+.mishkat .staff-groups>button[aria-pressed=true]{border-color:var(--button-selected-border)}
+.mishkat :is(.account-menu-panel,.global-search-panel,.assistant-dialog){transform-origin:top right}
+.mishkat .staff-drawer-scroll{overscroll-behavior:contain}
+@media(hover:hover) and (pointer:fine){.mishkat .account-role-tabs button:not(:disabled):hover .ui-icon{color:var(--focus)}}
+@media(prefers-reduced-motion:reduce){.mishkat .account-role-tabs button::after,.mishkat .search-shell>.ui-icon{transition:none!important}.mishkat [data-polish-motion]{animation:none!important}}
