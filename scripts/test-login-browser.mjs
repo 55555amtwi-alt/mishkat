@@ -376,6 +376,31 @@ try{
   assert.match(await created.innerText(),/بداية الحفظ: الفلق: 2/);
   assert.match(await created.innerText(),/بداية المراجعة: البقرة: 5/);
   console.log('Step 21: independent memorization and review starts, create and edit verified at '+width+'px');
+  // Step 22: shared profile display and edit use saved values, including birth date.
+  const profile=created.locator('.student-profile-details');
+  assert.equal(await profile.count(),1);
+  assert.match(await profile.innerText(),/تاريخ الميلاد: 2014-02-01/);
+  assert.match(await profile.innerText(),/الجنسية: يمني/);
+  assert.match(await profile.innerText(),/بداية الحفظ: الفلق: 2/);
+  assert.match(await profile.innerText(),/بداية المراجعة: البقرة: 5/);
+  assert.ok(await profile.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1&&el.scrollWidth<=el.clientWidth+1;}));
+  await created.locator('.account-edit-button').click();
+  const profileEdit=created.getByRole('region',{name:'تعديل الحساب'});
+  assert.equal(await profileEdit.locator('.student-birth-date input').inputValue(),'2014-02-01');
+  assert.equal(await profileEdit.locator('.student-nationality input').inputValue(),'يمني');
+  assert.equal(await profileEdit.getByLabel('بداية الحفظ',{exact:true}).inputValue(),'الفلق: 2');
+  assert.equal(await profileEdit.getByLabel('بداية المراجعة',{exact:true}).inputValue(),'البقرة: 5');
+  await profileEdit.locator('.student-birth-date input').fill('2013-05-01');
+  await profileEdit.getByRole('button',{name:'حفظ التعديل'}).click();
+  await created.locator('.account-info-button').click();
+  assert.match(await profile.innerText(),/تاريخ الميلاد: 2013-05-01/);
+  assert.match(await profile.innerText(),/الجنسية: يمني/);
+  assert.match(await profile.innerText(),/بداية الحفظ: الفلق: 2/);
+  assert.match(await profile.innerText(),/بداية المراجعة: البقرة: 5/);
+  await tabs.getByRole('button',{name:/الشيوخ/}).click();
+  await page.locator('[data-demo-account-role="teacher"]').first().locator('.account-info-button').click();
+  assert.equal(await page.locator('.student-profile-details').count(),0);
+  console.log('Step 22: shared student profile, prefilled edit, local save and role separation verified at '+width+'px');
   await page.close();
   console.log('Browser login layout passed at '+width+'px');
  }
