@@ -1,0 +1,19 @@
+/* M36: role decorations do not grant access or change permissions. */
+.mishkat .staff-person[data-m36-supervisor]{--m36-tone:var(--accent);min-width:0;border-inline-start:3px solid var(--m36-tone);border-radius:14px;background:var(--panel)}
+.mishkat .staff-person[data-m36-supervisor="director"]{--m36-tone:var(--gold)}
+.mishkat .staff-person[data-m36-supervisor="deputy"]{--m36-tone:var(--success)}
+.mishkat [data-m36-supervisor] .student-name{min-width:0;text-align:start;white-space:normal}
+.mishkat .m36-supervisor-name{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.mishkat .m36-supervisor-name b{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.mishkat .m36-supervisor-symbol{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--m36-tone,var(--accent))}
+.mishkat .m36-supervisor-symbol .ui-icon{width:19px;height:19px}
+.mishkat .m36-supervisor-role{display:inline;border:1px solid var(--line);border-radius:7px;padding:2px 6px;font-weight:600;color:var(--ink)}
+.mishkat .m36-supervisor-role[data-kind="director"]{border-color:var(--gold);color:var(--gold)}
+.mishkat .m36-supervisor-role[data-kind="deputy"]{border-color:var(--success);color:var(--success)}
+.mishkat [data-m36-supervisor] .student-name:focus-visible,.mishkat [data-m36-supervisor] .account-expand-button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .m36-supervisor-details{display:grid;gap:8px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--input);overflow-wrap:anywhere}
+.mishkat .m36-supervisor-details h3{display:flex;align-items:center;gap:7px;margin:0;font-size:.95rem;color:var(--ink)}
+.mishkat .m36-supervisor-details h3 .ui-icon{color:var(--m36-tone,var(--accent));width:18px;height:18px;flex:none}
+.mishkat .m36-supervisor-details small{display:block;line-height:1.75;overflow-wrap:anywhere}
+@media(max-width:380px){.mishkat .m36-supervisor-symbol{width:28px;height:28px}.mishkat .m36-supervisor-name{gap:6px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m36-details] [data-m34-reveal]{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
