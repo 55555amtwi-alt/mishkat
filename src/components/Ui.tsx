@@ -1,4 +1,6 @@
-import type {ReactNode} from 'react';
+import {useEffect,useRef,useState,type ReactNode} from 'react';
+import {bindSearchFieldMotion} from '../lib/search-field-motion';
+import '../m32-search-field.css';
 export type IconName='user'|'lock'|'search'|'close'|'check'|'users'|'userPlus'|'book'|'calendar'|'chart'|'shield'|'layers'|'home'|'sun'|'moon'|'logout'|'eye'|'eyeOff'|'save'|'trash'|'edit'|'download'|'print'|'chevron'|'plus'|'refresh'|'play'|'pause'|'more'|'alert';
 const paths:Record<IconName,ReactNode>={
  user:<><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></>,
@@ -33,4 +35,10 @@ const paths:Record<IconName,ReactNode>={
  more:<><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></>
 };
 export function UiIcon({name}:{name:IconName}){return <svg className="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{paths[name]}</svg>;}
-export function SearchField({value,onChange,placeholder='ابحث بالاسم',count}:{value:string;onChange:(v:string)=>void;placeholder?:string;count?:number}){return <div className="smart-search" data-search-state={value.trim()?'filled':'empty'}><div className="search-shell"><UiIcon name="search"/><input type="search" inputMode="search" dir="rtl" maxLength={120} aria-label={placeholder} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} autoComplete="off"/>{value&&<button type="button" className="search-clear" aria-label="مسح البحث" title="مسح البحث" onClick={()=>onChange('')}><UiIcon name="close"/></button>}</div>{count!==undefined&&<small className="search-count" aria-live="polite">{value.trim()?'نتائج البحث: ':'العدد: '}{count.toLocaleString('ar-SA')}</small>}</div>;}
+export function SearchField({value,onChange,placeholder='ابحث بالاسم',count}:{value:string;onChange:(v:string)=>void;placeholder?:string;count?:number}){
+ const root=useRef<HTMLDivElement>(null),input=useRef<HTMLInputElement>(null),[focused,setFocused]=useState(false);
+ const hasValue=!!value;
+ useEffect(()=>{if(focused&&root.current)return bindSearchFieldMotion(root.current,'focus');},[focused]);
+ useEffect(()=>{if(hasValue&&root.current)return bindSearchFieldMotion(root.current,'clear');},[hasValue]);
+ return <div ref={root} className="smart-search" data-m32-search="" data-search-state={value.trim()?'filled':'empty'}><div className="search-shell" onFocus={()=>setFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}><span data-m32-search-icon="" aria-hidden="true"><UiIcon name="search"/></span><input ref={input} type="search" inputMode="search" dir="rtl" maxLength={120} aria-label={placeholder} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} autoComplete="off"/>{value&&<button type="button" className="search-clear" data-m32-clear="" aria-label="مسح البحث" title="مسح البحث" onClick={()=>{onChange('');input.current?.focus({preventScroll:true});}}><UiIcon name="close"/></button>}</div>{count!==undefined&&<small className="search-count" aria-live="polite">{value.trim()?'نتائج البحث: ':'العدد: '}{count.toLocaleString('ar-SA')}</small>}</div>;
+}
