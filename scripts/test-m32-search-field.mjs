@@ -10,7 +10,7 @@ const motion=transpile('src/lib/search-field-motion.ts'),jsx=await import('react
 const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/search-field-motion')return {};if(n.endsWith('.css'))return {};throw Error(n);};
 const {SearchField}=load(code,n=>resolve(React,n));
 const h=React.createElement,render=(value,count)=>renderToStaticMarkup(h(SearchField,{value,count,onChange(){},placeholder:'ابحث بالاسم'}));
-assert.ok(!render('',0).includes('data-m32-clear'));assert.ok(render('أحمد',2).includes('data-m32-clear'));assert.ok(render('',0).includes('العدد:'));assert.ok(render('أحمد',2).includes('نتائج البحث:'));assert.ok(render('أحمد',2).includes('maxlength="120"'));
+assert.ok(!render('',0).includes('data-m32-clear'));assert.ok(render('أحمد',2).includes('data-m32-clear'));assert.ok(render('',0).includes('العدد:'));assert.ok(render('أحمد',2).includes('نتائج البحث:'));assert.match(render('أحمد',2),/maxlength="120"/i);
 let refs=[],index=0,changed=[],focused=0;
 const fake={...React,useRef:init=>refs[index++]??=( {current:init}),useEffect:()=>{},useState:init=>[init,()=>{}]};
 const {SearchField:invoke}=load(code,n=>resolve(fake,n));
