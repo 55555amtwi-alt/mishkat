@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M36 supervisor card at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m36-supervisor-card.mjs
       - name: Check M35 teacher card at phone and desktop sizes
         if: success()
         run: node scripts/test-m35-teacher-card.mjs
