@@ -1,0 +1,12 @@
+/* M40: explicit native selection, not a deletion confirmation or progress meter. */
+.mishkat .bulk-account-panel[data-m40-panel]{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.mishkat [data-m40-panel] button{min-height:44px;white-space:normal}
+.mishkat [data-m40-panel] .actions{flex-wrap:wrap;min-width:0}
+.mishkat .bulk-account-row[data-m40-row]{min-height:54px;min-width:0;box-sizing:border-box;border-inline-start:3px solid var(--line)}
+.mishkat .bulk-account-row[data-m40-row]:has(input:checked){border-inline-start-color:var(--accent)}
+.mishkat .bulk-account-row[data-m40-row]:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat [data-m40-check]{transform-origin:center}
+.mishkat .m40-selection-count{margin:0;display:block;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--ink);font-variant-numeric:tabular-nums}
+.mishkat [data-m40-count]{display:inline-block;color:var(--gold);transform-origin:center;min-width:1ch}
+@media(max-width:680px){.mishkat [data-m40-panel] .actions>button{flex:1 1 100%;width:100%}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m40-check],.mishkat [data-m40-count]{animation:none!important;transition:none!important;transform:none!important}}
