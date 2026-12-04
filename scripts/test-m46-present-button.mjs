@@ -18,8 +18,8 @@ const pending=render({mode:'teacher',pending:true,disabled:true,selected:false,s
 assert.ok(pending.includes('aria-busy="true"')&&pending.includes('جارٍ الحفظ')&&!pending.includes('data-m46-icon'));
 assert.ok(render({mode:'teacher',selected:true,disabled:true}).includes('data-m46-icon'));
 const panel=readFileSync('src/components/AttendancePanel.tsx','utf8'),teacher=readFileSync('src/components/TeacherAttendancePanel.tsx','utf8');
-for(const token of ['<PresentButton mode="student"','changeAttendance(rows.map','[r.id]:Date.now()','writeDraft(ctx.key','onClick={handleSave}','window.confirm','data-m46-bulk','<select className='])assert.ok(panel.includes(token),token);
-for(const token of ['<PresentButton mode="teacher"','pending={saving}','showSaved={showSaved}','await markTeacherAttendance({data:{teacher:id,day,state}})','day!==data?.today','disabled={!editable||selected}'])assert.ok(teacher.includes(token),token);
+for(const token of ['<PresentButton key={s} mode="student"','changeAttendance(rows.map','[r.id]:Date.now()','writeDraft(ctx.key','onClick={handleSave}','window.confirm','data-m46-bulk','<select className='])assert.ok(panel.includes(token),token);
+for(const token of ['<PresentButton key={s} mode="teacher"','pending={saving}','showSaved={showSaved}','await markTeacherAttendance({data:{teacher:id,day,state}})','day!==data?.today','disabled={!editable||selected}'])assert.ok(teacher.includes(token),token);
 const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},h('div',{className:'attendance-row'},h('span',null,'طالب تجريبي'),h('div',{className:'quick-attendance-options'},h(PresentButton,{...props,selected:true}),...['غائب','متأخر','مستأذن'].map(s=>h('button',{key:s,type:'button',className:'plain status-select'},s)))),h('div',{className:'teacher-attendance-options'},h(PresentButton,{...props,mode:'teacher',pending:true,disabled:true,showSaved:false}))));
 const css=['src/mishkat.css','src/m46-present-button.css'].map(p=>readFileSync(p,'utf8')).join('\n');
 const browser=await chromium.launch({headless:true});
