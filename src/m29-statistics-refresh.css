@@ -1,0 +1,8 @@
+.mishkat .m29-refresh{display:grid;justify-items:start;gap:3px;min-width:0;max-width:100%}
+.mishkat .m29-refresh .dashboard-refresh{min-height:44px;max-width:100%;white-space:normal}
+.mishkat .m29-refresh [data-m29-icon]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat .m29-refresh-status{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+.mishkat .m29-refresh-status:empty{display:none}
+.mishkat .m29-refresh[data-phase=success] .m29-refresh-status{color:var(--success)}
+.mishkat .m29-refresh[data-phase=error] .m29-refresh-status{color:var(--danger)}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m29-refresh [data-m29-icon]{animation:none!important;transition:none!important;transform:none!important}}
