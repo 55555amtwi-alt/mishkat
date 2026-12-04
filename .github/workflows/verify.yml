@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M31 account role tabs at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m31-account-tabs.mjs
       - name: Check M30 achievement cards at phone and desktop sizes
         if: success()
         run: node scripts/test-m30-achievement-cards.mjs
