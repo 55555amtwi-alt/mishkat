@@ -1,0 +1,16 @@
+/* Restore state comes from the server; no countdown or simulated progress. */
+.mishkat [data-m44-trash]{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat [data-m44-trash] .actions{flex-wrap:wrap;min-width:0}
+.mishkat [data-m44-trash] button{min-height:44px;white-space:normal;max-width:100%}
+.mishkat [data-m44-trash] button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat [data-m44-row]{min-width:0;overflow-wrap:anywhere;border-inline-start:3px solid var(--line)}
+.mishkat [data-m44-row] b,.mishkat [data-m44-row] small{overflow-wrap:anywhere;min-width:0}
+.mishkat .m44-result{display:flex;align-items:flex-start;gap:8px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
+.mishkat .m44-result .ui-icon{flex:none;margin-top:4px}
+.mishkat [data-m44-result=success]{border-inline-start:3px solid var(--success)}
+.mishkat [data-m44-result=error]{border-inline-start:3px solid var(--danger)}
+.mishkat [data-m44-result=refresh-error],.mishkat [data-m44-result=unavailable-refresh-error]{border-inline-start:3px solid var(--gold)}
+.mishkat .m44-pending{display:inline-flex;gap:8px;align-items:center}
+.mishkat .m44-pending .ui-spinner{flex:none}
+@media(max-width:680px){.mishkat [data-m44-trash] .actions>button{flex:1 1 100%;width:100%}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m44-result],.mishkat .m44-pending .ui-spinner{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
