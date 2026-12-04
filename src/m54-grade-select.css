@@ -1,0 +1,8 @@
+/* M54: neutral draft selection; retain actual grades and native validation. */
+.mishkat [data-m54-grade]{min-width:0}
+.mishkat .m54-grade-label{display:flex;align-items:center;gap:6px;min-width:0}
+.mishkat [data-m54-feedback]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat [data-m54-feedback] .ui-icon{width:15px;height:15px}
+.mishkat [data-m54-grade] select{min-width:0;width:100%;min-height:44px;box-sizing:border-box;touch-action:manipulation}
+.mishkat [data-m54-grade] select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m54-feedback],.mishkat [data-m54-grade] select{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
