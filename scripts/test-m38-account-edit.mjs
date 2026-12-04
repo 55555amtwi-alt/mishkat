@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const motion=transpile('src/lib/account-edit-motion.ts'),jsx=await import('react/jsx-runtime'),code=transpile('src/components/AccountInfo.tsx');
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/account-info-motion'||n==='../lib/account-edit-motion')return {};if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};if(n.endsWith('.css'))return {};throw Error(n);};
+const {AccountEditButton,AccountEditRegion}=load(code,n=>resolve(React,n));
+const {AccountEditButton:invoke}=load(code,n=>resolve({...React,useRef:v=>({current:v}),useEffect:()=>{}},n));
+let clicks=0;invoke({expanded:false,regionId:'demo',onClick:()=>clicks++}).props.onClick();assert.equal(clicks,1);
+const h=React.createElement,button=(expanded,disabled=false)=>h(AccountEditButton,{expanded,disabled,regionId:'demo',onClick(){}});
+const region=h(AccountEditRegion,{id:'demo'},h('form',{className:'staff-form'},h('label',null,'الاسم',h('input',{required:true,defaultValue:'حساب تجريبي'})),h('label',null,'اسم المستخدم',h('input',{readOnly:true,defaultValue:'DEMO'})),h('label',null,'رمز دخول جديد',h('input',{type:'password',minLength:10,defaultValue:''})),h('button',{type:'submit','data-m38-save':''},'حفظ التعديل'),h('button',{type:'button'},'إلغاء')));
+assert.ok(!renderToStaticMarkup(button(false)).includes('aria-controls'));assert.ok(renderToStaticMarkup(button(true)).includes('aria-controls="demo"'));assert.ok(renderToStaticMarkup(button(false,true)).includes('disabled=""'));
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},button(true),region));
+const panel=readFileSync('src/components/AttendancePanel.tsx','utf8');for(const token of ['<AccountEditButton','<AccountEditRegion',"editing===p.id&&can('accounts')",'await editPerson({data:{id:p.id','data-m38-save','aria-busy={busy}',"data.role!=='owner'",'setEditCode(\'\')','onSubmit={e=>{e.preventDefault();'])assert.ok(panel.includes(token),token);
+const css=['src/mishkat.css','src/m38-account-edit.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+ await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});let stop;window.play=kind=>{stop?.();stop=ex.bindAccountEditMotion(document.querySelector(kind==='toggle'?'[data-m38-toggle]':'[data-m38-region]'),kind)};window.cancel=()=>stop?.();document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();window.submitted=true;});},motion);
+ const root=page.locator('[data-m38-region]'),btn=page.locator('[data-m38-toggle]'),name=root.locator('input').first();
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.activeElement?.blur();document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play('form')},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m38-region]').dataset.m38Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m38-region]').dataset.m38Motion);
+  assert.equal(await btn.getAttribute('aria-expanded'),'true');assert.equal(await root.getAttribute('id'),await btn.getAttribute('aria-controls'));
+  assert.ok(await btn.evaluate(e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.left>=-1&&r.right<=innerWidth+1;}));assert.ok(await root.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
+  assert.equal(await name.inputValue(),'حساب تجريبي');assert.ok(await root.locator('input').nth(1).evaluate(e=>e.readOnly));
+  await page.evaluate(()=>window.play('form'));await name.focus();await page.waitForFunction(()=>!document.querySelector('[data-m38-region]').dataset.m38Motion);
+  await name.fill('');assert.equal(await name.evaluate(e=>e.checkValidity()),false);await name.fill('حساب تجريبي');
+  await root.locator('[data-m38-save]').click();assert.ok(await page.evaluate(()=>window.submitted));
+  await btn.focus();await page.evaluate(()=>window.play('toggle'));await page.waitForFunction(()=>document.querySelector('[data-m38-toggle]').dataset.m38Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m38-toggle]').dataset.m38Motion);
+  await page.evaluate(()=>{document.activeElement?.blur();window.fallback=true;window.play('form')});await page.waitForFunction(()=>document.querySelector('[data-m38-region]').dataset.m38Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m38-region]').dataset.m38Motion);
+  assert.ok(await root.locator('label').evaluateAll(es=>es.every(e=>getComputedStyle(e).transform==='none')));
+  await page.evaluate(()=>window.play('toggle'));assert.equal(await btn.getAttribute('data-m38-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play('form');window.cancel()});assert.equal(await root.getAttribute('data-m38-motion'),null);
+  console.log('M38 actual editor components, validation, focus cancellation, GSAP/native, RTL, reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
