@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M19 complex choice cards at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m19-complex-choice.mjs
       - name: Check M18 sun and moon icon at phone and desktop sizes
         if: success()
         run: node scripts/test-m18-theme-icon.mjs
