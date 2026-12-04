@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const jsx=await import('react/jsx-runtime'),motion=transpile('src/lib/metric-count-motion.ts'),code=transpile('src/components/RecitationMetrics.tsx');
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/ui-motion'||n==='../lib/metric-count-motion'||n.endsWith('.css'))return {};if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};throw Error(n);};
+const {RecitationMetrics}=load(code,n=>resolve(React,n));
+const h=React.createElement;
+const markup=amount=>renderToStaticMarkup(h(RecitationMetrics,{amount}));
+assert.ok(markup({lines:30,pages:0}).includes('aria-label="0"'));
+assert.ok(markup({lines:30,pages:0}).includes('aria-label="30"'));
+assert.equal((markup(null).match(/aria-label="غير محدد"/g)||[]).length,2);
+assert.ok(!markup(null).includes('aria-label="0"'));
+const panel=readFileSync('src/components/RecitationPanel.tsx','utf8');
+for(const token of ['<RecitationMetrics amount={amount}/>','measureRecitation(chosen)','if(!none&&chosen&&valid(chosen.from.surah)&&valid(chosen.to.surah))','rangeForPages(parseMushafPage(startPage),parseMushafPage(endPage))','if(!none&&(!amount||!grade||!chosen))return','await saveRecitation','lines:saved.lines,pages:saved.pages','clearDraft(key)','!amount&&<p className="notice"'])assert.ok(panel.includes(token),token);
+const source=readFileSync('src/components/RecitationMetrics.tsx','utf8');
+for(const token of ['value===null?\'—\':shown??value','aria-label={value===null?', 'startMetricCount(from,value','live=false;stop()','rect.bottom<=0','motionAllowed()'])assert.ok(source.includes(token),token);
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},h(RecitationMetrics,{amount:{lines:30,pages:0}})));
+const css=['src/mishkat.css','src/m53-recitation-metrics.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});let stop;const count=document.querySelector('[data-m53-metric=lines] .m53-count');window.play=(from,to)=>{stop?.();window.frames=[];window.done=false;count.setAttribute('aria-label',to===null?'غير محدد':String(to));if(to===null){count.firstElementChild.textContent='—';window.done=true;return;}stop=ex.startMetricCount(from,to,n=>{window.frames.push(n);count.firstElementChild.textContent=String(Math.round(n));},()=>{count.firstElementChild.textContent=String(to);window.done=true;});};window.cancel=()=>stop?.();},motion);
+ const count=page.locator('[data-m53-metric=lines] .m53-count'),pages=page.locator('[data-m53-metric=pages] .m53-count');
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play(30,95)},theme);
+  await page.waitForFunction(()=>window.frames.some(n=>n>30&&n<95));assert.equal(await count.getAttribute('aria-label'),'95');await page.waitForFunction(()=>window.done);assert.equal(await count.innerText(),'95');
+  assert.ok(await page.evaluate(()=>window.frames.every((n,i,a)=>n>=30&&n<=95&&(!i||n>=a[i-1]))));assert.equal(await pages.innerText(),'0');
+  for(const card of await page.locator('[data-m53-metric]').all())assert.ok(await card.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1;}));
+  await page.evaluate(()=>window.play(95,10));await page.waitForFunction(()=>window.frames.some(n=>n>10&&n<95));await page.evaluate(()=>window.play(65,null));assert.equal(await count.innerText(),'—');assert.equal(await count.getAttribute('aria-label'),'غير محدد');
+  await page.evaluate(()=>{window.fallback=true;window.play(10,30)});await page.waitForFunction(()=>window.frames.some(n=>n>10&&n<30));await page.waitForFunction(()=>window.done);assert.equal(await count.innerText(),'30');
+  await page.evaluate(()=>window.play(30,500));await page.waitForFunction(()=>window.frames.length>0);await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>window.done);assert.equal(await count.innerText(),'500');
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play(500,1000);window.cancel()});assert.equal(await page.evaluate(()=>window.done),false);
+  console.log('M53 exact range count, zero vs unavailable, bounded GSAP/native, cancellation, RTL and reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
