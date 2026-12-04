@@ -1,0 +1,9 @@
+/* Preserve the established inline region CSS entrance; GSAP owns distinct children only. */
+.mishkat .account-info-button[data-m37-toggle]{min-height:44px;white-space:normal;min-width:0}
+.mishkat [data-m37-eye]{display:inline-flex;align-items:center;flex:none;transform-origin:center;color:var(--gold)}
+.mishkat [data-m37-toggle][aria-expanded=true]{border-color:var(--focus);background:var(--surface-hover)}
+.mishkat [data-m37-toggle]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .account-info-region[data-m37-region]{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.mishkat [data-m37-region]>.staff-form{max-width:100%;box-sizing:border-box;border-inline-start:2px solid var(--line)}
+.mishkat [data-m37-region]>.staff-form>small{display:block;overflow-wrap:anywhere;line-height:1.75}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m37-eye],.mishkat [data-m37-region],.mishkat [data-m37-region]>.staff-form>:is(b,small){animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
