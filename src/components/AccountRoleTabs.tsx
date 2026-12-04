@@ -1,3 +1,4 @@
+import {useSearchResultsMotion} from './useSearchResultsMotion';
 import {useEffect,useRef,type ReactNode} from 'react';
 import {UiIcon,SearchField} from './Ui';
 import {bindAccountTabMotion} from '../lib/account-tab-motion';
@@ -13,8 +14,8 @@ const roleSearchLabels:Record<AccountRole,string>={student:'بحث في حساب
 export function AccountRoleSearch({role,value,onChange,count,demo=false}:{role:AccountRole;value:string;onChange:(value:string)=>void;count:number;demo?:boolean}){
  return <div className="account-type-search" data-account-search-role={role}><strong>{roleSearchLabels[role]}</strong><SearchField value={value} onChange={onChange} placeholder={demo?'ابحث بالاسم التجريبي':'الاسم أو الهوية / الجواز أو الجوال'} count={count}/></div>;
 }
-export function AccountRoleResults({role,children}:{role:AccountRole;children:ReactNode}){
- const root=useRef<HTMLDivElement>(null),previous=useRef(role);
+export function AccountRoleResults({role,query='',children}:{role:AccountRole;query?:string;children:ReactNode}){
+ const root=useSearchResultsMotion(query,role),previous=useRef(role);
  useEffect(()=>{const changed=previous.current!==role;previous.current=role;if(changed&&root.current)return bindAccountTabMotion(root.current,'results');},[role]);
  return <div className="m31-account-results" data-m31-results="" ref={root}>{children}</div>;
 }
