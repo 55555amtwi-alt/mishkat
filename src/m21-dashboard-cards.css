@@ -1,0 +1,3 @@
+/* M21 — the scoped entrance owns these metric cards instead of the old CSS reveal. */
+.mishkat [data-m21-grid]>article{animation:none!important;min-width:0}
+@media(prefers-reduced-motion:reduce){.mishkat [data-m21-grid]>article{animation:none!important;transition:none!important;transform:none!important;translate:none!important;opacity:1!important}}

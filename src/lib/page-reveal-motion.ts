@@ -6,6 +6,7 @@ const selector=':scope > .welcome,:scope > .stats,:scope > h1,:scope > h2,:scope
 export function revealPageSections(root:HTMLElement,view:string){
  if(!allowed.has(view)||!motionAllowed()||!root.isConnected)return;
  const candidates=Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(el=>{
+  if(el.matches('[data-m21-grid]')||el.querySelector('[data-m21-grid]'))return false;
   if(el.closest('[hidden],.hifz-study,.hifz-reader,.surah-list,[role="alert"],[aria-live]')||el.querySelector('.hifz-study,.hifz-reader,dialog[open]'))return false;
   const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
  });
