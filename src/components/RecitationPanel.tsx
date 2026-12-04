@@ -1,5 +1,6 @@
 import {useSearchResultsMotion} from './useSearchResultsMotion';
 import {RecitationSectionButton,RecitationKindButton} from './RecitationKindButton';
+import {SurahSelect} from './SurahSelect';
 import {AnimatedMetric} from './AnimatedMetric';
 import {draftKey,readDraft,writeDraft,clearDraft} from '../lib/drafts';
 import {notifySuccess,notifyError} from '../lib/toasts';
@@ -24,7 +25,7 @@ type Previous=Awaited<ReturnType<typeof listPreviousRecitations>>[number];
 function PreviousSummary({item,kind,failed=false}:{item?:Previous;kind:Kind;failed?:boolean}){return <div className="recitation-last"><b><UiIcon name="calendar"/> آخر {kind==='memorization'?'حفظ':'مراجعة'} مسجل</b>{failed?<small>تعذر تحميل التسميع السابق.</small>:item?<><small>{item.day} · {item.grade??'دون تقدير'} · {item.lines??'—'} سطرًا</small><small>من {verseLabel({surah:item.from_surah,ayah:item.from_ayah})} إلى {verseLabel({surah:item.to_surah,ayah:item.to_ayah})}</small></>:<small>لا يوجد تسميع سابق في هذه الحلقة قبل التاريخ المحدد.</small>}</div>;}
 
 function VerseInput({title,value,onChange,range}:{title:string;value:Verse;onChange:(v:Verse)=>void;range?:MilestoneRange}){
- return <div className="staff-toolbar"><label>{title} السورة<select value={value.surah} onChange={e=>onChange({surah:Number(e.target.value),ayah:1})}>{(range?surahs.filter(s=>s.number>=range.end&&s.number<=range.start).slice().reverse():surahs).map(s=><option key={s.number} value={s.number}>{s.name}</option>)}</select></label><label>الآية<select value={value.ayah} onChange={e=>onChange({...value,ayah:Number(e.target.value)})}>{Array.from({length:surahs[value.surah-1].count},(_,i)=><option key={i+1}>{i+1}</option>)}</select></label></div>;
+ return <div className="staff-toolbar"><SurahSelect title={title} value={value.surah} options={range?surahs.filter(s=>s.number>=range.end&&s.number<=range.start).slice().reverse():surahs} onChange={surah=>onChange({surah,ayah:1})}/><label>الآية<select value={value.ayah} onChange={e=>onChange({...value,ayah:Number(e.target.value)})}>{Array.from({length:surahs[value.surah-1].count},(_,i)=><option key={i+1}>{i+1}</option>)}</select></label></div>;
 }
 function EntryForm({circle,date,student,kind,entry,onSaved,range,draftScope,autoNext=false}:{autoNext?:boolean;draftScope:string[];circle:string;date:string;student:string;kind:Kind;entry?:Entry;range?:MilestoneRange;onSaved:(e:Entry)=>void}){
  const valid=(n:number|null|undefined)=>n!=null&&(!range||(n>=range.end&&n<=range.start));
