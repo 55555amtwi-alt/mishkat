@@ -1,0 +1,19 @@
+/* M43 — status reflects confirmed server state only. */
+.mishkat .account-freeze-panel[data-m43-panel]{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .freeze-row[data-m43-row]{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0;border-inline-start:3px solid var(--line)}
+.mishkat .freeze-row[data-m43-row][data-frozen=true]{border-inline-start-color:var(--gold)}
+.mishkat [data-m43-row]>div{min-width:0;flex:1 1 160px;overflow-wrap:anywhere}
+.mishkat [data-m43-row] button{min-height:44px;white-space:normal;max-width:100%}
+.mishkat [data-m43-row] button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .m43-status{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border:1px solid var(--line);border-radius:7px;color:var(--ink);white-space:nowrap}
+.mishkat [data-m43-status=frozen]{border-color:var(--gold)}
+.mishkat [data-m43-status=active]{border-color:var(--success)}
+.mishkat [data-m43-icon]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat [data-m43-icon] .ui-icon{width:15px;height:15px}
+.mishkat [data-m43-status=frozen] [data-m43-icon]{color:var(--gold)}
+.mishkat [data-m43-status=active] [data-m43-icon]{color:var(--success)}
+.mishkat .m43-pending{display:inline-flex;align-items:center;gap:7px}
+.mishkat .m43-pending .ui-spinner{flex:none;border-color:var(--line);border-top-color:var(--accent)}
+.mishkat .m43-error{color:var(--ink);overflow-wrap:anywhere;border-inline-start:3px solid var(--danger);padding:8px}
+@media(max-width:480px){.mishkat [data-m43-row]>div,.mishkat [data-m43-row]>button{flex:1 1 100%;width:100%}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m43-icon],.mishkat .m43-pending .ui-spinner{animation:none!important;transition:none!important;transform:none!important}}
