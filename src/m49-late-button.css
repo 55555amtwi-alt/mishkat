@@ -1,0 +1,13 @@
+/* M49: selected late draft is not a persisted attendance record. Preserve palette tokens. */
+.mishkat button[data-m49-late]{min-height:44px;min-width:0;gap:4px;white-space:normal;touch-action:manipulation}
+.mishkat button[data-m49-late]:not(:disabled){cursor:pointer}
+.mishkat button[data-m49-late]:focus-visible,.mishkat button[data-m49-bulk]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat button[data-m49-late] [data-m49-icon]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat button[data-m49-late] [data-m49-icon] .ui-icon{width:14px;height:14px}
+.mishkat button[data-m49-late="student"][aria-pressed=true]{font-weight:700}
+.mishkat button[data-m49-bulk]{min-height:44px;touch-action:manipulation}
+@media(max-width:380px){.mishkat button[data-m49-late="student"]{gap:2px;font-size:.78rem}.mishkat button[data-m49-late="student"] [data-m49-icon] .ui-icon{width:12px;height:12px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m49-icon],.mishkat button[data-m49-late],.mishkat button[data-m49-bulk]{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
+
+/* Keep sky blue from the first press, even before a palette attribute is set. */
+.mishkat button[data-m49-late]:is(.late,:active:not(:disabled)),.mishkat button[data-m49-bulk]{color:var(--late-ink)!important;background:var(--late-bg)!important;border-color:var(--late-line)!important}
