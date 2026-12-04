@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M46 present button at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m46-present-button.mjs
       - name: Check M45 circle management at phone and desktop sizes
         if: success()
         run: node scripts/test-m45-circle-management.mjs
