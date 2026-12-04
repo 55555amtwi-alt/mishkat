@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const jsx=await import('react/jsx-runtime'),entrance=transpile('src/lib/achievement-entrance.ts'),motion=transpile('src/lib/dashboard-card-motion.ts');
+const {AchievementCards,AchievementCardGroup}=load(transpile('src/components/AchievementCards.tsx'),n=>{if(n==='react')return React;if(n==='react/jsx-runtime')return jsx;if(n==='./AnimatedMetric')return {AnimatedMetric:({value})=>React.createElement('strong',{'aria-label':String(value)},String(value))};if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};if(n==='../lib/achievement-entrance')return {};if(n.endsWith('.css'))return {};throw Error(n);});
+const h=React.createElement,values={memorizedPages:12,reviewedPages:30,testedMilestones:3,passedMilestones:0};
+const summary=h(AchievementCards,{values}),detail=h(AchievementCards,{values,individual:true});
+const records=h(AchievementCardGroup,{variant:'records',label:'سجل التسميع'},h('article',{'data-record':'unheard'},'لم يسمّع'),h('article',{'data-record':'memorization'},'الحفظ'));
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},summary,detail,records));
+assert.ok(html.includes('صفحات الحفظ المكتملة')&&html.includes('المرحليات المجتازة بنجاح')&&html.includes('لم يسمّع'));
+const report=readFileSync('src/components/ReportsPanel.tsx','utf8'),family=readFileSync('src/components/FamilyDashboard.tsx','utf8');
+assert.ok(report.includes('<AchievementCards values={achievements}')&&report.includes('<AchievementCards values={detail} individual')&&report.includes('تكرار المراجعة يُحتسب كل مرة'));
+assert.ok(family.includes('<AchievementCardGroup variant="records"')&&family.includes('آخر ١٢٠ سجلًا')&&family.includes(":'لم يسمّع'"));
+const css=['src/mishkat.css','src/m21-dashboard-cards.css','src/m30-achievement-cards.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+ await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(({entrance,motion})=>{const load=(code,req)=>{const ex={};new Function('exports','require',code)(ex,req);return ex;};const ui={motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};const m=load(motion,()=>ui);const e=load(entrance,n=>n==='./ui-motion'?ui:m);const root=document.querySelector('[data-m30-grid]');let stop;window.play=()=>{stop?.();stop=e.bindAchievementEntrance(root)};window.cancel=()=>stop?.();},{entrance,motion});
+ const root=page.locator('[data-m30-grid]').first(),cards=root.locator('article');
+ assert.deepEqual(await cards.locator('strong').allTextContents(),['12','30','3','0']);
+ assert.equal(await page.locator('.m30-achievement-records article').count(),2);
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play()},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m30-grid]').dataset.m21Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m30-grid]').dataset.m21Motion);
+  assert.ok(await cards.evaluateAll(es=>es.every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&!e.style.transform;})));
+  assert.deepEqual(await cards.locator('strong').allTextContents(),['12','30','3','0']);
+  await page.evaluate(()=>{window.fallback=true;window.play()});await page.waitForFunction(()=>document.querySelector('[data-m30-grid]').dataset.m21Motion==='waapi');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m30-grid]').dataset.m21Motion);
+  assert.ok(await cards.evaluateAll(es=>es.every(e=>getComputedStyle(e).transform==='none')));
+  await page.evaluate(()=>window.play());assert.equal(await root.getAttribute('data-m21-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play();window.cancel()});assert.equal(await root.getAttribute('data-m21-motion'),null);
+  console.log('M30 actual achievement markup, existing values, GSAP/native, RTL, reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
