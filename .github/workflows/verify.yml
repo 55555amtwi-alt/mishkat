@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M53 recitation metrics at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m53-recitation-metrics.mjs
       - name: Check M52 verse and page selection at phone and desktop sizes
         if: success()
         run: node scripts/test-m52-verse-page.mjs

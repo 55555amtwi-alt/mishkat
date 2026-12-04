@@ -1,0 +1,9 @@
+/* M53: stable count cards with the existing theme tokens and bounded numeric feedback. */
+.mishkat .stats.m53-recitation-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mishkat .m53-recitation-metrics article{min-width:0;min-height:86px;display:grid;align-content:start;gap:5px;padding:12px}
+.mishkat .m53-recitation-metrics article small{display:flex;gap:5px;align-items:flex-start;line-height:1.5;overflow-wrap:anywhere}
+.mishkat .m53-recitation-metrics article small>span{display:inline-flex;flex:none}
+.mishkat .m53-recitation-metrics .ui-icon{width:15px;height:15px}
+.mishkat .m53-recitation-metrics .m53-count{font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+@media(max-width:380px){.mishkat .m53-recitation-metrics article{padding:8px}.mishkat .m53-recitation-metrics article small{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m53-recitation-metrics *{animation:none!important;transition:none!important;transform:none!important}}
