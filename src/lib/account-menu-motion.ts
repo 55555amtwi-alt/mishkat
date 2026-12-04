@@ -20,7 +20,8 @@ export function animateAccountMenu(panel:HTMLElement){
   panel.dataset.m16Motion='gsap';
   context=g.context(()=>{
    const tl=g.timeline({defaults:{ease:'power3.out',overwrite:'auto'},onComplete:finish});
-   tl.fromTo(panel,{scaleY:.88,y:-5,opacity:.8},{scaleY:1,y:0,opacity:1,duration:.32},0);
+   // M17: one bounded spring on the existing panel, not a second competing tween.
+   tl.fromTo(panel,{scaleY:.88,y:-5,opacity:.8},{scaleY:1,y:0,opacity:1,duration:.42,ease:'back.out(1.15)'},0);
    if(rows.length)tl.fromTo(rows,{y:-4,opacity:.75},{y:0,opacity:1,duration:.28,stagger:{amount:Math.min(.14,(rows.length-1)*.035),from:'start'}},.05);
   },panel);
  }).catch(stop);
