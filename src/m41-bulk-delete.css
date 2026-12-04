@@ -1,0 +1,10 @@
+/* M41 — danger denotes the destructive action, not the outcome. */
+.mishkat [data-m41-review]{min-width:0;max-width:100%;box-sizing:border-box;border-inline-start:3px solid var(--danger);overflow-wrap:anywhere}
+.mishkat [data-m41-review] ul{display:grid;gap:5px;padding-inline-start:22px}
+.mishkat [data-m41-review] li{overflow-wrap:anywhere;min-width:0}
+.mishkat [data-m41-review] button{min-height:44px;white-space:normal}
+.mishkat [data-m41-review] button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .m41-pending{display:flex;align-items:center;gap:8px;line-height:1.6;overflow-wrap:anywhere;color:var(--ink)}
+.mishkat .m41-pending .ui-spinner{flex:none;border-color:var(--line);border-top-color:var(--accent)}
+.mishkat .m41-result{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--ink);overflow-wrap:anywhere;min-width:0;line-height:1.75}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m41-review] :is(h3,li),.mishkat [data-m41-result],.mishkat .m41-pending .ui-spinner{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
