@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const motion=transpile('src/lib/search-field-motion.ts'),jsx=await import('react/jsx-runtime'),code=transpile('src/components/Ui.tsx');
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/search-field-motion')return {};if(n.endsWith('.css'))return {};throw Error(n);};
+const {SearchField}=load(code,n=>resolve(React,n));
+const h=React.createElement,render=(value,count)=>renderToStaticMarkup(h(SearchField,{value,count,onChange(){},placeholder:'ابحث بالاسم'}));
+assert.ok(!render('',0).includes('data-m32-clear'));assert.ok(render('أحمد',2).includes('data-m32-clear'));assert.ok(render('',0).includes('العدد:'));assert.ok(render('أحمد',2).includes('نتائج البحث:'));assert.ok(render('أحمد',2).includes('maxlength="120"'));
+let refs=[],index=0,changed=[],focused=0;
+const fake={...React,useRef:init=>refs[index++]??=( {current:init}),useEffect:()=>{},useState:init=>[init,()=>{}]};
+const {SearchField:invoke}=load(code,n=>resolve(fake,n));
+const tree=invoke({value:'أحمد',onChange:v=>changed.push(v),count:2});
+const shell=tree.props.children[0],input=shell.props.children[1],clear=shell.props.children[2];
+input.props.ref.current={focus(){focused++;}};
+input.props.onChange({target:{value:'علي'}});clear.props.onClick();assert.deepEqual(changed,['علي','']);assert.equal(focused,1);
+const css=['src/mishkat.css','src/m32-search-field.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+ await page.setContent('<main class="mishkat light" dir="rtl">'+render('أحمد',2)+render('',0)+'</main>');await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});const root=document.querySelector('[data-m32-search]');let stop;window.play=kind=>{stop?.();stop=ex.bindSearchFieldMotion(root,kind)};window.cancel=()=>stop?.();},motion);
+ const root=page.locator('[data-m32-search]').first(),input=root.getByRole('searchbox'),clear=root.getByRole('button'),icon=root.locator('[data-m32-search-icon] .ui-icon');
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play('focus')},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m32-search-icon] .ui-icon').dataset.m32Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m32-search-icon] .ui-icon').dataset.m32Motion);
+  assert.equal(await input.inputValue(),'أحمد');await input.focus();assert.ok(await input.evaluate(e=>e===document.activeElement));
+  assert.ok(await clear.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>=44&&r.width>=44;}));
+  await clear.focus();assert.ok(await clear.evaluate(e=>e===document.activeElement));
+  await page.evaluate(()=>window.play('clear'));await page.waitForFunction(()=>document.querySelector('[data-m32-clear]').dataset.m32Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m32-clear]').dataset.m32Motion);
+  await page.evaluate(()=>{window.fallback=true;window.play('clear')});await page.waitForFunction(()=>document.querySelector('[data-m32-clear]').dataset.m32Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m32-clear]').dataset.m32Motion);
+  assert.equal(await clear.evaluate(e=>getComputedStyle(e).transform),'none');
+  await page.evaluate(()=>window.play('focus'));assert.equal(await icon.getAttribute('data-m32-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play('focus');window.cancel()});assert.equal(await icon.getAttribute('data-m32-motion'),null);
+  console.log('M32 shared SearchField markup, immediate callbacks, focus restore, GSAP/native, RTL, reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
