@@ -1,0 +1,15 @@
+/* M30: restrained semantic styling, not awards inferred from data. */
+.mishkat .m30-achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;min-width:0}
+.mishkat .m30-achievement-grid>article.m30-achievement-card{position:relative;display:grid;align-content:space-between;gap:12px;min-width:0;min-height:112px;box-sizing:border-box;padding:clamp(12px,2vw,18px);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:12px;background:var(--panel);color:var(--ink);text-align:start}
+.mishkat .m30-achievement-card[data-kind=passed]{border-inline-start-color:var(--success)}
+.mishkat .m30-achievement-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.mishkat .m30-achievement-head small{color:var(--muted);overflow-wrap:anywhere;line-height:1.55}
+.mishkat .m30-achievement-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);color:var(--accent);background:var(--input)}
+.mishkat .m30-achievement-icon .ui-icon{width:20px;height:20px}
+.mishkat .m30-achievement-value{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+.mishkat .m30-achievement-value strong{font-size:clamp(1.35rem,3vw,2rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mishkat .m30-achievement-records{display:grid;gap:8px;min-width:0}
+.mishkat .m30-achievement-records>article{min-width:0;border-inline-start:3px solid var(--line);overflow-wrap:anywhere}
+.mishkat .m30-achievement-records>article[data-record=memorization]{border-inline-start-color:var(--accent)}
+.mishkat .m30-achievement-records>article[data-record=review]{border-inline-start-color:var(--muted)}
+@media print{.mishkat .m30-achievement-grid>article,.mishkat .m30-achievement-records>article{break-inside:avoid;transform:none!important;opacity:1!important}}
