@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M47 absent button at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m47-absent-button.mjs
       - name: Check M46 present button at phone and desktop sizes
         if: success()
         run: node scripts/test-m46-present-button.mjs
