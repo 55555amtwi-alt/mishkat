@@ -34,7 +34,7 @@ const accountPanel=readFileSync('src/components/AttendancePanel.tsx','utf8'),com
 
 const accountsMarkup=accountPanel.slice(accountPanel.indexOf('accountRows.map(p=>'),accountPanel.indexOf("{tab==='classes'&&can('classes')"));
 assert.ok(accountsMarkup.includes("can('accounts')&&details?.id===p.id&&editing!==p.id&&<AccountInfoRegion"));assert.ok(accountsMarkup.indexOf('<AccountInfoButton')>=0&&accountsMarkup.indexOf('<AccountInfoButton')<accountsMarkup.indexOf('<AccountInfoRegion'));
-assert.ok(accountsMarkup.indexOf('onClick={()=>toggleAccountEdit(p.id)}')<accountsMarkup.indexOf('editing===p.id&&can(\'accounts\')&&<div className="account-inline-expand">'));
+assert.ok(accountsMarkup.includes("editing===p.id&&can('accounts')&&<AccountEditRegion"));assert.ok(accountsMarkup.indexOf('<AccountEditButton')>=0&&accountsMarkup.indexOf('<AccountEditButton')<accountsMarkup.indexOf('<AccountEditRegion'));
 assert.ok(accountsMarkup.indexOf('حفظ التعديل')<accountsMarkup.indexOf('حذف الحساب'));
 console.log('Inline disclosure order checks passed');
 

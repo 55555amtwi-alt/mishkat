@@ -1,0 +1,13 @@
+/* Preserve the existing region entrance, native focus and form validation. */
+.mishkat .account-edit-button[data-m38-toggle]{min-height:44px;min-width:0;white-space:normal}
+.mishkat [data-m38-icon]{display:inline-flex;align-items:center;flex:none;transform-origin:center;color:var(--gold)}
+.mishkat [data-m38-toggle][aria-expanded=true]{border-color:var(--focus);background:var(--surface-hover)}
+.mishkat .account-edit-region[data-m38-region]{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.mishkat [data-m38-region]>.staff-form{width:100%;max-width:100%;box-sizing:border-box;border-inline-start:2px solid var(--line)}
+.mishkat [data-m38-region] :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat [data-m38-region] :is(button,input,select,textarea):focus-visible,.mishkat [data-m38-toggle]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat [data-m38-region] button{min-height:44px}
+.mishkat [data-m38-region] button[data-m38-save][aria-busy=true]{cursor:progress}
+.mishkat [data-m38-region] button[data-m38-save][aria-busy=true] .ui-icon{animation:m38-save-spin .85s linear infinite}
+@keyframes m38-save-spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m38-icon],.mishkat [data-m38-region],.mishkat [data-m38-region]>.staff-form>:is(label,h3,button),.mishkat [data-m38-save] .ui-icon{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
