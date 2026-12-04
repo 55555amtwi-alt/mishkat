@@ -41,6 +41,8 @@ const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.depen
 for(const skill of ['gsap-core','gsap-react','gsap-performance','gsap-timeline'])assert.ok(readFileSync('.agents/skills/'+skill+'/SKILL.md','utf8').includes('name: '+skill));
 for(const token of ["import('gsap')",'engine.context','ctx?.revert()','g.timeline','stagger','preloadGSAP','animateDrawerRows','animateSectionCards'])assert.ok(source.includes(token),token);
 assert.ok(readFileSync('src/routes/index.tsx','utf8').includes('data-motion-engine={motionEngine}'));
-assert.ok(readFileSync('src/components/AnimatedMetric.tsx','utf8').includes('preloadGSAP().then'));
+assert.ok(readFileSync('src/components/AnimatedMetric.tsx','utf8').includes('startMetricCount(from,f.target'));
+assert.ok(readFileSync('src/lib/metric-count-motion.ts','utf8').includes('preloadGSAP().then'));
+assert.ok(readFileSync('src/lib/metric-count-motion.ts','utf8').includes('tween?.kill()'));
 assert.ok(drawerSource.includes('animateDrawerRows(el)'));assert.ok(drawerCss.includes('data-gsap-rows=true'));
 console.log('GSAP dependency, official skills, scope cleanup and shared motion wiring passed');
