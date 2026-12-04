@@ -33,7 +33,7 @@ const dashboard=readFileSync('src/components/ManagementDashboard.tsx','utf8');as
 const accountPanel=readFileSync('src/components/AttendancePanel.tsx','utf8'),complexSettings=readFileSync('src/components/ComplexSettings.tsx','utf8'),directorApi=readFileSync('src/lib/director.functions.ts','utf8');assert.ok(route.includes('className="mode appearance-icon-only"'));assert.ok(!route.includes("<span>{theme==='dark'?'الوضع النهاري':'الوضع الليلي'}</span>"));assert.ok(accountPanel.includes("p.role===accountRole&&matchesAccount(p)"));assert.ok(accountPanel.includes("accountRows.map(p=>"));assert.ok(!accountPanel.includes('appointDirector'));assert.ok(complexSettings.includes('{owner&&<DirectorSettings/>}'));assert.ok(directorApi.includes("if(a.role!=='owner')throw Error('Unauthorized')"));console.log('Header icons, role-separated accounts and owner-only director settings wiring passed');
 
 const accountsMarkup=accountPanel.slice(accountPanel.indexOf('accountRows.map(p=>'),accountPanel.indexOf("{tab==='classes'&&can('classes')"));
-assert.ok(accountsMarkup.indexOf('onClick={()=>toggleAccountInfo(p.id)}')<accountsMarkup.indexOf('editing!==p.id&&<div className="account-inline-expand">'));
+assert.ok(accountsMarkup.includes("can('accounts')&&details?.id===p.id&&editing!==p.id&&<AccountInfoRegion"));assert.ok(accountsMarkup.indexOf('<AccountInfoButton')>=0&&accountsMarkup.indexOf('<AccountInfoButton')<accountsMarkup.indexOf('<AccountInfoRegion'));
 assert.ok(accountsMarkup.indexOf('onClick={()=>toggleAccountEdit(p.id)}')<accountsMarkup.indexOf('editing===p.id&&can(\'accounts\')&&<div className="account-inline-expand">'));
 assert.ok(accountsMarkup.indexOf('حفظ التعديل')<accountsMarkup.indexOf('حذف الحساب'));
 console.log('Inline disclosure order checks passed');
