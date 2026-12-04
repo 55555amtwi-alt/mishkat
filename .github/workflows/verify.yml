@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M21 dashboard card stagger at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m21-dashboard-cards.mjs
       - name: Check M20 logout confirmation at phone and desktop sizes
         if: success()
         run: node scripts/test-m20-logout-transition.mjs
