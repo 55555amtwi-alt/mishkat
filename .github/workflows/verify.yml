@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M50 recitation kind selection at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m50-recitation-kind.mjs
       - name: Check M49 late button at phone and desktop sizes
         if: success()
         run: node scripts/test-m49-late-button.mjs
