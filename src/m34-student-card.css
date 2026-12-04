@@ -1,0 +1,15 @@
+/* M34 — student identity and already authorized profile, no additional data. */
+.mishkat .staff-person[data-m34-student]{min-width:0;border-inline-start:3px solid var(--accent);border-radius:14px;background:var(--panel)}
+.mishkat .staff-person[data-m34-student] .student-name{min-width:0;text-align:start;white-space:normal}
+.mishkat .m34-student-name{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.mishkat .m34-student-name b{min-width:0;overflow-wrap:anywhere}
+.mishkat .m34-student-symbol{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--accent)}
+.mishkat .m34-student-symbol .ui-icon{width:19px;height:19px}
+.mishkat [data-m34-student] .account-expand-button:focus-visible,.mishkat [data-m34-student] .student-name:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .student-profile-details[data-m34-profile] .student-profile-section{padding:12px;gap:10px}
+.mishkat .student-profile-details[data-m34-profile] .student-profile-section h3{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.mishkat .student-profile-details[data-m34-profile] h3 .ui-icon{color:var(--accent);width:18px;height:18px;flex:none}
+.mishkat .student-profile-details[data-m34-profile] .student-profile-value{display:block;line-height:1.75;overflow-wrap:anywhere}
+.mishkat .student-info .student-info-details[data-m34-details]{animation:none;min-width:0}
+@media(max-width:380px){.mishkat .m34-student-symbol{width:28px;height:28px}.mishkat .m34-student-name{gap:6px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m34-reveal]{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}

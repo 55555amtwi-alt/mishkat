@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M34 student card at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m34-student-card.mjs
       - name: Check M33 search results at phone and desktop sizes
         if: success()
         run: node scripts/test-m33-search-results.mjs
