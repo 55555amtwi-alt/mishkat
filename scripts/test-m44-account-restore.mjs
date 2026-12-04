@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const {runTrashRestore}=load(transpile('src/lib/trash-restore-flow.ts'),()=>{throw Error('unexpected import')});
+const fail=async()=>{throw Error('test failure')},reload=async()=>['remaining'];
+assert.deepEqual(await runTrashRestore(async()=>true,reload),{outcome:'success',rows:['remaining']});
+assert.deepEqual(await runTrashRestore(async()=>false,reload),{outcome:'unavailable',rows:['remaining']});
+assert.deepEqual(await runTrashRestore(async()=>true,fail),{outcome:'refresh-error'});
+assert.deepEqual(await runTrashRestore(async()=>false,fail),{outcome:'unavailable-refresh-error'});
+let calls=0;assert.deepEqual(await runTrashRestore(fail,async()=>{calls++;return []}),{outcome:'error'});assert.equal(calls,0);
+const jsx=await import('react/jsx-runtime'),motion=transpile('src/lib/bulk-review-motion.ts');
+const {RestoreFeedback,RestorePending}=load(transpile('src/components/RestoreFeedback.tsx'),n=>{if(n==='react')return React;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/bulk-review-motion'||n.endsWith('.css'))return {};if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};throw Error(n)});
+const h=React.createElement;
+for(const status of ['success','refresh-error','unavailable','unavailable-refresh-error','error'])assert.ok(renderToStaticMarkup(h(RestoreFeedback,{outcome:status})).includes('data-m44-result="'+status+'"'));
+const panel=readFileSync('src/components/TrashPanel.tsx','utf8'),server=readFileSync('src/lib/trash.functions.ts','utf8');
+for(const token of ['window.confirm','lock.current','restoreTrash({data:{id:r.id,confirm:', 'runTrashRestore','<RestoreFeedback','<RestorePending','r.records','r.expires_at','scrollAfterSave()'])assert.ok(panel.includes(token),token);
+for(const token of ["a.role!=='owner'","z.literal('استرجاع')",'expires_at>?','restoreWrites','d.batch','isReservedOwnerUsername'])assert.ok(server.includes(token),token);
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},h('section',{className:'staff-form','data-m44-trash':''},h('div',{className:'actions'},h('button',null,'استرجاع الحسابات'),h('button',null,'استرجاع الحلقات')),h(RestoreFeedback,{outcome:'refresh-error'}),h('article',{className:'staff-person','data-m44-row':''},h('b',null,'حساب تجريبي طويل الاسم'),h('small',null,'السجلات المحفوظة: 12'),h('button',{type:'button',disabled:true},h(RestorePending))))));
+const css=['src/mishkat.css','src/m44-account-restore.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+ await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});let stop;window.play=()=>{stop?.();stop=ex.bindBulkReviewMotion(document.querySelector('[data-m44-result]'),'result')};window.cancel=()=>stop?.();},motion);
+ const status=page.locator('[data-m44-result]'),row=page.locator('[data-m44-row]');
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play()},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m44-result]').dataset.m41Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m44-result]').dataset.m41Motion);
+  assert.ok((await status.innerText()).includes('تعذر تحديث السلة'));assert.ok(await row.getByRole('button').isDisabled());
+  assert.ok(await row.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&e.querySelector('button').getBoundingClientRect().height>=44;}));
+  await page.evaluate(()=>{window.fallback=true;window.play()});await page.waitForFunction(()=>document.querySelector('[data-m44-result]').dataset.m41Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m44-result]').dataset.m41Motion);
+  assert.equal(await status.evaluate(e=>getComputedStyle(e).transform),'none');
+  await page.evaluate(()=>window.play());assert.equal(await status.getAttribute('data-m41-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play();window.cancel()});assert.equal(await status.getAttribute('data-m41-motion'),null);
+  console.log('M44 restore outcomes, pending, GSAP/native, RTL, reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
