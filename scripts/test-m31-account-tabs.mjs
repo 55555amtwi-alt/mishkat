@@ -7,7 +7,7 @@ import {chromium} from 'playwright';
 const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
 const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
 const motion=transpile('src/lib/account-tab-motion.ts'),jsx=await import('react/jsx-runtime'),code=transpile('src/components/AccountRoleTabs.tsx');
-const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};if(n==='../lib/account-tab-motion')return {};if(n.endsWith('.css'))return {};throw Error(n);};
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};if(n==='../lib/account-tab-motion')return {};if(n==='./useSearchResultsMotion')return {useSearchResultsMotion:()=>react.useRef(null)};if(n.endsWith('.css'))return {};throw Error(n);};
 const {AccountRoleTabs,AccountRoleResults,DEFAULT_ACCOUNT_ROLE}=load(code,n=>resolve(React,n));
 assert.equal(DEFAULT_ACCOUNT_ROLE,'student');
 const counts={student:12,teacher:3,supervisor:1};
