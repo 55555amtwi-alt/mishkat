@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const jsx=await import('react/jsx-runtime'),motion=transpile('src/lib/account-selection-motion.ts'),code=transpile('src/components/RecitationKindButton.tsx');
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/account-selection-motion'||n.endsWith('.css'))return {};if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};throw Error(n);};
+const {RecitationSectionButton,RecitationKindButton}=load(code,n=>resolve(React,n));
+const h=React.createElement,render=(c,p)=>renderToStaticMarkup(h(c,p));
+let clicks=0;const props={kind:'memorization',expanded:false,blocked:false,recorded:false,noRecitation:false,onClick:()=>clicks++};
+const {RecitationKindButton:invoke}=load(code,n=>resolve({...React,useRef:v=>({current:v}),useEffect:()=>{}},n));
+invoke(props).props.onClick();assert.equal(clicks,1);invoke({...props,blocked:true}).props.onClick();assert.equal(clicks,1);
+assert.ok(render(RecitationKindButton,{...props,blocked:true}).includes('disabled=""'));
+assert.ok(render(RecitationKindButton,{...props,blocked:true}).includes('مرحلية – لا حفظ'));
+assert.ok(render(RecitationKindButton,{...props,recorded:true,noRecitation:true}).includes('تم رصد لم يسمع'));
+assert.ok(render(RecitationKindButton,{...props,recorded:true}).includes('تم الرصد · تعديل'));
+assert.ok(render(RecitationKindButton,{...props,expanded:true}).includes('aria-expanded="true"'));
+assert.ok(render(RecitationKindButton,{...props,expanded:true}).includes('pending active-record'));
+assert.ok(render(RecitationSectionButton,{section:'review',selected:true,onClick(){}}).includes('aria-pressed="true"'));
+const source=readFileSync('src/components/RecitationPanel.tsx','utf8');
+for(const token of ['<RecitationSectionButton','<RecitationKindButton','setSection(v.id);setActive(null);',"blocked=k==='memorization'&&!!r.milestone",'onClick={()=>toggle(k)}',"open&&(!r.milestone||open==='review')",'key={circle+date+r.id+open}',"draftKey(...draftScope,'recitation',circle,date,student,kind)",'await saveRecitation','clearDraft(key)','if(!autoNext)return null'])assert.ok(source.includes(token),token);
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},h('div',{className:'actions',role:'group'},...['all','memorization','review'].map(section=>h(RecitationSectionButton,{key:section,section,selected:section==='review',onClick(){}}))),h('div',{className:'recitation-state-grid three-status'},h('span',{className:'recitation-state'},'الحضور · حاضر'),h(RecitationKindButton,{...props,blocked:true}),h(RecitationKindButton,{...props,kind:'review',expanded:true}))));
+const css=['src/mishkat.css','src/m50-recitation-kind.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});let stop;window.play=()=>{stop?.();stop=ex.bindSelectionMotion(document.querySelector('[data-m50-kind=review] [data-m50-feedback]'),'check')};window.cancel=()=>stop?.();},motion);
+ const btn=page.locator('[data-m50-kind=review]'),icon=btn.locator('[data-m50-feedback]');
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play()},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m50-kind=review] [data-m50-feedback]').dataset.m40Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m50-kind=review] [data-m50-feedback]').dataset.m40Motion);
+  assert.equal(await btn.getAttribute('aria-expanded'),'true');assert.ok(await btn.evaluate(e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.left>=-1&&r.right<=innerWidth+1;}));
+  assert.ok(await page.locator('[data-m50-kind=memorization]').isDisabled());assert.equal(await page.locator('[data-m50-section=review]').getAttribute('aria-pressed'),'true');
+  await btn.focus();assert.ok(await btn.evaluate(e=>e===document.activeElement));
+  await page.evaluate(()=>{window.fallback=true;window.play()});await page.waitForFunction(()=>document.querySelector('[data-m50-kind=review] [data-m50-feedback]').dataset.m40Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m50-kind=review] [data-m50-feedback]').dataset.m40Motion);
+  assert.equal(await icon.evaluate(e=>getComputedStyle(e).transform),'none');
+  await page.evaluate(()=>window.play());assert.equal(await icon.getAttribute('data-m40-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play();window.cancel()});assert.equal(await icon.getAttribute('data-m40-motion'),null);
+  console.log('M50 actual controls, milestone guard, selection, GSAP/native, RTL and reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
