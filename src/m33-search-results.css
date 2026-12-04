@@ -1,0 +1,2 @@
+/* M33 results use native layout and immediate removal. No visual clones. */
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m33-result]{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
