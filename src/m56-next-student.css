@@ -1,0 +1,6 @@
+/* M56: a neutral next-student cue, never a completed-record badge. */
+.mishkat .recitation-person[data-m56-next]>.student-name{min-height:44px;white-space:normal;flex-wrap:wrap;scroll-margin-block:16px;outline:2px solid var(--gold);outline-offset:2px}
+.mishkat .recitation-person[data-m56-next]>.student-name:focus-visible{outline-color:var(--focus)}
+.mishkat .m56-next-cue{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 7px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--input);font-size:.75rem;line-height:1.4;white-space:normal;transform-origin:center}
+.mishkat .m56-next-cue .ui-icon{width:14px;height:14px;flex:none}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m56-next-cue{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
