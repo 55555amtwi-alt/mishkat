@@ -1,0 +1,19 @@
+/* M45: real circle information, native editing and action feedback. */
+.mishkat [data-m45-card]{min-width:0;border-inline-start:3px solid var(--accent);border-radius:14px;background:var(--panel)}
+.mishkat [data-m45-card="substitute"]{border-inline-start-color:var(--gold)}
+.mishkat .m45-card-header{display:flex;align-items:center;gap:10px;min-width:0}
+.mishkat .m45-card-header>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.mishkat .m45-symbol{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--accent)}
+.mishkat .m45-symbol .ui-icon{width:22px;height:22px}
+.mishkat [data-m45-form],.mishkat [data-m45-card],.mishkat [data-m45-region]{max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.mishkat [data-m45-form]>h2{display:flex;align-items:center;gap:8px}
+.mishkat [data-m45-form]>h2 .ui-icon{color:var(--gold);flex:none}
+.mishkat [data-m45-form] :is(input,select),.mishkat [data-m45-region] :is(input,select){min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat [data-m45-form] button,.mishkat [data-m45-card] button{min-height:44px;white-space:normal}
+.mishkat [data-m45-form] :is(button,input,select):focus-visible,.mishkat [data-m45-card] :is(button,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat [data-m45-toggle][aria-expanded=true]{border-color:var(--focus);background:var(--surface-hover)}
+.mishkat [data-m45-toggle] [data-m38-icon]{color:var(--gold)}
+.mishkat .m45-pending{display:inline-flex;align-items:center;gap:8px}
+.mishkat .m45-pending .ui-spinner{flex:none}
+@media(max-width:380px){.mishkat .m45-symbol{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m45-toggle] [data-m38-icon],.mishkat [data-m45-region],.mishkat [data-m45-region]>.staff-form>:is(label,h3,button),.mishkat .m45-pending .ui-spinner{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
