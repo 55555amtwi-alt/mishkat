@@ -1,0 +1,9 @@
+/* M32: no layout animation or delayed filtering. */
+.mishkat .smart-search[data-m32-search]{min-width:0;max-width:100%}
+.mishkat [data-m32-search] .search-shell{min-width:0}
+.mishkat [data-m32-search-icon]{display:inline-flex;align-items:center;flex:none;color:var(--gold)}
+.mishkat [data-m32-search-icon] .ui-icon{width:20px;height:20px;transform-box:fill-box;transform-origin:center}
+.mishkat [data-m32-search] .search-shell:focus-within [data-m32-search-icon]{color:var(--focus)}
+.mishkat [data-m32-search] .search-clear[data-m32-clear]{animation:none;min-height:44px;min-width:44px;flex:none;transform-origin:center}
+.mishkat [data-m32-search] .search-clear:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m32-search] .search-shell,.mishkat [data-m32-search-icon] .ui-icon,.mishkat [data-m32-clear]{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
