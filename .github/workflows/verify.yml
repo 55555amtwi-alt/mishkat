@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M41 bulk deletion review at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m41-bulk-delete.mjs
       - name: Check M40 account selection at phone and desktop sizes
         if: success()
         run: node scripts/test-m40-account-selection.mjs
