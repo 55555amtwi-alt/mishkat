@@ -1,0 +1,11 @@
+/* M47: selected absence draft is not a persisted attendance record. Preserve palette tokens. */
+.mishkat button[data-m47-absent]{min-height:44px;min-width:0;gap:4px;white-space:normal;touch-action:manipulation}
+.mishkat button[data-m47-absent]:not(:disabled){cursor:pointer}
+.mishkat button[data-m47-absent]:focus-visible,.mishkat button[data-m47-bulk]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat button[data-m47-absent] [data-m47-icon]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat button[data-m47-absent] [data-m47-icon] .ui-icon{width:14px;height:14px}
+.mishkat button[data-m47-absent="student"][aria-pressed=true]{font-weight:700}
+.mishkat .teacher-attendance-options button[data-m47-absent].teacher-marked{animation:none}
+.mishkat button[data-m47-bulk]{min-height:44px;touch-action:manipulation}
+@media(max-width:380px){.mishkat button[data-m47-absent="student"]{gap:2px;font-size:.78rem}.mishkat button[data-m47-absent="student"] [data-m47-icon] .ui-icon{width:12px;height:12px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m47-icon],.mishkat button[data-m47-absent],.mishkat button[data-m47-bulk]{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
