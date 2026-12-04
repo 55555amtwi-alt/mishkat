@@ -9,7 +9,7 @@
 .mishkat .student-profile-details[data-m34-profile] .student-profile-section{padding:12px;gap:10px}
 .mishkat .student-profile-details[data-m34-profile] .student-profile-section h3{display:flex;align-items:center;gap:7px;color:var(--ink)}
 .mishkat .student-profile-details[data-m34-profile] h3 .ui-icon{color:var(--accent);width:18px;height:18px;flex:none}
-.mishkat .student-profile-details[data-m34-profile] .student-profile-value{display:grid;gap:2px;align-content:start}
+.mishkat .student-profile-details[data-m34-profile] .student-profile-value{display:block;line-height:1.75;overflow-wrap:anywhere}
 .mishkat .student-info .student-info-details[data-m34-details]{animation:none;min-width:0}
 @media(max-width:380px){.mishkat .m34-student-symbol{width:28px;height:28px}.mishkat .m34-student-name{gap:6px}}
 @media(prefers-reduced-motion:reduce),print{.mishkat [data-m34-reveal]{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
