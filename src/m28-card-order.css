@@ -1,0 +1,7 @@
+/* M28 — actual server state, no fabricated progress. */
+.mishkat .m27-customization{position:relative}
+.mishkat .m28-save-status{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 12px;margin-block:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.9rem;overflow-wrap:anywhere}
+.mishkat .m28-save-status[data-state=confirmed]{border-color:var(--success);color:var(--success)}
+.mishkat .m28-save-status [data-m28-confirm-icon],.mishkat .m28-pending-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;font-weight:700;border:1px solid currentColor}
+.mishkat .m28-pending-icon{color:var(--muted)}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m28-key],.mishkat [data-m28-confirm-icon]{animation:none!important;transition:none!important;transform:none!important}}
