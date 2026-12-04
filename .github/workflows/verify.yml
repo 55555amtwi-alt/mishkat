@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M18 sun and moon icon at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m18-theme-icon.mjs
       - name: Check M17 bounded profile spring at phone and desktop sizes
         if: success()
         run: node scripts/test-m17-profile-spring.mjs
