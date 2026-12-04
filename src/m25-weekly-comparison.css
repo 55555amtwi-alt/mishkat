@@ -1,0 +1,15 @@
+/* M25: two same-scale RTL bars, neutral direction (not a performance grade). */
+.mishkat .m25-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:12px;min-width:0}
+.mishkat .m25-week-card{display:grid;gap:12px;align-content:start;min-width:0;padding:clamp(12px,2vw,18px);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.mishkat .m25-week-card h3{font-size:1rem;margin:0;color:var(--ink);overflow-wrap:anywhere}
+.mishkat .m25-week-pair{display:grid;gap:10px}
+.mishkat .m25-week-row{display:grid;gap:5px;min-width:0}
+.mishkat .m25-week-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.85rem;overflow-wrap:anywhere}
+.mishkat .m25-week-label strong{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.mishkat .m25-week-card .m24-chart-track i[data-m25-period=recent]{background:var(--accent)}
+.mishkat .m25-week-card .m24-chart-track i[data-m25-period=previous]{background:var(--muted)}
+.mishkat .m25-week-delta{display:flex;align-items:baseline;gap:7px;border-top:1px solid var(--line);padding-top:8px;font-size:.85rem;color:var(--ink);overflow-wrap:anywhere}
+.mishkat .m25-week-delta>span:first-child{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.mishkat .m25-week-delta:is([data-direction=flat],[data-direction=unknown])>span:first-child{color:var(--muted)}
+.mishkat .m25-week-delta bdi{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media print{.mishkat .m25-week-card{break-inside:avoid}}
