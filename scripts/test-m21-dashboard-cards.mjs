@@ -29,8 +29,8 @@ try{
    assert.ok(await cards.evaluateAll(es=>es.every(e=>{const r=e.getBoundingClientRect();return !e.style.transform&&!e.style.opacity&&r.left>=-1&&r.right<=innerWidth+1;})));
    assert.deepEqual(await cards.evaluateAll(es=>es.map(e=>e.dataset.id)),['0','1','2','3','4','5']);
    await page.evaluate(()=>{window.enter();window.cancel()});assert.equal(await grid.getAttribute('data-m21-motion'),null);
-   await page.evaluate(()=>{window.fallback=true;window.enter()});await page.waitForFunction(()=>document.querySelector('[data-m21-grid]').dataset.m21Motion==='waapi');
-   const delays=await cards.evaluateAll(es=>es.flatMap(e=>e.getAnimations().map(a=>a.effect.getTiming().delay)));assert.ok(delays.length>=2&&delays[1]>delays[0]);
+   await page.evaluate(()=>{window.fallback=true;window.delays=[];const original=Element.prototype.animate;Element.prototype.animate=function(frames,options){if(this.matches('[data-m21-grid]>article'))window.delays.push(options.delay);return original.call(this,frames,options)};try{window.enter()}finally{queueMicrotask(()=>queueMicrotask(()=>{Element.prototype.animate=original}))}});await page.waitForFunction(()=>document.querySelector('[data-m21-grid]').dataset.m21Motion==='waapi');
+   const delays=await page.evaluate(()=>window.delays);assert.ok(delays.length>=2&&delays.every((d,i)=>d===i*45),'M21 actual WAAPI stagger delays: '+JSON.stringify(delays));
    await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m21-grid]').dataset.m21Motion);
    await page.evaluate(()=>window.enter());assert.equal(await grid.getAttribute('data-m21-motion'),null);
    await page.emulateMedia({reducedMotion:'no-preference'});
