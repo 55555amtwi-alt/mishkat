@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M23 circular progress indicators at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m23-progress-ring.mjs
       - name: Check M22 metric count-up at phone and desktop sizes
         if: success()
         run: node scripts/test-m22-metric-count.mjs
