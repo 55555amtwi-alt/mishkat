@@ -1,0 +1,17 @@
+/* M42: preview existing selected circles; no confirmation before server success. */
+.mishkat [data-m42-transfer]{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat [data-m42-transfer] .student-result{min-height:44px;min-width:0;text-align:start}
+.mishkat [data-m42-transfer] :is(button,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .m42-route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--input)}
+.mishkat .m42-route>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.mishkat .m42-route small{color:var(--muted)}
+.mishkat .m42-arrow{display:grid;place-items:center;color:var(--accent);width:24px}
+.mishkat .m42-arrow .ui-icon{transform:rotate(90deg)}
+.mishkat [data-m42-save]{min-height:44px;white-space:normal}
+.mishkat .m42-feedback{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--ink);overflow-wrap:anywhere;line-height:1.6}
+.mishkat .m42-feedback>span{display:inline-flex;flex:none}
+.mishkat [data-m42-feedback=success]{border-inline-start:3px solid var(--success)}
+.mishkat [data-m42-feedback=error]{border-inline-start:3px solid var(--danger)}
+.mishkat [data-m42-feedback=refresh-error]{border-inline-start:3px solid var(--gold)}
+@media(max-width:380px){.mishkat .m42-route{gap:6px;padding:8px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m42-reveal],.mishkat [data-m42-transfer] .ui-spinner{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}

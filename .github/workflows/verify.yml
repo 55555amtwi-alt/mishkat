@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M42 student transfer at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m42-student-transfer.mjs
       - name: Check M41 bulk deletion review at phone and desktop sizes
         if: success()
         run: node scripts/test-m41-bulk-delete.mjs
