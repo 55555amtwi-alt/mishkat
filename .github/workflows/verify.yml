@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M40 account selection at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m40-account-selection.mjs
       - name: Check M39 account creation at phone and desktop sizes
         if: success()
         run: node scripts/test-m39-account-create.mjs
