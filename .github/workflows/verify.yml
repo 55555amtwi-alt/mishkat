@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M29 statistics refresh at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m29-statistics-refresh.mjs
       - name: Check M28 card order at phone and desktop sizes
         if: success()
         run: node scripts/test-m28-card-order.mjs
