@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M26 period selection at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m26-period-selection.mjs
       - name: Check M25 weekly comparison at phone and desktop sizes
         if: success()
         run: node scripts/test-m25-weekly-comparison.mjs
