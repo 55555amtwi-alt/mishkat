@@ -1,0 +1,15 @@
+/* M24 — semantic palette, bounded RTL transform-only chart reveal. */
+.mishkat .m24-chart{margin:12px 0;padding:clamp(12px,2.5vw,20px);border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0;color:var(--ink);max-width:100%;box-sizing:border-box}
+.mishkat .m24-chart figcaption{display:grid;gap:3px;margin-block-end:12px}
+.mishkat .m24-chart figcaption small{color:var(--muted);font-size:.85rem}
+.mishkat .m24-chart ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.mishkat .m24-chart-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.mishkat .m24-chart-label strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mishkat .m24-chart-track{display:flex;direction:rtl;overflow:hidden;background:var(--input);border:1px solid var(--line);border-radius:6px;height:12px;min-width:0;box-sizing:border-box}
+.mishkat .m24-chart-track i{display:block;flex:none;max-width:100%;background:var(--accent);border-radius:4px;transform-origin:right center}
+.mishkat .m24-chart-track i[data-tone=present]{background:var(--present-line,var(--success))}
+.mishkat .m24-chart-track i[data-tone=absent]{background:var(--absent-line,var(--danger))}
+.mishkat .m24-chart-track i[data-tone=late]{background:var(--late-line,#397fb8)}
+.mishkat .m24-chart-track i[data-tone=excused]{background:var(--excused-line,#997200)}
+.mishkat .m24-chart-track i[data-tone=success]{background:var(--success)}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m24-chart-track i{transform:none!important;animation:none!important;transition:none!important}}

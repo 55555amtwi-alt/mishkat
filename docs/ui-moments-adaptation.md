@@ -40,3 +40,9 @@ UI Moments press/return easing tokens applied to a finite focus halo and gentle 
 
 ## M08 — login submit motion
 UI Moments shared press/return easing and existing GSAP pressControl retain the button compression/rebound, while a finite clipped CSS radial ripple runs on press and actual pending state. Native disabled and aria-busy reflect the existing request; a synchronous ref guard prevents duplicate submission before React paints. No fake success or authentication changes. Browser test intercepts and aborts synthetic local POSTs, checks actual busy state and one request, reduced motion and keyboard/touch across five widths and both themes. No added dependency or database access.
+
+
+# M24 — cinematic chart reveal
+Existing authorized dashboard, family and report values are used for horizontal RTL bars. The figures preserve the existing numbers, labels and denominator logic, including the separate personal progress indicator and attendance overlap in reports. A common scale within each figure uses its largest valid value; counts remain legible throughout, zero stays zero and invalid values are not fabricated. The management group chart shows existing memorization and review counts (not unique Quran pages); report achievements separate pages and milestones. No weekly comparison (M25), new API, permission, cache or database changes.
+UI Moments: re-inspected `gallery/originals/interaction.css`, blob cd04af6dd5ff5527258a92628d71d5c82b05f344, MIT, upstream guanmo-ai/ui-moments. Adapted its bounded return timing without copying demo code. GSAP core, React, timeline and performance skills: finite transform-only, scoped timeline, native WAAPI fallback, intersection start, cleanup, static reduced motion and print. No additional runtime dependency.
+Responsive browser fixture tests actual helper and source wiring at 320/390/768/1024/1440px in light/dark, not authenticated live accounts or installed PWA.
