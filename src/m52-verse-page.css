@@ -1,0 +1,11 @@
+/* M52: native input and select behavior preserved; only decorative motion. */
+.mishkat [data-m52-mode],.mishkat [data-m52-ayah] select,.mishkat [data-m52-page] input{min-height:44px;min-width:0;touch-action:manipulation}
+.mishkat [data-m52-mode]{white-space:normal;gap:5px}
+.mishkat [data-m52-ayah],.mishkat [data-m52-page]{min-width:0}
+.mishkat [data-m52-ayah] select,.mishkat [data-m52-page] input{width:100%;box-sizing:border-box}
+.mishkat .m52-label{display:flex;align-items:center;gap:6px;min-width:0}
+.mishkat [data-m52-feedback]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat [data-m52-feedback] .ui-icon{width:15px;height:15px}
+.mishkat [data-m52-mode]:focus-visible,.mishkat [data-m52-ayah] select:focus-visible,.mishkat [data-m52-page] input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat [data-m52-mode][aria-pressed=true]{font-weight:700}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m52-feedback],.mishkat [data-m52-mode],.mishkat [data-m52-ayah] select,.mishkat [data-m52-page] input{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
