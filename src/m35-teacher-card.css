@@ -1,0 +1,14 @@
+/* Teacher identity is distinct from attendance status; never infer qualifications. */
+.mishkat .staff-person[data-m35-teacher]{min-width:0;border-inline-start:3px solid var(--gold);border-radius:14px;background:var(--panel)}
+.mishkat [data-m35-teacher] .student-name{min-width:0;text-align:start;white-space:normal}
+.mishkat .m35-teacher-name{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.mishkat .m35-teacher-name b{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.mishkat .m35-teacher-symbol{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--gold)}
+.mishkat .m35-teacher-symbol .ui-icon{width:19px;height:19px}
+.mishkat [data-m35-teacher] .student-name:focus-visible,.mishkat [data-m35-teacher] .account-expand-button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .m35-teacher-details{display:grid;gap:8px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--input);overflow-wrap:anywhere}
+.mishkat .m35-teacher-details h3{display:flex;align-items:center;gap:7px;margin:0;font-size:.95rem;color:var(--ink)}
+.mishkat .m35-teacher-details h3 .ui-icon{color:var(--gold);width:18px;height:18px;flex:none}
+.mishkat .m35-teacher-details small{display:block;line-height:1.75;overflow-wrap:anywhere}
+@media(max-width:380px){.mishkat .m35-teacher-symbol{width:28px;height:28px}.mishkat .m35-teacher-name{gap:6px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m35-details] [data-m34-reveal]{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
