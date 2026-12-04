@@ -1,0 +1,8 @@
+/* M31: keep the existing real pressed state and replace its decorative underline. */
+.mishkat .account-role-tabs[data-m31-tabs] button{padding-block-end:12px}
+.mishkat .account-role-tabs[data-m31-tabs] button::after{display:none}
+.mishkat [data-m31-tabs] [data-m31-indicator]{position:absolute;inset-inline:24%;bottom:5px;height:3px;background:var(--focus);border-radius:999px;visibility:hidden;transform-origin:right center;pointer-events:none}
+.mishkat [data-m31-tabs] button[aria-pressed=true] [data-m31-indicator]{visibility:visible}
+.mishkat [data-m31-tabs] button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .m31-account-results{min-width:0;max-width:100%}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m31-indicator],.mishkat [data-m31-results] .staff-person,.mishkat [data-m31-results] .empty{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
