@@ -1,0 +1,10 @@
+/* M39 — preserve the original direct-child form layout. */
+.mishkat .account-create-form[data-m39-create]{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat [data-m39-create] > h2{display:flex;align-items:center;gap:8px}
+.mishkat [data-m39-create] > h2 .ui-icon{flex:none;width:22px;height:22px;color:var(--gold)}
+.mishkat [data-m39-create] [data-m39-role]{min-width:0;max-width:100%;border-inline-start:3px solid var(--accent);padding-inline-start:10px}
+.mishkat [data-m39-create] :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat [data-m39-create] :is(input,select,textarea,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat [data-m39-save]{min-height:44px;white-space:normal}
+.mishkat [data-m39-save][aria-busy=true]{cursor:progress}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m39-create] > :is(label,h2,p),.mishkat [data-m39-create] .permission-grid>h3,.mishkat [data-m39-create] .ui-spinner{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
