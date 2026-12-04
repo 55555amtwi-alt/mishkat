@@ -1,0 +1,13 @@
+/* M20 — non-blocking, public-only logout confirmation. Never animate retained private content. */
+.mishkat .m20-logout-confirmation{position:fixed;inset-inline:12px;inset-block-end:max(16px,env(safe-area-inset-bottom));margin-inline:auto;max-width:390px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:var(--shadow);z-index:160;pointer-events:none}
+.mishkat .m20-logout-symbol{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;color:var(--success);animation:mishkat-m20-symbol .4s var(--return-ease,ease-out) both}
+.mishkat .m20-logout-symbol svg{width:100%;height:100%;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mishkat .m20-logout-symbol path{stroke-dasharray:1;stroke-dashoffset:0;animation:mishkat-m20-check .32s .07s ease-out both}
+.mishkat .m20-logout-copy{display:grid;gap:3px;min-width:0;animation:mishkat-m20-copy .32s .08s var(--return-ease,ease-out) both}
+.mishkat .m20-logout-copy strong{font-size:15px;color:var(--success);line-height:1.5}
+.mishkat .m20-logout-copy small{font-size:12px;color:var(--muted);line-height:1.5}
+.mishkat .m20-logout-confirmation[data-m20-motion] :is(.m20-logout-symbol,.m20-logout-copy,path){animation:none!important}
+@keyframes mishkat-m20-symbol{from{opacity:.7;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes mishkat-m20-check{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mishkat-m20-copy{from{opacity:.72;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mishkat .m20-logout-confirmation :is(.m20-logout-symbol,.m20-logout-copy,path){animation:none!important;transition:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}}
