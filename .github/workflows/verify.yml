@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M43 account freeze at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m43-account-freeze.mjs
       - name: Check M42 student transfer at phone and desktop sizes
         if: success()
         run: node scripts/test-m42-student-transfer.mjs
