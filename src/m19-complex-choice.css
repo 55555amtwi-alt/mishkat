@@ -1,0 +1,22 @@
+/* M19 — compact RTL complex choice cards; no whole-button scale or delayed navigation. */
+.mishkat .m19-complex-picker{min-width:0;max-width:100%;gap:12px}
+.mishkat .m19-complex-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+.mishkat .m19-complex-grid .m19-complex-card{box-sizing:border-box;width:100%;min-width:0;min-height:64px;padding:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;text-align:start;white-space:normal;scale:1!important;transform:none!important;touch-action:manipulation;transition:background .2s,border-color .2s,box-shadow .2s}
+.mishkat .m19-complex-body{display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:11px;min-width:0;animation:mishkat-m19-entry .38s var(--return-ease,ease-out) both}
+.mishkat .m19-complex-grid .m19-complex-card:nth-child(2) .m19-complex-body{animation-delay:.035s}
+.mishkat .m19-complex-grid .m19-complex-card:nth-child(3) .m19-complex-body{animation-delay:.07s}
+.mishkat .m19-complex-grid .m19-complex-card:nth-child(n+4):nth-child(-n+8) .m19-complex-body{animation-delay:.105s}
+.mishkat .m19-complex-grid .m19-complex-card:nth-child(n+9) .m19-complex-body{animation:none}
+.mishkat .m19-complex-mark{display:grid;place-items:center;width:38px;height:38px;background:var(--soft-gold);color:var(--gold);border-radius:11px;transition:scale .26s var(--return-ease,ease-out)}
+.mishkat .m19-complex-mark .ui-icon{width:22px;height:22px}
+.mishkat .m19-complex-name{font-weight:700;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.mishkat .m19-complex-arrow{display:grid;place-items:center;color:var(--accent);transition:translate .26s var(--return-ease,ease-out)}
+.mishkat .m19-complex-arrow .ui-icon{width:18px;height:18px;transform:rotate(90deg)}
+.mishkat .m19-complex-card:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--accent)}
+.mishkat .m19-complex-card:not(:disabled):active .m19-complex-mark{scale:.9}
+@media(hover:hover){.mishkat .m19-complex-card:not(:disabled):hover{background:var(--surface-hover);border-color:var(--accent)}.mishkat .m19-complex-card:not(:disabled):hover .m19-complex-arrow{translate:-3px 0}}
+.mishkat .m19-complex-grid[data-m19-motion] .m19-complex-body{animation:none!important}
+.mishkat .m19-complex-grid[data-m19-motion=gsap] .m19-complex-mark{transition:none}
+@keyframes mishkat-m19-entry{from{opacity:.65;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media(max-width:390px){.mishkat .m19-complex-grid .m19-complex-card{padding:9px}.mishkat .m19-complex-body{grid-template-columns:34px minmax(0,1fr) 16px;gap:8px}.mishkat .m19-complex-mark{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.mishkat .m19-complex-body,.mishkat .m19-complex-mark,.mishkat .m19-complex-arrow{animation:none!important;transition:none!important;transform:none!important;translate:none!important;scale:1!important;opacity:1!important}}
