@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const jsx=await import('react/jsx-runtime'),motion=transpile('src/lib/account-edit-motion.ts');
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/account-edit-motion'||n==='../lib/account-info-motion'||n.endsWith('.css'))return {};if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};throw Error(n);};
+const {CircleEditButton,CircleEditRegion}=load(transpile('src/components/AccountInfo.tsx'),n=>resolve(React,n));
+const {CircleCardHeader,CirclePending}=load(transpile('src/components/CircleCard.tsx'),n=>resolve(React,n));
+const {CircleEditButton:invoke}=load(transpile('src/components/AccountInfo.tsx'),n=>resolve({...React,useRef:v=>({current:v}),useEffect:()=>{}},n));
+let clicked=0;invoke({expanded:false,regionId:'demo',onClick:()=>clicked++}).props.onClick();assert.equal(clicked,1);
+const h=React.createElement;
+assert.ok(renderToStaticMarkup(h(CircleCardHeader,{name:'حلقة تجريبية',teacher:'لم يُعيّن شيخ'})).includes('لم يُعيّن شيخ'));
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},h('article',{className:'staff-person','data-m45-card':'circle'},h(CircleCardHeader,{name:'حلقة تجريبية طويلة الاسم',teacher:'شيخ تجريبي'}),h(CircleEditButton,{expanded:true,regionId:'demo',onClick(){}}),h(CircleEditRegion,{id:'demo'},h('form',{className:'staff-form'},h('label',null,'اسم الحلقة',h('input',{required:true,defaultValue:'حلقة تجريبية'})),h('label',null,'شيخ الحلقة',h('select',{defaultValue:''},h('option',{value:''},'دون تعيين'))),h('button',{disabled:true},h(CirclePending,{label:'جارٍ حفظ التعديل…'})),h('button',{type:'button'},'إلغاء'))))));
+const panel=readFileSync('src/components/AttendancePanel.tsx','utf8');
+for(const token of ["can('classes')",'<CircleCardHeader','<CircleEditButton','<CircleEditRegion','circleLock.current','createClass({data:{name:newName,teacher:teacher||null}})','editClass({data:{id:c.id,name:className,teacher:classTeacher||null}})','setSubstitute({data:{circle:subCircle,teacher:subTeacher}})','removeSubstitute({data:{circle:s.circle_id,teacher:s.teacher_id}})','deleteClass({data:{id:c.id}})','if(result!==true)','window.confirm','ستبقى حسابات الطلاب','scrollAfterSave()'])assert.ok(panel.includes(token),token);
+const css=['src/mishkat.css','src/m38-account-edit.css','src/m45-circle-management.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});let stop;window.play=kind=>{stop?.();stop=ex.bindAccountEditMotion(document.querySelector(kind==='toggle'?'[data-m45-toggle]':'[data-m45-region]'),kind)};window.cancel=()=>stop?.();},motion);
+ const root=page.locator('[data-m45-region]'),btn=page.locator('[data-m45-toggle]'),name=root.locator('input');
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.activeElement?.blur();document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play('form')},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m45-region]').dataset.m38Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m45-region]').dataset.m38Motion);
+  assert.equal(await btn.getAttribute('aria-controls'),await root.getAttribute('id'));assert.ok(await root.getByRole('button',{name:'جارٍ حفظ التعديل…'}).isDisabled());
+  assert.ok(await root.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
+  await page.evaluate(()=>window.play('form'));await name.focus();await page.waitForFunction(()=>!document.querySelector('[data-m45-region]').dataset.m38Motion);
+  await name.fill('');assert.equal(await name.evaluate(e=>e.checkValidity()),false);await name.fill('حلقة تجريبية');
+  await btn.focus();await page.evaluate(()=>window.play('toggle'));await page.waitForFunction(()=>document.querySelector('[data-m45-toggle]').dataset.m38Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m45-toggle]').dataset.m38Motion);
+  await page.evaluate(()=>{document.activeElement?.blur();window.fallback=true;window.play('form')});await page.waitForFunction(()=>document.querySelector('[data-m45-region]').dataset.m38Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m45-region]').dataset.m38Motion);
+  assert.ok(await root.locator('label').evaluateAll(es=>es.every(e=>getComputedStyle(e).transform==='none')));
+  await page.evaluate(()=>window.play('toggle'));assert.equal(await btn.getAttribute('data-m38-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play('form');window.cancel()});assert.equal(await root.getAttribute('data-m38-motion'),null);
+  console.log('M45 actual circle controls, native validation, GSAP/WAAPI, RTL, reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
