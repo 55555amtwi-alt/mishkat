@@ -1,0 +1,10 @@
+/* M50: existing recitation states and semantic colors stay authoritative. */
+.mishkat [data-m50-section],.mishkat [data-m50-kind]{min-height:44px;min-width:0;touch-action:manipulation;white-space:normal}
+.mishkat [data-m50-feedback]{display:inline-flex;flex-shrink:0;transform-origin:center}
+.mishkat [data-m50-section]:focus-visible,.mishkat [data-m50-kind]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mishkat [data-m50-section][aria-pressed=true]{font-weight:700}
+.mishkat [data-m50-kind][aria-expanded=true]{outline:2px solid var(--gold);outline-offset:1px}
+.mishkat [data-m50-kind]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mishkat [data-m50-kind]:disabled{cursor:default}
+.mishkat [data-m50-kind] > span:last-child{min-width:0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m50-feedback],.mishkat [data-m50-section],.mishkat [data-m50-kind]{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
