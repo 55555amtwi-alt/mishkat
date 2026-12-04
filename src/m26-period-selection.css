@@ -1,0 +1,10 @@
+/* M26 — selected period is persistent state, not a motion-only signal. */
+.mishkat .m26-period{margin-block:10px;min-width:0;max-width:100%;display:grid;gap:6px}
+.mishkat .m26-period-title{font-size:.85rem;font-weight:700;color:var(--muted)}
+.mishkat .m26-period-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,106px),1fr));gap:7px;min-width:0}
+.mishkat .m26-period-options .m26-period-option{position:relative;display:grid;place-items:center;min-width:0;min-height:44px;padding:8px 10px 11px;text-align:center;font-size:.88rem;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:none}
+.mishkat .m26-period-options .m26-period-option[aria-pressed=true]{border-color:var(--accent);background:var(--surface-hover);font-weight:700;color:var(--ink)}
+.mishkat .m26-period-option [data-m26-indicator]{position:absolute;inset-inline:10px;bottom:4px;height:3px;border-radius:2px;background:var(--accent);visibility:hidden;transform-origin:right center;pointer-events:none}
+.mishkat .m26-period-option[aria-pressed=true] [data-m26-indicator]{visibility:visible}
+.mishkat .m26-period-option:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m26-period-option,.mishkat .m26-period-option [data-m26-indicator]{animation:none!important;transition:none!important;transform:none!important}}
