@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const motion=transpile('src/lib/account-tab-motion.ts'),jsx=await import('react/jsx-runtime'),code=transpile('src/components/AccountRoleTabs.tsx');
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='./Ui')return {UiIcon:()=>React.createElement('span',null,'•')};if(n==='../lib/account-tab-motion')return {};if(n.endsWith('.css'))return {};throw Error(n);};
+const {AccountRoleTabs,AccountRoleResults,DEFAULT_ACCOUNT_ROLE}=load(code,n=>resolve(React,n));
+assert.equal(DEFAULT_ACCOUNT_ROLE,'student');
+const counts={student:12,teacher:3,supervisor:1};
+const fake={...React,useRef:()=>({current:null}),useEffect:()=>{}};
+const {AccountRoleTabs:invoke}=load(code,n=>resolve(fake,n));
+let chosen;const tree=invoke({value:'student',counts,onChange:v=>{chosen=v;}});
+assert.equal(tree.props.children[0].props['aria-pressed'],true);tree.props.children[1].props.onClick();assert.equal(chosen,'teacher');
+const disabled=invoke({value:'teacher',counts,disabled:true,onChange(){}});assert.ok(disabled.props.children.every(c=>c.props.disabled));
+const s=readFileSync('src/components/AttendancePanel.tsx','utf8');
+for(const token of ['<AccountRoleTabs','<AccountRoleResults','p.role===accountRole&&matchesAccount(p)','setAccountRole(role)','setAccountQuery(\'\')','accountRows.map(p=>',"can('accounts')||can('enroll')"])assert.ok(s.includes(token),token);
+const h=React.createElement,html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},h(AccountRoleTabs,{value:'student',counts,onChange(){}}),h(AccountRoleResults,{role:'student'},h('div',{className:'staff-person'},'حساب تجريبي ١'),h('div',{className:'staff-person'},'حساب تجريبي ٢'))));
+const css=['src/mishkat.css','src/m31-account-tabs.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+ await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});const tabs=document.querySelector('[data-m31-tabs]'),results=document.querySelector('[data-m31-results]');let stop;window.play=kind=>{stop?.();stop=ex.bindAccountTabMotion(kind==='tab'?tabs:results,kind)};window.cancel=()=>stop?.();},motion);
+ const root=page.locator('[data-m31-tabs]'),buttons=root.getByRole('button'),results=page.locator('[data-m31-results]');
+ assert.equal(await buttons.count(),3);assert.deepEqual(await buttons.locator('small').allTextContents(),['12','3','1']);
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play('tab')},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m31-tabs]').dataset.m31Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m31-tabs]').dataset.m31Motion);
+  assert.equal(await buttons.first().locator('[data-m31-indicator]').evaluate(e=>getComputedStyle(e).visibility),'visible');
+  assert.equal(await buttons.nth(1).locator('[data-m31-indicator]').evaluate(e=>getComputedStyle(e).visibility),'hidden');
+  assert.ok(await buttons.evaluateAll(es=>es.every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>=44;})));
+  await buttons.nth(1).focus();assert.ok(await buttons.nth(1).evaluate(e=>e===document.activeElement));
+  await page.evaluate(()=>window.play('results'));await page.waitForFunction(()=>document.querySelector('[data-m31-results]').dataset.m31Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m31-results]').dataset.m31Motion);
+  assert.equal(await results.locator('.staff-person').count(),2);
+  await page.evaluate(()=>{window.fallback=true;window.play('tab')});await page.waitForFunction(()=>document.querySelector('[data-m31-tabs]').dataset.m31Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m31-tabs]').dataset.m31Motion);
+  assert.equal(await buttons.first().locator('[data-m31-indicator]').evaluate(e=>getComputedStyle(e).transform),'none');
+  await page.evaluate(()=>window.play('tab'));assert.equal(await root.getAttribute('data-m31-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play('results');window.cancel()});assert.equal(await results.getAttribute('data-m31-motion'),null);
+  console.log('M31 role selection, original counts, real markup, GSAP/native, RTL, keyboard and reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
