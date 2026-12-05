@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M61 Hifz interface at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m61-hifz-interface.mjs
       - name: Check M60 session closure at phone and desktop sizes
         if: success()
         run: node scripts/test-m60-session-closure.mjs
