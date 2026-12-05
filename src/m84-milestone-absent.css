@@ -1,0 +1,7 @@
+/* M84: distinguish recorded absence from academic non-pass and system errors. */
+.mishkat .m84-absent{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px dashed var(--line);border-inline-start:3px solid var(--muted);border-radius:12px;background:var(--panel);color:var(--ink);min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .m84-absent>span:last-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.mishkat .m84-absent small{color:var(--ink);line-height:1.5}
+.mishkat .m84-absent-cue{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--muted) 16%,var(--panel));color:var(--ink);flex:none}
+.mishkat .m84-absent-cue .ui-icon{width:21px;height:21px}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m84-absent-cue{transform:none!important;animation:none!important;transition:none!important}}
