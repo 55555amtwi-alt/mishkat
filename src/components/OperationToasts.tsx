@@ -1,10 +1,12 @@
 import {animateNoticeIcon} from '../lib/ui-motion';
+import {animateSuccessToast} from '../lib/success-toast-motion';
+import '../m76-success-toast.css';
 import {useEffect,useRef,useState} from 'react';
 import type {CSSProperties} from 'react';
 import {toastEvent,type ToastDetail} from '../lib/toasts';
 import {UiIcon} from './Ui';
 type Item=ToastDetail&{id:number;expires:number;started:number};
-function ToastSymbol({error}:{error:boolean}){const ref=useRef<HTMLSpanElement|null>(null);useEffect(()=>{if(ref.current)return animateNoticeIcon(ref.current);},[]);return <span ref={ref} className={"toast-symbol "+(error?"toast-symbol-error":"toast-symbol-success")}><UiIcon name={error?'alert':'check'}/></span>;}
+export function ToastSymbol({error}:{error:boolean}){const ref=useRef<HTMLSpanElement|null>(null);useEffect(()=>{if(ref.current)return error?animateNoticeIcon(ref.current):animateSuccessToast(ref.current);},[error]);return <span ref={ref} data-m76-success={error?undefined:""} aria-hidden="true" className={"toast-symbol "+(error?"toast-symbol-error":"toast-symbol-success")}><UiIcon name={error?'alert':'check'}/></span>;}
 export function OperationToasts({scope}:{scope:string}){
  const [items,setItems]=useState<Item[]>([]),seq=useRef(0);
  useEffect(()=>{setItems([]);const receive=(event:Event)=>{const d=(event as CustomEvent<ToastDetail>).detail;if(!d||typeof d.message!=='string'||!Number.isFinite(d.duration))return;const started=Date.now(),id=++seq.current;setItems(old=>[...old.filter(i=>i.expires>started),{...d,id,started,expires:started+d.duration}].sort((a,b)=>a.expires-b.expires||a.id-b.id));};window.addEventListener(toastEvent,receive);return()=>window.removeEventListener(toastEvent,receive);},[scope]);
