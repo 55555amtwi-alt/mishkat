@@ -550,10 +550,17 @@ try{
    await hifz.getByRole('button',{name:'العودة إلى صفحة الآية',exact:true}).click();
    assert.equal(await hifz.locator('[data-m69-page]').getAttribute('data-m69-page'),String(anchorPage));
    assert.ok(await hifz.getByRole('button',{name:'العودة إلى صفحة الآية',exact:true}).isDisabled());
+   const tajweedGuide=hifz.locator('[data-m71-guide]');
+   await tajweedGuide.locator('summary').click();
+   assert.equal(await tajweedGuide.locator('[data-m71-rule]').count(),17);
+   assert.equal(await tajweedGuide.getAttribute('open'),'');
+   assert.equal(await player.getAttribute('src'),anchorAudio);
    const revealedAyah=await hifz.locator('.quran-text').textContent();
    assert.ok(revealedAyah.trim().length>0);
    await hifz.getByRole('button',{name:'إخفاء للتسميع',exact:true}).click();
    assert.equal(await hifz.locator('[data-m68-hidden]').count(),1);
+   assert.equal(await tajweedGuide.locator('[data-m71-current]').count(),0);
+   assert.equal(await tajweedGuide.locator('[data-m71-rule]').count(),17);
    assert.ok(!(await hifz.locator('.quran-text').textContent()).includes(revealedAyah));
    assert.equal(await hifz.locator('.quran-text [class^="tajweed-"]').count(),0);
    assert.equal(await hifz.locator('.mushaf-page').count(),0);
