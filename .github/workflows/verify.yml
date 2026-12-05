@@ -51,6 +51,8 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M81 milestone cards at phone, tablet and desktop sizes
+        run: node scripts/test-m81-milestone-cards.mjs
       - name: Check M80 confirmed message copy at phone, tablet and desktop sizes
         run: node scripts/test-m80-message-copy.mjs
       - name: Check M79 message send at phone, tablet and desktop sizes
