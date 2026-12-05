@@ -24,7 +24,8 @@ try{for(const width of [320,390,768,1024,1440]){
   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('[data-m78-duration] i').dataset.m78Engine==='static');const fraction=await page.evaluate(()=>window.fraction());assert.ok(fraction<=.51&&fraction>=0);assert.equal(await el.evaluate(e=>getComputedStyle(e).animationName),'none');
   await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForFunction(()=>document.querySelector('[data-m78-duration] i').dataset.m78Engine==='gsap');assert.ok(await page.evaluate(()=>window.fraction()<=.51));
   await page.evaluate(()=>{window.fallback=true;window.play()});await page.waitForFunction(()=>document.querySelector('[data-m78-duration] i').dataset.m78Engine==='native');assert.ok(await page.evaluate(()=>window.fraction()<=.51));
-  assert.ok(await page.locator('[data-m78-duration]').evaluate(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&r.height>=4}));
+  await page.locator('.operation-toast').evaluate(async e=>{await Promise.all(e.getAnimations().filter(a=>a.effect?.target===e&&a.playState==='running').map(a=>a.finished.catch(()=>{})));});
+  const g=await page.locator('[data-m78-duration]').evaluate(e=>{const r=e.getBoundingClientRect();return {w:r.width,l:r.left,r:r.right,h:r.height,v:innerWidth}});assert.ok(g.w>0&&g.l>=-1&&g.r<=g.v+1&&g.h>=4,JSON.stringify({width,theme,...g}));
   await page.evaluate(()=>window.cancel());assert.equal(await el.getAttribute('data-m78-engine'),null);
   console.log('M78 remaining deadline, GSAP/native, reduced motion and RTL: '+width+'px '+theme);
  }await page.close();
