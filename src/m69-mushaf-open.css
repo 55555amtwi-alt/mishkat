@@ -1,0 +1,17 @@
+/* M69: animate disclosure/status icons, never the Quran image. */
+.mishkat .m69-disclosure{display:grid;gap:6px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--ink)}
+.mishkat .m69-disclosure .staff-check{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;cursor:pointer}
+.mishkat .m69-disclosure:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.mishkat .m69-disclosure[data-m69-disclosure=open]{border-color:var(--accent)}
+.mishkat [data-m69-cue],.mishkat [data-m69-page-cue]{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--accent);transform-origin:center}
+.mishkat [data-m69-cue] .ui-icon,.mishkat [data-m69-page-cue] .ui-icon{width:20px;height:20px}
+.mishkat .mushaf-page[data-m69-page]{width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.mishkat .m69-page-content{display:grid;gap:8px;min-width:0}
+.mishkat .m69-page-status{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:var(--input);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:.9rem}
+.mishkat [data-m69-page-state=loading] [data-m69-page-cue] .ui-icon{animation:m69-wait 1s linear infinite}
+@keyframes m69-wait{to{transform:rotate(360deg)}}
+.mishkat [data-m69-page-state=error] .m69-page-status{border-color:var(--absent-line)}
+.mishkat .m69-page-recovery{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.mishkat .m69-page-recovery button{min-height:44px;white-space:normal;touch-action:manipulation}
+.mishkat .m69-page-recovery :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m69-cue],.mishkat [data-m69-page-cue],.mishkat [data-m69-page-cue] .ui-icon{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}

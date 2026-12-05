@@ -519,8 +519,19 @@ try{
   await startHifz.click();
   await listen.click();
    await hifz.locator('[data-m65-audio=playing]').waitFor();
+   let m69Requests=0;
+   await page.route('https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/**',route=>++m69Requests===1?route.fulfill({status:404,headers:{'cache-control':'no-store'},body:''}):route.fulfill({status:200,headers:{'cache-control':'no-store'},contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="white"/></svg>'}));
    await hifz.getByRole('checkbox',{name:'عرض صفحة المصحف'}).check();
    assert.equal(await hifz.locator('.mushaf-page').count(),1);
+   await hifz.locator('.mushaf-page').scrollIntoViewIfNeeded();
+   await hifz.locator('[data-m69-page-state=error]').waitFor();
+   const originalPageUrl=await hifz.getByRole('link',{name:'فتح الصورة',exact:true}).getAttribute('href');
+   await hifz.getByRole('button',{name:'إعادة تحميل الصفحة',exact:true}).click();
+   await hifz.locator('.mushaf-page').scrollIntoViewIfNeeded();
+   await hifz.locator('[data-m69-page-state=ready]').waitFor();
+   assert.equal(await hifz.locator('.mushaf-page img').getAttribute('src'),originalPageUrl);
+   assert.ok(m69Requests>=2);
+   assert.ok(await hifz.locator('.mushaf-page img').evaluate(e=>e.naturalWidth===600&&getComputedStyle(e).transform==='none'));
    const revealedAyah=await hifz.locator('.quran-text').textContent();
    assert.ok(revealedAyah.trim().length>0);
    await hifz.getByRole('button',{name:'إخفاء للتسميع',exact:true}).click();
@@ -533,6 +544,7 @@ try{
    for(let i=0;i<3;i++)await endAudio();
    assert.notEqual(await player.getAttribute('src'),firstSrc);
    assert.equal(await hifz.locator('[data-m68-text]').getAttribute('data-m68-text'),'hidden');
+   assert.equal(await hifz.locator('[data-m69-disclosure]').getAttribute('data-m69-disclosure'),'concealed');
    assert.equal(await hifz.locator('.mushaf-page').count(),0);
    assert.equal(await hifz.locator('[aria-label="أحكام الآية الحالية"]').count(),0);
    await hifz.getByRole('button',{name:'إظهار الآية',exact:true}).click();
