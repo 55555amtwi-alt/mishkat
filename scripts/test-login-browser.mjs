@@ -439,8 +439,18 @@ try{
   await startHifz.click();
   assert.equal(await hifz.locator('.reader').count(),1);
   assert.equal(await hifz.locator('audio').count(),1);
+  for(const [label,action] of [['تحتاج مراجعة','review'],['إلغاء العلامة','none']]){
+   await hifz.getByRole('button',{name:label,exact:true}).click();
+   await hifz.locator('[data-m72-status=success][data-m72-result='+action+']').waitFor();
+   await hifz.getByText('تمت المحاكاة فقط — لم يحفظ أي سجل.',{exact:true}).waitFor();
+  }
   await hifz.getByRole('button',{name:'تم الحفظ',exact:true}).click();
   await hifz.getByText('تمت المحاكاة فقط — لم يحفظ أي سجل.',{exact:true}).waitFor();
+  await hifz.locator('[data-m72-status=success][data-m72-result=memorized]').waitFor();
+  await hifz.getByRole('button',{name:'التالية',exact:true}).click();
+  assert.equal(await hifz.locator('[data-m72-status]').count(),0);
+  await hifz.getByRole('button',{name:'السابقة',exact:true}).click();
+  assert.equal(await hifz.locator('[data-m72-status]').count(),0);
   await studentNav.getByRole('button',{name:'تقدمي ومراجعتي'}).click();
   assert.equal(await page.locator('.hifz-study').count(),0);
   assert.equal(await page.locator('.role-preview audio').count(),0);
