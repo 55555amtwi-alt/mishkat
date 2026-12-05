@@ -1,0 +1,20 @@
+/* M75: compact notification inbox; never hide content awaiting animation. */
+.mishkat .m75-center{min-width:0;display:grid;gap:12px}
+.mishkat .m75-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.mishkat .m75-summary p{margin:0;overflow-wrap:anywhere}
+.mishkat .m75-center :is(button.plain,button.primary){min-height:44px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.mishkat .m75-list{display:grid;gap:10px;min-width:0}
+.mishkat .m75-card{min-width:0;overflow-wrap:anywhere;margin:0;display:grid;gap:6px;align-content:start}
+.mishkat .m75-card .monitor-text{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;margin:0}
+.mishkat .m75-card-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mishkat .m75-card-heading b{flex:1;min-width:0}
+.mishkat .m75-state{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.mishkat .m75-card[data-m75-read="false"] .m75-state{color:var(--accent);border-color:var(--accent)}
+.mishkat .m75-center button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mishkat .m75-center .staff-form{min-width:0}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m75-card{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+
+/* Constrain actual SVG and intrinsic grid widths even without global reset. */
+.mishkat .m75-list,.mishkat .m75-card{grid-template-columns:minmax(0,1fr);max-width:100%;box-sizing:border-box}
+.mishkat .m75-card button.plain{display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:0;width:100%;min-height:44px}
+.mishkat .m75-card button .ui-icon{width:18px;height:18px;flex:none}
