@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const jsx=await import('react/jsx-runtime'),motion=transpile('src/lib/account-selection-motion.ts'),code=transpile('src/components/NextAssignmentSurface.tsx');
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/account-selection-motion'||n.endsWith('.css'))return {};if(n==='./Ui')return {UiIcon:()=>React.createElement('span',{className:'ui-icon'},'•')};throw Error(n);};
+const {NextAssignmentSurface}=load(code,n=>resolve(React,n));
+const h=React.createElement;
+const markup=(children,props={})=>renderToStaticMarkup(h(NextAssignmentSurface,props,children));
+assert.ok(markup(h('p',null,'الحفظ: 30 سطرًا · المراجعة: 45 سطرًا')).includes('الحفظ: 30 سطرًا · المراجعة: 45 سطرًا'));
+const restricted=markup(h('p',null,'مراجعة فقط أثناء المرحلية الجارية · المراجعة: 15 سطرًا'));
+assert.ok(restricted.includes('مراجعة فقط'));assert.ok(!restricted.includes('الحفظ:'));
+let effect,played=0,cleaned=0;const mock={...React,useRef:()=>({current:{getBoundingClientRect:()=>({width:18,height:18,bottom:50,top:32})}}),useEffect(fn){effect=fn;}};
+const {NextAssignmentSurface:invoke}=load(code,n=>n==='../lib/account-selection-motion'?{bindSelectionMotion(){played++;return()=>cleaned++;}}:resolve(mock,n));
+globalThis.window={innerHeight:900};invoke({children:'test',animate:false});assert.equal(effect(),undefined);assert.equal(played,0);invoke({children:'test',animate:true});const cleanup=effect();assert.equal(played,1);cleanup();assert.equal(cleaned,1);delete globalThis.window;
+const family=readFileSync('src/components/FamilyDashboard.tsx','utf8'),recitation=readFileSync('src/components/RecitationPanel.tsx','utf8'),workload=readFileSync('src/components/WorkloadEditor.tsx','utf8');
+for(const token of ['<NextAssignmentSurface variant="family" animate','data.stages.some(s=>!s.ends)','data.workload?.mem??30','data.workload?.review??30','data.plan.surah','data.plan.ayah','data.exams.length','clearOnError:false'])assert.ok(family.includes(token),token);
+for(const token of ['<NextAssignmentSurface animate={!!open}','r.memorization_lines??30','r.review_lines??30','r.milestone} · مراجعة فقط','rangeText(milestoneFor(r.milestone)!)','canWorkload&&<WorkloadEditor','nextRecitationStudent(ordered,r.id,open,records)','await saveRecitation'])assert.ok(recitation.includes(token),token);
+for(const token of ['<NextAssignmentSurface variant="workload">','p.memorization_lines??30','p.review_lines??30','await saveStudentWorkload','onSaved={()=>void load()}','min={1} max={9060}'])assert.ok(workload.includes(token),token);
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},h(NextAssignmentSurface,{variant:'family'},h('p',null,'الحفظ: 30 سطرًا · المراجعة: 45 سطرًا'),h('p',null,'بداية الخطة: سورة الناس، آية 1')),h(NextAssignmentSurface,null,h('span',{className:'status-pill excused'},'مرحلية · مراجعة فقط'),h('small',null,'تكليف المراجعة: 30 سطرًا')),h(NextAssignmentSurface,{variant:'workload'},h('div',{className:'workload-values'},h('span',null,'الحفظ: 9060 سطرًا'),h('span',null,'المراجعة: 30 سطرًا')))));
+const css=['src/mishkat.css','src/m57-next-assignment.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});let stop;window.play=()=>{stop?.();stop=ex.bindSelectionMotion(document.querySelector('[data-m57-cue]'),'count')};window.cancel=()=>stop?.();},motion);
+ const icon=page.locator('[data-m57-cue]').first();
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play()},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m57-cue]').dataset.m40Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m57-cue]').dataset.m40Motion);
+  for(const card of await page.locator('[data-m57-assignment]').all())assert.ok(await card.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1;}));
+  assert.ok((await page.locator('[data-m57-assignment=compact]').innerText()).includes('مراجعة فقط'));
+  await page.evaluate(()=>{window.fallback=true;window.play()});await page.waitForFunction(()=>document.querySelector('[data-m57-cue]').dataset.m40Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m57-cue]').dataset.m40Motion);assert.equal(await icon.evaluate(e=>getComputedStyle(e).transform),'none');
+  await page.evaluate(()=>window.play());assert.equal(await icon.getAttribute('data-m40-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play();window.cancel()});assert.equal(await icon.getAttribute('data-m40-motion'),null);
+  console.log('M57 assignment surfaces, existing amounts, milestone restriction, GSAP/native, RTL and reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
