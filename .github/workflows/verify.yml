@@ -51,6 +51,8 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M71 Tajweed guide at phone, tablet and desktop sizes
+        run: node scripts/test-m71-tajweed-guide.mjs
       - name: Check M70 Mushaf navigation at phone and desktop sizes
         if: success()
         run: node scripts/test-m70-mushaf-navigation.mjs
