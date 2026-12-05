@@ -1,0 +1,15 @@
+/* M72: mark actions are requests, not persistent selected-state badges. */
+.mishkat .m72-mark-panel{display:grid;gap:10px;min-width:0;margin-block:10px}
+.mishkat .m72-mark-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;min-width:0}
+.mishkat .m72-mark-actions button{min-height:44px;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.mishkat .m72-mark-actions button .ui-icon{width:18px;height:18px;flex:none}
+.mishkat .m72-mark-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mishkat .m72-mark-actions button:not(:disabled):active{opacity:.82}
+.mishkat .m72-mark-status{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--ink);text-align:start;overflow-wrap:anywhere}
+.mishkat .m72-mark-status p{margin:0;font-size:.95rem}
+.mishkat .m72-mark-status small{display:block;color:var(--muted);line-height:1.55}
+.mishkat [data-m72-cue]{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--muted)}
+.mishkat [data-m72-cue] .ui-icon{width:20px;height:20px}
+.mishkat [data-m72-status=success] [data-m72-cue]{color:var(--success)}
+.mishkat [data-m72-status=error] [data-m72-cue]{color:var(--danger)}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m72-cue],.mishkat .m72-mark-actions button{animation:none!important;transition:none!important;transform:none!important}}
