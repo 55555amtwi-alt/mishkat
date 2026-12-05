@@ -1,0 +1,17 @@
+/* M61 — interface only: do not animate, clip, transform or restyle Quran glyphs. */
+.mishkat .m61-hifz-stage{min-width:0;display:grid;gap:12px;padding:clamp(12px,2vw,20px);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:var(--radius-card);background:var(--panel);color:var(--ink)}
+.mishkat .m61-hifz-stage-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.mishkat .m61-hifz-stage-title>div{display:grid;gap:4px;flex:1 1 150px;min-width:0}
+.mishkat [data-m61-cue]{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft-gold);color:var(--accent);transform-origin:center}
+.mishkat [data-m61-cue] .ui-icon{width:23px;height:23px}
+.mishkat .m61-demo-label{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:.78rem;color:var(--muted)}
+.mishkat .m61-hifz-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mishkat .m61-hifz-steps li{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere;padding:8px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.85rem}
+.mishkat .m61-hifz-steps li>span{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--line);border-radius:50%;font-variant-numeric:tabular-nums}
+.mishkat .m61-hifz-steps li[aria-current=step]{background:var(--soft-gold);border-color:var(--accent);color:var(--ink);font-weight:700}
+.mishkat [data-m61-interface]>.staff-form{gap:14px}
+.mishkat [data-m61-interface]>.reader{min-width:0;padding:clamp(12px,2vw,26px)}
+.mishkat [data-m61-interface] .actions>button{min-width:0;min-height:44px;touch-action:manipulation}
+.mishkat [data-m61-interface] :is(button,select,summary):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media(max-width:380px){.mishkat .m61-hifz-steps li{padding:6px;gap:4px;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m61-cue]{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
