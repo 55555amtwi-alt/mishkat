@@ -1,0 +1,12 @@
+/* M57: existing assignment values, compact neutral presentation and finite cue. */
+.mishkat .m57-assignment{min-width:0;display:grid;gap:8px;padding:10px 12px;background:var(--input);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:12px;overflow-wrap:anywhere}
+.mishkat .m57-assignment-heading{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:.85rem}
+.mishkat [data-m57-cue]{display:inline-flex;flex:none;transform-origin:center;color:var(--gold)}
+.mishkat [data-m57-cue] .ui-icon{width:18px;height:18px}
+.mishkat .m57-assignment-body{display:grid;gap:5px;min-width:0}
+.mishkat .m57-assignment-body>p{margin:0;line-height:1.65}
+.mishkat .m57-assignment-body>.status-pill{justify-self:start;white-space:normal;max-width:100%}
+.mishkat .m57-assignment-body .workload-values{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.mishkat .m57-assignment-body .workload-values>span{min-width:0;white-space:normal}
+@media(max-width:380px){.mishkat .m57-assignment{padding:8px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m57-cue]{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
