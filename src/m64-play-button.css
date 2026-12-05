@@ -1,0 +1,8 @@
+/* M64: explicit start/stop and honest pending feedback. */
+.mishkat .m64-play-button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:0;white-space:normal;touch-action:manipulation}
+.mishkat [data-m64-cue]{display:inline-grid;place-items:center;flex:none;transform-origin:center}
+.mishkat [data-m64-cue] .ui-icon{width:20px;height:20px}
+.mishkat .m64-play-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mishkat .m64-play-button[data-m64-play=starting] [data-m64-cue]{animation:m64-start-spin 1s linear infinite}
+@keyframes m64-start-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m64-cue],.mishkat .m64-play-button{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
