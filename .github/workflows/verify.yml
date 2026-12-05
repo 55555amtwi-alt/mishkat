@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M62 Hifz range selection at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m62-hifz-range.mjs
       - name: Check M61 Hifz interface at phone and desktop sizes
         if: success()
         run: node scripts/test-m61-hifz-interface.mjs
