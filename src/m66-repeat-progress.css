@@ -1,0 +1,11 @@
+/* M66: native exact progress and lightweight, non-interactive repetition segments. */
+.mishkat .m66-repeat-progress{padding:clamp(10px,2vw,16px);overflow-wrap:anywhere}
+.mishkat .m66-count{display:inline-flex;gap:6px;align-items:center;flex:none}
+.mishkat [data-m66-cue]{display:inline-flex;align-items:center;justify-content:center;color:var(--accent);transform-origin:center}
+.mishkat [data-m66-cue] .ui-icon{width:18px;height:18px}
+.mishkat .m66-repeat-progress .m66-repeat-segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.mishkat [data-m66-segment]{height:8px;border-radius:3px;background:var(--line)}
+.mishkat [data-m66-segment=done]{background:var(--accent)}
+.mishkat .hifz-study [data-m66-repeat-setup] :is(.hifz-repeat-stepper,.hifz-repeat-presets) button{min-height:44px;touch-action:manipulation}
+.mishkat .hifz-study [data-m66-repeat-setup] button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m66-cue],.mishkat [data-m66-repeat-setup] .hifz-repeat-value strong{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
