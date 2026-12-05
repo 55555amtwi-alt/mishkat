@@ -51,6 +51,8 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M74 unread notification counter at phone, tablet and desktop sizes
+        run: node scripts/test-m74-unread-counter.mjs
       - name: Check M73 notification bell at phone, tablet and desktop sizes
         run: node scripts/test-m73-notification-bell.mjs
       - name: Check M72 confirmed Hifz marks at phone, tablet and desktop sizes
