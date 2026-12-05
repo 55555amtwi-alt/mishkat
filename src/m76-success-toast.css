@@ -1,0 +1,11 @@
+/* M76 only owns the success symbol; card entrance and expiry remain shared. */
+.mishkat .toast-symbol-success[data-m76-success] .ui-icon path{stroke-dasharray:24;stroke-dashoffset:0;animation:none}
+.mishkat .toast-success .toast-copy{min-width:0;overflow-wrap:anywhere}
+.mishkat .operation-toast.toast-success{grid-template-columns:36px minmax(0,1fr) 44px}
+.mishkat .toast-success .toast-close{min-width:44px;min-height:44px}
+.mishkat .toast-success .toast-close:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m76-success]{transform:none!important;animation:none!important}.mishkat [data-m76-success] .ui-icon path{stroke-dashoffset:0!important;animation:none!important}}
+
+.mishkat .operation-toast.toast-success{box-sizing:border-box;max-width:100%;min-width:0}
+.mishkat .toast-success .toast-close{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;padding:3px;flex:none}
+.mishkat .toast-success .toast-copy>*{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
