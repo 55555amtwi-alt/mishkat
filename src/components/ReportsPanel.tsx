@@ -27,8 +27,9 @@ type Circle={id:string;name:string};
 const statusClass=(s:string)=>s==='حاضر'?'present':s==='غائب'?'absent':s==='متأخر'?'late':'excused';
 export function ReportsPanel({circles}:{circles:Circle[]}){
  const [scope,setScope]=useState(''),[start,setStart]=useState('2020-01-01'),[end,setEnd]=useState(saudiToday),[report,setReport]=useState<Report|null>(null),[search,setSearch]=useState(''),[note,setNote]=useState(''),[busy,setBusy]=useState(false),[detail,setDetail]=useState<Details|null>(null),[name,setName]=useState('');
- const generation=useRef(0),previewTrigger=useRef<HTMLButtonElement|null>(null);
- function closeDetail(){generation.current++;setDetail(null);setBusy(false);if(previewTrigger.current?.isConnected)previewTrigger.current?.focus();previewTrigger.current=null;}
+ const generation=useRef(0),previewTrigger=useRef<HTMLButtonElement|null>(null),restorePreviewFocus=useRef<HTMLButtonElement|null>(null);
+ function closeDetail(){restorePreviewFocus.current=previewTrigger.current;previewTrigger.current=null;generation.current++;setDetail(null);setBusy(false);}
+ useEffect(()=>{if(detail||busy)return;const target=restorePreviewFocus.current;restorePreviewFocus.current=null;if(target?.isConnected&&!target.disabled)target.focus();},[detail,busy]);
  function invalidatePeriod(){generation.current++;setReport(null);setDetail(null);setNote('');setBusy(false);}
  async function load(){const seq=++generation.current;setBusy(true);setNote('');setDetail(null);try{const next=await attendanceReport({data:{circle:scope||null,start,end}});if(seq===generation.current)setReport(next);}catch{if(seq===generation.current){setReport(null);setNote('تعذر تحميل التقرير.');}}finally{if(seq===generation.current)setBusy(false);}}
  useEffect(()=>{void load();return()=>{generation.current++;};},[]);
