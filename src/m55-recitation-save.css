@@ -1,0 +1,7 @@
+/* M55: keep existing palette, server-confirmed save feedback and native submission. */
+.mishkat .m55-save-fields{display:grid;gap:inherit;min-width:0;border:0;padding:0;margin:0}
+.mishkat [data-m55-save]{min-height:48px;min-width:0;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;white-space:normal;touch-action:manipulation}
+.mishkat [data-m55-feedback]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat [data-m55-save]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mishkat [data-m55-save][aria-busy=true]{cursor:wait}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m55-save],.mishkat [data-m55-feedback],.mishkat [data-m55-feedback] .ui-icon{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
