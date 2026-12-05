@@ -1,0 +1,4 @@
+/* M74: exact committed count; no tweened digits or delayed zero. */
+.mishkat [data-m73-bell] .nav-unread-badge[data-m74-count]{min-width:20px;height:20px;padding-inline:4px;font-variant-numeric:tabular-nums;transform-origin:center;animation:none}
+.mishkat [data-m73-bell] .nav-unread-badge[data-m74-count="100"]{min-width:26px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m74-count]{animation:none!important;transition:none!important;transform:none!important}}
