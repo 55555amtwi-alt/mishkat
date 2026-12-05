@@ -1,0 +1,10 @@
+/* M85: report frame only; M30 cards and M24 chart animations stay independent. */
+.mishkat .m85-report{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .m85-report-head{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:12px;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.mishkat .m85-report-head>div{min-width:0;overflow-wrap:anywhere}
+.mishkat .m85-report-head h3{margin:0 0 4px;font-size:1.05rem}
+.mishkat .m85-report-head small{color:var(--muted);line-height:1.6}
+.mishkat .m85-report-cue{width:36px;height:36px;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:10px;color:var(--accent);background:var(--input)}
+.mishkat .m85-report-cue .ui-icon{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m85-report-cue{transform:none!important;animation:none!important;transition:none!important}}
+@media print{.mishkat .m85-report-head{break-inside:avoid}.mishkat .m85-report{display:block}.mishkat .m85-report>*{margin-block:8px}}
