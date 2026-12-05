@@ -1,0 +1,9 @@
+/* M81: cards retain native controls and original data/state. */
+.mishkat .m81-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .m81-cards>[data-m81-id]{min-width:0;max-width:100%;box-sizing:border-box;margin:0;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr);border-inline-start:3px solid var(--accent)}
+.mishkat .m81-cards>[data-m81-id]>b{display:block;min-width:0;font-size:1rem}
+.mishkat .m81-cards>[data-m81-id]>small{overflow-wrap:anywhere}
+.mishkat .m81-cards :is(.exam-message,.actions,label,textarea,select){min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .m81-cards button{min-height:44px;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+.mishkat .m81-cards button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m81-cards>[data-m81-id]{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
