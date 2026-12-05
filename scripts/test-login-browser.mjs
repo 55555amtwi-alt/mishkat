@@ -482,12 +482,30 @@ try{
   assert.ok(await mode.evaluate(el=>[...el.querySelectorAll('label')].every(x=>{const r=x.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=document.documentElement.clientWidth+1;})));
   // Fake playback only, while the actual component handles ended events and range navigation.
   await page.route('https://cdn.islamic.network/**',route=>route.fulfill({status:200,contentType:'audio/wav',body:Buffer.from('524946462600000057415645666d74201000000001000100401f0000803e00000200100064617461020000000000','hex')}));
-  await page.evaluate(()=>{HTMLMediaElement.prototype.play=function(){return Promise.resolve();};HTMLMediaElement.prototype.pause=function(){};});
+  await page.evaluate(()=>{
+    const states=new WeakMap();
+    const state=a=>{let s=states.get(a);if(!s){s={paused:true,ended:false,readyState:0};states.set(a,s);}return s;};
+    for(const key of ['paused','ended','readyState'])Object.defineProperty(HTMLMediaElement.prototype,key,{configurable:true,get(){return state(this)[key];}});
+    Object.defineProperty(HTMLMediaElement.prototype,'currentSrc',{configurable:true,get(){return this.src;}});
+    HTMLMediaElement.prototype.play=function(){Object.assign(state(this),{paused:false,ended:false,readyState:4});this.dispatchEvent(new Event('playing'));return Promise.resolve();};
+    HTMLMediaElement.prototype.pause=function(){state(this).paused=true;this.dispatchEvent(new Event('pause'));};
+    window.__m65MediaEnd=a=>{Object.assign(state(a),{paused:true,ended:true});a.dispatchEvent(new Event('ended'));};
+    window.__m65MediaWait=a=>{state(a).readyState=2;a.dispatchEvent(new Event('waiting'));};
+    window.__m65MediaResume=a=>{Object.assign(state(a),{paused:false,readyState:4});a.dispatchEvent(new Event('playing'));};
+   });
   await startHifz.click();
   const listen=hifz.getByRole('button',{name:'استمع للتلاوة',exact:true}),stopListen=hifz.getByRole('button',{name:'إيقاف التلاوة',exact:true});
-  const player=hifz.locator('audio'),endAudio=async()=>{await player.dispatchEvent('ended');await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));};
+  const player=hifz.locator('audio'),endAudio=async()=>{await player.evaluate(a=>window.__m65MediaEnd(a));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));};
   await listen.click();
   const firstSrc=await player.getAttribute('src');
+   await hifz.locator('[data-m65-audio=playing]').waitFor();
+   await player.evaluate(a=>window.__m65MediaWait(a));
+   await hifz.locator('[data-m65-audio=buffering]').waitFor();
+   assert.equal(await hifz.locator('[data-completed-repeats]').getAttribute('data-completed-repeats'),'0');
+   await player.dispatchEvent('ended');
+   assert.equal(await hifz.locator('[data-completed-repeats]').getAttribute('data-completed-repeats'),'0');
+   await player.evaluate(a=>window.__m65MediaResume(a));
+   await hifz.locator('[data-m65-audio=playing]').waitFor();
   for(let i=0;i<3;i++)await endAudio();
   await listen.waitFor();
   assert.equal(await player.getAttribute('src'),firstSrc);

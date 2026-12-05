@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M65 audio state at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m65-audio-state.mjs
       - name: Check M64 play button at phone and desktop sizes
         if: success()
         run: node scripts/test-m64-play-button.mjs

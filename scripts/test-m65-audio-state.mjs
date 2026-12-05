@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {chromium} from 'playwright';
+const transpile=p=>ts.transpileModule(readFileSync(p,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const load=(code,require)=>{const exports={};new Function('exports','require',code)(exports,require);return exports;};
+const jsx=await import('react/jsx-runtime'),motion=transpile('src/lib/account-selection-motion.ts'),code=transpile('src/components/HifzAudioStatus.tsx');
+const {nextAudioPhase,currentAudioSource}=load(transpile('src/lib/hifz-audio-state.ts'),n=>{throw Error(n);});
+const src='https://example.invalid/verse.mp3',media={src,currentSrc:src,paused:false,ended:false,readyState:4};
+const step=(event,patch={},prior='playing',active=true,expected=src)=>nextAudioPhase(event,{...media,...patch},prior,active,expected);
+assert.equal(step('playing',{},'loading'),'playing');
+assert.equal(step('waiting',{readyState:2}),'buffering');
+assert.equal(step('waiting',{readyState:2},'loading'),'loading');
+assert.equal(step('stalled'),null);
+assert.equal(step('playing',{readyState:2}),null);
+assert.equal(step('resolved',{readyState:2},'loading'),'buffering');
+assert.equal(step('playing',{},'buffering'),'playing');
+assert.equal(step('pause',{paused:true}),'interrupted');
+assert.equal(step('pause',{paused:true},'loading'),null);
+assert.equal(step('resolved',{paused:true},'loading'),'interrupted');
+assert.equal(step('pause',{paused:true,ended:true}),null);
+assert.equal(step('playing',{},'idle',false),null);
+assert.equal(step('playing',{currentSrc:'old'}),null);
+assert.equal(currentAudioSource(media,null),false);
+const resolve=(react,n)=>{if(n==='react')return react;if(n==='react/jsx-runtime')return jsx;if(n==='../lib/account-selection-motion'||n.endsWith('.css'))return {};if(n==='./Ui')return {UiIcon:()=>React.createElement('svg',{className:'ui-icon'})};throw Error(n);};
+const {HifzAudioStatus}=load(code,n=>resolve(React,n)),h=React.createElement;
+const phases=['idle','loading','playing','buffering','interrupted','error','completed'];
+for(const phase of phases)assert.ok(renderToStaticMarkup(h(HifzAudioStatus,{phase})).includes('data-m65-audio="'+phase+'"'));
+let effect,played=0,cleaned=0,cursor=0,cleanup;const refs=[];
+const mock={...React,useRef(v){const i=cursor++;return refs[i]??(refs[i]={current:v});},useEffect(fn){effect=fn;}};
+const {HifzAudioStatus:invoke}=load(code,n=>n==='../lib/account-selection-motion'?{bindSelectionMotion(){played++;return()=>cleaned++;}}:resolve(mock,n));
+function phase(p){cleanup?.();cursor=0;invoke({phase:p});refs[0].current={};cleanup=effect();}
+phase('idle');phase('loading');assert.equal(played,0);phase('playing');assert.equal(played,1);phase('buffering');assert.equal(cleaned,1);phase('playing');assert.equal(played,2);
+const source=readFileSync('src/components/HifzReader.tsx','utf8');
+for(const t of ['<HifzAudioStatus phase={audioPhase}/>','onPlaying={e=>syncAudio(e.currentTarget,\'playing\')}','onWaiting={e=>syncAudio(e.currentTarget,\'waiting\')}','onStalled={e=>syncAudio(e.currentTarget,\'stalled\')}','onPause={e=>syncAudio(e.currentTarget,\'pause\')}','syncAudio(a,\'resolved\',token)','activeRun.current===token&&run.current===token','setAudioPhase(\'completed\')','setAudioPhase(\'error\')','nextHifzAudio(kind,index.current,to,remaining.current,repeat)','onEnded={ended}','hifzAudioUrl(reciter,surah,n,v.number)','const writer=demo?onDemoMark:onMark'])assert.ok(source.includes(t),t);
+const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},...phases.map(phase=>h(HifzAudioStatus,{key:phase,phase}))));
+const css=['src/mishkat.css','src/m65-audio-state.css'].map(p=>readFileSync(p,'utf8')).join('\n');
+const browser=await chromium.launch({headless:true});
+try{for(const width of [320,390,768,1024,1440]){
+ const page=await browser.newPage({viewport:{width,height:1200},reducedMotion:'no-preference'});await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
+ await page.evaluate(code=>{const ex={};new Function('exports','require',code)(ex,n=>{if(n==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(n)});let stop;window.play=()=>{stop?.();stop=ex.bindSelectionMotion(document.querySelector('[data-m65-audio=playing] [data-m65-cue]'),'count')};window.cancel=()=>stop?.();},motion);
+ const cue=page.locator('[data-m65-audio=playing] [data-m65-cue]');
+ for(const theme of ['light','dark']){
+  await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play()},theme);
+  await page.waitForFunction(()=>document.querySelector('[data-m65-audio=playing] [data-m65-cue]').dataset.m40Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m65-audio=playing] [data-m65-cue]').dataset.m40Motion);
+  for(const el of await page.locator('[data-m65-audio]').all())assert.ok(await el.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1;}));
+  assert.ok((await page.locator('[data-m65-audio=buffering]').innerText()).includes('بانتظار البيانات'));
+  await page.evaluate(()=>{window.fallback=true;window.play()});await page.waitForFunction(()=>document.querySelector('[data-m65-audio=playing] [data-m65-cue]').dataset.m40Motion==='native');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m65-audio=playing] [data-m65-cue]').dataset.m40Motion);assert.equal(await cue.evaluate(e=>getComputedStyle(e).transform),'none');
+  assert.equal(await page.locator('[data-m65-audio=buffering] .ui-icon').evaluate(e=>getComputedStyle(e).animationName),'none');
+  await page.evaluate(()=>window.play());assert.equal(await cue.getAttribute('data-m40-motion'),null);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>{window.play();window.cancel()});assert.equal(await cue.getAttribute('data-m40-motion'),null);
+  console.log('M65 media state, stale source, buffering, RTL, GSAP/native and reduced motion: '+width+'px '+theme);
+ }await page.close();
+}}finally{await browser.close();}
