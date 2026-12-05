@@ -1,6 +1,8 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import surahs from '../surahs.json';
 import pages from '../quran-pages.json';
+import {bindSelectionMotion} from '../lib/account-selection-motion';
+import '../m71-tajweed-guide.css';
 import {MushafPage} from './MushafPage';
 import {MushafDisclosure} from './MushafDisclosure';
 import {UiIcon} from './Ui';
@@ -111,6 +113,8 @@ export function HifzReader({initialSurah=1,initialAyah=1,onMark,onDemoMark,demo=
 function TajweedGuide({parts,showRules,hidden}:{parts:Part[]|null;showRules:boolean;hidden:boolean}){
  const [open,setOpen]=useState(false);
  const guide=useRef<HTMLDetailsElement|null>(null);
+ const cue=useRef<HTMLSpanElement>(null),previousOpen=useRef(false);
+ useEffect(()=>{const changed=previousOpen.current!==open;previousOpen.current=open;if(changed&&cue.current)return bindSelectionMotion(cue.current,'count');},[open]);
  const ids=showRules&&!hidden&&parts?Array.from(new Set(parts.flatMap(p=>p.rule&&Object.hasOwn(rules,p.rule)?[p.rule]:[]))):[];
  useEffect(()=>{
   const el=guide.current;if(!open||!el||!motionAllowed())return;
@@ -125,11 +129,11 @@ function TajweedGuide({parts,showRules,hidden}:{parts:Part[]|null;showRules:bool
   }).catch(()=>{});
   return()=>{media.removeEventListener('change',reduce);cleanup();};
  },[open]);
- return <details ref={guide} className="staff-form hifz-tajweed-guide" onToggle={e=>setOpen(e.currentTarget.open)}>
-  <summary><span>دليل ألوان التجويد</span><span aria-hidden="true">⌄</span></summary>
+ return <details ref={guide} className="staff-form hifz-tajweed-guide" data-m71-guide="" onToggle={e=>setOpen(e.currentTarget.open)}>
+  <summary><span>دليل ألوان التجويد</span><span className="m71-guide-meta"><small>{Object.keys(rules).length} حكمًا</small><span ref={cue} data-m71-cue="" aria-hidden="true"><span className="m71-chevron">⌄</span></span></span></summary>
   <p className="muted">الألوان وسائل تعليمية؛ اسم الحكم وشرحه متاحان أيضًا دون الاعتماد على اللون.</p>
-  {showRules&&!hidden&&parts?<section aria-label="أحكام الآية الحالية"><b>الأحكام المميزة في الآية الحالية</b>{ids.length?<ul className="hifz-tajweed-current">{ids.map(id=><li key={id}><span className={'tajweed-'+rules[id].color}>●</span> {rules[id].name}</li>)}</ul>:<p className="muted">لا توجد علامات ملونة في بيانات هذه الآية.</p>}</section>:<p className="muted">{hidden?'أُخفيت أحكام الآية مع النص للتسميع.':!showRules?'فعّل ألوان التجويد لإظهار أحكام الآية الحالية.':'لم تتوفر علامات موثقة للآية الحالية؛ يبقى النص القرآني كما هو.'}</p>}
-  <ul className="hifz-tajweed-grid" aria-label="شرح جميع ألوان التجويد">{Object.entries(rules).map(([id,r])=><li key={id} className="hifz-tajweed-rule"><span aria-hidden="true" className={'hifz-tajweed-swatch tajweed-'+r.color}/><div><b>{r.name}</b><small>{r.description}</small></div></li>)}</ul>
+  {showRules&&!hidden&&parts?<section aria-label="أحكام الآية الحالية" data-m71-current=""><b>الأحكام المميزة في الآية الحالية</b>{ids.length?<ul className="hifz-tajweed-current">{ids.map(id=><li key={id}><span className={'tajweed-'+rules[id].color}>●</span> {rules[id].name}</li>)}</ul>:<p className="muted">لا توجد علامات ملونة في بيانات هذه الآية.</p>}</section>:<p className="muted">{hidden?'أُخفيت أحكام الآية مع النص للتسميع.':!showRules?'فعّل ألوان التجويد لإظهار أحكام الآية الحالية.':'لم تتوفر علامات موثقة للآية الحالية؛ يبقى النص القرآني كما هو.'}</p>}
+  <ul className="hifz-tajweed-grid" aria-label="شرح جميع ألوان التجويد">{Object.entries(rules).map(([id,r])=><li key={id} className="hifz-tajweed-rule" data-m71-rule={id}><span aria-hidden="true" className={'hifz-tajweed-swatch tajweed-'+r.color}/><div><b>{r.name}</b><small>{r.description}</small></div></li>)}</ul>
   <small>الأحكام للمساعدة في التعلم، ويضبط الأداء مع الشيخ.</small>
  </details>;
 }
