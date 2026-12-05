@@ -1,0 +1,8 @@
+.mishkat .m80-copy-button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+.mishkat .m80-copy-button>span:last-child{min-width:0;overflow-wrap:anywhere}
+.mishkat .m80-copy-cue{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mishkat .m80-copy-cue .ui-icon{width:18px;height:18px;flex:none}
+.mishkat .m80-copy-button[data-m80-phase=copied] .m80-copy-cue{color:var(--success)}
+.mishkat .m80-copy-button[data-m80-phase=error] .m80-copy-cue{color:var(--danger)}
+.mishkat .m80-copy-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m80-copy-cue{animation:none!important;transition:none!important;transform:none!important}}
