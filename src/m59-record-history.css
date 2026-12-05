@@ -1,0 +1,12 @@
+/* M59: preserve existing semantic state chips and record text. */
+.mishkat .m59-record-group{display:grid;gap:10px;min-width:0}
+.mishkat .m59-record-group>article,.mishkat .m30-achievement-records>article[data-m59-record]{min-width:0;overflow-wrap:anywhere}
+.mishkat .m59-record-group .audit-heading>div{min-width:0;overflow-wrap:anywhere}
+.mishkat .m59-record-group .report-chips{flex-wrap:wrap}
+.mishkat .m59-record-group .audit-entry button{min-height:44px;white-space:normal;touch-action:manipulation}
+.mishkat .m59-record-group .audit-entry button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .m59-record-group>.teacher-history-row{animation:none}
+.mishkat .m59-family-attendance{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.mishkat .m59-family-attendance>span{min-width:0;overflow-wrap:anywhere}
+.mishkat .m59-family-attendance .status-pill{flex:none}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m59-record-group>article,.mishkat .m30-achievement-records>article[data-m59-record]{animation:none!important;transition:none!important;transform:none!important;translate:none!important;opacity:1!important}}
