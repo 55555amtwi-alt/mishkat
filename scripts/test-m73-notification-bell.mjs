@@ -12,7 +12,7 @@ const render=count=>renderToStaticMarkup(h('main',{className:'mishkat light',dir
 assert.ok(!render(0).includes('nav-unread-badge'));assert.ok(render(100).includes('99+'));assert.ok(render(3).includes('nav-unread-badge'));
 const hook=readFileSync('src/lib/use-unread-notices.ts','utf8'),route=readFileSync('src/routes/index.tsx','utf8'),api=readFileSync('src/lib/notification-center.functions.ts','utf8'),center=readFileSync('src/components/NotificationCenter.tsx','utf8');
 for(const token of ['known!==null&&ids.some(id=>!known!.has(id))','+(arrived?1:0)','result.scope!==scope','summary.scope===scope','30000',"document.visibilityState==='hidden'"])assert.ok(hook.includes(token),token);
-assert.ok(route.includes('<NotificationBell key={noticeScope} count={unread.count} arrival={unread.arrival}/>'));assert.ok(route.includes('revision={unread.revision}'));assert.ok(api.includes('ids:(await notices(a)).filter(n=>!n.read)'));assert.ok(center.includes('noticeChanged();await load()'));
+assert.ok(route.includes("<NotificationBell key={noticeScope} count={unread.count} arrival={unread.arrival} ready={unread.revision!==''}/>"));assert.ok(route.includes('revision={unread.revision}'));assert.ok(api.includes('ids:(await notices(a)).filter(n=>!n.read)'));assert.ok(center.includes('noticeChanged();await load()'));
 const css=['src/mishkat.css','src/m73-notification-bell.css'].map(p=>readFileSync(p,'utf8')).join('\n');
 const browser=await chromium.launch({headless:true});
 try{for(const width of [320,390,768,1024,1440]){
