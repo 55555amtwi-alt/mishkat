@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M68 ayah visibility at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m68-ayah-visibility.mjs
       - name: Check M67 ayah navigation at phone and desktop sizes
         if: success()
         run: node scripts/test-m67-ayah-navigation.mjs
