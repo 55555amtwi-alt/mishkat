@@ -48,6 +48,8 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M85 achievement reports at phone, tablet and desktop sizes
+        run: node scripts/test-m85-achievement-reports.mjs
       - name: Check M84 recorded milestone absence at phone, tablet and desktop sizes
         run: node scripts/test-m84-milestone-absent.mjs
       - name: Check M83 recorded milestone failure at phone, tablet and desktop sizes
