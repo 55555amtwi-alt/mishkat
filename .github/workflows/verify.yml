@@ -51,6 +51,12 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M90 site layout selection at phone, tablet and desktop sizes
+        run: node scripts/test-m90-layout-selection.mjs
+      - name: Check M89 palette selection at phone, tablet and desktop sizes
+        run: node scripts/test-m89-palette-selection.mjs
+      - name: Check M88 saved settings switches at phone, tablet and desktop sizes
+        run: node scripts/test-m88-settings-switch.mjs
       - name: Check M87 report preview at phone, tablet and desktop sizes
         run: node scripts/test-m87-report-preview.mjs
       - name: Check M86 report export at phone, tablet and desktop sizes
