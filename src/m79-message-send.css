@@ -1,0 +1,6 @@
+.mishkat .m79-send-button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+.mishkat .m79-send-button>span:last-child{min-width:0;overflow-wrap:anywhere}
+.mishkat [data-m79-cue]{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mishkat [data-m79-cue] .ui-icon{width:18px;height:18px;flex:none}
+.mishkat .m79-send-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m79-cue]{animation:none!important;transition:none!important;transform:none!important}}
