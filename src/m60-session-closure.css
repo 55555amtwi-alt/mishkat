@@ -1,0 +1,14 @@
+/* M60: confirmed closure and pending action remain distinct. */
+.mishkat .m60-session{min-width:0;overflow-wrap:anywhere}
+.mishkat .m60-state{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:12px;background:var(--input);padding:12px;min-width:0}
+.mishkat .m60-state[data-m60-state=closed]{border-inline-start-color:var(--success)}
+.mishkat .m60-state>div{display:grid;gap:4px;min-width:0}
+.mishkat [data-m60-cue]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat [data-m60-cue] .ui-icon{width:22px;height:22px}
+.mishkat .m60-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;min-width:0}
+.mishkat .m60-checklist>div{display:grid;gap:5px;padding:10px;border:1px solid var(--line);border-radius:10px;min-width:0;background:var(--panel)}
+.mishkat .m60-checklist b{font-variant-numeric:tabular-nums;font-size:1.2rem}
+.mishkat .m60-session button{min-height:44px;white-space:normal;touch-action:manipulation}
+.mishkat .m60-session button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat [data-m60-action][aria-busy=true]{cursor:wait}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m60-cue],.mishkat .m60-session button{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
