@@ -1,0 +1,13 @@
+/* M58: neutral local-save feedback, no server-success color or check mark. */
+.mishkat .m58-feedback,.mishkat .m58-restore{min-width:0;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere}
+.mishkat .m58-feedback{display:flex;align-items:flex-start;gap:7px;color:var(--ink);line-height:1.6}
+.mishkat .m58-feedback[data-m58-draft=local],.mishkat .m58-restore{border-inline-start:3px solid var(--gold)}
+.mishkat .m58-feedback[data-m58-draft=error]{border-inline-start:3px solid var(--absent-line);color:var(--absent-ink)}
+.mishkat .m58-restore{display:grid;gap:8px}
+.mishkat .m58-restore-heading{display:flex;align-items:center;gap:6px}
+.mishkat [data-m58-cue]{display:inline-flex;flex:none;transform-origin:center}
+.mishkat [data-m58-cue] .ui-icon{width:16px;height:16px}
+.mishkat .m58-restore .actions{display:flex;flex-wrap:wrap;gap:8px}
+.mishkat .m58-restore button{min-height:44px;min-width:0;white-space:normal;touch-action:manipulation}
+.mishkat .m58-restore button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m58-cue],.mishkat .m58-restore button{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
