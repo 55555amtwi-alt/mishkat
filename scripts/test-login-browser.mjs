@@ -470,7 +470,10 @@ try{
   assert.ok(await rangeCard.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1&&[...el.querySelectorAll('select,button')].every(x=>{const b=x.getBoundingClientRect();return b.height>=44&&b.left>=0&&b.right<=document.documentElement.clientWidth+1;});}));
   await startHifz.click();
   assert.ok(await hifz.getByRole('button',{name:'السابقة',exact:true}).isDisabled());
-  await hifz.getByRole('button',{name:'التالية',exact:true}).click();
+  assert.equal(await hifz.locator('[data-m67-position]').getAttribute('data-m67-position'),'1');
+   await hifz.getByRole('button',{name:'التالية',exact:true}).click();
+   assert.equal(await hifz.locator('[data-m67-position]').getAttribute('data-m67-position'),'2');
+   assert.equal(await hifz.locator('[data-m67-position]').getAttribute('data-m67-total'),'2');
   assert.ok(await hifz.getByRole('button',{name:'التالية',exact:true}).isDisabled());
   await hifz.getByRole('button',{name:'تعديل خطة الحفظ'}).click();
   assert.equal(await fromSelect.inputValue(),'2');
@@ -517,6 +520,7 @@ try{
   await listen.click();
   for(let i=0;i<3;i++)await endAudio();
   assert.notEqual(await player.getAttribute('src'),firstSrc);
+   assert.equal(await hifz.locator('[data-m67-position]').getAttribute('data-m67-position'),'2');
   await page.waitForFunction(()=>document.querySelector('.hifz-study .reader')?.querySelector('button:disabled')?.textContent?.includes('التالية')||Array.from(document.querySelectorAll('.hifz-study .reader button')).some(b=>b.textContent.trim()==='التالية'&&b.disabled));
   assert.ok(await hifz.getByRole('button',{name:'التالية',exact:true}).isDisabled());
   for(let i=0;i<3;i++)await endAudio();

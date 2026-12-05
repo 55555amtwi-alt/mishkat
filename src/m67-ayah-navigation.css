@@ -1,0 +1,12 @@
+/* M67: position cue and native navigation only. Quran text is never animated. */
+.mishkat .m67-ayah-position{min-width:0;overflow-wrap:anywhere}
+.mishkat .m67-ayah-number{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.mishkat .m67-ayah-number strong{font-variant-numeric:tabular-nums}
+.mishkat [data-m67-cue]{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:8px;color:var(--accent);transform-origin:center}
+.mishkat [data-m67-cue] .ui-icon{width:16px;height:16px}
+.mishkat [data-m67-navigation]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.mishkat [data-m67-navigation]>button{min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.mishkat [data-m67-navigation]>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mishkat [data-m67-navigation]>button:not(:disabled):active{opacity:.82}
+@media(max-width:380px){.mishkat [data-m67-navigation]{gap:5px}.mishkat [data-m67-navigation]>button{padding-inline:6px}}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m67-cue],.mishkat [data-m67-navigation]>button{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
