@@ -48,6 +48,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M59 record history at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m59-record-history.mjs
       - name: Check M58 draft feedback at phone and desktop sizes
         if: success()
         run: node scripts/test-m58-draft-feedback.mjs
