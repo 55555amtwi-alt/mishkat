@@ -1,0 +1,10 @@
+/* M63: native reciter selection; no audio side effects. */
+.mishkat .m63-reciter{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--input)}
+.mishkat .m63-reciter label{min-width:0;display:grid;gap:6px}
+.mishkat .m63-reciter-label{display:flex;align-items:center;gap:8px;min-width:0}
+.mishkat [data-m63-cue]{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:8px;color:var(--accent);transform-origin:center}
+.mishkat [data-m63-cue] .ui-icon{width:16px;height:16px}
+.mishkat .m63-reciter select{width:100%;min-width:0;min-height:44px;box-sizing:border-box;touch-action:manipulation;text-overflow:ellipsis}
+.mishkat .m63-reciter select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mishkat .m63-reciter small{line-height:1.6;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m63-cue],.mishkat .m63-reciter select{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
