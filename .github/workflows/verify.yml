@@ -51,6 +51,9 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M56 next student transition at phone and desktop sizes
+        if: success()
+        run: node scripts/test-m56-next-student.mjs
       - name: Check M55 recitation save at phone and desktop sizes
         if: success()
         run: node scripts/test-m55-recitation-save.mjs
