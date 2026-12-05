@@ -1,0 +1,5 @@
+/* M78: absolute-deadline track; lifetime is still owned by OperationToasts. */
+.mishkat [data-m78-duration]{height:4px;min-height:4px;box-sizing:border-box;inset-inline:0;overflow:hidden}
+.mishkat [data-m78-duration] i{transform-origin:right center;will-change:auto}
+.mishkat [data-m78-duration] i[data-m78-engine]:not([data-m78-engine=css]){animation:none!important}
+@media(prefers-reduced-motion:reduce),print{.mishkat [data-m78-duration] i{animation:none!important;transition:none!important}}
