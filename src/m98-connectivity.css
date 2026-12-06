@@ -1,0 +1,13 @@
+/* M98: in-flow status; no overlay, blocking UI, or continuous motion. */
+.m98-network-region:empty{display:block;height:0;overflow:hidden}
+.m98-network-region{direction:rtl;max-width:100%;font-family:Tajawal,Tahoma,Arial,sans-serif}
+.m98-network-cue{display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));min-height:56px;box-sizing:border-box;background:#fff3d7;color:#654307;border-block-end:1px solid #cba45e;overflow-wrap:anywhere}
+.m98-network-cue svg{flex:none}
+.m98-network-cue div{min-width:0;display:grid;gap:2px}
+.m98-network-cue strong{font-size:15px;line-height:1.5}
+.m98-network-cue span{font-size:13px;line-height:1.5}
+.m98-network-region[data-m98-state=restored] .m98-network-cue{background:#e1f3e7;color:#185538;border-color:#76ac87}
+html[data-mishkat-appearance=dark] .m98-network-cue{background:#382c19;color:#ffe2a3;border-color:#9e7c40}
+html[data-mishkat-appearance=dark] .m98-network-region[data-m98-state=restored] .m98-network-cue{background:#19372c;color:#c0f2d1;border-color:#56866b}
+@media(prefers-reduced-motion:reduce){.m98-network-cue{animation:none!important;transition:none!important;transform:none!important}}
+@media print{.m98-network-region{display:none!important}}
