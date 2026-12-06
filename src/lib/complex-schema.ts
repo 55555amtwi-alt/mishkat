@@ -5,6 +5,9 @@ export function scopeSql(sql:string,id:string){if(!valid(id))throw Error('Invali
 export function requestedScope(request:Request){
  const url=new URL(request.url),rpc=url.pathname.startsWith('/_serverFn/')||request.headers.has('x-tsr-serverFn');const explicit=url.searchParams.get('complex');
  if(!rpc)return explicit===null?'main':valid(explicit)?explicit:null;
+ // Do not let a valid referer or custom header override explicit cross-origin signals.
+ const declaredOrigin=request.headers.get('origin'),fetchSite=request.headers.get('sec-fetch-site');
+ if(declaredOrigin!==null&&declaredOrigin!==url.origin||fetchSite==='cross-site'||fetchSite==='same-site')return null;
  const header=request.headers.get('x-mishkat-complex'),referer=request.headers.get('referer');let refScope:string|null=null;
  if(referer){try{const r=new URL(referer);if(r.origin!==url.origin||r.pathname!=='/')return null;refScope=r.searchParams.get('complex')??'main';}catch{return null;}}
  if(header!==null&&(!valid(header)||refScope!==null&&refScope!==header))return null;

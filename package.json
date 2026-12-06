@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/prepare-assets.mjs && vite dev",
-    "build": "node scripts/test-metric-format.mjs && node scripts/test-recitation-pages.mjs && npm run test:login-original-art && npm run test:appearance-offline && npm run check:preview-target && npm run test:navigation && npm run test:missing-recitation && npm run check:framework && npm run test:complexes && npm run test:milestone-notices && npm run test:owner-identity && npm run test:recovery && npm run test:trash && npm run test:operations && npm run test:diagnostics && npm run test:assistant && npm run test:palettes && node scripts/prepare-assets.mjs && vite build && node scripts/test-security-batch.mjs --built && npm run test:runtime",
+    "build": "node scripts/test-metric-format.mjs && node scripts/test-recitation-pages.mjs && npm run test:login-original-art && npm run test:appearance-offline && npm run check:preview-target && npm run test:navigation && npm run test:missing-recitation && npm run check:framework && npm run test:complexes && npm run test:milestone-notices && npm run test:owner-identity && npm run test:recovery && npm run test:trash && npm run test:operations && npm run test:diagnostics && npm run test:assistant && npm run test:palettes && node scripts/prepare-assets.mjs && vite build && node scripts/test-security-batch.mjs --built && npm run test:encrypted-backup && npm run test:runtime",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
     "db:migrate": "npm run check:preview-target && wrangler d1 migrations apply mishkat-preview-db --remote --config wrangler.jsonc",
@@ -23,7 +23,8 @@
     "test:navigation": "node scripts/test-navigation.mjs",
     "test:missing-recitation": "node scripts/test-missing-recitation.mjs",
     "test:appearance-offline": "node scripts/test-appearance-offline.mjs",
-    "test:login-original-art": "node scripts/test-login-original-art.mjs"
+    "test:login-original-art": "node scripts/test-login-original-art.mjs",
+    "test:encrypted-backup": "node scripts/test-encrypted-backup.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.83.0",

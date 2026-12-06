@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {encryptBackup,decryptBackup} from './encrypted-backup.mjs';
+const {DatabaseSync}=await import('node:sqlite');
+const password='synthetic-test-passphrase-only';
+const db=new DatabaseSync(':memory:');db.exec("CREATE TABLE fixture(id INTEGER PRIMARY KEY, value TEXT); INSERT INTO fixture VALUES(1,'synthetic')");
+const dump=Buffer.from("CREATE TABLE fixture(id INTEGER PRIMARY KEY,value TEXT); INSERT INTO fixture VALUES(1,'synthetic')");
+const ciphertext=encryptBackup(dump,password);
+assert.ok(!ciphertext.includes(dump));
+const recovered=decryptBackup(ciphertext,password);assert.deepEqual(recovered,dump);
+const restored=new DatabaseSync(':memory:');restored.exec(recovered.toString());assert.deepEqual({...restored.prepare('SELECT * FROM fixture').get()},{...db.prepare('SELECT * FROM fixture').get()});
+assert.equal(restored.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
+assert.throws(()=>decryptBackup(ciphertext,'different-synthetic-passphrase'));
+const corrupted=Buffer.from(ciphertext);corrupted[corrupted.length-1]^=1;assert.throws(()=>decryptBackup(corrupted,password));
+assert.throws(()=>decryptBackup(Buffer.from('bad'),password));
+db.close();restored.close();
+console.log('M108 synthetic encrypted backup, authentication, tamper rejection and isolated SQLite restore passed');
