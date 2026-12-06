@@ -8,7 +8,7 @@ const load=async p=>import('data:text/javascript;base64,'+Buffer.from(ts.transpi
 const {secureResponse}=await load('src/lib/security-headers.ts');
 for(const status of [200,302,400,404,500]){
  const r=secureResponse(new Request('https://example.invalid/'),new Response(status===302?null:'test',{status,headers:{'Content-Type':'text/html','Set-Cookie':'sample=1; Secure; HttpOnly; SameSite=Strict'}}));
- assert.equal(r.status,status);assert.equal(r.headers.get('x-frame-options'),'DENY');assert.equal(r.headers.get('x-content-type-options'),'nosniff');assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);assert.match(r.headers.get('strict-transport-security'),/max-age=31536000/);assert.equal(r.headers.get('cache-control'),'no-store');assert.match(r.headers.get('set-cookie'),/HttpOnly/);
+ assert.equal(r.status,status);assert.equal(r.headers.get('x-frame-options'),'DENY');assert.equal(r.headers.get('x-content-type-options'),'nosniff');assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);assert.match(r.headers.get('content-security-policy'),/script-src-attr 'none'/);assert.match(r.headers.get('strict-transport-security'),/max-age=31536000/);assert.equal(r.headers.get('cache-control'),'no-store');assert.match(r.headers.get('set-cookie'),/HttpOnly/);
 }
 assert.equal(secureResponse(new Request('http://localhost/'),new Response('test')).headers.has('strict-transport-security'),false);
 const forbiddenName=/(?:^|\/)(?:\.env(?:\.[^/]+)?|\.dev\.vars(?:\.[^/]+)?|[^/]+\.(?:pem|key|p12|pfx)|[^/]+(?:\.backup\.sql|\.sql\.backup|-private-backup\.sql))$/i;
@@ -41,5 +41,5 @@ if(process.argv.includes('--inventory')){
  const candidates=Object.keys(manifest.dependencies??{}).filter(p=>!code.includes("'"+p+"'")&&!code.includes('"'+p+'"')&&!code.includes("'"+p+"/")&&!code.includes('"'+p+'/'));
  console.log('M105 direct dependency manual-review candidates: '+candidates.join(', '));
  const uploads=walk('src').filter(p=>/\.[jt]sx?$/.test(p)).filter(p=>/\.formData\s*\(|\b(?:File|Blob)\b|type\s*=\s*["']file["']/.test(source(p)));
- console.log('M107 potential upload/file handling modules (manual review required): '+uploads.length);
+ console.log('M107 potential upload/file handling modules (manual review required): '+uploads.length);for(const path of uploads)console.log('M107 candidate path: '+path);
 }

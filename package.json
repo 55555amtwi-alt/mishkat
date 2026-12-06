@@ -24,7 +24,8 @@
     "test:missing-recitation": "node scripts/test-missing-recitation.mjs",
     "test:appearance-offline": "node scripts/test-appearance-offline.mjs",
     "test:login-original-art": "node scripts/test-login-original-art.mjs",
-    "test:encrypted-backup": "node scripts/test-encrypted-backup.mjs"
+    "test:encrypted-backup": "node scripts/test-encrypted-backup.mjs",
+    "verify:live": "node scripts/verify-live-release.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.83.0",
