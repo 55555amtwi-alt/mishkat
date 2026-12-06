@@ -200,3 +200,26 @@ await assert.rejects(auth.actor(),/Unauthorized/);
 fixture.close();
 console.log('M103 server authorization: strict permissions, session identity, roles and cross-complex circle isolation passed');
 }
+
+// M103/M107: reject explicit cross-origin metadata even when another header suggests same origin.
+for(const headers of [
+ {'origin':'https://untrusted.example','referer':origin+'/?complex='+A},
+ {'origin':'null','x-mishkat-complex':A,'sec-fetch-site':'same-origin'},
+ {'sec-fetch-site':'cross-site','referer':origin+'/?complex='+A},
+ {'sec-fetch-site':'same-site','origin':origin,'x-mishkat-complex':A}
+])assert.equal(requestedScope(new Request(origin+'/_serverFn/test',{method:'POST',headers})),null);
+assert.equal(requestedScope(new Request(origin+'/_serverFn/test',{method:'POST',headers:{origin,'sec-fetch-site':'same-origin','x-mishkat-complex':A}})),A);
+{
+ const sqlSource=readFileSync(new URL('../src/lib/privacy-quota.server.ts',import.meta.url),'utf8');
+ const {privacyReservationSql}=await import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(sqlSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+ const fixture=new DatabaseSync(':memory:');
+ for(const scope of [A,B])for(const sql of schema)fixture.exec(scopeSql(sql,scope));
+ const add=(scope,person,id,now)=>fixture.prepare(scopeSql(privacyReservationSql,scope)).run(id,person,'access','synthetic',now,person,now-86400000).changes;
+ for(let i=0;i<5;i++)assert.equal(add(A,'one','a'+i,100000000),1);
+ assert.equal(add(A,'one','overflow',100000001),0);
+ assert.equal(add(A,'two','other',100000001),1);
+ assert.equal(add(B,'one','isolated',100000001),1);
+ assert.equal(add(A,'one','expired',200000000),1);
+ fixture.close();
+ console.log('M103/M107 conflicting origin guards and atomic scoped privacy request cap passed');
+}
