@@ -20,7 +20,7 @@ const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},f
 assert.ok(html.includes('aria-expanded="false"')&&html.includes('3 إشعار تطوير غير مقروء'));
 const src=readFileSync('src/components/MishkatAssistant.tsx','utf8'),route=readFileSync('src/routes/index.tsx','utf8');
 for(const token of ['useAssistantIconMotion(open)','aria-label={assistantLauncherLabel(open,unread)}','aria-expanded={open}','onClick={()=>setOpen(v=>!v)}','ref={assistantCue}','name={open?\'close\':\'book\'}','unread>0','developmentAlerts()','60000','if(document.hidden||running)return','assistantStatus()','developmentRequests()','askMishkat({data:{question:q,useAI:external}})','status.aiConfigured','status?.canRequest','status.owner','الموافقة لا تنشرها تلقائيًا'])assert.ok(src.includes(token),token);
-assert.ok(route.includes("user?.policyAccepted&&user.role!=='student'&&view!=='rolePreview'&&<MishkatAssistant key={user.complexId+':'+user.username}/>"));
+assert.ok(route.includes("!loading&&user?.policyAccepted&&user.role!=='student'&&<MishkatAssistant key={user.complexId+':'+user.username}/>"));
 const css=['src/mishkat.css','src/m94-assistant-icon.css'].map(p=>readFileSync(p,'utf8')).join('\n');
 const browser=await chromium.launch({headless:true});try{for(const width of [320,390,768,1024,1440]){
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
