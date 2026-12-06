@@ -48,6 +48,8 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M95 assistant window at phone, tablet and desktop sizes
+        run: node scripts/test-m95-assistant-window.mjs
       - name: Check M94 assistant icon at phone, tablet and desktop sizes
         run: node scripts/test-m94-assistant-icon.mjs
       - name: Check M93 system health at phone, tablet and desktop sizes
