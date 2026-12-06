@@ -1,0 +1,7 @@
+.mishkat .m99-install{display:grid;gap:12px;padding:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;min-width:0;text-align:start}
+.m99-install-heading{display:flex;gap:12px;align-items:center}
+.m99-install-heading img{object-fit:contain;flex:none}.m99-install-heading>div{display:grid;gap:3px;min-width:0}
+.m99-install-status,.m99-install-guide{padding:12px;border-radius:12px;background:var(--input);color:var(--ink);overflow-wrap:anywhere;line-height:1.6}
+.m99-install-guide p{margin:8px 0}.m99-install-guide[hidden]{display:none!important}
+.mishkat .m99-install-button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce),print{.m99-install-status{animation:none!important;transition:none!important;transform:none!important}}
