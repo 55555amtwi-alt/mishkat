@@ -1,4 +1,4 @@
-import {isRetiredMessageKind} from './retired-milestones';
+import {hasRetiredMilestoneText,isRetiredMessageKind} from './retired-milestones';
 import {dualDate} from './message-dates';
 const legacyMessageKinds=['followup','absence','late','excused','escape','exam','reminder','success','examAbsent','examFailed','dismissal','weekly','restore','general','suspension','suspensionExam','exitToday','exitChange'] as const;
 export type MessageKind=typeof legacyMessageKinds[number];
@@ -35,7 +35,7 @@ export function ensureMessageDate(body:string){const date=sentDate();return body
 export function renderMessage(template:string,values:Record<string,string>){return ensureMessageDate(template.replace(/\{\{([a-z]+)\}\}/g,(_,k:string)=>k==='sentdate'?sentDate():values[k]??'غير مسجل').replace(/\n{3,}/g,'\n\n').trim());}
 export const fieldLabels:Record<string,string>={student:'اسم الطالب',circle:'اسم الحلقة',period:'الفترة / التاريخ',attendance:'بيانات الحضور',memorization:'قسم الحفظ (يظهر حسب الحالة)',review:'قسم المراجعة (يظهر حسب الحالة)',nextmemorization:'الحفظ القادم',nextreview:'المراجعة القادمة',stage:'رقم المرحلية',date:'تاريخ الاختبار',range:'مقرر الاختبار',details:'تفاصيل الإشعار',eventday:'يوم التنبيه وتاريخه',exittime:'ساعة الخروج',sentdate:'تاريخ تجهيز الرسالة'};
 export function templateFields(body:string){return [...body.matchAll(/\{\{([a-z]+)\}\}/g)].map(m=>m[1]);}
-export function validTemplate(kind:MessageKind,body:string){const found=templateFields(body),expected=allowedFields[kind];return found.includes('student')&&found.every(v=>expected.includes(v))&&!/[{}]/.test(body.replace(/\{\{[a-z]+\}\}/g,''));}
+export function validTemplate(kind:MessageKind,body:string){const found=templateFields(body),expected=allowedFields[kind];return (isRetiredMessageKind(kind)||!hasRetiredMilestoneText(body))&&found.includes('student')&&found.every(v=>expected.includes(v))&&!/[{}]/.test(body.replace(/\{\{[a-z]+\}\}/g,''));}
 export function splitTemplate(body:string){return body.split(/(\{\{[a-z]+\}\})/);}
 
 // Remove legacy decoration and contact footer, preserving other customized wording.
