@@ -19,13 +19,20 @@ try{
   await page.evaluate(code=>{const exports={};new Function('exports','require',code)(exports,name=>{if(name==='./ui-motion')return {motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};throw Error(name)});let stop;const grid=document.querySelector('[data-m21-grid]');window.enter=()=>{stop?.();stop=exports.animateDashboardCards(grid)};window.cancel=()=>stop?.();},js);
   const grid=page.locator('[data-m21-grid]'),cards=grid.locator('article');
   for(const theme of ['light','dark']){
-   await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;document.documentElement.dataset.mishkatAppearance=t;window.fallback=false;window.enter();},theme);
-   await page.waitForFunction(()=>document.querySelector('[data-m21-grid]').dataset.m21Motion==='gsap');
-   assert.ok(await cards.evaluateAll(es=>es.every(e=>getComputedStyle(e).animationName==='none')));
-   const sample=await grid.evaluate(g=>{const a=[...g.children];return a.map(e=>Number(getComputedStyle(e).opacity));});assert.ok(sample.some(x=>x<1));
+   await page.evaluate(t=>{
+    document.querySelector('main').className='mishkat '+t;document.documentElement.dataset.mishkatAppearance=t;window.fallback=false;
+    const g=document.querySelector('[data-m21-grid]');
+    // Capture real inline animation samples in the browser rather than racing the short GSAP tween across separate protocol calls.
+    window.m21Observer?.disconnect();window.m21Observed={started:false,interpolated:false,noCssAnimation:true};
+    const capture=()=>{if(g.dataset.m21Motion!=='gsap')return;const styles=[...g.children].map(e=>getComputedStyle(e));window.m21Observed.started=true;window.m21Observed.interpolated ||= styles.some(s=>Number(s.opacity)>0&&Number(s.opacity)<1);window.m21Observed.noCssAnimation &&= styles.every(s=>s.animationName==='none');};
+    window.m21Observer=new MutationObserver(capture);window.m21Observer.observe(g,{attributes:true,subtree:true,attributeFilter:['style','data-m21-motion']});window.enter();capture();
+   },theme);
+   await page.waitForFunction(()=>window.m21Observed.started&&window.m21Observed.interpolated);
+   const sample=await page.evaluate(()=>({...window.m21Observed}));assert.ok(sample.started&&sample.interpolated&&sample.noCssAnimation,'M21 must observe actual GSAP opacity interpolation without CSS animation');
    await cards.nth(0).locator('strong').evaluate(e=>e.textContent='99');
    assert.equal(await cards.nth(0).locator('strong').textContent(),'99');
    await page.waitForFunction(()=>!document.querySelector('[data-m21-grid]').dataset.m21Motion);
+   await page.evaluate(()=>window.m21Observer?.disconnect());
    assert.ok(await cards.evaluateAll(es=>es.every(e=>{const r=e.getBoundingClientRect();return !e.style.transform&&!e.style.opacity&&r.left>=-1&&r.right<=innerWidth+1;})));
    assert.deepEqual(await cards.evaluateAll(es=>es.map(e=>e.dataset.id)),['0','1','2','3','4','5']);
    await page.evaluate(()=>{window.enter();window.cancel()});assert.equal(await grid.getAttribute('data-m21-motion'),null);
