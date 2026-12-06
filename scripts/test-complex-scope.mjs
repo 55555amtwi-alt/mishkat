@@ -90,3 +90,48 @@ for(const [org,document,phone] of [[A,'DEMO-A','PHONE-A'],[B,'DEMO-B','PHONE-B']
 }
 console.log('Main profile recovery and minimal transfer isolation checked');
 db.close();console.log('Complex schema, routing, account, session and report isolation tests passed.');
+
+{
+// M103: execute the real server role and circle authorization functions with isolated synthetic SQL tables.
+const fixture=new DatabaseSync(':memory:');
+const A1='c_1111111111111111',B1='c_2222222222222222';
+for(const scope of [A1,B1])for(const sql of schema)fixture.exec(scopeSql(sql,scope));
+const roster="INSERT INTO mishkat_roster(id,username,full_name,role,permissions,circle_id,salt,verifier,created) VALUES(?,?,?,?,?,?,?,?,?)";
+const today='2026-12-06';
+for(const scope of [A1,B1]){
+ fixture.prepare(scopeSql(roster,scope)).run('staff','same-user','Synthetic',scope===A1?'supervisor':'teacher',scope===A1?'["attendance"]':'[]',null,'salt','hash',0);
+ fixture.prepare(scopeSql('INSERT INTO mishkat_classes VALUES(?,?,?,?)',scope)).run('same-circle','Synthetic',scope===A1?'other':'staff',0);
+}
+const authSource=readFileSync(new URL('../src/lib/attendance.server.ts',import.meta.url),'utf8').replace(/^import .*;$/gm,'').replace(/^export \{ownerName\} from .*;$/gm,'');
+const stubs="const ownerName='reserved-owner'; const saudiToday=()=> '2026-12-06'; let ctx; export const setContext=x=>ctx=x; const account=async()=>ctx.account; const database=()=>ctx.db;\n";
+const authJs=ts.transpileModule(stubs+authSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const auth=await import('data:text/javascript;base64,'+Buffer.from(authJs).toString('base64'));
+const setup=(scope,account)=>auth.setContext({account,db:{prepare(sql){return {bind(...args){return {async first(){return fixture.prepare(scopeSql(sql,scope)).get(...args)??null}}}}}}});
+const session={username:'same-user',person:'staff'};
+setup(A1,session);
+const supervisor=await auth.actor();
+assert.equal(auth.permit(supervisor,'attendance'),true);
+assert.equal(auth.permit(supervisor,'accounts'),false);
+assert.equal(await auth.mayRecord(supervisor,'same-circle',today),true);
+for(const permissions of ['"attendance"','{"attendance":true}','[1,"attendance"]','null','not json']){
+ assert.equal(auth.permit({...supervisor,permissions},'attendance'),false);
+}
+setup(A1,{...session,person:'different-id'});
+await assert.rejects(auth.actor(),/Unauthorized/);
+setup(B1,session);
+const teacher=await auth.actor();
+assert.equal(teacher.role,'teacher');
+assert.equal(auth.permit({...teacher,permissions:'["accounts"]'},'accounts'),false);
+assert.equal(await auth.mayRecord(teacher,'same-circle',today),true);
+assert.equal(await auth.mayRecord(teacher,'same-circle','2026-12-05'),false);
+assert.equal(await auth.mayRecord(teacher,'nonexistent',today),false);
+fixture.prepare(scopeSql('UPDATE mishkat_classes SET teacher_id=? WHERE id=?',B1)).run('other','same-circle');
+assert.equal(await auth.mayRecord(teacher,'same-circle',today),false);
+assert.equal(await auth.mayRecord({...teacher,role:'student'},'same-circle',today),false);
+setup(B1,null);
+await assert.rejects(auth.actor(),/Unauthorized/);
+setup(B1,{username:'reserved-owner',person:'staff'});
+await assert.rejects(auth.actor(),/Unauthorized/);
+fixture.close();
+console.log('M103 server authorization: strict permissions, session identity, roles and cross-complex circle isolation passed');
+}

@@ -6,11 +6,15 @@ export type Role='owner'|'supervisor'|'teacher'|'student';
 export type Staff={id:string;username:string;full_name:string;role:Role;permissions:string;circle_id:string|null};
 export async function actor():Promise<Staff>{
  const a=await account();if(!a)throw Error('Unauthorized');
- if(a.username===ownerName)return {id:'owner',username:a.username,full_name:'خالد',role:'owner',permissions:'[]',circle_id:null};
- const r=await database().prepare('SELECT id,username,full_name,role,permissions,circle_id FROM mishkat_roster WHERE username=?').bind(a.username).first<Staff>();
- if(!r)throw Error('Unauthorized');return r;
+ if(a.username===ownerName&&a.person==='owner')return {id:'owner',username:a.username,full_name:'خالد',role:'owner',permissions:'[]',circle_id:null};
+ const r=await database().prepare('SELECT id,username,full_name,role,permissions,circle_id FROM mishkat_roster WHERE username=? AND id=?').bind(a.username,a.person).first<Staff>();
+ if(!r||!['supervisor','teacher','student'].includes(r.role)||r.id==='owner'||r.username===ownerName)throw Error('Unauthorized');return {...r,permissions:JSON.stringify(parsePermissions(r.permissions))};
 }
-export function permit(a:Staff,p:string){return a.role==='owner'||(a.role==='supervisor'&&JSON.parse(a.permissions).includes(p));}
+// Reject malformed or non-array persisted permissions; never grant from string substrings.
+export function parsePermissions(value:string):string[]{
+ try{const parsed:unknown=JSON.parse(value);return Array.isArray(parsed)&&parsed.every(p=>typeof p==='string')?parsed:[];}catch{return [];}
+}
+export function permit(a:Staff,p:string){return a.role==='owner'||(a.role==='supervisor'&&parsePermissions(a.permissions).includes(p));}
 export async function mayRecord(a:Staff,circle:string,day=saudiToday()){
  if(a.role==='teacher'&&day!==saudiToday())return false;
  const db=database(),c=await db.prepare('SELECT id,teacher_id FROM mishkat_classes WHERE id=?').bind(circle).first<{id:string;teacher_id:string|null}>();
