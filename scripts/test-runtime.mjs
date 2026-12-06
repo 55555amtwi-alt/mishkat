@@ -22,6 +22,9 @@ try {
     }
   }
   console.log('M101 sensitive configuration and repository paths: 16 HTTP checks passed');
+  for(const [name,value] of [['x-frame-options','DENY'],['x-content-type-options','nosniff'],['referrer-policy','same-origin']])if(res.headers.get(name)!==value)throw Error('M104 header missing: '+name);
+  if(!res.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"))throw Error('M104 frame policy missing');
+  console.log('M104 built Worker baseline headers passed');
   const html=await res.text();
   if(!res.ok || !html.includes('جارٍ التحميل') || html.includes('تعذر تحميل الصفحة') || html.includes("This page didn't load")){
     throw new Error('Homepage smoke test failed: HTTP '+res.status+'; expected initial Mishkat interface not present');
