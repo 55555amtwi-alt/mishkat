@@ -51,6 +51,8 @@ jobs:
       - name: Check M16 account menu disclosure at phone and desktop sizes
         if: success()
         run: node scripts/test-m16-account-menu.mjs
+      - name: Check M100 footer at phone, tablet and desktop sizes
+        run: node scripts/test-m100-footer.mjs
       - name: Check M99 install interface at phone, tablet and desktop sizes
         run: node scripts/test-m99-install-app.mjs
       - name: Check M98 connectivity notice at phone, tablet and desktop sizes
