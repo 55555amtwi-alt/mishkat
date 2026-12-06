@@ -5,6 +5,18 @@ import {spawnSync} from 'node:child_process';
 import ts from 'typescript';
 const source=p=>readFileSync(p,'utf8');
 const load=async p=>import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(source(p),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText).toString('base64'));
+
+const {safeCsvCell}=await load('src/lib/safe-csv.ts');
+for(const value of ['=1+1','+1','-1','@SUM(1)','  =1','\tname','\rname','\nname','\u200b=1','\uFEFF+1','＝1','＠SUM(1)']){
+ assert.equal(safeCsvCell(value),'"'+ "'" +value.replaceAll('"','""')+'"');
+}
+assert.equal(safeCsvCell('طالب، "أحمد"'),'"طالب، ""أحمد"""');
+assert.equal(safeCsvCell(-12),'"-12"');
+assert.equal(safeCsvCell(null),'""');
+assert.equal(safeCsvCell('اسم الطالب'),'"اسم الطالب"');
+for(const p of ['src/components/ReportsPanel.tsx','src/components/MissingRecitationReport.tsx'])assert.ok(source(p).includes('safeCsvCell as safe'));
+console.log('M107 CSV formula guard: both report exports, whitespace, control and fullwidth prefixes tested');
+
 const {secureResponse}=await load('src/lib/security-headers.ts');
 for(const status of [200,302,400,404,500]){
  const r=secureResponse(new Request('https://example.invalid/'),new Response(status===302?null:'test',{status,headers:{'Content-Type':'text/html','Set-Cookie':'sample=1; Secure; HttpOnly; SameSite=Strict'}}));
