@@ -1,0 +1,2 @@
+# M99 — Install interface
+Browser-confirmed installation only, acceptance is not confirmation. Native prompt is single-flight across views; manual Android/iOS instructions; no automatic prompt or reload. Existing service worker and update behavior preserved. GSAP/WAAPI short state cue, reduced motion and cleanup. Synthetic SSR/static and five-width/two-theme tests; no physical device install verification.
