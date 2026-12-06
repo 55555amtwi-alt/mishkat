@@ -9,6 +9,12 @@ const startHandler = createStartHandler(defaultStreamHandler);
 export default createServerEntry({
   async fetch(request, opts) {
     try {
+      // M101: deny requests for deployment secrets and repository metadata.
+      let protectedPath=new URL(request.url).pathname;
+      try {
+        for(let i=0;i<4;i++){const decoded=decodeURIComponent(protectedPath);if(decoded===protectedPath)break;protectedPath=decoded;}
+      } catch {return new Response(null,{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});}
+      if(protectedPath.replace(/\\/g,'/').split('/').some(part=>/^(?:\.git|\.env(?:\..*)?|\.dev\.vars(?:\..*)?)$/i.test(part))||/%[0-9a-f]{2}/i.test(protectedPath))return new Response(null,{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
       if((env as {MISHKAT_ENVIRONMENT?:string}).MISHKAT_ENVIRONMENT!=='preview')return new Response('Preview configuration missing',{status:503,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
       const previewUrl=new URL(request.url);
       if(previewUrl.pathname==='/preview-message-disabled')return new Response(request.method==='HEAD'?null:'بيئة اختبار — الإرسال الخارجي متوقف',{headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
