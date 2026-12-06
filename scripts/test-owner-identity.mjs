@@ -27,3 +27,34 @@ const {validLoginCode,phoneLoginCode}=await import('data:text/javascript;base64,
 assert.equal(validLoginCode('student','1234567890'),true);assert.equal(validLoginCode('student','123456789A'),false);assert.equal(validLoginCode('teacher','Ab12345678'),true);assert.equal(validLoginCode('supervisor','Ab1234567!'),false);assert.equal(validLoginCode('teacher','123456789'),false);assert.equal(phoneLoginCode('+966501234567'),'966501234567');
 
 assert.ok(source('src/lib/attendance.functions.ts').includes('const loginCode=phoneLoginCode(x.phone);'));assert.ok(!source('src/components/AttendancePanel.tsx').includes('رمز الدخول المخصص (اختياري)'));
+
+
+{
+// M102: execute the real reservation SQL against SQLite, D1's SQL engine.
+const {DatabaseSync}=await import('node:sqlite');
+const sqlDb=new DatabaseSync(':memory:');
+sqlDb.exec('CREATE TABLE mishkat_attempts(id TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires INTEGER NOT NULL)');
+const d1={prepare(sql){return {bind(...args){return {async first(){return sqlDb.prepare(sql).get(...args)??null},async run(){return sqlDb.prepare(sql).run(...args)}}}}}};
+const js=ts.transpileModule(source('src/lib/login-attempts.server.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const {reserveLoginAttempt,clearLoginReservation}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const now=1000000;
+const results=await Promise.all(Array.from({length:32},()=>reserveLoginAttempt(d1,'a',now)));
+assert.equal(results.filter(Boolean).length,8);
+assert.deepEqual(results.filter(Boolean).map(r=>r.attempts),[1,2,3,4,5,6,7,8]);
+assert.equal(await reserveLoginAttempt(d1,'a',now+899999),null);
+assert.equal((await reserveLoginAttempt(d1,'b',now)).attempts,1);
+await clearLoginReservation(d1,'a',results[0]);
+assert.equal(await reserveLoginAttempt(d1,'a',now+1),null);
+const fresh=await reserveLoginAttempt(d1,'a',now+900000);
+assert.equal(fresh.attempts,1);
+await clearLoginReservation(d1,'a',results[7]);
+assert.equal((await reserveLoginAttempt(d1,'a',now+900001)).attempts,2);
+const last=await reserveLoginAttempt(d1,'a',now+900002);
+await clearLoginReservation(d1,'a',last);
+assert.equal((await reserveLoginAttempt(d1,'a',now+900003)).attempts,1);
+const auth=source('src/lib/mishkat.server.ts');
+assert.ok(auth.indexOf('await reserveLoginAttempt(db,key,now)')<auth.indexOf('const all=await complexes(),configured='));
+assert.ok(auth.indexOf('await clearLoginReservation(db,key,reservation)')>auth.indexOf('if(!active.length)'));
+sqlDb.close();
+console.log('M102 atomic login reservation, expiry, isolation and stale-clear checks passed');
+}
