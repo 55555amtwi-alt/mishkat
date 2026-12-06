@@ -7,7 +7,7 @@ const id=z.string().min(1).max(100);
 async function access(){const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await ensureSecurity();return database();}
 const legacySupervisorNotice="(EXISTS(SELECT 1 FROM mishkat_roster r WHERE r.id=n.created_by AND r.role='supervisor') OR EXISTS(SELECT 1 FROM mishkat_admin_audit l JOIN mishkat_audit_details v ON v.audit_id=l.id WHERE l.actor_id=n.created_by AND l.action='publishSiteNotice' AND v.actor_role IN ('supervisor','director')))";
 const ownerWindow="CAST(strftime('%s','now') AS INTEGER)*1000-2592000000";
-const supervisorNotice="("+legacySupervisorNotice+" OR (n.created_by='owner' AND n.created_at>"+ownerWindow+"))";
+const supervisorNotice="("+legacySupervisorNotice+" OR (n.created_by='owner' AND n.created_at>"+ownerWindow+")) AND n.title NOT LIKE '%مرحلي%' AND n.body NOT LIKE '%مرحلي%'";
 const currentValue="CASE WHEN j.id LIKE 'lines-%' THEN (SELECT v.after_value FROM mishkat_workload_changes v WHERE v.student_id=j.student_id AND v.kind=j.kind AND v.id LIKE 'lines-%' AND v.reverted_at IS NULL ORDER BY v.seq DESC LIMIT 1) ELSE CASE j.kind WHEN 'memorization' THEN (SELECT memorization_pages FROM mishkat_workload WHERE student_id=j.student_id) ELSE (SELECT pages FROM mishkat_review_workload WHERE student_id=j.student_id) END END";
 const canRevert="j.id NOT LIKE 'lines-init-%' AND j.reverted_at IS NULL AND (j.actor_role='supervisor' OR (j.actor_role='owner' AND j.created_at>"+ownerWindow+")) AND EXISTS(SELECT 1 FROM mishkat_roster r WHERE r.id=j.student_id AND r.role='student') AND NOT EXISTS(SELECT 1 FROM mishkat_workload_changes later WHERE later.student_id=j.student_id AND later.kind=j.kind AND later.seq>j.seq AND later.reverted_at IS NULL) AND ("+currentValue+") IS j.after_value";
 type Change={id:string;actor_id:string;actor_name:string;title:string;at:number;kind:'workload'|'notice';before_value:number|null;after_value:number|null;can_undo:number;undone:number};
@@ -38,6 +38,6 @@ export const undoSupervisorChange=createServerFn({method:'POST'}).validator(z.ob
  if(row)await audit('owner','revertWorkload',row.student_id,{detail:'استعادة التكليف السابق · '+row.actor_name+' · '+row.kind});return true;
 });
 export const restoreRetractedNotice=createServerFn({method:'POST'}).validator(id).handler(async({data:notice})=>{
- const d=await access(),r=await d.prepare("DELETE FROM mishkat_notice_retractions WHERE notice_id=? AND EXISTS(SELECT 1 FROM mishkat_site_notices n WHERE n.id=? AND ("+legacySupervisorNotice+" OR (n.created_by='owner' AND mishkat_notice_retractions.retracted_at>"+ownerWindow+")))").bind(notice,notice).run();
+ const d=await access(),r=await d.prepare("DELETE FROM mishkat_notice_retractions WHERE notice_id=? AND EXISTS(SELECT 1 FROM mishkat_site_notices n WHERE n.id=? AND n.title NOT LIKE '%مرحلي%' AND n.body NOT LIKE '%مرحلي%' AND ("+legacySupervisorNotice+" OR (n.created_by='owner' AND mishkat_notice_retractions.retracted_at>"+ownerWindow+")))").bind(notice,notice).run();
  if(r.meta.changes)await audit('owner','restoreSiteNotice',notice);return !!r.meta.changes;
 });
