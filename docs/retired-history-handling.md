@@ -3,3 +3,5 @@ The active application excludes retired exam records and templates. Old audit ro
 
 
 Retirement reporting boundary: 2026-12-06 (Saudi calendar date of owner-directed retirement, not a verified deployment timestamp). Earlier saved no-recitation records keep their historical exemption; on and after this date old milestone rows, including open-ended ones, cannot suppress ordinary explicitly saved memorization omissions in missing-recitation reports or operational risk signals. Review and absence behavior and stored records are unchanged. Regression tests cover both sides of the boundary.
+
+Active custom templates with the known Arabic milestone stem (including common diacritics/tatweel variants) fall back to their ordinary defaults and cannot be saved unchanged. Historical daily-report body display uses a neutral placeholder for matching text, retaining all original database rows and delivery metadata. This is a conservative text guard, not semantic classification or erasure; a mixed historical report may have its entire body masked in active views. Provider backups remain unchanged.
