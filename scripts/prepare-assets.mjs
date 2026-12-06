@@ -22,6 +22,7 @@ function hashDir(relative){for(const item of readdirSync(new URL(relative+'/',ro
 for(const dir of ['src','scripts','migrations','public','data'])hashDir(dir);
 for(const p of ['public/sw.js','public/manifest.webmanifest','package.json','wrangler.jsonc'])hash.update(readFileSync(new URL(p,root)));
 const version=hash.digest('hex').slice(0,20);
+console.log('M109 expected build content hash: '+version);
 writeFileSync(new URL('../src/lib/build-version.generated.ts',import.meta.url),'export const buildVersion='+JSON.stringify(version)+';\n');
 writeFileSync(new URL('../public/app-version.json',import.meta.url),JSON.stringify({version}));
 // Crisp petrol icon, drawn independently of legacy blue raster; safe inset for launchers.
