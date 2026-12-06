@@ -10,7 +10,9 @@ for(const result of [null,'passed','failed','absent'])for(const kind of ['exam',
 }
 assert.equal(matchesPrivateExam('success',{exam_day:today,result:'passed',result_day:'2026-11-29'},today),false);
 assert.equal(matchesPrivateExam('exam',{exam_day:'2026-11-27',result:null,result_day:null},today),false);
-const permitSource=source('src/lib/attendance.server.ts').match(/export function permit[^\n]*/)[0];
+const authorizationSource=source('src/lib/attendance.server.ts');
+const permitSource=authorizationSource.slice(authorizationSource.indexOf('export function parsePermissions('),authorizationSource.indexOf('export async function mayRecord('));
+assert.ok(permitSource.includes('export function permit('));
 const permitJS=ts.transpileModule(permitSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
 const {permit}=await import('data:text/javascript;base64,'+Buffer.from(permitJS).toString('base64'));
 for(const [role,permissions,expected] of [['owner',[],true],['teacher',['milestoneMessages'],false],['student',['milestoneMessages'],false],['supervisor',['attendance'],false],['supervisor',['milestones'],false],['supervisor',['milestoneMessages'],true]])assert.equal(permit({role,permissions:JSON.stringify(permissions)},'milestoneMessages'),expected);
