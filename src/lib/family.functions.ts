@@ -1,3 +1,4 @@
+import {visibleHistoricalReportBody} from './retired-milestones';
 import {createServerFn} from '@tanstack/react-start';
 import {actor} from './attendance.server';
 import {database} from './mishkat.server';
@@ -12,5 +13,5 @@ export const familyOverview=createServerFn({method:'GET'}).handler(async()=>{
  d.prepare("SELECT COALESCE((SELECT j.after_value FROM mishkat_workload_changes j WHERE j.student_id=r.id AND j.kind='memorization' AND j.id LIKE 'lines-%' AND j.reverted_at IS NULL ORDER BY j.seq DESC LIMIT 1),w.memorization_pages*15,30) mem,COALESCE((SELECT j.after_value FROM mishkat_workload_changes j WHERE j.student_id=r.id AND j.kind='review' AND j.id LIKE 'lines-%' AND j.reverted_at IS NULL ORDER BY j.seq DESC LIMIT 1),rw.pages*15,30) review FROM mishkat_roster r LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_review_workload rw ON rw.student_id=r.id WHERE r.id=?").bind(a.id).first<{mem:number;review:number}>(),
  d.prepare("SELECT body,day,finished_at FROM mishkat_daily_report_history WHERE student_id=? AND status='confirmed' AND body NOT LIKE '%مرحلي%' ORDER BY finished_at DESC LIMIT 1").bind(a.id).first<{body:string;day:string;finished_at:number}>()]);
  const summary=await d.prepare("SELECT COUNT(*) total,COALESCE(SUM(state IN ('حاضر','متأخر','مستأذن')),0) present,COALESCE(SUM(state='غائب'),0) absent FROM (SELECT a.state,ROW_NUMBER() OVER(PARTITION BY a.day ORDER BY s.saved_at DESC,a.circle_id DESC) rn FROM mishkat_attendance a JOIN mishkat_attendance_days s ON s.circle_id=a.circle_id AND s.day=a.day AND s.saved_at>0 WHERE a.student_id=?) WHERE rn=1").bind(a.id).first<{total:number;present:number;absent:number}>();
- return {name:a.full_name,attendance:attendance.results,recitations:recitations.results,details,plan,workload,report,summary};
+ return {name:a.full_name,attendance:attendance.results,recitations:recitations.results,details,plan,workload,report:report?{...report,body:visibleHistoricalReportBody(report.body)}:null,summary};
 });
