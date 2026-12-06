@@ -1,0 +1,2 @@
+# M100 — Footer and developer credit
+Keep existing policy content, version, copyright, credit, contact and environment-specific restrictions unchanged. Responsive RTL footer, keyboard focus and 44px controls. Animate only the existing developer credit on first visible intersection; GSAP/WAAPI, no loops, reduced motion and cleanup. Synthetic SSR/Chromium checks at five widths and both themes. No privacy request, external contact or real deployment verification.
