@@ -19,7 +19,7 @@ for(const [role,permissions,expected] of [['owner',[],false],['teacher',['milest
 assert.ok(source('src/lib/private-messages.functions.ts').includes("isPrivateExamKind(x.kind)?!permit(a,'milestoneMessages')"));
 for(const fn of ['confirmExamNotice','prepareExamNotice','saveExamDraft']){const part=source('src/lib/milestone-exams.functions.ts').split('export const '+fn+'=')[1];assert.ok(part.slice(0,350).includes('await noticeAccess()'));}
 const retired=ts.transpileModule(source('src/lib/retired-milestones.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
-const {rejectRetiredMilestones,isRetiredMessageKind}=await import('data:text/javascript;base64,'+Buffer.from(retired).toString('base64'));
+const {rejectRetiredMilestones,isRetiredMessageKind,hasRetiredMilestoneText,visibleHistoricalReportBody}=await import('data:text/javascript;base64,'+Buffer.from(retired).toString('base64'));
 assert.throws(()=>rejectRetiredMilestones(),/Feature retired/);
 for(const kind of ['exam','reminder','success','examAbsent','examFailed','suspensionExam'])assert.ok(isRetiredMessageKind(kind));
 for(const kind of ['followup','absence','late','excused','escape','general'])assert.ok(!isRetiredMessageKind(kind));
@@ -30,3 +30,13 @@ for(const fn of ['milestoneView','assignMilestone','finishMilestone'])assert.ok(
 assert.ok(source('src/lib/operation-history.server.ts').includes("p.kind IN ('milestones','examSchedule','examResult','examDraft')"));
 assert.ok(source('src/lib/trash.server.ts').includes("!['mishkat_milestones','mishkat_milestone_exams','mishkat_exam_results','mishkat_exam_notice_drafts'].includes(s.table)"));
 console.log('Retirement: all roles denied milestone messages, normal workload preserved, old RPC/undo/trash guards checked');
+
+for(const body of ['اختبار المرحلية','المرحليات','المَرْحَلِيَّة','المرحلـية']){assert.ok(hasRetiredMilestoneText(body));assert.ok(!hasRetiredMilestoneText(visibleHistoricalReportBody(body)));assert.notEqual(visibleHistoricalReportBody(body),body);}
+const ordinary='الحفظ والمراجعة اليومية';assert.equal(hasRetiredMilestoneText(ordinary),false);assert.equal(visibleHistoricalReportBody(ordinary),ordinary);
+const templateJS=ts.transpileModule(source('src/lib/message-templates.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
+const templateModule={exports:{}};new Function('exports','require','module',templateJS)(templateModule.exports,name=>{if(name==='./retired-milestones')return {hasRetiredMilestoneText,isRetiredMessageKind};if(name==='./message-dates')return {dualDate:()=>''};throw Error(name);},templateModule);
+const {validTemplate,withCircleVariable,defaults}=templateModule.exports;
+const legacy='{{student}} اختبار المرحلية';const routine='{{student}} متابعة الحفظ والمراجعة';
+assert.equal(validTemplate('followup',legacy),false);assert.equal(withCircleVariable('followup',legacy),defaults.followup);assert.equal(validTemplate('followup',routine),true);assert.equal(withCircleVariable('followup',routine),routine);
+assert.ok(source('src/lib/daily-report.functions.ts').includes('body:visibleHistoricalReportBody(h.body)'));
+console.log('Historical body masking and active template fallback passed');
