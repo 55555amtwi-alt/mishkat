@@ -58,3 +58,39 @@ assert.ok(auth.indexOf('await clearLoginReservation(db,key,reservation)')>auth.i
 sqlDb.close();
 console.log('M102 atomic login reservation, expiry, isolation and stale-clear checks passed');
 }
+
+{
+// M102: a revoked source session must never be recreated by a late complex switch.
+const {DatabaseSync}=await import('node:sqlite');
+const db=new DatabaseSync(':memory:');
+for(const p of ['a','b']){
+ db.exec('CREATE TABLE '+p+'_sessions(id TEXT PRIMARY KEY,username TEXT NOT NULL,expires INTEGER NOT NULL); CREATE TABLE '+p+'_mfa(session_id TEXT PRIMARY KEY,expires INTEGER NOT NULL,secret_tag TEXT NOT NULL)');
+}
+const js=ts.transpileModule(source('src/lib/login-attempts.server.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const {ownerTransferSql}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const now=1000,expires=2000,tag='test-tag';
+const q=ownerTransferSql('a_sessions','b_sessions','a_mfa','b_mfa',true);
+const args=['token','owner',now,now,tag];
+const transfer=()=>{db.exec('BEGIN');try{const result=db.prepare(q.session).run(expires,...args);db.prepare(q.marker).run(expires,tag,...args,now);db.exec('COMMIT');return Number(result.changes)}catch(e){db.exec('ROLLBACK');throw e}};
+db.prepare('INSERT INTO a_sessions VALUES(?,?,?)').run('token','owner',expires);
+assert.equal(transfer(),0,'missing MFA marker');
+db.prepare('INSERT INTO a_mfa VALUES(?,?,?)').run('token',expires,'wrong-tag');
+assert.equal(transfer(),0,'stale MFA tag');
+db.prepare('UPDATE a_mfa SET secret_tag=?').run(tag);
+assert.equal(transfer(),1);
+assert.equal(db.prepare('SELECT COUNT(*) n FROM b_mfa').get().n,1);
+db.exec('DELETE FROM a_sessions; DELETE FROM a_mfa; DELETE FROM b_sessions; DELETE FROM b_mfa');
+assert.equal(transfer(),0,'late switch after logout');
+assert.equal(db.prepare('SELECT COUNT(*) n FROM b_sessions').get().n,0);
+assert.equal(db.prepare('SELECT COUNT(*) n FROM b_mfa').get().n,0);
+db.prepare('INSERT INTO a_sessions VALUES(?,?,?)').run('token','owner',now);
+assert.equal(transfer(),0,'expired source');
+const noMfa=ownerTransferSql('a_sessions','b_sessions','a_mfa','b_mfa',false);
+db.prepare('UPDATE a_sessions SET expires=?').run(expires);
+assert.equal(Number(db.prepare(noMfa.session).run(expires,'token','owner',now).changes),1);
+const auth=source('src/lib/mishkat.server.ts');
+assert.ok(auth.includes('ownerTransferSql('));
+assert.ok(auth.includes('await globalDatabase().batch(writes)'));
+db.close();
+console.log('M102 owner session transfer: MFA tag, expiry and revocation guards passed');
+}
