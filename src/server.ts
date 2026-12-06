@@ -1,3 +1,4 @@
+import {secureResponse} from './lib/security-headers';
 import {publicPage,publicPaths} from './lib/public-seo';
 import {env} from 'cloudflare:workers';
 import {readPalette,readLayout} from './lib/palette-store.server';
@@ -9,6 +10,7 @@ import { createServerEntry } from '@tanstack/react-start/server-entry';
 const startHandler = createStartHandler(defaultStreamHandler);
 export default createServerEntry({
   async fetch(request, opts) {
+    const handle=async()=>{
     try {
       // M101: deny requests for deployment secrets and repository metadata.
       let protectedPath=new URL(request.url).pathname;
@@ -38,12 +40,12 @@ export default createServerEntry({
       if(html&&!rpc&&request.method==='GET'){let palette=defaultPalette,layout='classic';try{palette=await readPalette(scope);layout=await readLayout(scope);}catch{ /* Public home remains available during storage outages. */ }let markup=await output.text();markup=markup.replace(/<head(?:\s[^>]*)?>/i,head=>head+'<script>document.documentElement.dataset.mishkatPalette='+JSON.stringify(palette)+';document.documentElement.dataset.mishkatLayout='+JSON.stringify(layout)+'</script>');if(publicHome&&token&&/^[A-Za-z0-9_-]{10,250}$/.test(token))markup=markup.replace('</head>','<meta name="google-site-verification" content="'+token+'"></head>');headers.delete('Content-Length');headers.set('Cache-Control','no-store');return new Response(markup,{status:response.status,statusText:response.statusText,headers});}
       return output;
     } catch (error) {
-      if (error instanceof Error) {
-        console.error('Mishkat runtime:', error.name, error.message, error.stack);
-      } else {
-        console.error('Mishkat runtime: non-Error thrown');
-      }
-      return handleStartError(error);
+      // M107: do not print exception messages, stack traces or request contents.
+      console.error('Mishkat runtime: request failed');
+      const handled=await handleStartError(error);
+      return handled.status<500?handled:new Response('Internal server error',{status:500,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8'}});
     }
+    };
+    return secureResponse(request,await handle());
   },
 });
