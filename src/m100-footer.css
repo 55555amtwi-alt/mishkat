@@ -1,0 +1,9 @@
+/* M100: keep the footer, policy controls and developer credit readable at all sizes. */
+.mishkat .m100-footer{width:min(100%,1000px);box-sizing:border-box;min-width:0;padding-inline:clamp(12px,3vw,24px);padding-block-end:calc(24px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.mishkat .m100-footer .policy-links{max-width:100%;gap:8px;align-items:stretch}
+.mishkat .m100-footer .policy-links button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.mishkat .m100-footer .footer-whatsapp{min-height:44px;max-width:100%}
+.mishkat .m100-footer .designer-signature{max-width:100%;gap:clamp(5px,2vw,12px);align-items:center}
+.mishkat .m100-footer .designer-credit{font-size:clamp(1.25rem,5vw,1.85rem);white-space:normal;overflow-wrap:anywhere}
+.mishkat .m100-footer :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce),print{.m100-footer .designer-signature{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
