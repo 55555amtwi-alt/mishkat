@@ -19,3 +19,8 @@ public/assets/mishkat-petrol-v2-*.png
 *.key
 *.p12
 *.pfx
+
+# Never commit operational backups or encrypted backup containers
+*.mishkat-enc
+*.backup.enc
+mishkat-private-backup*.sql
