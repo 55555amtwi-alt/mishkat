@@ -1,3 +1,4 @@
+import type {D1Database} from '@cloudflare/workers-types';
 // Reserve a request before password/TOTP verification, atomically in D1.
 export type LoginReservation={attempts:number;expires:number};
 export async function reserveLoginAttempt(db:D1Database,key:string,now:number){
