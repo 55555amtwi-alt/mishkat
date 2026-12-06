@@ -298,6 +298,11 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - name: Security inventory and dependency provenance
         run: node scripts/test-security-batch.mjs --inventory
+      - name: Historical secret scan and synthetic acceptance tests
+        run: |
+          node scripts/test-secret-history.mjs
+          node scripts/test-verify-live-release.mjs
+          node scripts/scan-secret-history.mjs
       - name: Production dependency high and critical audit
         if: success() || failure()
         run: npm audit --omit=dev --audit-level=high
