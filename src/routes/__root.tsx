@@ -2,6 +2,7 @@ import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
 import {Outlet,createRootRouteWithContext,HeadContent,Scripts} from '@tanstack/react-router';
 import type {ReactNode} from 'react';
 import {appearanceBootstrap,appearanceMetaBootstrap} from '../lib/appearance';
+import {ConnectivityNotice} from '../components/ConnectivityNotice';
 import {PwaRegistration} from '../components/InstallApp';
 import css from '../styles.css?url';
 export const Route=createRootRouteWithContext<{queryClient:QueryClient}>()({
@@ -11,4 +12,4 @@ export const Route=createRootRouteWithContext<{queryClient:QueryClient}>()({
  errorComponent:()=> <main className="fallback"><h1>تعذر تحميل الصفحة</h1><a href="/">إعادة المحاولة</a></main>
 });
 function Shell({children}:{children:ReactNode}){return <html lang="ar" dir="rtl" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:appearanceBootstrap}}/><HeadContent/><script dangerouslySetInnerHTML={{__html:appearanceMetaBootstrap}}/></head><body>{children}<Scripts/></body></html>}
-function Root(){const {queryClient}=Route.useRouteContext();return <QueryClientProvider client={queryClient}><PwaRegistration/><Outlet/></QueryClientProvider>}
+function Root(){const {queryClient}=Route.useRouteContext();return <QueryClientProvider client={queryClient}><PwaRegistration/><ConnectivityNotice/><Outlet/></QueryClientProvider>}
