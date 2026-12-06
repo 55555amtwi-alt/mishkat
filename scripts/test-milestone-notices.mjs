@@ -40,3 +40,9 @@ const legacy='{{student}} اختبار المرحلية';const routine='{{studen
 assert.equal(validTemplate('followup',legacy),false);assert.equal(withCircleVariable('followup',legacy),defaults.followup);assert.equal(validTemplate('followup',routine),true);assert.equal(withCircleVariable('followup',routine),routine);
 assert.ok(source('src/lib/daily-report.functions.ts').includes('body:visibleHistoricalReportBody(h.body)'));
 console.log('Historical body masking and active template fallback passed');
+
+// All-role general notices and family views share the normalized retirement guard.
+const notificationSource=source('src/lib/notification-center.functions.ts');
+assert.ok(notificationSource.includes('hasRetiredMilestoneText(x.title)||hasRetiredMilestoneText(x.body)'));
+assert.ok(notificationSource.includes('general.filter(n=>!hasRetiredMilestoneText(n.title)&&!hasRetiredMilestoneText(n.body))'));
+assert.ok(source('src/lib/family.functions.ts').includes('body:visibleHistoricalReportBody(report.body)'));
