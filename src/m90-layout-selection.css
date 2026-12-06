@@ -1,0 +1,9 @@
+/* M90: animate the decorative preview only, never the actual page layout. */
+.mishkat .layout-library,.mishkat .layout-choices,.mishkat .layout-choice{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .layout-select{min-width:0;min-height:44px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.mishkat .layout-select>*{min-width:0;max-width:100%;box-sizing:border-box}
+.mishkat .layout-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mishkat .m90-layout-cue{transform-origin:center;min-width:0}
+.mishkat .m90-layout-status{display:block;padding:8px 10px;border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:8px;color:var(--ink);background:var(--panel);line-height:1.6;overflow-wrap:anywhere}
+.mishkat .m90-layout-status[data-m90-state=saved]{border-inline-start-color:var(--success)}
+@media(prefers-reduced-motion:reduce),print{.mishkat .m90-layout-cue,.mishkat .layout-choice{transform:none!important;animation:none!important;transition:none!important}}
