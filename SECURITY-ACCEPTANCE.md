@@ -28,3 +28,7 @@ This register is not a production security certification. CI evidence, deploymen
 - Identify actual sending domain and provider; inspect its SPF TXT, provider-issued DKIM selector TXT/CNAME and _dmarc TXT. Confirm exactly one SPF record, aligned authenticated delivery using a test mailbox and controlled DMARC rollout. No DNS edits without confirmed sender inventory.
 - Verify live URLs, HTTPS redirect, HSTS and headers on HTML/RPC/error responses, installed PWA version and synthetic role/session matrix; compare deployment revision with tested commit. Record device/browser evidence.
 - Keep main and preview independent. Merge only exact tested heads with all blocking CI checks successful. Never interpret test success as production deployment or completed provider controls.
+
+## Follow-up M103/M107/M108
+- Reject contradictory or cross-origin RPC metadata; atomically enforce the privacy request cap; test synthetic scoped SQLite data.
+- Local encryption tool: `node scripts/encrypted-backup.mjs encrypt INPUT OUTPUT` and `node scripts/encrypted-backup.mjs decrypt INPUT OUTPUT`. Set MISHKAT_BACKUP_PASSPHRASE locally via a trusted secret manager (do not paste into chat, command history, or CI). AES-256-GCM with random salt/nonce and scrypt; max 128 MiB; exclusive file creation. Use an authorized encrypted workstation, restricted external storage and protected passphrase recovery; securely handle plaintext. Verify actual D1 export and restore in an isolated provider database separately. Synthetic SQLite tests do not certify production recovery.
