@@ -6,7 +6,7 @@ The project owner's instructions in current and previous conversations remain cu
 - Preserve existing records, permissions, organization isolation, account behavior and user preferences. Do not make destructive migrations or reset data without explicit authorization.
 - Preserve owner-only appointment of a director per organization from existing supervisors; delegated permissions and current-organization-only access for the director.
 - Keep organization names flexible and exact; do not require a “مجمع” prefix. Keep authorized organization switching.
-- Preserve supervisor-controlled milestone messages, pass/fail outcomes without numeric exam grades, absence as a separate state, and milestone message grouping. Keep the user's previously specified feature exclusions.
+- Owner subsequently authorized retirement of milestones for all roles. Do not re-enable milestone exam scheduling, outcome recording or milestone messages. Preserve normal memorization, review, attendance, workload and next plans, and historical evidence subject to approved retention. Keep the user's previously specified feature exclusions.
 - Preserve light mode as the default for users without a saved choice, saved appearance choices, account menu and responsive accessible controls.
 - Preserve the report calculations, duplicate protection, corrected-report apology, privacy/consent checks and accurate manual/API sending status distinctions.
 - After a change, inspect the diff, run available type/build/regression checks, and report verified results separately from unverified deployment and real-world behavior. Never claim production verification without evidence.
@@ -63,3 +63,7 @@ The project owner's instructions in current and previous conversations remain cu
 ## GSAP project skills and animation engine
 - Read the installed GreenSock skills in `.agents/skills/gsap-core/SKILL.md`, `gsap-react/SKILL.md`, `gsap-timeline/SKILL.md` and `gsap-performance/SKILL.md` under the same directory for all future animation work. UI Moments remains the visual reference. GSAP is the shared client-side engine; retain native CSS and established Motion/Anime.js fallbacks. No remote executable animation code. Use scoped contexts, cleanup, reduced motion and visible, bounded stagger groups. Never animate business-state changes to imply a successful operation before server confirmation.
 - The installed PWA uses the same responsive frontend. Preserve its manifest and network-only private-data policy; do not alter caching to facilitate animations.
+
+- Production-only development: all new changes target main. Before each release consult the five security documents in docs/security/ (rules, access, data, threats and launch checklist). Do not mark a launch gate complete without current evidence; preserve existing owner-authorized behavior and distinguish CI from production verification. Preview retirement requires verified isolated resources and authenticated provider access.
+
+- Milestone retirement supersedes older milestone feature requirements. Keep ordinary workload authorization and independent non-milestone functions; no destructive production migrations without an isolated verified backup and a scoped erasure plan.

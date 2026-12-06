@@ -11,6 +11,9 @@ export function secureResponse(request:Request,response:Response){
  if((headers.get('Content-Type')??'').includes('text/html')){
   headers.set('Content-Security-Policy-Report-Only',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' https: blob:; connect-src 'self' https:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
  }
- if(response.status>=400||headers.has('Set-Cookie'))headers.set('Cache-Control','no-store');
+ // Defense in depth: early returns and public routes must not cache session-bearing or RPC traffic.
+ const url=new URL(request.url),rpc=request.headers.has('x-tsr-serverFn')||url.pathname.startsWith('/_serverFn/'),session=/(?:^|;\s*)mishkat_session=/.test(request.headers.get('cookie')??'');
+ if(rpc||session){headers.set('Cache-Control','private, no-store');headers.set('X-Robots-Tag','noindex, nofollow');}
+ else if(response.status>=400||headers.has('Set-Cookie'))headers.set('Cache-Control','no-store');
  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
 }

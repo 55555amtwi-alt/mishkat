@@ -23,6 +23,24 @@ for(const status of [200,302,400,404,500]){
  assert.equal(r.status,status);assert.equal(r.headers.get('x-frame-options'),'DENY');assert.equal(r.headers.get('x-content-type-options'),'nosniff');assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);assert.match(r.headers.get('content-security-policy'),/script-src-attr 'none'/);assert.match(r.headers.get('strict-transport-security'),/max-age=31536000/);assert.equal(r.headers.get('cache-control'),'no-store');assert.match(r.headers.get('set-cookie'),/HttpOnly/);
 }
 assert.equal(secureResponse(new Request('http://localhost/'),new Response('test')).headers.has('strict-transport-security'),false);
+
+for(const request of [
+ new Request('https://example.invalid/about',{headers:{cookie:'other=1; mishkat_session=synthetic'}}),
+ new Request('https://example.invalid/_serverFn/test'),
+ new Request('https://example.invalid/',{headers:{'x-tsr-serverFn':'1'}})
+]){
+ const secured=secureResponse(request,new Response('synthetic',{headers:{'Cache-Control':'public, max-age=3600','X-Robots-Tag':'index, follow'}}));
+ assert.equal(secured.headers.get('cache-control'),'private, no-store');
+ assert.equal(secured.headers.get('x-robots-tag'),'noindex, nofollow');
+}
+assert.equal(secureResponse(new Request('https://example.invalid/robots.txt'),new Response('public',{headers:{'Cache-Control':'public, max-age=300'}})).headers.get('cache-control'),'public, max-age=300');
+for(const p of ['01-security-rules','02-access-rules','03-data-rules','04-threat-map','05-launch-checklist']){
+ const doc=source('docs/security/'+p+'.md');assert.ok(doc.startsWith('# ')&&doc.length>500,'Missing security document: '+p);
+}
+const launch=source('docs/security/05-launch-checklist.md');
+for(const gate of ['CI','Access','Secrets','MFA','Data','Backup','Threats','Live','Devices','Preview retirement','Email'])assert.match(launch,new RegExp('^- \\[ \\] '+gate+':','m'));
+console.log('M111 five security documents and launch gates present; session and RPC cache protection passed');
+
 const forbiddenName=/(?:^|\/)(?:\.env(?:\.[^/]+)?|\.dev\.vars(?:\.[^/]+)?|[^/]+\.(?:pem|key|p12|pfx)|[^/]+(?:\.backup\.sql|\.sql\.backup|-private-backup\.sql))$/i;
 const patterns=[/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/,/\bgh[pousr]_[A-Za-z0-9]{36,}\b/,/\bgithub_pat_[A-Za-z0-9_]{40,}\b/,/\bAKIA[A-Z0-9]{16}\b/];
 const walk=dir=>existsSync(dir)?readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):e.isFile()?[join(dir,e.name)]:[]):[];
