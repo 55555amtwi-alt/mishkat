@@ -10,6 +10,12 @@ const startHandler = createStartHandler(defaultStreamHandler);
 export default createServerEntry({
   async fetch(request, opts) {
     try {
+      // M101: deny requests for deployment secrets and repository metadata.
+      let protectedPath=new URL(request.url).pathname;
+      try {
+        for(let i=0;i<4;i++){const decoded=decodeURIComponent(protectedPath);if(decoded===protectedPath)break;protectedPath=decoded;}
+      } catch {return new Response(null,{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});}
+      if(protectedPath.replace(/\\/g,'/').split('/').some(part=>/^(?:\.git|\.env(?:\..*)?|\.dev\.vars(?:\..*)?)$/i.test(part))||/%[0-9a-f]{2}/i.test(protectedPath))return new Response(null,{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
       // Google requires the exact .html URL without the static asset HTML redirect.
       if(new URL(request.url).pathname==='/googlea386f87ff77e3972.html'&&(request.method==='GET'||request.method==='HEAD'))return new Response(request.method==='HEAD'?null:"google-site-verification: googlea386f87ff77e3972.html",{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'}});
       const publicUrl=new URL(request.url);

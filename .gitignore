@@ -10,3 +10,12 @@ public/assets/surah-*.json
 src/lib/build-version.generated.ts
 public/app-version.json
 public/assets/mishkat-petrol-v2-*.png
+
+# M101: never commit local private backups or key material
+*.sql.backup
+*.backup.sql
+*-private-backup.sql
+*.pem
+*.key
+*.p12
+*.pfx

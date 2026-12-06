@@ -14,6 +14,14 @@ try {
     try{res=await fetch(url,{signal:AbortSignal.timeout(3000)});break;}catch{await delay(500)}
   }
   if(!res)throw new Error('Local Workers preview did not respond');
+  // M101: verify real built Worker HTTP responses, not only source text.
+  for(const path of ['.env','.env.production','.git/config','.dev.vars','nested/.env','%2eenv','%252eenv','%2egit%2fconfig']){
+    for(const method of ['GET','HEAD']){
+      const blocked=await fetch(url+path,{method,redirect:'manual'});
+      if(blocked.status!==404||blocked.headers.get('cache-control')!=='no-store'||(await blocked.text())!=='')throw Error('M101 sensitive path not blocked: '+path+' '+method+' HTTP '+blocked.status);
+    }
+  }
+  console.log('M101 sensitive configuration and repository paths: 16 HTTP checks passed');
   const html=await res.text();
   if(!res.ok || !html.includes('جارٍ التحميل') || html.includes('تعذر تحميل الصفحة') || html.includes("This page didn't load")){
     throw new Error('Homepage smoke test failed: HTTP '+res.status+'; expected initial Mishkat interface not present');
