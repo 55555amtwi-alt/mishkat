@@ -89,3 +89,18 @@ assert.ok(readFileSync('src/lib/public-seo.ts','utf8').includes('escapeHtml(SUPP
 console.log('Support contact: shared mailto, login, account settings and drawer verified');
 
 assert.ok(route.includes('className="staff-header-slot" ref={setSectionHeaderHost}'));assert.ok(route.includes('sectionHeaderHost={sectionHeaderHost}'));assert.ok(accountPanel.includes('headerHost={sectionHeaderHost}'));assert.ok(drawerSource.includes('createPortal(trigger,headerHost)'));assert.ok(drawerSource.includes('!headerHost&&trigger'));assert.ok(readFileSync('src/components/RolePreview.tsx','utf8').includes('headerHost={sectionHeaderHost}'));console.log('Stage 01: single RTL header section trigger, same native dialog and isolated role preview');
+
+// Owner-authorized retirement: production entry point must not mount or import assistant.
+assert.ok(!route.includes('MishkatAssistant'));
+for(const path of ['src/components/AttendancePanel.tsx','src/components/RolePreview.tsx','src/lib/attendance.functions.ts'])assert.ok(!readFileSync(path,'utf8').includes('aiDevelopment'),path+' must not offer retired grant');
+const retirementAccess=readFileSync('src/lib/attendance.server.ts','utf8');
+assert.ok(retirementAccess.includes("parsed.filter(p=>p!=='milestoneMessages'&&p!=='aiDevelopment')"));
+assert.ok(retirementAccess.includes("return p!=='milestoneMessages'&&p!=='aiDevelopment'&&"));
+const retiredSource=readFileSync('src/lib/assistant.functions.ts','utf8');
+assert.ok(!/fetch\\s*\\(|cloudflare:workers|database\\s*\\(|MISHKAT_AI_API_KEY/.test(retiredSource));
+const retiredJs=ts.transpileModule(retiredSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const schemaStub=new Proxy({}, {get(){return ()=>schemaStub;}});
+const retiredModule={exports:{},require:name=>{if(name==='zod')return {z:schemaStub};if(name==='@tanstack/react-start')return {createServerFn:()=>{const chain={validator:()=>chain,handler:fn=>fn};return chain;}};throw Error('Unexpected retired dependency: '+name);}};
+vm.runInNewContext(retiredJs,retiredModule);
+for(const name of ['assistantStatus','askMishkat','developmentAlerts','developmentRequests','submitDevelopment','markDevelopmentPrepared','decideDevelopment'])await assert.rejects(()=>retiredModule.exports[name](),/Feature retired/);
+console.log('Stage 02: assistant absent from production route, permission retired, all seven legacy handlers fail closed without network or database');
