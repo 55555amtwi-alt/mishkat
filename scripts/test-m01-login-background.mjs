@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {chromium} from 'playwright';
+// All built client and server JS/CSS must be free of the retired launcher and external call.
+const walk=dir=>existsSync(dir)?readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):e.isFile()?[join(dir,e.name)]:[]):[];
+const assets=walk('dist').filter(p=>/\.(?:js|mjs|cjs|css)$/.test(p));
+assert.ok(assets.length>0,'Built assets missing');
+for(const path of assets){const code=readFileSync(path,'utf8');for(const token of ['mishkat-assistant','assistant-fab','assistant-dialog','api.openai.com/v1/responses','اسأل مشكاة','فتح مساعد مشكاة'])assert.ok(!code.includes(token),'Retired assistant in '+path+': '+token);}
+console.log('Stage 02 built client/server assets contain no retired assistant launcher or external AI endpoint');
 const url='http://127.0.0.1:4182/';
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4182','--strictPort'],{stdio:'inherit'});
 let browser;
@@ -20,6 +28,9 @@ try{
    assert.equal(info.motifs.length,2);for(const m of info.motifs){assert.equal(m.animation,'mishkat-m01-rosette');assert.equal(m.count,'1');assert.equal(m.focus,'false');assert.ok(m.width>0);}
    await page.locator('#username').click();await page.locator('#username').fill('synthetic-test');assert.equal(await page.locator('#username').inputValue(),'synthetic-test');await page.locator('#username').clear();
    await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.login-m01-rosette').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));await page.emulateMedia({reducedMotion:'no-preference'});
+   assert.equal(await page.locator('.mishkat-assistant,.assistant-fab,.assistant-dialog').count(),0);
+   assert.equal(await page.locator('#username').count(),1);
+   console.log('Stage 02 built public app: assistant absent, login preserved: '+width+'px '+theme);
    console.log('M01 decorative background, login interaction and reduced motion: '+width+'px '+theme);
    // M02: original logo, non-interactive ornament and finite, reduced-motion-safe reveal.
    const logo=await page.evaluate(()=>{const b=document.querySelector('.login-m02-brand'),img=b.querySelector('img'),frame=b.querySelector('.login-m02-frame'),trace=frame.querySelector('.login-m02-trace'),spark=frame.querySelector('.login-m02-spark'),mode=document.querySelector('.login-header .mode');const a=b.getBoundingClientRect(),m=mode.getBoundingClientRect();return {src:img.getAttribute('src'),frameHidden:frame.getAttribute('aria-hidden'),frameFocus:frame.getAttribute('focusable'),pointer:getComputedStyle(frame).pointerEvents,logoAnimation:getComputedStyle(img).animationName,traceAnimation:getComputedStyle(trace).animationName,sparkAnimation:getComputedStyle(spark).animationName,finite:[img,trace,spark].every(el=>getComputedStyle(el).animationIterationCount==='1'),noOverlap:a.right<=m.left+1||m.right<=a.left+1,viewport:a.left>=0&&a.right<=innerWidth+1};});
