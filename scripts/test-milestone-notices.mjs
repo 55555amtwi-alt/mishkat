@@ -46,3 +46,9 @@ const notificationSource=source('src/lib/notification-center.functions.ts');
 assert.ok(notificationSource.includes('hasRetiredMilestoneText(x.title)||hasRetiredMilestoneText(x.body)'));
 assert.ok(notificationSource.includes('general.filter(n=>!hasRetiredMilestoneText(n.title)&&!hasRetiredMilestoneText(n.body))'));
 assert.ok(source('src/lib/family.functions.ts').includes('body:visibleHistoricalReportBody(report.body)'));
+
+// Active Excel exports exclude retired message settings, custom templates and normalized historical text; no database deletion.
+const exportSource=source('src/lib/export-records.functions.ts');
+assert.ok(exportSource.includes("name==='إعدادات الرسائل'?!isRetiredMessageKind(String(row[1]))"));
+assert.ok(exportSource.includes("name==='القوالب المخصصة'?!isRetiredMessageKind(String(row[0]))&&!hasRetiredMilestoneText"));
+assert.ok(exportSource.includes("name==='سجل العمليات'?!hasRetiredMilestoneText"));
