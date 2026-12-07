@@ -24,7 +24,7 @@ assert.deepEqual(parsePermissions('["aiDevelopment","attendance","whatsapp","mil
 assert.equal(permit({role:'owner',permissions:'[]'},'aiDevelopment'),false);
 assert.equal(permit({role:'supervisor',permissions:'["aiDevelopment","attendance"]'},'aiDevelopment'),false);
 assert.equal(permit({role:'supervisor',permissions:'["aiDevelopment","attendance"]'},'attendance'),true);
-const route=source('src/routes/index.tsx');assert.ok(!/MishkatAssistant|assistant-fab/.test(route));assert.ok(route.includes('sectionHeaderHost={sectionHeaderHost}')&&route.includes('SupportLink'));
+const route=source('src/routes/index.tsx');assert.ok(!/MishkatAssistant|assistant-fab/.test(route));assert.ok(route.includes('sectionHeaderHost={sectionHeaderHost}')&&route.includes('<PolicyFooter signedIn={!!user}/>')&&source('src/components/Policy.tsx').includes('<SupportContact/></div>'));
 const notices=source('src/lib/notification-center.functions.ts');assert.ok(!/mishkat_development_requests|dev:/.test(notices));for(const table of ['mishkat_site_notices','mishkat_admin_summons','mishkat_daily_report_history','mishkat_daily_report_delivery','mishkat_notification_reads'])assert.ok(notices.includes(table),table);
 for(const path of ['src/components/AttendancePanel.tsx','src/components/RolePreview.tsx','src/lib/attendance.functions.ts'])assert.ok(!source(path).includes('aiDevelopment'),path);
 assert.ok(!/assistant-/i.test(source('src/mishkat.css')));

@@ -37,6 +37,7 @@ try {
     const page=await fetch(url+path,{redirect:'manual'});
     const markup=await page.text();
     if(page.status!==200||page.headers.get('X-Robots-Tag')!=='index, follow'||!markup.includes('rel="canonical" href="'+url+path+'"')||!markup.includes('<h1>')||!markup.includes('lang="ar"'))throw Error('Public page failed: '+path);
+    if(path==='contact'){if(!markup.includes('mailto:55555amtwi@gmail.com?subject=')||!markup.includes('لا ترسل رموز الدخول أو بيانات الطلاب الشخصية عبر البريد.'))throw Error('Stage 03 public contact and privacy warning missing');}
     const scoped=await fetch(url+path+'?complex=main');
     if(!scoped.headers.get('X-Robots-Tag')?.includes('noindex'))throw Error('Scoped public URL indexed: '+path);
     const signed=await fetch(url+path,{headers:{Cookie:'mishkat_session=test'}});

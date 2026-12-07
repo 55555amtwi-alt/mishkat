@@ -83,10 +83,13 @@ assert.ok(readFileSync('src/components/Ui.tsx','utf8').includes('search-clear'))
 console.log('Product polish wiring, accessible selection and scoped cleanup passed');
 const supportSource=readFileSync('src/lib/support-contact.ts','utf8');
 assert.ok(supportSource.includes("55555amtwi@gmail.com"));assert.ok(supportSource.includes("encodeURIComponent(SUPPORT_SUBJECT)"));
-const supportRoute=readFileSync('src/routes/index.tsx','utf8');assert.ok(supportRoute.includes('<PublicIntro/><SupportContact/><InstallApp/>'));assert.ok(supportRoute.includes('<InstallApp/><SupportContact/></>}'));assert.ok(supportRoute.includes('<SupportLink compact/>'));assert.ok(drawerSource.includes('<SupportLink compact/>'));
-assert.ok(drawerCss.includes('.support-link:focus-visible'));assert.ok(drawerCss.includes('.support-email'));
+const supportRoute=readFileSync('src/routes/index.tsx','utf8');
+assert.ok(!/SupportLink|SupportContact/.test(supportRoute));assert.ok(!/SupportLink|SupportContact/.test(drawerSource));assert.ok(supportRoute.includes('<PublicIntro/><InstallApp/>'));assert.ok(supportRoute.includes('<PolicyFooter signedIn={!!user}/>'));
+const footer=readFileSync('src/components/Policy.tsx','utf8'),support=readFileSync('src/components/SupportContact.tsx','utf8');
+assert.ok(footer.includes('className="footer-contact-links"'));assert.ok(footer.includes('<SupportContact/></div>'));assert.ok(footer.includes('href="https://wa.me/966500980496"'));assert.ok(footer.includes('rel="noopener noreferrer"'));assert.ok(footer.includes('footer-contact-privacy'));assert.ok(support.includes('href={SUPPORT_MAILTO}'));assert.ok(support.includes('{SUPPORT_EMAIL}'));assert.ok(!/useEffect|fetch\(|sessionStorage|localStorage/.test(support));
+assert.ok(readFileSync('src/m100-footer.css','utf8').includes('footer-contact-links>a:focus-visible'));
 assert.ok(readFileSync('src/lib/public-seo.ts','utf8').includes('escapeHtml(SUPPORT_MAILTO)'));
-console.log('Support contact: shared mailto, login, account settings and drawer verified');
+console.log('Stage 03: shared mailto moved to footer beside unchanged WhatsApp; no navigation duplicates; public contact preserved');
 
 assert.ok(route.includes('className="staff-header-slot" ref={setSectionHeaderHost}'));assert.ok(route.includes('sectionHeaderHost={sectionHeaderHost}'));assert.ok(accountPanel.includes('headerHost={sectionHeaderHost}'));assert.ok(drawerSource.includes('createPortal(trigger,headerHost)'));assert.ok(drawerSource.includes('!headerHost&&trigger'));assert.ok(readFileSync('src/components/RolePreview.tsx','utf8').includes('headerHost={sectionHeaderHost}'));console.log('Stage 01: single RTL header section trigger, same native dialog and isolated role preview');
 

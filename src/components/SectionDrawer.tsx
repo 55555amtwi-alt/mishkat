@@ -1,5 +1,4 @@
 import {createPortal} from 'react-dom';
-import {SupportLink} from './SupportContact';
 import {useEffect,useId,useRef,useState,type ReactNode,type MouseEvent} from 'react';
 import {animateDrawerToggle} from '../lib/drawer-toggle-motion';
 import '../m12-drawer-toggle.css';
@@ -23,7 +22,7 @@ export function SectionDrawer({children,activeLabel,disabled=false,headerHost=nu
  <dialog id={id} ref={dialog} className="staff-section-drawer" aria-labelledby={id+'-title'} onCancel={e=>{e.preventDefault();close();}} onClose={()=>{glyphMotion.current?.();glyphMotion.current=undefined;rowsMotion.current?.();rowsMotion.current=undefined;setOpen(false);}} onClick={handleClick}>
   <div className="staff-drawer-header"><div className="staff-drawer-brand"><img src="/assets/mishkat-mark.png" alt=""/><div><small>مِشْكَاة</small><h2 id={id+'-title'}>أقسام الإدارة</h2></div></div><button type="button" className="plain staff-drawer-close" aria-label="إغلاق قائمة الأقسام" onClick={close}><span className="staff-hamburger m12-close-glyph" aria-hidden="true"><i/><i/><i/></span></button></div>
   <div className="staff-drawer-scroll" role="navigation" aria-label="الأقسام المتاحة">{children}</div>
-  <footer className="staff-drawer-footer">رحلتك مع القرآن تبدأ بآية<SupportLink compact/></footer>
+  <footer className="staff-drawer-footer">رحلتك مع القرآن تبدأ بآية</footer>
  </dialog></>;
 }
 

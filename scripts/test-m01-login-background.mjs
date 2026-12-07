@@ -30,6 +30,8 @@ try{
    await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.locator('.login-m01-rosette').evaluateAll(els=>els.every(el=>getComputedStyle(el).animationName==='none')));await page.emulateMedia({reducedMotion:'no-preference'});
    assert.equal(await page.locator('.mishkat-assistant,.assistant-fab,.assistant-dialog').count(),0);
    assert.equal(await page.locator('#username').count(),1);
+   assert.equal(await page.locator('.support-link').count(),1);assert.equal(await page.locator('.policy-footer .footer-contact-links .support-link').count(),1);assert.equal(await page.locator('.policy-footer .footer-contact-links .footer-whatsapp').count(),1);assert.equal(await page.locator('.policy-footer .footer-whatsapp').getAttribute('href'),'https://wa.me/966500980496');assert.equal(await page.locator('.login-panel .support-link').count(),0);
+   console.log('Stage 03 built guest app: single footer contact group, no login-card duplicate '+width+'px '+theme);
    console.log('Stage 02 built public app: assistant absent, login preserved: '+width+'px '+theme);
    console.log('M01 decorative background, login interaction and reduced motion: '+width+'px '+theme);
    // M02: original logo, non-interactive ornament and finite, reduced-motion-safe reveal.
