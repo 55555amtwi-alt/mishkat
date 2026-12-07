@@ -14,7 +14,7 @@ export async function actor():Promise<Staff>{
 export function parsePermissions(value:string):string[]{
  try{const parsed:unknown=JSON.parse(value);return Array.isArray(parsed)&&parsed.every(p=>typeof p==='string')?parsed.filter(p=>p!=='milestoneMessages'&&p!=='aiDevelopment'):[];}catch{return [];}
 }
-export function permit(a:Staff,p:string){return p!=='milestoneMessages'&&(a.role==='owner'||(a.role==='supervisor'&&parsePermissions(a.permissions).includes(p)));}
+export function permit(a:Staff,p:string){return p!=='milestoneMessages'&&p!=='aiDevelopment'&&(a.role==='owner'||(a.role==='supervisor'&&parsePermissions(a.permissions).includes(p)));}
 export async function mayRecord(a:Staff,circle:string,day=saudiToday()){
  if(a.role==='teacher'&&day!==saudiToday())return false;
  const db=database(),c=await db.prepare('SELECT id,teacher_id FROM mishkat_classes WHERE id=?').bind(circle).first<{id:string;teacher_id:string|null}>();
