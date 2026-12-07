@@ -3,7 +3,7 @@ import {useState,useRef,useEffect} from 'react';
 import {HifzReader} from './HifzReader';
 import {SearchField,UiIcon,type IconName} from './Ui';
 type Role='student'|'teacher'|'supervisor';
-const permissions=[['accounts','إدارة الحسابات'],['classes','إدارة الحلقات'],['enroll','توزيع الطلاب'],['attendance','الحضور والتسميع والتقارير'],['milestones','تكليف الحفظ والمراجعة'],['audit','سجل العمليات'],['whatsapp','ربط واتساب'],['summons','الاستدعاءات'],['aiDevelopment','مقترحات تطوير المساعد'],['deputyOwner','نائب المالك']] as const;
+const permissions=[['accounts','إدارة الحسابات'],['classes','إدارة الحلقات'],['enroll','توزيع الطلاب'],['attendance','الحضور والتسميع والتقارير'],['milestones','تكليف الحفظ والمراجعة'],['audit','سجل العمليات'],['whatsapp','ربط واتساب'],['summons','الاستدعاءات'],['deputyOwner','نائب المالك']] as const;
 type Permission=typeof permissions[number][0];
 type Section={name:string;icon:IconName;allowed:boolean};
 export function RolePreview({onExit}:{onExit:()=>void}){

@@ -26,7 +26,7 @@ The project owner's instructions in current and previous conversations remain cu
 
 - Health and integrity checks are owner-only, current-organization scoped and diagnostic only. Never automatically repair or delete records. Show unavailable checks explicitly; distinguish point-in-time health from historical monitoring.
 
-- Mishkat assistant is authenticated staff-only and read-only. Only the owner or supervisors explicitly granted aiDevelopment may submit feature requests; owner decisions and preparation references are scoped and audited. Approval is not deployment. No AI tool access to production, secrets, or repository; never execute generated code from the web chat. Do not send student records or credentials to external AI. AI usage is opt-in, configured server-side, and quota-limited.
+- Mishkat assistant and its development workflow have been retired by owner authorization in Taste stage 02. Legacy access is denied, not hidden only. Preserve historical audit evidence and independent ordinary notifications.
 
 ## Required motion and component design — UI Moments
 - For every existing, new or revised interactive UI in Mishkat, use UI Moments as the primary reference: https://github.com/guanmo-ai/ui-moments and https://guanmo-ai.github.io/ui-moments/. Inspect the relevant source before adapting it. This applies to every role, organization, palette, and both appearances, including earlier pending changes and future requests.
@@ -67,3 +67,5 @@ The project owner's instructions in current and previous conversations remain cu
 - Production-only development: all new changes target main. Before each release consult the five security documents in docs/security/ (rules, access, data, threats and launch checklist). Do not mark a launch gate complete without current evidence; preserve existing owner-authorized behavior and distinguish CI from production verification. Preview retirement requires verified isolated resources and authenticated provider access.
 
 - Milestone retirement supersedes older milestone feature requirements. Keep ordinary workload authorization and independent non-milestone functions; no destructive production migrations without an isolated verified backup and a scoped erasure plan.
+
+- Owner explicitly authorized retirement of the Mishkat assistant and its development-request features (Taste stage 02). This supersedes earlier assistant-specific requirements and AI configuration preservation as regards that retired feature only. Reject all legacy RPCs, deny the old aiDevelopment grant, preserve historical records without destructive migrations and preserve ordinary notices, support, WhatsApp, attendance and recitation. Provider secrets and historical data must not be destroyed without a scoped approved retention plan.

@@ -3,7 +3,6 @@ import {AnimatedMetric} from '../components/AnimatedMetric';
 import {ProgressRing} from '../components/ProgressRing';
 import {installProductPolish,preloadGSAP,pressControl,invalidControl,returnToPageTop,cancelSaveScroll} from '../lib/ui-motion';
 import {PaletteSettings} from '../components/PaletteSettings';
-import {MishkatAssistant} from '../components/MishkatAssistant';
 import {AccountFreezePanel} from '../components/AccountFreezePanel';
 import {SystemHealthPanel} from '../components/SystemHealthPanel';
 import {InstallApp} from '../components/InstallApp';
@@ -127,6 +126,6 @@ function Index(){
  {user.role==='student'&&view==='read'&&<HifzReader key={user.complexId+':'+user.username+':'+hifzKey} initialSurah={surah} initialAyah={verse} onMark={saveHifzMark}/>}
  {user.role==='student'&&view==='progress'&&<><h1>تقدمي ومراجعتي</h1><div className="stats"><article><small>محفوظة</small><AnimatedMetric value={arabic(memorized)}/></article><article><small>للمراجعة</small><AnimatedMetric value={arabic(review)}/></article></div>{user.progress.length===0?<p className="empty">لم تُسجّل آيات بعد. ابدأ الحفظ من المصحف.</p>:<div className="surah-list">{user.progress.map(r=><button key={r.surah+'-'+r.ayah} onClick={()=>open(r.surah,r.ayah)}><span>{surahs[r.surah-1].name} · {arabic(r.ayah)}</span><small>{r.state==='memorized'?'تم الحفظ':'للمراجعة'}</small></button>)}</div>}</>}
  </div></div></>}
- {!loading&&user?.policyAccepted&&user.role!=='student'&&view!=='rolePreview'&&<MishkatAssistant key={user.complexId+':'+user.username}/>}{!loading&&<PolicyFooter signedIn={!!user}/>}
+ {!loading&&<PolicyFooter signedIn={!!user}/>}
  </main>
 }

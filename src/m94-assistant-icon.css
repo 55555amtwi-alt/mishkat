@@ -1,6 +1,0 @@
-/* M94: one animation engine for the decorative launcher icon; no idle pulsing. */
-html .mishkat .assistant-toggle-motion.m94-assistant-cue{display:inline-flex;align-items:center;justify-content:center;flex:none;animation:none!important;transform-origin:center}
-.mishkat .assistant-fab{min-height:44px;min-width:44px;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
-.mishkat .assistant-fab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.mishkat .m94-assistant-cue .ui-icon{width:22px;height:22px}
-@media(prefers-reduced-motion:reduce),print{html .mishkat .assistant-toggle-motion.m94-assistant-cue{transform:none!important;animation:none!important;transition:none!important;scale:1!important}}

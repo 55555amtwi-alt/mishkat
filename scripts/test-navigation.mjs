@@ -22,7 +22,7 @@ const route=readFileSync('src/routes/index.tsx','utf8');for(const v of ['dashboa
 console.log('Navigation motion: scroll, cancellation, reduced motion and section wiring passed');
 
 // Regression checks for wiring; these do not replace browser/device testing.
-[["src/routes/index.tsx",["ref={navIndicator}","bindActiveIndicator(nav,indicator)","user?.policyAccepted","aria-current={view==="]],["src/lib/active-indicator-motion.ts",["active.offsetLeft","active.offsetTop","button[aria-current=\"page\"]","ResizeObserver","ctx.revert()"]],["src/components/ManagementDashboard.tsx",["<AttendanceProgress marked={c.marked} students={c.students}/>","<progress value={marked} max={max}","<AnimatedMetric value={n}/>","dashboard-metric-card"]],["src/components/MishkatAssistant.tsx",["aria-busy={answerPending}","answerPending?'جارٍ تجهيز الإجابة'","<AssistantResponseCard key={m.id} message={m}/>"]],["src/components/AssistantResponse.tsx",["assistant-answer","data-m96-response={message.id}"]],["src/components/AttendancePanel.tsx",["if(el)return revealView(el)"]],["src/components/OperationToasts.tsx",["error?\"toast-symbol-error\":\"toast-symbol-success\""]],["src/mishkat.css",["mishkat-progress-grow","mishkat-skeleton-sweep","prefers-reduced-motion:reduce","--late-ink:#124F87","--excused-ink:#725500","mishkat-nav-travel"]]].forEach(([path,need])=>{const text=readFileSync(path,'utf8');for(const token of need)assert.ok(text.includes(token),path+' missing '+token);});
+[["src/routes/index.tsx",["ref={navIndicator}","bindActiveIndicator(nav,indicator)","user?.policyAccepted","aria-current={view==="]],["src/lib/active-indicator-motion.ts",["active.offsetLeft","active.offsetTop","button[aria-current=\"page\"]","ResizeObserver","ctx.revert()"]],["src/components/ManagementDashboard.tsx",["<AttendanceProgress marked={c.marked} students={c.students}/>","<progress value={marked} max={max}","<AnimatedMetric value={n}/>","dashboard-metric-card"]],["src/components/AttendancePanel.tsx",["if(el)return revealView(el)"]],["src/components/OperationToasts.tsx",["error?\"toast-symbol-error\":\"toast-symbol-success\""]],["src/mishkat.css",["mishkat-progress-grow","mishkat-skeleton-sweep","prefers-reduced-motion:reduce","--late-ink:#124F87","--excused-ink:#725500","mishkat-nav-travel"]]].forEach(([path,need])=>{const text=readFileSync(path,'utf8');for(const token of need)assert.ok(text.includes(token),path+' missing '+token);});
 console.log('Global product motion wiring and attendance color safeguards passed');
 
 reduced=false;y=1000;returnToPageTop(()=>done++,'save');step(500);assert.ok(y>0&&y<1000);assert.equal(done,4);step(1000);assert.equal(y,0);assert.equal(done,5);
@@ -89,3 +89,18 @@ assert.ok(readFileSync('src/lib/public-seo.ts','utf8').includes('escapeHtml(SUPP
 console.log('Support contact: shared mailto, login, account settings and drawer verified');
 
 assert.ok(route.includes('className="staff-header-slot" ref={setSectionHeaderHost}'));assert.ok(route.includes('sectionHeaderHost={sectionHeaderHost}'));assert.ok(accountPanel.includes('headerHost={sectionHeaderHost}'));assert.ok(drawerSource.includes('createPortal(trigger,headerHost)'));assert.ok(drawerSource.includes('!headerHost&&trigger'));assert.ok(readFileSync('src/components/RolePreview.tsx','utf8').includes('headerHost={sectionHeaderHost}'));console.log('Stage 01: single RTL header section trigger, same native dialog and isolated role preview');
+
+// Owner-authorized retirement: production entry point must not mount or import assistant.
+assert.ok(!route.includes('MishkatAssistant'));
+for(const path of ['src/components/AttendancePanel.tsx','src/components/RolePreview.tsx','src/lib/attendance.functions.ts'])assert.ok(!readFileSync(path,'utf8').includes('aiDevelopment'),path+' must not offer retired grant');
+const retirementAccess=readFileSync('src/lib/attendance.server.ts','utf8');
+assert.ok(retirementAccess.includes("parsed.filter(p=>p!=='milestoneMessages'&&p!=='aiDevelopment')"));
+assert.ok(retirementAccess.includes("return p!=='milestoneMessages'&&p!=='aiDevelopment'&&"));
+const retiredSource=readFileSync('src/lib/assistant.functions.ts','utf8');
+assert.ok(!['fetch(', 'cloudflare:workers', 'database(', 'MISHKAT_AI_API_KEY'].some(token=>retiredSource.includes(token)));
+const retiredJs=ts.transpileModule(retiredSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const schemaStub=new Proxy({}, {get(){return ()=>schemaStub;}});
+const retiredModule={exports:{},require:name=>{if(name==='zod')return {z:schemaStub};if(name==='@tanstack/react-start')return {createServerFn:()=>{const chain={validator:()=>chain,handler:fn=>fn};return chain;}};throw Error('Unexpected retired dependency: '+name);}};
+vm.runInNewContext(retiredJs,retiredModule);
+for(const name of ['assistantStatus','askMishkat','developmentAlerts','developmentRequests','submitDevelopment','markDevelopmentPrepared','decideDevelopment'])await assert.rejects(()=>retiredModule.exports[name](),/Feature retired/);
+console.log('Stage 02: assistant absent from production route, permission retired, all seven legacy handlers fail closed without network or database');
