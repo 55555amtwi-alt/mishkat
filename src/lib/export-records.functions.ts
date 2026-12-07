@@ -1,3 +1,4 @@
+import {hasRetiredMilestoneText,isRetiredMessageKind} from './retired-milestones';
 import {createServerFn} from '@tanstack/react-start';
 import {actor} from './attendance.server';
 import {database} from './mishkat.server';
@@ -11,7 +12,7 @@ const surah=(v:Cell):Cell=>typeof v==='number'?surahs[v-1]?.name??v:v;
 export const exportRecords=createServerFn({method:'POST'}).handler(async()=>{
  const a=await actor();if(a.role!=='owner')throw Error('Unauthorized');await ensureSecurity();
  const d=database(),sheets:Sheet[]=[];const created=new Date().toISOString();
- for(const [name,headers,sql] of specs){const rows=await d.prepare(sql).raw<Cell[]>();for(const row of rows){if(name==='الحفظ والمراجعة'){row[5]=surah(row[5]);row[7]=surah(row[7]);}else if(name==='خطط الحفظ'||name==='تقدم الطلاب'){const i=name==='خطط الحفظ'?3:2;row[i]=surah(row[i]);}else if(name==='سجل العمليات'){row[3]=auditActions[row[3] as keyof typeof auditActions]??row[3];row[2]=auditRoles[String(row[2])]??row[2];row[5]=auditRoles[String(row[5])]??row[5];}}
+ for(const [name,headers,sql] of specs){const rows=(await d.prepare(sql).raw<Cell[]>()).filter(row=>name==='إعدادات الرسائل'?!isRetiredMessageKind(String(row[1])):name==='القوالب المخصصة'?!isRetiredMessageKind(String(row[0]))&&!hasRetiredMilestoneText(String(row[1]??'')):name==='سجل العمليات'?!hasRetiredMilestoneText(String(row[6]??'')):true);for(const row of rows){if(name==='الحفظ والمراجعة'){row[5]=surah(row[5]);row[7]=surah(row[7]);}else if(name==='خطط الحفظ'||name==='تقدم الطلاب'){const i=name==='خطط الحفظ'?3:2;row[i]=surah(row[i]);}else if(name==='سجل العمليات'){row[3]=auditActions[row[3] as keyof typeof auditActions]??row[3];row[2]=auditRoles[String(row[2])]??row[2];row[5]=auditRoles[String(row[5])]??row[5];}}
  sheets.push({name,headers,rows});}
  await audit(a.id,'exportRecords','',{detail:'تصدير بيانات إدارية إلى Excel'});
  const stamp=new Intl.DateTimeFormat('ar-SA',{calendar:'gregory',timeZone:'Asia/Riyadh',dateStyle:'full',timeStyle:'medium'}).format(new Date(created));
