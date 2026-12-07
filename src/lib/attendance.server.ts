@@ -12,7 +12,7 @@ export async function actor():Promise<Staff>{
 }
 // Reject malformed or non-array persisted permissions; never grant from string substrings.
 export function parsePermissions(value:string):string[]{
- try{const parsed:unknown=JSON.parse(value);return Array.isArray(parsed)&&parsed.every(p=>typeof p==='string')?parsed.filter(p=>p!=='milestoneMessages'):[];}catch{return [];}
+ try{const parsed:unknown=JSON.parse(value);return Array.isArray(parsed)&&parsed.every(p=>typeof p==='string')?parsed.filter(p=>p!=='milestoneMessages'&&p!=='aiDevelopment'):[];}catch{return [];}
 }
 export function permit(a:Staff,p:string){return p!=='milestoneMessages'&&(a.role==='owner'||(a.role==='supervisor'&&parsePermissions(a.permissions).includes(p)));}
 export async function mayRecord(a:Staff,circle:string,day=saudiToday()){
