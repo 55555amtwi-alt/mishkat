@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
-import vm from 'node:vm';
 import ts from 'typescript';
 import {z} from 'zod';
 import {DatabaseSync} from 'node:sqlite';
@@ -32,3 +31,14 @@ assert.ok(!/assistant-/i.test(source('src/mishkat.css')));
 assert.ok(!/mishkat_development_requests|mishkat_ai_usage/.test(source('src/lib/security.server.ts')));
 for(const path of ['src/components/MishkatAssistant.tsx','src/components/AssistantWindow.tsx','src/components/AssistantResponse.tsx','src/components/AssistantWaiting.tsx','src/components/useAssistantIconMotion.ts','src/lib/assistant-access.ts','src/lib/assistant-guide.ts','src/lib/assistant-response-motion.ts','src/lib/assistant-window-motion.ts','src/lib/assistant-waiting-motion.ts','src/m94-assistant-icon.css','src/m95-assistant-window.css','src/m96-assistant-responses.css','src/m97-assistant-loading.css'])assert.ok(!existsSync(new URL('../'+path,import.meta.url)),path);
 console.log('Stage 02: seven retired RPCs deny every role, scoped history preserved, old grant rejected, ordinary notices and header preserved, dead UI removed');
+
+const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]);
+for(const path of walk('src').filter(p=>/\.(?:ts|tsx|css|js)$/.test(p))){const s=source(path);assert.ok(!/MishkatAssistant|assistant-fab|assistant-dialog|api\.openai\.com\/v1\/responses|MISHKAT_AI_API_KEY|اسأل مشكاة/.test(s),path+' contains active assistant residue');if(!['src/lib/attendance.server.ts'].includes(path))assert.ok(!s.includes('aiDevelopment'),path+' contains old grant');}
+const writes=[],queries=[];
+const ordinary=[{id:'notice-test',title:'تنبيه عام',body:'synthetic',at:1}];
+const fakeDb={prepare(q){queries.push(q);assert.ok(!q.includes('mishkat_development_requests'));const op={bind(...args){op.args=args;return op;},async all(){return {results:q.includes('FROM mishkat_site_notices')?ordinary:[]};}};return op;},async batch(items){writes.push(...items);}};
+let current={role:'owner',id:'owner',username:'synthetic',circle_id:null,permissions:'[]'};
+const fnNames=['notificationCenter','readNotices','unreadNoticeSummary','publishNotice'];
+const n=new Function('createServerFn','z','actor','permit','database','ensureSecurity','auditStatements','saudiToday','currentComplex','hasRetiredMilestoneText','rejectRetiredMilestones',compile('src/lib/notification-center.functions.ts',true).replaceAll('export ','')+';return {'+fnNames.join(',')+'}')(createServerFn,z,async()=>current,permit,()=>fakeDb,async()=>{},async()=>[],()=> '2026-12-07',()=> 'main',()=>false,()=>{throw Error('retired milestone')});
+for(const role of ['owner','supervisor','teacher','student']){current={...current,role,permissions:'["attendance"]'};const result=await n.notificationCenter();assert.deepEqual(result.items.map(x=>x.id),['site:notice-test']);assert.deepEqual((await n.unreadNoticeSummary()).ids,['site:notice-test']);const count=writes.length;await n.readNotices({data:['dev:old:approved','site:notice-test']});assert.equal(writes.length,count+1);assert.equal(writes.at(-1).args[1],'site:notice-test');}
+console.log('Ordinary notifications and unread count preserved; stale development notice IDs denied for all roles');
