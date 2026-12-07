@@ -1,5 +1,0 @@
-/* M96: one local reveal per newly received, visible response. Text always remains available. */
-html .mishkat .assistant-answer.m96-assistant-answer,html .mishkat .m96-assistant-answer .monitor-text{animation:none!important;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
-.mishkat .m96-assistant-answer .monitor-text{white-space:pre-wrap}
-.mishkat .m96-assistant-answer b,.mishkat .m96-assistant-answer small{overflow-wrap:anywhere}
-@media(prefers-reduced-motion:reduce),print{html .mishkat .assistant-answer.m96-assistant-answer{animation:none!important;transform:none!important;transition:none!important;opacity:1!important}}
