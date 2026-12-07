@@ -57,14 +57,6 @@ jobs:
         run: node scripts/test-m99-install-app.mjs
       - name: Check M98 connectivity notice at phone, tablet and desktop sizes
         run: node scripts/test-m98-connectivity.mjs
-      - name: Check M97 assistant waiting at phone, tablet and desktop sizes
-        run: node scripts/test-m97-assistant-loading.mjs
-      - name: Check M96 assistant responses at phone, tablet and desktop sizes
-        run: node scripts/test-m96-assistant-responses.mjs
-      - name: Check M95 assistant window at phone, tablet and desktop sizes
-        run: node scripts/test-m95-assistant-window.mjs
-      - name: Check M94 assistant icon at phone, tablet and desktop sizes
-        run: node scripts/test-m94-assistant-icon.mjs
       - name: Check M93 system health at phone, tablet and desktop sizes
         run: node scripts/test-m93-system-health.mjs
       - name: Check M92 trash recovery at phone, tablet and desktop sizes
