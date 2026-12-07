@@ -87,3 +87,5 @@ const supportRoute=readFileSync('src/routes/index.tsx','utf8');assert.ok(support
 assert.ok(drawerCss.includes('.support-link:focus-visible'));assert.ok(drawerCss.includes('.support-email'));
 assert.ok(readFileSync('src/lib/public-seo.ts','utf8').includes('escapeHtml(SUPPORT_MAILTO)'));
 console.log('Support contact: shared mailto, login, account settings and drawer verified');
+
+assert.ok(route.includes('className="staff-header-slot" ref={setSectionHeaderHost}'));assert.ok(route.includes('sectionHeaderHost={sectionHeaderHost}'));assert.ok(accountPanel.includes('headerHost={sectionHeaderHost}'));assert.ok(drawerSource.includes('createPortal(trigger,headerHost)'));assert.ok(drawerSource.includes('!headerHost&&trigger'));assert.ok(readFileSync('src/components/RolePreview.tsx','utf8').includes('headerHost={sectionHeaderHost}'));console.log('Stage 01: single RTL header section trigger, same native dialog and isolated role preview');
