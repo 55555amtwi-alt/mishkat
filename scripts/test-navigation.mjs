@@ -97,7 +97,7 @@ const retirementAccess=readFileSync('src/lib/attendance.server.ts','utf8');
 assert.ok(retirementAccess.includes("parsed.filter(p=>p!=='milestoneMessages'&&p!=='aiDevelopment')"));
 assert.ok(retirementAccess.includes("return p!=='milestoneMessages'&&p!=='aiDevelopment'&&"));
 const retiredSource=readFileSync('src/lib/assistant.functions.ts','utf8');
-assert.ok(!/fetch\\s*\\(|cloudflare:workers|database\\s*\\(|MISHKAT_AI_API_KEY/.test(retiredSource));
+assert.ok(!['fetch(', 'cloudflare:workers', 'database(', 'MISHKAT_AI_API_KEY'].some(token=>retiredSource.includes(token)));
 const retiredJs=ts.transpileModule(retiredSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const schemaStub=new Proxy({}, {get(){return ()=>schemaStub;}});
 const retiredModule={exports:{},require:name=>{if(name==='zod')return {z:schemaStub};if(name==='@tanstack/react-start')return {createServerFn:()=>{const chain={validator:()=>chain,handler:fn=>fn};return chain;}};throw Error('Unexpected retired dependency: '+name);}};
