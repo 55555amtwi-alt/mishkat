@@ -7,3 +7,16 @@
 .mishkat .m100-footer .designer-credit{font-size:clamp(1.25rem,5vw,1.85rem);white-space:normal;overflow-wrap:anywhere}
 .mishkat .m100-footer :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce),print{.m100-footer .designer-signature{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+
+/* Stage 03: the same two contact actions, one RTL group, no fixed overlay. */
+.mishkat .m100-footer .footer-contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;width:min(100%,560px);min-width:0;margin-block:8px}
+.mishkat .m100-footer .footer-contact-links>a{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:center;align-items:center;justify-items:start;gap:4px 8px;min-height:64px;min-width:0;width:100%;max-width:100%;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-align:start;text-decoration:none;font-weight:600;line-height:1.5;box-sizing:border-box;overflow-wrap:anywhere;scroll-margin-block-end:120px}
+.mishkat .m100-footer .footer-contact-links>a svg{grid-column:1;grid-row:1 / span 2;width:22px;height:22px}
+.mishkat .m100-footer .footer-contact-links>a span,.mishkat .m100-footer .footer-contact-links>a small{grid-column:2;min-width:0}
+.mishkat .m100-footer .footer-contact-links>a small{display:block;max-width:100%;color:inherit;font-size:.82rem;unicode-bidi:isolate;overflow-wrap:anywhere;font-weight:400}
+.mishkat .m100-footer .footer-contact-privacy{max-width:560px;line-height:1.7;color:var(--muted)}
+.mishkat .m100-footer .footer-contact-links>a:focus-visible{outline:2px solid var(--focus,var(--ink));outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.mishkat .m100-footer .footer-contact-links>a:hover{border-color:var(--accent);background:var(--input)}}
+@media(max-width:520px){.mishkat .m100-footer .footer-contact-links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.mishkat .m100-footer.signed-in-footer{padding-block-end:calc(132px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.mishkat .m100-footer .footer-contact-links>a{transition:none!important;transform:none!important}}
