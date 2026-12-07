@@ -1290,3 +1290,14 @@ html:has(.staff-section-drawer[open]){overflow:hidden}
 @keyframes mishkat-m11-brand{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
 @keyframes mishkat-m11-footer{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.mishkat .staff-section-drawer :is(.staff-drawer-brand,.staff-drawer-footer,.staff-tab){animation:none!important;transform:none!important;opacity:1!important}}
+
+/* Taste stage 01: a single section trigger in the RTL header; preserve the native drawer. */
+.mishkat header.signed-in-header.has-section-drawer{grid-template-columns:auto minmax(0,1fr) auto;position:sticky;inset-block-start:0;align-items:center}
+.mishkat header.signed-in-header.has-section-drawer>.staff-header-slot{grid-column:1;grid-row:1;display:flex;align-items:center;min-width:0}
+.mishkat header.signed-in-header.has-section-drawer>.brand{grid-column:2;grid-row:1}
+.mishkat header.signed-in-header.has-section-drawer>.account.header-actions{grid-column:3;grid-row:1}
+.mishkat header.signed-in-header .staff-header-slot .staff-drawer-trigger{min-width:44px;min-height:44px;padding:8px 12px;gap:8px;border-radius:var(--radius-control);white-space:nowrap}
+.mishkat header.signed-in-header .staff-header-slot .staff-drawer-trigger:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mishkat .staff-section-toolbar.staff-section-toolbar-header{position:static;box-shadow:none;padding:8px 12px;margin-block:10px 14px;z-index:auto}
+@media(max-width:480px){.mishkat header.signed-in-header.has-section-drawer{gap:6px;padding-inline:8px}.mishkat header.signed-in-header.has-section-drawer>.brand{gap:4px}.mishkat header.signed-in-header .staff-header-slot .staff-drawer-trigger{padding:8px;gap:5px;font-size:.85rem}}
+@media(max-width:380px){.mishkat header.signed-in-header .staff-header-slot .staff-drawer-trigger{width:44px;padding:0}.mishkat .staff-header-slot .staff-drawer-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.mishkat header.signed-in-header.has-section-drawer>.brand{grid-template-columns:25px minmax(0,1fr)}}
