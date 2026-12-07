@@ -1,0 +1,6 @@
+# Owner-directed retirement of milestones
+All new work targets main. Disable milestone view, assign/finish, exam scheduling/results/drafts/notice and private exam RPCs for every role. Remove active menus, role preview, student and family screens, report columns, exports, active templates and alerts; independent workload and next plans remain.
+No destructive SQL migration. Historic records and sent-message evidence remain in the database; a provider backup is still necessary before any permanent erasure. The business export is not a complete database backup.
+Outstanding before approval: inspect all legacy operation undo/recovery and audit surfaces, ensure retired permission is not granted or used, audit any stored text/templates or historic report body and old recitation exceptions, validate both date and role isolation, confirm all tests and live publication. No claim of full deletion before those gates pass.
+
+Additional hardening: permission parser drops retired notice grant; new writes reject it; legacy undo entries are filtered and rejected, and account/circle restore excludes the four retired tables. Preserve operational workload permission under its existing internal key to avoid revoking existing workload grants. Historical audit/export text and custom notices still require review. No production data has been changed.

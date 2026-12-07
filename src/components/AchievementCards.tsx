@@ -15,8 +15,6 @@ export function AchievementCards({values,individual=false}:{values:Pick<Achievem
  const cards:{key:string;label:string;value:number;icon:IconName;unit:string}[]=[
   {key:'memorization',label:individual?'صفحات الحفظ':'صفحات الحفظ المكتملة',value:values.memorizedPages,icon:'book',unit:'صفحة'},
   {key:'review',label:individual?'صفحات المراجعة':'صفحات المراجعة المكتملة',value:values.reviewedPages,icon:'layers',unit:'صفحة'},
-  {key:'tested',label:'المرحليات المختبرة',value:values.testedMilestones,icon:'chart',unit:'مرحلية'},
-  {key:'passed',label:individual?'المرحليات المجتازة':'المرحليات المجتازة بنجاح',value:values.passedMilestones,icon:'check',unit:'مرحلية'}
  ];
  return <AchievementCardGroup label="إنجازات الفترة">{cards.map(c=><article key={c.key} className="m30-achievement-card" data-kind={c.key}>
   <div className="m30-achievement-head"><small>{c.label}</small><span className="m30-achievement-icon" aria-hidden="true"><UiIcon name={c.icon}/></span></div>

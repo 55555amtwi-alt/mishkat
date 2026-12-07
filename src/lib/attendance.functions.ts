@@ -8,9 +8,8 @@ import {audit,auditStatements,auditCircleName,guardianStatement,ensureSecurity} 
 import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 import {database,deriveCode} from './mishkat.server';
-import {actor,permit,mayRecord,ownerName} from './attendance.server';
+import {actor,permit,mayRecord,ownerName,parsePermissions} from './attendance.server';
 import {isReservedOwnerUsername} from './owner-identity.server';
-import {milestoneFor} from './milestone-ranges';
 import {evaluateDismissals} from './dismissal.server';
 import {normalizeDigits} from './normalize';
 import {saudiToday,validGrades,ageFromBirthDate} from './school';
@@ -20,7 +19,7 @@ const state=z.enum(['حاضر','غائب','متأخر','مستأذن']);
 const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const identityNumber=z.string().trim().transform(normalizeDigits).pipe(z.string().min(1).max(60).regex(/^[a-zA-Z0-9_.-]+$/));
 const contactPhone=z.string().trim().transform(normalizeDigits).pipe(z.string().regex(/^\+?[0-9]{10,15}$/));
-const perms=z.enum(['accounts','classes','enroll','attendance','milestones','audit','whatsapp','summons','milestoneMessages','aiDevelopment','deputyOwner']);
+const perms=z.enum(['accounts','classes','enroll','attendance','milestones','audit','whatsapp','summons','aiDevelopment','deputyOwner']);
 type Circle={id:string;name:string;teacher_id:string|null};
 type Person={id:string;username:string;full_name:string;role:string;circle_id:string|null;permissions:string};
 type Substitute={circle_id:string;teacher_id:string;starts:string;ends:string};
@@ -36,12 +35,12 @@ export const getStaffView=createServerFn({method:'GET'}).handler(async()=>{
  if(a.role==='supervisor'&&(permit(a,'accounts')||permit(a,'enroll')||permit(a,'classes')||permit(a,'attendance')))return (await db.prepare("SELECT id,username,full_name,role,circle_id,permissions FROM mishkat_roster WHERE role IN ('teacher','student') AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY created DESC,id DESC").all<Person>()).results;
  return [];})()
  ]);
- return {actorId:a.id,directorId:director?.person_id??null,isDirector:director?.person_id===a.id,isDeputy:a.role==='supervisor'&&JSON.parse(a.permissions).includes('deputyOwner'),substitutes,role:a.role,name:a.full_name,permissions:JSON.parse(a.permissions) as string[],circles,people:people.map(p=>({...p,username:permit(a,'accounts')?p.username:''}))};
+ return {actorId:a.id,directorId:director?.person_id??null,isDirector:director?.person_id===a.id,isDeputy:a.role==='supervisor'&&JSON.parse(a.permissions).includes('deputyOwner'),substitutes,role:a.role,name:a.full_name,permissions:JSON.parse(a.permissions) as string[],circles,people:people.map(p=>({...p,permissions:JSON.stringify(parsePermissions(p.permissions)),username:permit(a,'accounts')?p.username:''}))};
 });
 export const getAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
  await evaluateDismissals();
- return alphabeticalDescending((await database().prepare("SELECT r.id,r.full_name,t.state,(SELECT m.label FROM mishkat_milestones m WHERE m.student_id=r.id AND m.starts<=tdate.day AND (m.ends IS NULL OR m.ends>tdate.day) ORDER BY m.starts DESC LIMIT 1) milestone,COALESCE((SELECT j.after_value FROM mishkat_workload_changes j WHERE j.student_id=r.id AND j.kind='memorization' AND j.id LIKE 'lines-%' AND j.reverted_at IS NULL ORDER BY j.seq DESC LIMIT 1),w.memorization_pages*15,30) memorization_lines,COALESCE((SELECT j.after_value FROM mishkat_workload_changes j WHERE j.student_id=r.id AND j.kind='review' AND j.id LIKE 'lines-%' AND j.reverted_at IS NULL ORDER BY j.seq DESC LIMIT 1),rw.pages*15,30) review_lines FROM mishkat_roster r CROSS JOIN (SELECT ? day) tdate LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_review_workload rw ON rw.student_id=r.id LEFT JOIN mishkat_attendance t ON t.student_id=r.id AND t.circle_id=r.circle_id AND t.day=tdate.day WHERE r.role='student' AND r.circle_id=? AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").bind(x.day,x.circle).all<{id:string;full_name:string;state:string|null;milestone:string|null;memorization_lines:number|null;review_lines:number|null}>()).results);
+ return alphabeticalDescending((await database().prepare("SELECT r.id,r.full_name,t.state,NULL milestone,COALESCE((SELECT j.after_value FROM mishkat_workload_changes j WHERE j.student_id=r.id AND j.kind='memorization' AND j.id LIKE 'lines-%' AND j.reverted_at IS NULL ORDER BY j.seq DESC LIMIT 1),w.memorization_pages*15,30) memorization_lines,COALESCE((SELECT j.after_value FROM mishkat_workload_changes j WHERE j.student_id=r.id AND j.kind='review' AND j.id LIKE 'lines-%' AND j.reverted_at IS NULL ORDER BY j.seq DESC LIMIT 1),rw.pages*15,30) review_lines FROM mishkat_roster r CROSS JOIN (SELECT ? day) tdate LEFT JOIN mishkat_workload w ON w.student_id=r.id LEFT JOIN mishkat_review_workload rw ON rw.student_id=r.id LEFT JOIN mishkat_attendance t ON t.student_id=r.id AND t.circle_id=r.circle_id AND t.day=tdate.day WHERE r.role='student' AND r.circle_id=? AND r.id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1) ORDER BY r.created DESC,r.id DESC").bind(x.day,x.circle).all<{id:string;full_name:string;state:string|null;milestone:string|null;memorization_lines:number|null;review_lines:number|null}>()).results);
 });
 export const putAttendance=createServerFn({method:'POST'}).validator(z.object({circle:id,day,rows:z.array(z.object({student:id,state,markedAt:z.number().int().positive().optional()})).max(300)})).handler(async({data:x})=>{
  const a=await actor();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');const d=database();
@@ -167,10 +166,6 @@ export const listPreviousRecitations=createServerFn({method:'POST'}).validator(z
 export const saveRecitation=createServerFn({method:'POST'}).validator(z.object({circle:id,day,student:id,kind:recKind,range:z.object({from:verse,to:verse}).nullable(),assessment:z.object({grade:z.enum(['ممتاز','جيد جدًا','جيد','ضعيف'])}).nullable()}).refine(x=>!!x.range===!!x.assessment)).handler(async({data:x})=>{
  const a=await actor(),d=database();if(!await mayRecord(a,x.circle,x.day))throw Error('Unauthorized');
  if(!await d.prepare("SELECT id FROM mishkat_roster WHERE id=? AND circle_id=? AND role='student' AND id NOT IN (SELECT student_id FROM mishkat_blacklist WHERE active=1)").bind(x.student,x.circle).first())throw Error('Invalid student');
- const milestone=await d.prepare('SELECT label FROM mishkat_milestones WHERE student_id=? AND starts<=? AND (ends IS NULL OR ends>?) ORDER BY starts DESC LIMIT 1').bind(x.student,x.day,x.day).first<{label:string}>();
- if(x.kind==='memorization'&&milestone)throw Error('Review-only milestone');
- const mr=milestoneFor(milestone?.label);
- if(mr&&x.range&&[x.range.from,x.range.to].some(v=>v.surah<mr.end||v.surah>mr.start))throw Error('Verse outside milestone');
  if(x.range&&[x.range.from,x.range.to].some(v=>v.ayah>surahs[v.surah-1].count))throw Error('Invalid verse');
  const r=x.range,m=r&&x.assessment?{...measureRecitation(r),grade:x.assessment.grade}:null;const history=await auditStatements(a.id,'saveRecitation',x.student,{detail:(x.kind==='memorization'?'الحفظ':'المراجعة')+' · يوم التسميع: '+x.day+(m?' · '+m.lines+' سطر · '+m.pages+' صفحة · '+m.grade:' · لم يسمع')});await operationBatch(a,'saveRecitation',x.student,[{kind:'recitation',keys:[x.circle,x.student,x.day,x.kind]},{kind:'recAssessment',keys:[x.circle,x.student,x.day,x.kind]}],[d.prepare('DELETE FROM mishkat_session_closure WHERE circle_id=? AND day=?').bind(x.circle,x.day),d.prepare('INSERT INTO mishkat_recitations VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET from_surah=excluded.from_surah,from_ayah=excluded.from_ayah,to_surah=excluded.to_surah,to_ayah=excluded.to_ayah,recorded_by=excluded.recorded_by').bind(x.circle,x.student,x.day,x.kind,r?.from.surah??null,r?.from.ayah??null,r?.to.surah??null,r?.to.ayah??null,a.id),m?d.prepare('INSERT INTO mishkat_recitation_assessment VALUES(?,?,?,?,?,?,?) ON CONFLICT(circle_id,student_id,day,kind) DO UPDATE SET lines=excluded.lines,pages=excluded.pages,grade=excluded.grade').bind(x.circle,x.student,x.day,x.kind,m.lines,m.pages,m.grade):d.prepare('DELETE FROM mishkat_recitation_assessment WHERE circle_id=? AND student_id=? AND day=? AND kind=?').bind(x.circle,x.student,x.day,x.kind),...history]);return {lines:m?.lines??null,pages:m?.pages??null};
 });

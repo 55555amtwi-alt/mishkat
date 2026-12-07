@@ -22,4 +22,13 @@ assert.deepEqual(run('review','x',1).map(r=>r.id),['a']);
 assert.equal(run('either','x',0,'2026-11-30').length,3);
 assert.deepEqual(run('memorization','y').map(r=>r.id),['d']);
 assert.ok(!run('either').some(r=>r.id==='e'||r.id==='c'));
+// Retirement boundary: historical exemption remains, but an open retired milestone cannot hide a new saved missing record.
+db.exec("INSERT INTO mishkat_recitations VALUES ('c','x','2026-12-06','memorization',NULL,NULL,NULL,NULL),('c','x','2026-12-06','review',NULL,NULL,NULL,NULL); INSERT INTO mishkat_attendance VALUES ('c','x','2026-12-06','حاضر');");
+const after=kind=>db.prepare(sql).all('2026-12-06','2026-12-06','x','x',kind,kind,kind,kind,1);
+assert.deepEqual(after('memorization').map(r=>r.id),['c']);
+assert.deepEqual(after('review').map(r=>r.id),['c']);
+assert.deepEqual(after('both').map(r=>r.id),['c']);
+assert.ok(!run('memorization').some(r=>r.id==='c'));
+const operations=readFileSync('src/lib/operations-overview.functions.ts','utf8');
+assert.ok(operations.includes("kind='review' OR t.day>='2026-12-06' OR NOT EXISTS"));
 db.close();console.log('Missing recitation: explicit records, milestones, date, circle, attendance and combined filters passed');

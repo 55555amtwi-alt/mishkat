@@ -1,3 +1,4 @@
+import {rejectRetiredMilestones} from './retired-milestones';
 import {operationBatch} from './operation-history.server';
 import {milestoneFor} from './milestone-ranges';
 import {createServerFn} from '@tanstack/react-start';
@@ -8,7 +9,7 @@ import {ensureSecurity,auditStatements} from './security.server';
 import {saudiToday} from './school';
 const id=z.string().min(1).max(100);
 const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-async function access(){const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');await ensureSecurity();return a;}
+async function access(){rejectRetiredMilestones();const a=await actor();if(!permit(a,'milestones'))throw Error('Unauthorized');await ensureSecurity();return a;}
 async function noticeAccess(){const a=await access();if(!permit(a,'milestoneMessages'))throw Error('Unauthorized');return a;}
 export const examList=createServerFn({method:'GET'}).handler(async()=>{
  await access();const d=database();

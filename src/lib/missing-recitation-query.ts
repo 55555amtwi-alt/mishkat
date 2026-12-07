@@ -1,7 +1,8 @@
 // Explicit saved 'لم يسمع' records only; missing rows are not failures.
+// Owner-directed retirement date: historical exemptions before 2026-12-06 only.
 export const missingRecitationSql=`WITH daily AS (
  SELECT t.student_id,t.circle_id,t.day,
- MAX(CASE WHEN t.kind='memorization' AND t.from_surah IS NULL AND t.from_ayah IS NULL AND t.to_surah IS NULL AND t.to_ayah IS NULL AND NOT EXISTS (SELECT 1 FROM mishkat_milestones m WHERE m.student_id=t.student_id AND m.starts<=t.day AND (m.ends IS NULL OR m.ends>t.day)) THEN 1 ELSE 0 END) missing_mem,
+ MAX(CASE WHEN t.kind='memorization' AND t.from_surah IS NULL AND t.from_ayah IS NULL AND t.to_surah IS NULL AND t.to_ayah IS NULL AND (t.day>='2026-12-06' OR NOT EXISTS (SELECT 1 FROM mishkat_milestones m WHERE m.student_id=t.student_id AND m.starts<=t.day AND (m.ends IS NULL OR m.ends>t.day))) THEN 1 ELSE 0 END) missing_mem,
  MAX(CASE WHEN t.kind='review' AND t.from_surah IS NULL AND t.from_ayah IS NULL AND t.to_surah IS NULL AND t.to_ayah IS NULL THEN 1 ELSE 0 END) missing_review
  FROM mishkat_recitations t WHERE t.day BETWEEN ? AND ? AND (? IS NULL OR t.circle_id=?) AND t.kind IN ('memorization','review')
  GROUP BY t.student_id,t.circle_id,t.day

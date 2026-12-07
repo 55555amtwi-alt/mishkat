@@ -11,6 +11,7 @@ export const listAudit=createServerFn({method:'POST'}).validator(z.object({actio
  if(x.start&&x.end&&x.start>x.end)throw Error('Invalid dates');
  await ensureSecurity();const d=database(),args:(string|number)[]=[];
  const where=['l.action IN ('+Object.keys(auditActions).map(()=>'?').join(',')+')'];args.push(...Object.keys(auditActions));
+ where.push("COALESCE(v.detail,'') NOT LIKE '%مرحلي%' AND COALESCE(v.detail,'') NOT LIKE '%مرحلة الاختبار%'");
  if(a.role!=='owner')where.push("l.action NOT IN ('changePermissions','appointDirector') AND COALESCE(v.target_role,t.role,'') NOT IN ('supervisor','director','deputyOwner') AND COALESCE(v.actor_role,'') <> 'deputyOwner' AND l.actor_id <> 'owner'");
  if(x.action){where.push('l.action=?');args.push(x.action);}
  if(x.start){const n=Date.parse(x.start+'T00:00:00+03:00');if(!Number.isFinite(n))throw Error('Invalid start');where.push('l.recorded_at>=?');args.push(n);}

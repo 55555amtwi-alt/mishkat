@@ -18,7 +18,7 @@ export function snapshotDeletion(kind:TrashKind,target:string,username:string,ac
 }
 export function restoreWrites(kind:TrashKind,id:string,now:number){
  const d=database();
- return [...trashSpecs[kind]].reverse().filter(s=>s.key!=='director'&&s.key!=='substitutes').map(s=>{
+ return [...trashSpecs[kind]].reverse().filter(s=>s.key!=='director'&&s.key!=='substitutes'&&!['mishkat_milestones','mishkat_milestone_exams','mishkat_exam_results','mishkat_exam_notice_drafts'].includes(s.table)).map(s=>{
  const values=s.columns.map((col,i)=>{
  const val="json_extract(r.payload,'$["+i+"]')";
  if(s.key==='roster'&&col==='circle_id')return 'CASE WHEN EXISTS(SELECT 1 FROM mishkat_classes c WHERE c.id='+val+') THEN '+val+' ELSE NULL END';

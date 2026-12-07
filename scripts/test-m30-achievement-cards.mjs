@@ -12,7 +12,7 @@ const h=React.createElement,values={memorizedPages:12,reviewedPages:30,testedMil
 const summary=h(AchievementCards,{values}),detail=h(AchievementCards,{values,individual:true});
 const records=h(AchievementCardGroup,{variant:'records',label:'سجل التسميع'},h('article',{'data-record':'unheard'},'لم يسمّع'),h('article',{'data-record':'memorization'},'الحفظ'));
 const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},summary,detail,records));
-assert.ok(html.includes('صفحات الحفظ المكتملة')&&html.includes('المرحليات المجتازة بنجاح')&&html.includes('لم يسمّع'));
+assert.ok(html.includes('صفحات الحفظ المكتملة')&&!html.includes('المرحليات')&&html.includes('لم يسمّع'));
 const report=readFileSync('src/components/ReportsPanel.tsx','utf8'),family=readFileSync('src/components/FamilyDashboard.tsx','utf8');
 assert.ok(report.includes('<AchievementCards values={achievements}')&&report.includes('<AchievementCards values={detail} individual')&&report.includes('تكرار المراجعة يُحتسب كل مرة'));
 assert.ok(family.includes('<AchievementCardGroup variant="records"')&&family.includes('آخر ١٢٠ سجلًا')&&family.includes(":'لم يسمّع'"));
@@ -23,13 +23,13 @@ try{for(const width of [320,390,768,1024,1440]){
  await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});
  await page.evaluate(({entrance,motion})=>{const load=(code,req)=>{const ex={};new Function('exports','require',code)(ex,req);return ex;};const ui={motionAllowed:()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,preloadGSAP:()=>Promise.resolve(window.fallback?null:window.gsap)};const m=load(motion,()=>ui);const e=load(entrance,n=>n==='./ui-motion'?ui:m);const root=document.querySelector('[data-m30-grid]');let stop;window.play=()=>{stop?.();stop=e.bindAchievementEntrance(root)};window.cancel=()=>stop?.();},{entrance,motion});
  const root=page.locator('[data-m30-grid]').first(),cards=root.locator('article');
- assert.deepEqual(await cards.locator('strong').allTextContents(),['12','30','3','0']);
+ assert.deepEqual(await cards.locator('strong').allTextContents(),['12','30']);
  assert.equal(await page.locator('.m30-achievement-records article').count(),2);
  for(const theme of ['light','dark']){
   await page.evaluate(t=>{document.querySelector('main').className='mishkat '+t;window.fallback=false;window.play()},theme);
   await page.waitForFunction(()=>document.querySelector('[data-m30-grid]').dataset.m21Motion==='gsap');await page.waitForFunction(()=>!document.querySelector('[data-m30-grid]').dataset.m21Motion);
   assert.ok(await cards.evaluateAll(es=>es.every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&!e.style.transform;})));
-  assert.deepEqual(await cards.locator('strong').allTextContents(),['12','30','3','0']);
+  assert.deepEqual(await cards.locator('strong').allTextContents(),['12','30']);
   await page.evaluate(()=>{window.fallback=true;window.play()});await page.waitForFunction(()=>document.querySelector('[data-m30-grid]').dataset.m21Motion==='waapi');
   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('[data-m30-grid]').dataset.m21Motion);
   assert.ok(await cards.evaluateAll(es=>es.every(e=>getComputedStyle(e).transform==='none')));

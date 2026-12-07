@@ -14,7 +14,8 @@ const frame=(individual=false)=>h(AchievementReportFrame,{start,end,values,indiv
 const html=renderToStaticMarkup(h('main',{className:'mishkat light',dir:'rtl'},frame(),frame(true)));
 assert.ok(html.includes('data-m85-report="summary"')&&html.includes('data-m85-report="individual"')&&html.includes(start)&&html.includes(end)&&html.includes('12 · 30 · 3 · 0 · 4'));
 const source=readFileSync('src/components/ReportsPanel.tsx','utf8');
-for(const token of ['<AchievementReportFrame start={report.start} end={report.end} values={achievements}>','<AchievementReportFrame start={detail.start} end={detail.end} values={detail} individual>','<AchievementCards values={achievements}','<AchievementCards values={detail} individual','تكرار المراجعة يُحتسب كل مرة','محاولات الاختبار: {achievements.examAttempts}','seq===generation.current','onClick={exportCSV}','window.print()','<CinematicChart title="المرحليات خلال الفترة"'])assert.ok(source.includes(token),token);
+for(const token of ['<AchievementReportFrame start={report.start} end={report.end} values={achievements}>','<AchievementReportFrame start={detail.start} end={detail.end} values={detail} individual>','<AchievementCards values={achievements}','<AchievementCards values={detail} individual','تكرار المراجعة يُحتسب كل مرة','seq===generation.current','onClick={exportCSV}','window.print()'])assert.ok(source.includes(token),token);
+assert.ok(!source.includes('المرحليات خلال الفترة')&&!source.includes('محاولات الاختبار: {achievements.examAttempts}'));
 const css=['src/mishkat.css','src/m85-achievement-reports.css'].map(p=>readFileSync(p,'utf8')).join('\n');
 const browser=await chromium.launch({headless:true});try{for(const width of [320,390,768,1024,1440]){
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await page.setContent(html);await page.addStyleTag({content:css});await page.addScriptTag({path:'node_modules/gsap/dist/gsap.min.js'});

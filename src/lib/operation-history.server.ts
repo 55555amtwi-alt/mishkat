@@ -48,6 +48,8 @@ function resolve(p:SavedPart):Resolved{const spec=specFor(p.kind),keys=JSON.pars
 export async function revertOperation(id:string,now=Date.now()){
  const d=database(),item=await d.prepare('SELECT seq,action,target_id,created_at FROM mishkat_operation_history WHERE id=? AND reverted_at IS NULL AND expires_at>?').bind(id,now).first<{seq:number;action:string;target_id:string;created_at:number}>();
  if(!item)return false;
+ // Retired feature records remain historical; undo must never reactivate them.
+ if(await d.prepare("SELECT 1 FROM mishkat_operation_parts p WHERE p.operation_id=? AND (p.kind IN ('milestones','examSchedule','examResult','examDraft') OR (p.kind='template' AND json_extract(p.keys_json,'$[0]') IN ('exam','reminder','success','examAbsent','examFailed','suspensionExam')))").bind(id).first())return false;
  const rows=(await d.prepare('SELECT kind,keys_json,before_json,after_json FROM mishkat_operation_parts WHERE operation_id=? ORDER BY kind,keys_json').bind(id).all<SavedPart>()).results.map(resolve);
  if(!rows.length||rows.every(r=>r.part.before_json===r.part.after_json))return false;
  const token=crypto.randomUUID(),checks:string[]=[],args:(string|number|null)[]=[];
