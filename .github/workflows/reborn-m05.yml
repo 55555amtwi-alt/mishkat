@@ -1,0 +1,44 @@
+name: Reborn M05 isolated design proposal
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/mishkat-reborn/M05-*'
+      - 'docs/mishkat-reborn/test-m05-design.mjs'
+      - '.github/workflows/reborn-m05.yml'
+permissions:
+  contents: read
+jobs:
+  design-proposal:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'reborn/2.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Protected baseline and proposal contrast
+        run: |
+          node docs/mishkat-reborn/verify-m03.mjs
+          node docs/mishkat-reborn/test-m05-design.mjs --static-only
+      - name: Install isolated pinned browser tool
+        run: |
+          npm install --prefix "$RUNNER_TEMP/m05-tools" --ignore-scripts --no-audit --no-fund --no-package-lock playwright@1.56.1
+          node "$RUNNER_TEMP/m05-tools/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Render and test synthetic design proposal
+        env:
+          M05_PLAYWRIGHT: ${{ runner.temp }}/m05-tools/node_modules/playwright
+          M05_ARTIFACT_DIR: ${{ runner.temp }}/m05-screenshots
+        run: node docs/mishkat-reborn/test-m05-design.mjs
+      - name: Attach synthetic preview screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: m05-synthetic-design-screenshots
+          path: ${{ runner.temp }}/m05-screenshots
+          retention-days: 7
+          if-no-files-found: error
