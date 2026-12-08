@@ -1,0 +1,47 @@
+name: Reborn M07 isolated public shell and navigation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/mishkat-reborn/M07-*'
+      - 'docs/mishkat-reborn/test-m07-shell.mjs'
+      - '.github/workflows/reborn-m07.yml'
+permissions:
+  contents: read
+jobs:
+  public-shell:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'reborn/2.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Protected baseline and M05 M06 M07 static checks
+        run: |
+          node docs/mishkat-reborn/verify-m03.mjs
+          node docs/mishkat-reborn/test-m05-design.mjs --static-only
+          node docs/mishkat-reborn/test-m06-components.mjs --static-only
+          node docs/mishkat-reborn/test-m07-shell.mjs --static-only
+      - name: Install pinned local-only test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/m07-tools" --ignore-scripts --no-audit --no-fund --no-package-lock playwright@1.56.1 gsap@3.15.1 axe-core@4.10.3
+          node "$RUNNER_TEMP/m07-tools/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Verify public routes, role fixtures, navigation, footer and responsive layout
+        env:
+          M07_TOOLS: ${{ runner.temp }}/m07-tools/node_modules
+          M07_ARTIFACT_DIR: ${{ runner.temp }}/m07-evidence
+        run: node docs/mishkat-reborn/test-m07-shell.mjs
+      - name: Attach M07 synthetic screenshots and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m07-isolated-public-shell-evidence
+          path: ${{ runner.temp }}/m07-evidence
+          retention-days: 7
+          if-no-files-found: warn

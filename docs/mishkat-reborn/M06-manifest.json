@@ -1,0 +1,2076 @@
+{
+  "schema": 1,
+  "phase": "M06",
+  "parent": "d77c03f240de099c97a6bcfcdab89301e50c5e44",
+  "scope": "isolated-only",
+  "m05Blob": "c2b47eb2efbc8b26866ed0a80a1f807caaf28ee9",
+  "paletteBlob": "13d0a9a3ec404ad43db47be740b88710a48568f3",
+  "paletteCssBlob": "d8f6e98aff6982931632eb61d238bb1ef1e866c0",
+  "uiMoments": {
+    "repository": "guanmo-ai/ui-moments",
+    "path": "gallery/originals/interaction.css",
+    "blob": "cd04af6dd5ff5527258a92628d71d5c82b05f344",
+    "license": "MIT as documented in existing repository; interaction principles only"
+  },
+  "gsap": "3.15.1",
+  "widths": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "pairs": [
+    [
+      "ink",
+      "bg",
+      4.5
+    ],
+    [
+      "ink",
+      "panel",
+      4.5
+    ],
+    [
+      "muted",
+      "panel",
+      4.5
+    ],
+    [
+      "muted",
+      "bg",
+      4.5
+    ],
+    [
+      "primary",
+      "panel",
+      4.5
+    ],
+    [
+      "onPrimary",
+      "primary",
+      4.5
+    ],
+    [
+      "border",
+      "panel",
+      3
+    ],
+    [
+      "border",
+      "bg",
+      3
+    ],
+    [
+      "focus",
+      "panel",
+      3
+    ],
+    [
+      "focus",
+      "bg",
+      3
+    ],
+    [
+      "gold",
+      "panel",
+      4.5
+    ],
+    [
+      "success",
+      "panel",
+      4.5
+    ],
+    [
+      "error",
+      "panel",
+      4.5
+    ],
+    [
+      "warning",
+      "panel",
+      4.5
+    ],
+    [
+      "info",
+      "panel",
+      4.5
+    ]
+  ],
+  "palettes": [
+    {
+      "id": "p1",
+      "name": "السكري والذهبي الملكي"
+    },
+    {
+      "id": "p2",
+      "name": "السكري والأخضر الملكي"
+    },
+    {
+      "id": "p3",
+      "name": "السكري والعنابي"
+    },
+    {
+      "id": "p4",
+      "name": "العاجي والزيتوني"
+    },
+    {
+      "id": "p5",
+      "name": "البيج والبني الخشبي"
+    },
+    {
+      "id": "p6",
+      "name": "السكري والنحاسي"
+    },
+    {
+      "id": "p7",
+      "name": "العاجي والبنفسجي الملكي"
+    },
+    {
+      "id": "p8",
+      "name": "الرملي والأخضر المريمي"
+    },
+    {
+      "id": "p9",
+      "name": "السكري والأسود والذهبي"
+    },
+    {
+      "id": "p10",
+      "name": "البيج والتيراكوتا"
+    },
+    {
+      "id": "p11",
+      "name": "السكري والأخضر البترولي"
+    },
+    {
+      "id": "p12",
+      "name": "السكري والعودي"
+    },
+    {
+      "id": "p13",
+      "name": "الرمادي الدافئ والبرونزي"
+    },
+    {
+      "id": "p14",
+      "name": "العاجي والزمردي"
+    },
+    {
+      "id": "p15",
+      "name": "السكري والزعفراني"
+    },
+    {
+      "id": "p16",
+      "name": "العاجي والأزرق الملكي"
+    },
+    {
+      "id": "p17",
+      "name": "اللؤلؤي والكحلي"
+    },
+    {
+      "id": "p18",
+      "name": "السكري والنيلي"
+    },
+    {
+      "id": "p19",
+      "name": "الوردي الباهت والتوتي"
+    },
+    {
+      "id": "p20",
+      "name": "اللؤلؤي والفحمي"
+    },
+    {
+      "id": "p21",
+      "name": "العاجي والغابة"
+    },
+    {
+      "id": "p22",
+      "name": "الرملي والتركوازي"
+    },
+    {
+      "id": "p23",
+      "name": "الكتان والكاكاو"
+    },
+    {
+      "id": "p24",
+      "name": "العاجي واللافندر"
+    },
+    {
+      "id": "p25",
+      "name": "البيج والرماني"
+    },
+    {
+      "id": "p26",
+      "name": "السكري والموكا"
+    },
+    {
+      "id": "p27",
+      "name": "اللؤلؤي والأخضر البحري"
+    },
+    {
+      "id": "p28",
+      "name": "العاجي والأزرق الرمادي"
+    },
+    {
+      "id": "p29",
+      "name": "السكري والكراميل"
+    },
+    {
+      "id": "p30",
+      "name": "البيج والبرقوقي"
+    },
+    {
+      "id": "p31",
+      "name": "العاجي والفيروزي الداكن"
+    },
+    {
+      "id": "p32",
+      "name": "السكري والأخضر الصنوبري"
+    },
+    {
+      "id": "p33",
+      "name": "السكري والصدفي"
+    },
+    {
+      "id": "p34",
+      "name": "العاجي والزعتر"
+    },
+    {
+      "id": "p35",
+      "name": "الرملي والأزرق البحري"
+    },
+    {
+      "id": "p36",
+      "name": "السكري والأرجواني"
+    }
+  ],
+  "variants": {
+    "p1": {
+      "light": {
+        "source": {
+          "bg": "#F5EFE3",
+          "panel": "#FFFDF6",
+          "accent": "#80591F",
+          "ink": "#30291F",
+          "line": "#90836B"
+        },
+        "colors": {
+          "bg": "#F5EFE3",
+          "panel": "#FFFDF6",
+          "ink": "#30291F",
+          "muted": "#676056",
+          "primary": "#80591F",
+          "border": "#90836B",
+          "focus": "#80591F",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F5EFE3"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#201C17",
+          "panel": "#302820",
+          "accent": "#E5C58B",
+          "ink": "#FFF4E0",
+          "line": "#9D8867"
+        },
+        "colors": {
+          "bg": "#201C17",
+          "panel": "#302820",
+          "ink": "#FFF4E0",
+          "muted": "#BCB3A4",
+          "primary": "#E5C58B",
+          "border": "#9D8867",
+          "focus": "#E5C58B",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#201C17"
+        }
+      }
+    },
+    "p2": {
+      "light": {
+        "source": {
+          "bg": "#F7F2E7",
+          "panel": "#FFFDF8",
+          "accent": "#245747",
+          "ink": "#253A30",
+          "line": "#7C8A7B"
+        },
+        "colors": {
+          "bg": "#F7F2E7",
+          "panel": "#FFFDF8",
+          "ink": "#253A30",
+          "muted": "#58635B",
+          "primary": "#245747",
+          "border": "#7C8A7B",
+          "focus": "#245747",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F7F2E7"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#102721",
+          "panel": "#193B32",
+          "accent": "#E6CA92",
+          "ink": "#F7F2E7",
+          "line": "#698976"
+        },
+        "colors": {
+          "bg": "#102721",
+          "panel": "#193B32",
+          "ink": "#F7F2E7",
+          "muted": "#BFC2BA",
+          "primary": "#E6CA92",
+          "border": "#698976",
+          "focus": "#E6CA92",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#102721"
+        }
+      }
+    },
+    "p3": {
+      "light": {
+        "source": {
+          "bg": "#F8F1E7",
+          "panel": "#FFFDF8",
+          "accent": "#782D40",
+          "ink": "#39232A",
+          "line": "#9D7F7D"
+        },
+        "colors": {
+          "bg": "#F8F1E7",
+          "panel": "#FFFDF8",
+          "ink": "#39232A",
+          "muted": "#6B5B5D",
+          "primary": "#782D40",
+          "border": "#9D7F7D",
+          "focus": "#782D40",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F8F1E7"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#27171D",
+          "panel": "#40252F",
+          "accent": "#E6B5AE",
+          "ink": "#FFF0E7",
+          "line": "#B5808A"
+        },
+        "colors": {
+          "bg": "#27171D",
+          "panel": "#40252F",
+          "ink": "#FFF0E7",
+          "muted": "#C1B2AD",
+          "primary": "#E6B5AE",
+          "border": "#B5808A",
+          "focus": "#E6B5AE",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#27171D"
+        }
+      }
+    },
+    "p4": {
+      "light": {
+        "source": {
+          "bg": "#F5F3E5",
+          "panel": "#FFFFF5",
+          "accent": "#535E30",
+          "ink": "#303821",
+          "line": "#848868"
+        },
+        "colors": {
+          "bg": "#F5F3E5",
+          "panel": "#FFFFF5",
+          "ink": "#303821",
+          "muted": "#5F6452",
+          "primary": "#535E30",
+          "border": "#848868",
+          "focus": "#535E30",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F5F3E5"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#22281C",
+          "panel": "#343E29",
+          "accent": "#D4D9A0",
+          "ink": "#F5F3E5",
+          "line": "#96A076"
+        },
+        "colors": {
+          "bg": "#22281C",
+          "panel": "#343E29",
+          "ink": "#F5F3E5",
+          "muted": "#CBCBC2",
+          "primary": "#D4D9A0",
+          "border": "#96A076",
+          "focus": "#D4D9A0",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#22281C"
+        }
+      }
+    },
+    "p5": {
+      "light": {
+        "source": {
+          "bg": "#EEE5D7",
+          "panel": "#FCF8EF",
+          "accent": "#68452F",
+          "ink": "#35271D",
+          "line": "#907A62"
+        },
+        "colors": {
+          "bg": "#EEE5D7",
+          "panel": "#FCF8EF",
+          "ink": "#35271D",
+          "muted": "#64594F",
+          "primary": "#68452F",
+          "border": "#907A62",
+          "focus": "#68452F",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#EEE5D7"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#241B16",
+          "panel": "#3A2B21",
+          "accent": "#DBB68D",
+          "ink": "#FFF0DE",
+          "line": "#A1856D"
+        },
+        "colors": {
+          "bg": "#241B16",
+          "panel": "#3A2B21",
+          "ink": "#FFF0DE",
+          "muted": "#C0B3A6",
+          "primary": "#DBB68D",
+          "border": "#A1856D",
+          "focus": "#DBB68D",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#241B16"
+        }
+      }
+    },
+    "p6": {
+      "light": {
+        "source": {
+          "bg": "#F8EFE4",
+          "panel": "#FFF9F0",
+          "accent": "#9A4F2E",
+          "ink": "#422C20",
+          "line": "#A27E64"
+        },
+        "colors": {
+          "bg": "#F8EFE4",
+          "panel": "#FFF9F0",
+          "ink": "#422C20",
+          "muted": "#6D5D52",
+          "primary": "#9A4F2E",
+          "border": "#A27E64",
+          "focus": "#9A4F2E",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F8EFE4"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#2B201B",
+          "panel": "#423027",
+          "accent": "#F0B68C",
+          "ink": "#FFF0E0",
+          "line": "#B28567"
+        },
+        "colors": {
+          "bg": "#2B201B",
+          "panel": "#423027",
+          "ink": "#FFF0E0",
+          "muted": "#C7BBB0",
+          "primary": "#F0B68C",
+          "border": "#B28567",
+          "focus": "#F0B68C",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#2B201B"
+        }
+      }
+    },
+    "p7": {
+      "light": {
+        "source": {
+          "bg": "#F6F1EA",
+          "panel": "#FFFCF9",
+          "accent": "#64417D",
+          "ink": "#33263E",
+          "line": "#8D8197"
+        },
+        "colors": {
+          "bg": "#F6F1EA",
+          "panel": "#FFFCF9",
+          "ink": "#33263E",
+          "muted": "#675D6B",
+          "primary": "#64417D",
+          "border": "#8D8197",
+          "focus": "#64417D",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F6F1EA"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#201827",
+          "panel": "#34273F",
+          "accent": "#D8B7EF",
+          "ink": "#FAF1FF",
+          "line": "#A185B5"
+        },
+        "colors": {
+          "bg": "#201827",
+          "panel": "#34273F",
+          "ink": "#FAF1FF",
+          "muted": "#BAB1BF",
+          "primary": "#D8B7EF",
+          "border": "#A185B5",
+          "focus": "#D8B7EF",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#201827"
+        }
+      }
+    },
+    "p8": {
+      "light": {
+        "source": {
+          "bg": "#F2EEE3",
+          "panel": "#FFFCF4",
+          "accent": "#476652",
+          "ink": "#303D31",
+          "line": "#7A8675"
+        },
+        "colors": {
+          "bg": "#F2EEE3",
+          "panel": "#FFFCF4",
+          "ink": "#303D31",
+          "muted": "#5B6258",
+          "primary": "#476652",
+          "border": "#7A8675",
+          "focus": "#476652",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F2EEE3"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#202923",
+          "panel": "#303E33",
+          "accent": "#BBD7B8",
+          "ink": "#F0F5E9",
+          "line": "#7E9880"
+        },
+        "colors": {
+          "bg": "#202923",
+          "panel": "#303E33",
+          "ink": "#F0F5E9",
+          "muted": "#C6CAC3",
+          "primary": "#BBD7B8",
+          "border": "#7E9880",
+          "focus": "#BBD7B8",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#202923"
+        }
+      }
+    },
+    "p9": {
+      "light": {
+        "source": {
+          "bg": "#F5EFE4",
+          "panel": "#FFFCF5",
+          "accent": "#705020",
+          "ink": "#25221E",
+          "line": "#938365"
+        },
+        "colors": {
+          "bg": "#F5EFE4",
+          "panel": "#FFFCF5",
+          "ink": "#25221E",
+          "muted": "#636059",
+          "primary": "#705020",
+          "border": "#938365",
+          "focus": "#705020",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F5EFE4"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#141414",
+          "panel": "#252525",
+          "accent": "#E2C17C",
+          "ink": "#FAF3E5",
+          "line": "#86775A"
+        },
+        "colors": {
+          "bg": "#141414",
+          "panel": "#252525",
+          "ink": "#FAF3E5",
+          "muted": "#B5B0A6",
+          "primary": "#E2C17C",
+          "border": "#86775A",
+          "focus": "#E2C17C",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#141414"
+        }
+      }
+    },
+    "p10": {
+      "light": {
+        "source": {
+          "bg": "#F5E9DC",
+          "panel": "#FFFAF4",
+          "accent": "#984C3B",
+          "ink": "#432E27",
+          "line": "#987B70"
+        },
+        "colors": {
+          "bg": "#F5E9DC",
+          "panel": "#FFFAF4",
+          "ink": "#432E27",
+          "muted": "#6B5B53",
+          "primary": "#984C3B",
+          "border": "#987B70",
+          "focus": "#984C3B",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F5E9DC"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#2A201E",
+          "panel": "#432E28",
+          "accent": "#F2B5A1",
+          "ink": "#FFF2E9",
+          "line": "#B8897D"
+        },
+        "colors": {
+          "bg": "#2A201E",
+          "panel": "#432E28",
+          "ink": "#FFF2E9",
+          "muted": "#C5BBB4",
+          "primary": "#F2B5A1",
+          "border": "#B8897D",
+          "focus": "#F2B5A1",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#2A201E"
+        }
+      }
+    },
+    "p11": {
+      "light": {
+        "source": {
+          "bg": "#F5F0E6",
+          "panel": "#FFFDF7",
+          "accent": "#165557",
+          "ink": "#172E2D",
+          "line": "#638580"
+        },
+        "colors": {
+          "bg": "#F5F0E6",
+          "panel": "#FFFDF7",
+          "ink": "#172E2D",
+          "muted": "#465D59",
+          "primary": "#165557",
+          "onPrimary": "#FFFDF7",
+          "border": "#597B75",
+          "focus": "#165557",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#142828",
+          "panel": "#294747",
+          "accent": "#B5E9E0",
+          "ink": "#F5FFFA",
+          "line": "#85A9A5"
+        },
+        "colors": {
+          "bg": "#142828",
+          "panel": "#294747",
+          "ink": "#F5FFFA",
+          "muted": "#D0E2DD",
+          "primary": "#B5E9E0",
+          "onPrimary": "#142828",
+          "border": "#85A9A5",
+          "focus": "#B5E9E0",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF"
+        }
+      }
+    },
+    "p12": {
+      "light": {
+        "source": {
+          "bg": "#F3EADF",
+          "panel": "#FFF9F1",
+          "accent": "#624035",
+          "ink": "#352622",
+          "line": "#977B73"
+        },
+        "colors": {
+          "bg": "#F3EADF",
+          "panel": "#FFF9F1",
+          "ink": "#352622",
+          "muted": "#675B56",
+          "primary": "#624035",
+          "border": "#977B73",
+          "focus": "#624035",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F3EADF"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#251D1B",
+          "panel": "#3B2C28",
+          "accent": "#D9AA99",
+          "ink": "#F8EAE1",
+          "line": "#9F8175"
+        },
+        "colors": {
+          "bg": "#251D1B",
+          "panel": "#3B2C28",
+          "ink": "#F8EAE1",
+          "muted": "#BFB3AD",
+          "primary": "#D9AA99",
+          "border": "#9F8175",
+          "focus": "#D9AA99",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#251D1B"
+        }
+      }
+    },
+    "p13": {
+      "light": {
+        "source": {
+          "bg": "#EEEAE4",
+          "panel": "#FCFAF7",
+          "accent": "#795A43",
+          "ink": "#37322E",
+          "line": "#897E74"
+        },
+        "colors": {
+          "bg": "#EEEAE4",
+          "panel": "#FCFAF7",
+          "ink": "#37322E",
+          "muted": "#625D5A",
+          "primary": "#795A43",
+          "border": "#897E74",
+          "focus": "#795A43",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#EEEAE4"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#22211F",
+          "panel": "#34312D",
+          "accent": "#DDBFA1",
+          "ink": "#F8F2EA",
+          "line": "#938578"
+        },
+        "colors": {
+          "bg": "#22211F",
+          "panel": "#34312D",
+          "ink": "#F8F2EA",
+          "muted": "#BEBAB4",
+          "primary": "#DDBFA1",
+          "border": "#938578",
+          "focus": "#DDBFA1",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#22211F"
+        }
+      }
+    },
+    "p14": {
+      "light": {
+        "source": {
+          "bg": "#FAF6EB",
+          "panel": "#FFFEF9",
+          "accent": "#166044",
+          "ink": "#26372D",
+          "line": "#778D7D"
+        },
+        "colors": {
+          "bg": "#FAF6EB",
+          "panel": "#FFFEF9",
+          "ink": "#26372D",
+          "muted": "#5A635A",
+          "primary": "#166044",
+          "border": "#778D7D",
+          "focus": "#166044",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#FAF6EB"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#10251D",
+          "panel": "#1D382B",
+          "accent": "#A3D7AF",
+          "ink": "#F5F5E9",
+          "line": "#6C947A"
+        },
+        "colors": {
+          "bg": "#10251D",
+          "panel": "#1D382B",
+          "ink": "#F5F5E9",
+          "muted": "#B9C0B6",
+          "primary": "#A3D7AF",
+          "border": "#6C947A",
+          "focus": "#A3D7AF",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#10251D"
+        }
+      }
+    },
+    "p15": {
+      "light": {
+        "source": {
+          "bg": "#FAF2DF",
+          "panel": "#FFFCF4",
+          "accent": "#8C5B13",
+          "ink": "#40331D",
+          "line": "#9A8354"
+        },
+        "colors": {
+          "bg": "#FAF2DF",
+          "panel": "#FFFCF4",
+          "ink": "#40331D",
+          "muted": "#6B604D",
+          "primary": "#8C5B13",
+          "border": "#9A8354",
+          "focus": "#8C5B13",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#FAF2DF"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#292319",
+          "panel": "#3D3221",
+          "accent": "#F4CE80",
+          "ink": "#FFF4DA",
+          "line": "#B09762"
+        },
+        "colors": {
+          "bg": "#292319",
+          "panel": "#3D3221",
+          "ink": "#FFF4DA",
+          "muted": "#C8BFAD",
+          "primary": "#F4CE80",
+          "border": "#B09762",
+          "focus": "#F4CE80",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#292319"
+        }
+      }
+    },
+    "p16": {
+      "light": {
+        "source": {
+          "bg": "#F4F1E8",
+          "panel": "#FFFDF9",
+          "accent": "#314F89",
+          "ink": "#26354F",
+          "line": "#76869F"
+        },
+        "colors": {
+          "bg": "#F4F1E8",
+          "panel": "#FFFDF9",
+          "ink": "#26354F",
+          "muted": "#58606E",
+          "primary": "#314F89",
+          "border": "#76869F",
+          "focus": "#314F89",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F4F1E8"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#171F34",
+          "panel": "#25344E",
+          "accent": "#AEC8FF",
+          "ink": "#F2F5FF",
+          "line": "#788EB3"
+        },
+        "colors": {
+          "bg": "#171F34",
+          "panel": "#25344E",
+          "ink": "#F2F5FF",
+          "muted": "#B9BEC9",
+          "primary": "#AEC8FF",
+          "border": "#788EB3",
+          "focus": "#AEC8FF",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#171F34"
+        }
+      }
+    },
+    "p17": {
+      "light": {
+        "source": {
+          "bg": "#F2F3F1",
+          "panel": "#FFFFFF",
+          "accent": "#273F63",
+          "ink": "#263447",
+          "line": "#7B8896"
+        },
+        "colors": {
+          "bg": "#F2F3F1",
+          "panel": "#FFFFFF",
+          "ink": "#263447",
+          "muted": "#58616D",
+          "primary": "#273F63",
+          "border": "#7B8896",
+          "focus": "#273F63",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F2F3F1"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#141C2A",
+          "panel": "#253243",
+          "accent": "#B6CDE9",
+          "ink": "#F0F5FA",
+          "line": "#75869E"
+        },
+        "colors": {
+          "bg": "#141C2A",
+          "panel": "#253243",
+          "ink": "#F0F5FA",
+          "muted": "#B6BCC3",
+          "primary": "#B6CDE9",
+          "border": "#75869E",
+          "focus": "#B6CDE9",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#141C2A"
+        }
+      }
+    },
+    "p18": {
+      "light": {
+        "source": {
+          "bg": "#F6F1E8",
+          "panel": "#FFFCF6",
+          "accent": "#454380",
+          "ink": "#333047",
+          "line": "#85839C"
+        },
+        "colors": {
+          "bg": "#F6F1E8",
+          "panel": "#FFFCF6",
+          "ink": "#333047",
+          "muted": "#625E6A",
+          "primary": "#454380",
+          "border": "#85839C",
+          "focus": "#454380",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F6F1E8"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#1D1C31",
+          "panel": "#302D48",
+          "accent": "#C5C2F8",
+          "ink": "#F6F2FF",
+          "line": "#8B87B1"
+        },
+        "colors": {
+          "bg": "#1D1C31",
+          "panel": "#302D48",
+          "ink": "#F6F2FF",
+          "muted": "#BBB8C6",
+          "primary": "#C5C2F8",
+          "border": "#8B87B1",
+          "focus": "#C5C2F8",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#1D1C31"
+        }
+      }
+    },
+    "p19": {
+      "light": {
+        "source": {
+          "bg": "#F8EEF0",
+          "panel": "#FFFBFC",
+          "accent": "#84354F",
+          "ink": "#462C37",
+          "line": "#9B7D8A"
+        },
+        "colors": {
+          "bg": "#F8EEF0",
+          "panel": "#FFFBFC",
+          "ink": "#462C37",
+          "muted": "#6C5A62",
+          "primary": "#84354F",
+          "border": "#9B7D8A",
+          "focus": "#84354F",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F8EEF0"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#2D1B25",
+          "panel": "#442A39",
+          "accent": "#F1B2D0",
+          "ink": "#FFF0F6",
+          "line": "#AB7895"
+        },
+        "colors": {
+          "bg": "#2D1B25",
+          "panel": "#442A39",
+          "ink": "#FFF0F6",
+          "muted": "#C6B8BE",
+          "primary": "#F1B2D0",
+          "border": "#AB7895",
+          "focus": "#F1B2D0",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#2D1B25"
+        }
+      }
+    },
+    "p20": {
+      "light": {
+        "source": {
+          "bg": "#F1F1EE",
+          "panel": "#FFFFFF",
+          "accent": "#404846",
+          "ink": "#282E2C",
+          "line": "#7F8682"
+        },
+        "colors": {
+          "bg": "#F1F1EE",
+          "panel": "#FFFFFF",
+          "ink": "#282E2C",
+          "muted": "#5D625F",
+          "primary": "#404846",
+          "border": "#7F8682",
+          "focus": "#404846",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F1F1EE"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#181C1B",
+          "panel": "#292F2D",
+          "accent": "#CFDAD3",
+          "ink": "#F0F5F2",
+          "line": "#7B8C82"
+        },
+        "colors": {
+          "bg": "#181C1B",
+          "panel": "#292F2D",
+          "ink": "#F0F5F2",
+          "muted": "#B6BBB8",
+          "primary": "#CFDAD3",
+          "border": "#7B8C82",
+          "focus": "#CFDAD3",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#181C1B"
+        }
+      }
+    },
+    "p21": {
+      "light": {
+        "source": {
+          "bg": "#F6F1E4",
+          "panel": "#FFFDF6",
+          "accent": "#345738",
+          "ink": "#293A29",
+          "line": "#7A8A71"
+        },
+        "colors": {
+          "bg": "#F6F1E4",
+          "panel": "#FFFDF6",
+          "ink": "#293A29",
+          "muted": "#5B6355",
+          "primary": "#345738",
+          "border": "#7A8A71",
+          "focus": "#345738",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F6F1E4"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#18251B",
+          "panel": "#273A2A",
+          "accent": "#C3D9A7",
+          "ink": "#F3F6E8",
+          "line": "#81A17D"
+        },
+        "colors": {
+          "bg": "#18251B",
+          "panel": "#273A2A",
+          "ink": "#F3F6E8",
+          "muted": "#C0C5BA",
+          "primary": "#C3D9A7",
+          "border": "#81A17D",
+          "focus": "#C3D9A7",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#18251B"
+        }
+      }
+    },
+    "p22": {
+      "light": {
+        "source": {
+          "bg": "#F3EDE2",
+          "panel": "#FFFCF5",
+          "accent": "#156465",
+          "ink": "#243D3B",
+          "line": "#698985"
+        },
+        "colors": {
+          "bg": "#F3EDE2",
+          "panel": "#FFFCF5",
+          "ink": "#243D3B",
+          "muted": "#55635F",
+          "primary": "#156465",
+          "border": "#698985",
+          "focus": "#156465",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F3EDE2"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#132827",
+          "panel": "#203E3B",
+          "accent": "#92E0D4",
+          "ink": "#E9FAF5",
+          "line": "#629B90"
+        },
+        "colors": {
+          "bg": "#132827",
+          "panel": "#203E3B",
+          "ink": "#E9FAF5",
+          "muted": "#BCCAC7",
+          "primary": "#92E0D4",
+          "border": "#629B90",
+          "focus": "#92E0D4",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#132827"
+        }
+      }
+    },
+    "p23": {
+      "light": {
+        "source": {
+          "bg": "#EDE5DA",
+          "panel": "#FCF8F1",
+          "accent": "#5E3C32",
+          "ink": "#35251F",
+          "line": "#8D7A6C"
+        },
+        "colors": {
+          "bg": "#EDE5DA",
+          "panel": "#FCF8F1",
+          "ink": "#35251F",
+          "muted": "#665952",
+          "primary": "#5E3C32",
+          "border": "#8D7A6C",
+          "focus": "#5E3C32",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#EDE5DA"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#241A17",
+          "panel": "#372820",
+          "accent": "#E3BBA6",
+          "ink": "#FFF2E7",
+          "line": "#A38875"
+        },
+        "colors": {
+          "bg": "#241A17",
+          "panel": "#372820",
+          "ink": "#FFF2E7",
+          "muted": "#BDB1A9",
+          "primary": "#E3BBA6",
+          "border": "#A38875",
+          "focus": "#E3BBA6",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#241A17"
+        }
+      }
+    },
+    "p24": {
+      "light": {
+        "source": {
+          "bg": "#F6F1F5",
+          "panel": "#FFFCFF",
+          "accent": "#6B4879",
+          "ink": "#382C42",
+          "line": "#908097"
+        },
+        "colors": {
+          "bg": "#F6F1F5",
+          "panel": "#FFFCFF",
+          "ink": "#382C42",
+          "muted": "#675E6D",
+          "primary": "#6B4879",
+          "border": "#908097",
+          "focus": "#6B4879",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F6F1F5"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#261D2D",
+          "panel": "#382A43",
+          "accent": "#DEC4F2",
+          "ink": "#FBF1FF",
+          "line": "#A88CB5"
+        },
+        "colors": {
+          "bg": "#261D2D",
+          "panel": "#382A43",
+          "ink": "#FBF1FF",
+          "muted": "#C0B7C5",
+          "primary": "#DEC4F2",
+          "border": "#A88CB5",
+          "focus": "#DEC4F2",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#261D2D"
+        }
+      }
+    },
+    "p25": {
+      "light": {
+        "source": {
+          "bg": "#F6EDE1",
+          "panel": "#FFFAF3",
+          "accent": "#8A3433",
+          "ink": "#402927",
+          "line": "#9D7C76"
+        },
+        "colors": {
+          "bg": "#F6EDE1",
+          "panel": "#FFFAF3",
+          "ink": "#402927",
+          "muted": "#6C5B56",
+          "primary": "#8A3433",
+          "border": "#9D7C76",
+          "focus": "#8A3433",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F6EDE1"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#2B1A1A",
+          "panel": "#412726",
+          "accent": "#F2B5AA",
+          "ink": "#FFF0E8",
+          "line": "#B57F77"
+        },
+        "colors": {
+          "bg": "#2B1A1A",
+          "panel": "#412726",
+          "ink": "#FFF0E8",
+          "muted": "#C2B3AD",
+          "primary": "#F2B5AA",
+          "border": "#B57F77",
+          "focus": "#F2B5AA",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#2B1A1A"
+        }
+      }
+    },
+    "p26": {
+      "light": {
+        "source": {
+          "bg": "#F5EEE4",
+          "panel": "#FFFDF8",
+          "accent": "#6F503B",
+          "ink": "#352C25",
+          "line": "#938170"
+        },
+        "colors": {
+          "bg": "#F5EEE4",
+          "panel": "#FFFDF8",
+          "ink": "#352C25",
+          "muted": "#675F57",
+          "primary": "#6F503B",
+          "border": "#938170",
+          "focus": "#6F503B",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F5EEE4"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#251F1B",
+          "panel": "#382D25",
+          "accent": "#DFC1A2",
+          "ink": "#FFF2E3",
+          "line": "#A38D76"
+        },
+        "colors": {
+          "bg": "#251F1B",
+          "panel": "#382D25",
+          "ink": "#FFF2E3",
+          "muted": "#C1B6AB",
+          "primary": "#DFC1A2",
+          "border": "#A38D76",
+          "focus": "#DFC1A2",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#251F1B"
+        }
+      }
+    },
+    "p27": {
+      "light": {
+        "source": {
+          "bg": "#EEF4F0",
+          "panel": "#FCFFFD",
+          "accent": "#22604D",
+          "ink": "#263C34",
+          "line": "#738B80"
+        },
+        "colors": {
+          "bg": "#EEF4F0",
+          "panel": "#FCFFFD",
+          "ink": "#263C34",
+          "muted": "#55645E",
+          "primary": "#22604D",
+          "border": "#738B80",
+          "focus": "#22604D",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#EEF4F0"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#132720",
+          "panel": "#203B30",
+          "accent": "#A9DEC7",
+          "ink": "#EFFAF3",
+          "line": "#729C89"
+        },
+        "colors": {
+          "bg": "#132720",
+          "panel": "#203B30",
+          "ink": "#EFFAF3",
+          "muted": "#BAC6C0",
+          "primary": "#A9DEC7",
+          "border": "#729C89",
+          "focus": "#A9DEC7",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#132720"
+        }
+      }
+    },
+    "p28": {
+      "light": {
+        "source": {
+          "bg": "#F2F1EB",
+          "panel": "#FDFDF9",
+          "accent": "#455C73",
+          "ink": "#2C3946",
+          "line": "#798690"
+        },
+        "colors": {
+          "bg": "#F2F1EB",
+          "panel": "#FDFDF9",
+          "ink": "#2C3946",
+          "muted": "#5A6168",
+          "primary": "#455C73",
+          "border": "#798690",
+          "focus": "#455C73",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F2F1EB"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#1B2530",
+          "panel": "#2A3846",
+          "accent": "#B6D0E6",
+          "ink": "#F0F6FC",
+          "line": "#8398AB"
+        },
+        "colors": {
+          "bg": "#1B2530",
+          "panel": "#2A3846",
+          "ink": "#F0F6FC",
+          "muted": "#BEC4CB",
+          "primary": "#B6D0E6",
+          "border": "#8398AB",
+          "focus": "#B6D0E6",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#1B2530"
+        }
+      }
+    },
+    "p29": {
+      "light": {
+        "source": {
+          "bg": "#F8EEDC",
+          "panel": "#FFF9EC",
+          "accent": "#835319",
+          "ink": "#3D2D1C",
+          "line": "#977F5D"
+        },
+        "colors": {
+          "bg": "#F8EEDC",
+          "panel": "#FFF9EC",
+          "ink": "#3D2D1C",
+          "muted": "#695D4D",
+          "primary": "#835319",
+          "border": "#977F5D",
+          "focus": "#835319",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F8EEDC"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#2A2017",
+          "panel": "#3D2D20",
+          "accent": "#EDC48C",
+          "ink": "#FFF2DB",
+          "line": "#B29369"
+        },
+        "colors": {
+          "bg": "#2A2017",
+          "panel": "#3D2D20",
+          "ink": "#FFF2DB",
+          "muted": "#C5BAA9",
+          "primary": "#EDC48C",
+          "border": "#B29369",
+          "focus": "#EDC48C",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#2A2017"
+        }
+      }
+    },
+    "p30": {
+      "light": {
+        "source": {
+          "bg": "#F3EBE8",
+          "panel": "#FFF9F7",
+          "accent": "#66364F",
+          "ink": "#3D2B35",
+          "line": "#927C88"
+        },
+        "colors": {
+          "bg": "#F3EBE8",
+          "panel": "#FFF9F7",
+          "ink": "#3D2B35",
+          "muted": "#685B60",
+          "primary": "#66364F",
+          "border": "#927C88",
+          "focus": "#66364F",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F3EBE8"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#291C27",
+          "panel": "#3D2938",
+          "accent": "#E4B5D6",
+          "ink": "#FDEFF8",
+          "line": "#A37A91"
+        },
+        "colors": {
+          "bg": "#291C27",
+          "panel": "#3D2938",
+          "ink": "#FDEFF8",
+          "muted": "#C0B4BD",
+          "primary": "#E4B5D6",
+          "border": "#A37A91",
+          "focus": "#E4B5D6",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#291C27"
+        }
+      }
+    },
+    "p31": {
+      "light": {
+        "source": {
+          "bg": "#F4F0E6",
+          "panel": "#FFFDF6",
+          "accent": "#17615C",
+          "ink": "#283B34",
+          "line": "#71897D"
+        },
+        "colors": {
+          "bg": "#F4F0E6",
+          "panel": "#FFFDF6",
+          "ink": "#283B34",
+          "muted": "#59635C",
+          "primary": "#17615C",
+          "border": "#71897D",
+          "focus": "#17615C",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F4F0E6"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#142723",
+          "panel": "#234139",
+          "accent": "#A0DCCD",
+          "ink": "#F0F8ED",
+          "line": "#6C9D8D"
+        },
+        "colors": {
+          "bg": "#142723",
+          "panel": "#234139",
+          "ink": "#F0F8ED",
+          "muted": "#C4CCC5",
+          "primary": "#A0DCCD",
+          "border": "#6C9D8D",
+          "focus": "#A0DCCD",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#142723"
+        }
+      }
+    },
+    "p32": {
+      "light": {
+        "source": {
+          "bg": "#F7F2E9",
+          "panel": "#FFFDFA",
+          "accent": "#285242",
+          "ink": "#26382E",
+          "line": "#7B8B7A"
+        },
+        "colors": {
+          "bg": "#F7F2E9",
+          "panel": "#FFFDFA",
+          "ink": "#26382E",
+          "muted": "#59635A",
+          "primary": "#285242",
+          "border": "#7B8B7A",
+          "focus": "#285242",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F7F2E9"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#14241E",
+          "panel": "#23382D",
+          "accent": "#B8D9BA",
+          "ink": "#F0F7E9",
+          "line": "#7C977E"
+        },
+        "colors": {
+          "bg": "#14241E",
+          "panel": "#23382D",
+          "ink": "#F0F7E9",
+          "muted": "#B9C2B8",
+          "primary": "#B8D9BA",
+          "border": "#7C977E",
+          "focus": "#B8D9BA",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#14241E"
+        }
+      }
+    },
+    "p33": {
+      "light": {
+        "source": {
+          "bg": "#F7EDE8",
+          "panel": "#FFFCF9",
+          "accent": "#8A5148",
+          "ink": "#452E2B",
+          "line": "#987E77"
+        },
+        "colors": {
+          "bg": "#F7EDE8",
+          "panel": "#FFFCF9",
+          "ink": "#452E2B",
+          "muted": "#6E5D5A",
+          "primary": "#8A5148",
+          "border": "#987E77",
+          "focus": "#8A5148",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F7EDE8"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#2D201D",
+          "panel": "#432F2B",
+          "accent": "#E8BDB0",
+          "ink": "#FFF3EB",
+          "line": "#AE8E81"
+        },
+        "colors": {
+          "bg": "#2D201D",
+          "panel": "#432F2B",
+          "ink": "#FFF3EB",
+          "muted": "#C6BCB5",
+          "primary": "#E8BDB0",
+          "border": "#AE8E81",
+          "focus": "#E8BDB0",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#2D201D"
+        }
+      }
+    },
+    "p34": {
+      "light": {
+        "source": {
+          "bg": "#F3F2E4",
+          "panel": "#FFFDF5",
+          "accent": "#59643B",
+          "ink": "#323B28",
+          "line": "#84886F"
+        },
+        "colors": {
+          "bg": "#F3F2E4",
+          "panel": "#FFFDF5",
+          "ink": "#323B28",
+          "muted": "#5E6354",
+          "primary": "#59643B",
+          "border": "#84886F",
+          "focus": "#59643B",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F3F2E4"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#23291C",
+          "panel": "#343D29",
+          "accent": "#D6DCA9",
+          "ink": "#F5F5E6",
+          "line": "#96A17A"
+        },
+        "colors": {
+          "bg": "#23291C",
+          "panel": "#343D29",
+          "ink": "#F5F5E6",
+          "muted": "#CACBC0",
+          "primary": "#D6DCA9",
+          "border": "#96A17A",
+          "focus": "#D6DCA9",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#23291C"
+        }
+      }
+    },
+    "p35": {
+      "light": {
+        "source": {
+          "bg": "#F5EFE5",
+          "panel": "#FFFDF8",
+          "accent": "#285575",
+          "ink": "#263946",
+          "line": "#768791"
+        },
+        "colors": {
+          "bg": "#F5EFE5",
+          "panel": "#FFFDF8",
+          "ink": "#263946",
+          "muted": "#576167",
+          "primary": "#285575",
+          "border": "#768791",
+          "focus": "#285575",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F5EFE5"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#17242E",
+          "panel": "#263946",
+          "accent": "#A8D1EE",
+          "ink": "#EEF7FC",
+          "line": "#799CB3"
+        },
+        "colors": {
+          "bg": "#17242E",
+          "panel": "#263946",
+          "ink": "#EEF7FC",
+          "muted": "#BDC5CA",
+          "primary": "#A8D1EE",
+          "border": "#799CB3",
+          "focus": "#A8D1EE",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#17242E"
+        }
+      }
+    },
+    "p36": {
+      "light": {
+        "source": {
+          "bg": "#F7F1EC",
+          "panel": "#FFFCF9",
+          "accent": "#713A78",
+          "ink": "#3B2B42",
+          "line": "#957F99"
+        },
+        "colors": {
+          "bg": "#F7F1EC",
+          "panel": "#FFFCF9",
+          "ink": "#3B2B42",
+          "muted": "#685C69",
+          "primary": "#713A78",
+          "border": "#957F99",
+          "focus": "#713A78",
+          "gold": "#80591F",
+          "success": "#17633D",
+          "error": "#A52828",
+          "warning": "#80591F",
+          "info": "#245A83",
+          "onPrimary": "#F7F1EC"
+        }
+      },
+      "dark": {
+        "source": {
+          "bg": "#241B2C",
+          "panel": "#382742",
+          "accent": "#E5B8ED",
+          "ink": "#FFF1FF",
+          "line": "#AB86B2"
+        },
+        "colors": {
+          "bg": "#241B2C",
+          "panel": "#382742",
+          "ink": "#FFF1FF",
+          "muted": "#BEB3C1",
+          "primary": "#E5B8ED",
+          "border": "#AB86B2",
+          "focus": "#E5B8ED",
+          "gold": "#E5C58B",
+          "success": "#9CE6B5",
+          "error": "#FFC0BA",
+          "warning": "#F3D18C",
+          "info": "#B8DFFF",
+          "onPrimary": "#241B2C"
+        }
+      }
+    }
+  },
+  "components": [
+    "Button",
+    "Field",
+    "SelectField",
+    "Card",
+    "Disclosure",
+    "ConfirmDialog",
+    "Notice",
+    "DataTable",
+    "Metric",
+    "Progress",
+    "StatePanel",
+    "Tabs",
+    "Switch",
+    "EmptyState"
+  ],
+  "contracts": [
+    "controlled or native state; no API",
+    "disabled and pending block repeated action",
+    "success requires explicit synthetic completion",
+    "error remains visible with retry",
+    "dialog Escape/focus return; no action on cancel",
+    "data table headers and explicit empty state",
+    "numeric metrics never recalculate production values",
+    "RTL and reduced motion",
+    "no app imports or production writes"
+  ]
+}

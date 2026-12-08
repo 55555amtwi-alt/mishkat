@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "status": "proposal-only",
+  "baselineHead": "c39ad30b0d6d5872ca48a95e73ca867238859235",
+  "defaultPalette": "p11",
+  "defaultAppearance": "light",
+  "preservePaletteIds": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p27",
+    "p28",
+    "p29",
+    "p30",
+    "p31",
+    "p32",
+    "p33",
+    "p34",
+    "p35",
+    "p36"
+  ],
+  "sourceAssets": [
+    {
+      "path": "src/lib/palettes.json",
+      "blob": "13d0a9a3ec404ad43db47be740b88710a48568f3"
+    },
+    {
+      "path": "src/palettes.css",
+      "blob": "d8f6e98aff6982931632eb61d238bb1ef1e866c0"
+    },
+    {
+      "path": "src/lib/appearance.ts",
+      "blob": "8df2827f2fc8d1207b12bc8997bc185e83f00f25"
+    },
+    {
+      "path": "src/styles.css",
+      "blob": "384fb2fefb24cebd02dd8df0bcb36a58cf2fd172"
+    },
+    {
+      "path": "src/components/Ui.tsx",
+      "blob": "b051c830d90c6e9e15720734056909bdb82ddb30"
+    },
+    {
+      "path": "public/assets/mishkat-mark.png",
+      "blob": "9a6da55d0664ca5746c01e436a000ed23b428bc4"
+    },
+    {
+      "path": "public/assets/mishkat-login-original.webp",
+      "blob": "5c083bdba651a55a22ce19a8d2b7734eba54e9a6"
+    },
+    {
+      "path": "public/fonts/Tajawal-Regular.ttf",
+      "blob": "d23d25b8b68db86d5b727d181c2008fd874216eb"
+    },
+    {
+      "path": "public/fonts/Tajawal-Medium.ttf",
+      "blob": "96dee5410d185adfa57475bb02695c11f8836208"
+    },
+    {
+      "path": "public/fonts/Tajawal-Bold.ttf",
+      "blob": "71e1488e90215abcc8aedc541d94a2bcbec574f3"
+    }
+  ],
+  "baselineColors": {
+    "light": {
+      "bg": "#F5F0E6",
+      "panel": "#FFFDF7",
+      "ink": "#172E2D",
+      "muted": "#465D59",
+      "primary": "#165557",
+      "onPrimary": "#FFFDF7",
+      "border": "#638580",
+      "focus": "#165557",
+      "gold": "#80591F",
+      "success": "#17633D",
+      "error": "#A52828",
+      "warning": "#80591F",
+      "info": "#245A83"
+    },
+    "dark": {
+      "bg": "#142828",
+      "panel": "#294747",
+      "ink": "#F5FFFA",
+      "muted": "#D0E2DD",
+      "primary": "#B5E9E0",
+      "onPrimary": "#142828",
+      "border": "#85A9A5",
+      "focus": "#B5E9E0",
+      "gold": "#E5C58B",
+      "success": "#9CE6B5",
+      "error": "#FFC0BA",
+      "warning": "#F3D18C",
+      "info": "#B8DFFF"
+    }
+  },
+  "proposedColors": {
+    "light": {
+      "bg": "#F5F0E6",
+      "panel": "#FFFDF7",
+      "ink": "#172E2D",
+      "muted": "#465D59",
+      "primary": "#165557",
+      "onPrimary": "#FFFDF7",
+      "border": "#597B75",
+      "focus": "#165557",
+      "gold": "#80591F",
+      "success": "#17633D",
+      "error": "#A52828",
+      "warning": "#80591F",
+      "info": "#245A83"
+    },
+    "dark": {
+      "bg": "#142828",
+      "panel": "#294747",
+      "ink": "#F5FFFA",
+      "muted": "#D0E2DD",
+      "primary": "#B5E9E0",
+      "onPrimary": "#142828",
+      "border": "#85A9A5",
+      "focus": "#B5E9E0",
+      "gold": "#E5C58B",
+      "success": "#9CE6B5",
+      "error": "#FFC0BA",
+      "warning": "#F3D18C",
+      "info": "#B8DFFF"
+    }
+  },
+  "typography": {
+    "family": "Tajawal, Tahoma, Arial, sans-serif",
+    "weights": [
+      400,
+      500,
+      700
+    ],
+    "sizesRem": {
+      "caption": 0.875,
+      "body": 1,
+      "lead": 1.125,
+      "heading": 1.5,
+      "title": 2
+    },
+    "lineHeight": 1.65,
+    "quran": "unchanged production renderer and fonts"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius": [
+    6,
+    10,
+    16
+  ],
+  "touchMin": 44,
+  "breakpoints": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "motion": {
+    "pressMs": 120,
+    "feedbackMs": 180,
+    "revealMs": 240,
+    "reducedMs": 0,
+    "engine": "existing GSAP 3.15.1 for complex motion; CSS for simple; no animation on Quran text"
+  },
+  "roles": [
+    {
+      "id": "guest",
+      "label": "الزائر",
+      "title": "مرحبًا بك في مشكاة",
+      "desc": "منصة تحفيظ القرآن الكريم",
+      "action": "معاينة تسجيل الدخول",
+      "items": [
+        [
+          "الدخول",
+          "حساب يصدر من الإدارة"
+        ],
+        [
+          "الخصوصية",
+          "شروط الاستخدام"
+        ],
+        [
+          "الدعم",
+          "البريد وواتساب في التذييل"
+        ]
+      ]
+    },
+    {
+      "id": "owner",
+      "label": "المالك",
+      "title": "لوحة تحكم المالك",
+      "desc": "جميع الجهات المصرح بها · بيانات افتراضية",
+      "action": "معاينة إدارة الجهات",
+      "items": [
+        [
+          "الجهات",
+          "٣ جهات"
+        ],
+        [
+          "الحلقات",
+          "١٢ حلقة"
+        ],
+        [
+          "الطلاب",
+          "١٢٠ طالبًا"
+        ],
+        [
+          "إدارة الأمان",
+          "إجراءات المالك فقط"
+        ]
+      ]
+    },
+    {
+      "id": "director",
+      "label": "المدير",
+      "title": "لوحة تحكم المدير",
+      "desc": "جهة افتراضية واحدة · ضمن التفويض",
+      "action": "معاينة متابعة الحلقات",
+      "items": [
+        [
+          "الحلقات",
+          "٤ حلقات"
+        ],
+        [
+          "الطلاب",
+          "٤٠ طالبًا"
+        ],
+        [
+          "الحضور",
+          "٢٨ رصدًا مؤكدًا"
+        ],
+        [
+          "التقارير",
+          "حسب التفويض"
+        ]
+      ]
+    },
+    {
+      "id": "supervisor",
+      "label": "المشرف",
+      "title": "إدارة الحلقات",
+      "desc": "نطاق افتراضي · تظهر الإجراءات حسب التفويض",
+      "action": "معاينة إدارة الطلاب",
+      "items": [
+        [
+          "الحلقات",
+          "الحلقة التجريبية"
+        ],
+        [
+          "الحسابات",
+          "حسب الصلاحية"
+        ],
+        [
+          "الخطط",
+          "مقدار الحفظ والمراجعة"
+        ],
+        [
+          "التقارير",
+          "الفترة والنطاق"
+        ]
+      ]
+    },
+    {
+      "id": "teacher",
+      "label": "الشيخ",
+      "title": "الحضور والتسميع",
+      "desc": "الحلقة التجريبية · اليوم",
+      "action": "معاينة رصد التسميع",
+      "items": [
+        [
+          "الطالب التجريبي ١",
+          "حاضر"
+        ],
+        [
+          "آخر حفظ",
+          "نموذج مسجل"
+        ],
+        [
+          "آخر مراجعة",
+          "نموذج مسجل"
+        ],
+        [
+          "مسودة التسميع",
+          "غير معتمدة"
+        ]
+      ]
+    },
+    {
+      "id": "student",
+      "label": "الطالب",
+      "title": "وردك اليومي",
+      "desc": "ابدأ الحفظ، ثم راجع ما تعلمته",
+      "action": "معاينة ابدأ الحفظ",
+      "items": [
+        [
+          "الحفظ",
+          "٣٠ سطرًا"
+        ],
+        [
+          "المراجعة",
+          "٣٠ سطرًا"
+        ],
+        [
+          "خطة اليوم",
+          "حسب التكليف"
+        ],
+        [
+          "المصحف",
+          "النص المعتمد في التطبيق؛ لا نص تجريبي"
+        ]
+      ]
+    },
+    {
+      "id": "guardian",
+      "label": "ولي الأمر",
+      "title": "متابعة ولي الأمر",
+      "desc": "عرض تابع لحساب الطالب، وليس حسابًا مستقلًا",
+      "action": "معاينة السجل",
+      "items": [
+        [
+          "الحضور",
+          "٤ أيام من ٥ · مثال"
+        ],
+        [
+          "آخر تسميع",
+          "سجل الشيخ المعتمد · مثال"
+        ],
+        [
+          "التقدم الشخصي",
+          "مؤشر الطالب لا اعتماد الشيخ"
+        ],
+        [
+          "التكليف القادم",
+          "من السجل المعتمد"
+        ]
+      ]
+    }
+  ],
+  "states": [
+    "idle",
+    "pending",
+    "success",
+    "error",
+    "empty",
+    "disabled"
+  ],
+  "icons": {
+    "source": "existing UiIcon catalog; no replacement",
+    "size": 24,
+    "stroke": 1.8
+  }
+}
