@@ -1,0 +1,13 @@
+/* Stage 04: native controls and existing palette; no independent animation engine. */
+.mishkat .learning-start{min-inline-size:0;width:100%;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-sizing:border-box;grid-column:1/-1}
+.mishkat .learning-start legend{max-width:100%;padding-inline:8px;color:var(--ink);font-weight:700}
+.mishkat .learning-start-heading{display:flex;align-items:center;gap:8px}
+.mishkat .learning-start-cue{display:inline-flex;flex:none;transform-origin:center}
+.mishkat .learning-start-cue .ui-icon{width:18px;height:18px}
+.mishkat .learning-start-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+.mishkat .learning-start-fields label{display:grid;gap:6px;min-width:0}
+.mishkat .learning-start-fields select{min-height:44px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;touch-action:manipulation}
+.mishkat .learning-start-fields select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mishkat .learning-start-status{display:block;margin-block-start:8px;color:var(--muted);overflow-wrap:anywhere;line-height:1.6}
+@media(max-width:420px){.mishkat .learning-start-fields{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.mishkat .learning-start-cue,.mishkat .learning-start-fields select{animation:none!important;transition:none!important;transform:none!important}}
