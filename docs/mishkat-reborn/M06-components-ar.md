@@ -26,3 +26,6 @@ p11 يستخدم قيم M05 المعتمدة حرفيًا. الـ35 الباقي
 M06 workflow: guard الأصلي + M05 static + M06 static؛ 432 تركيبة (36×2×6) و12 تسلسلًا تفاعليًا p11 و12 فحص axe (WCAG tags 2.0/2.1 A/AA) و24 لقطة مستهدفة. الأداة على localhost 127.0.0.1 مع allowlist ملفات وGET فقط، CSP، لا تخزين، لا طلبات خارجية. فحص loading/retry/duplicate/focus/Escape/tabs/switch/filter/reduced motion/GSAP. ملفات الأدلة تنتج من CI؛ لا ادعاء نجاح قبل السجل. فحوصات axe ليست شهادة WCAG 2.2؛ الحالات غير الحاسمة في JSON. لا اختبار أجهزة مادية أو Safari/Firefox أو PWA مثبت أو مستخدمين فعليين، ولا إثبات صلاحيات إنتاج من نموذج منفصل. النموذج ليس React production library بعد؛ لا ربط أو استبدال دون إذن. كل الميزات والعقود محفوظة ببصمات M03. M07 مغلقة.
 ## التشغيل المحلي
 بعد تثبيت الأدوات المثبتة الإصدارات في مجلد مؤقت كما في workflow، اضبط M06_TOOLS إلى node_modules المؤقت وM06_ARTIFACT_DIR ثم شغّل node docs/mishkat-reborn/test-m06-components.mjs. الخادم يبدأ ويغلق أثناء الاختبار فقط. لا نشر أو خادم دائم. 
+
+## تصحيح مثبت في CI
+48164669121: نجحت فحوصات التباين والحماية، لكن CSP script-src 'self' منع حقن axe كسكربت inline. الحل: خدمة ملف axe-core المثبت محليًا من مسار GET محدد على نفس origin، ثم التحقق من توفر axe.run. لا bypassCSP ولا unsafe-inline للسكربتات ولا تخفيف assert. إعادة الاختبارات على الرأس الجديد.
