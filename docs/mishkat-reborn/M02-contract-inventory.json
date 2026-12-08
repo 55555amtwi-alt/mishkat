@@ -1,0 +1,637 @@
+{
+  "schema": 1,
+  "phase": "M02",
+  "baseline": "abf290d4a64541cf8bd539d28737d4eaf9f2d102",
+  "candidate": "9b53b9e1faaf4d3e12c218c9dd152c60a3c0b07a",
+  "reviewParent": "43d9c28aae42d046e81c0a1a5e5a2e730c9248e6",
+  "scope": "Git blob identity; not provider schema or data verification",
+  "protectedFiles": [
+    {
+      "path": "data/googlea386f87ff77e3972.html",
+      "mainBlob": "2107fb869d9c1afd8c63586be86e5344b48c864a",
+      "candidateBlob": "2107fb869d9c1afd8c63586be86e5344b48c864a"
+    },
+    {
+      "path": "data/quran-part-01.b64",
+      "mainBlob": "e41e673cd4463f9419b2aaf93503280a907e5218",
+      "candidateBlob": "e41e673cd4463f9419b2aaf93503280a907e5218"
+    },
+    {
+      "path": "data/quran-part-02.b64",
+      "mainBlob": "99f2bd51e228d599190989bf8ae079ec0f47809a",
+      "candidateBlob": "99f2bd51e228d599190989bf8ae079ec0f47809a"
+    },
+    {
+      "path": "data/quran-part-03.b64",
+      "mainBlob": "0a4851f58240abc5c028dbecd630b0258715cd22",
+      "candidateBlob": "0a4851f58240abc5c028dbecd630b0258715cd22"
+    },
+    {
+      "path": "migrations/0001_init.sql",
+      "mainBlob": "16eb903716bcccadf5656e5ff20f4d454ef3cf91",
+      "candidateBlob": "16eb903716bcccadf5656e5ff20f4d454ef3cf91"
+    },
+    {
+      "path": "migrations/0002_mishkat.sql",
+      "mainBlob": "b8d1700f716d3103d62e9c693eadaf08ab9c1688",
+      "candidateBlob": "b8d1700f716d3103d62e9c693eadaf08ab9c1688"
+    },
+    {
+      "path": "migrations/0003_attendance.sql",
+      "mainBlob": "eede19304adaab583a76badf021efdd092f7e666",
+      "candidateBlob": "eede19304adaab583a76badf021efdd092f7e666"
+    },
+    {
+      "path": "migrations/0004_student_details.sql",
+      "mainBlob": "d51171509dd9cbeed2bf25a739be6ff712ae301d",
+      "candidateBlob": "d51171509dd9cbeed2bf25a739be6ff712ae301d"
+    },
+    {
+      "path": "migrations/0005_staff_substitutes_recitation.sql",
+      "mainBlob": "c81958ce96a2b06778e010cbea2884f625dfae7c",
+      "candidateBlob": "c81958ce96a2b06778e010cbea2884f625dfae7c"
+    },
+    {
+      "path": "migrations/0006_reports_and_plans.sql",
+      "mainBlob": "cfad90deafe1f14a8f45da989e61a60d84628ec4",
+      "candidateBlob": "cfad90deafe1f14a8f45da989e61a60d84628ec4"
+    },
+    {
+      "path": "migrations/0007_dismissal.sql",
+      "mainBlob": "420fe17360f9f5d2e06772dc1ec3d84bb93df506",
+      "candidateBlob": "420fe17360f9f5d2e06772dc1ec3d84bb93df506"
+    },
+    {
+      "path": "migrations/0008_milestones.sql",
+      "mainBlob": "fb052918bf8f9cebbd4274e2b0c19ece87df51ec",
+      "candidateBlob": "fb052918bf8f9cebbd4274e2b0c19ece87df51ec"
+    },
+    {
+      "path": "migrations/0009_message_pause.sql",
+      "mainBlob": "f55ea62a162ba0a10b3819ecafcdf43beb741d0e",
+      "candidateBlob": "f55ea62a162ba0a10b3819ecafcdf43beb741d0e"
+    },
+    {
+      "path": "migrations/0010_person_contacts.sql",
+      "mainBlob": "bd38d75f4b8349b515b6c126f9b5affc5a5c6156",
+      "candidateBlob": "bd38d75f4b8349b515b6c126f9b5affc5a5c6156"
+    },
+    {
+      "path": "migrations/0011_director.sql",
+      "mainBlob": "2efc360fb6faea888b90e53998cae5e3aeaeb2c0",
+      "candidateBlob": "2efc360fb6faea888b90e53998cae5e3aeaeb2c0"
+    },
+    {
+      "path": "migrations/0012_admin_summons.sql",
+      "mainBlob": "811b2371f55dad2573e2678ddaac5160383d728d",
+      "candidateBlob": "811b2371f55dad2573e2678ddaac5160383d728d"
+    },
+    {
+      "path": "migrations/0013_daily_report_delivery.sql",
+      "mainBlob": "fc046b7b5becfa3c40eaec76d0bbb200f18e076e",
+      "candidateBlob": "fc046b7b5becfa3c40eaec76d0bbb200f18e076e"
+    },
+    {
+      "path": "migrations/0014_daily_report_history.sql",
+      "mainBlob": "a3d5d476df0aace7fc549b1b48305000062c4939",
+      "candidateBlob": "a3d5d476df0aace7fc549b1b48305000062c4939"
+    },
+    {
+      "path": "migrations/0015_report_api_attempts.sql",
+      "mainBlob": "93215a791693ca9efc3ec301bd5d06cc68e2af75",
+      "candidateBlob": "93215a791693ca9efc3ec301bd5d06cc68e2af75"
+    },
+    {
+      "path": "migrations/0016_management_dashboard.sql",
+      "mainBlob": "95cafda3de134240c458f3ab0fd722c34547d741",
+      "candidateBlob": "95cafda3de134240c458f3ab0fd722c34547d741"
+    },
+    {
+      "path": "migrations/0017_site_notices.sql",
+      "mainBlob": "bbe22f1920de583fb6d9b29816fbb9add3d6ac3a",
+      "candidateBlob": "bbe22f1920de583fb6d9b29816fbb9add3d6ac3a"
+    },
+    {
+      "path": "migrations/0018_exam_results.sql",
+      "mainBlob": "ad7786b6024effc09f32ce46c8a0e46c4bdc4faf",
+      "candidateBlob": "ad7786b6024effc09f32ce46c8a0e46c4bdc4faf"
+    },
+    {
+      "path": "migrations/0019_recovery.sql",
+      "mainBlob": "e76a010597f8de247f37b5748e4e26bcd53eb116",
+      "candidateBlob": "e76a010597f8de247f37b5748e4e26bcd53eb116"
+    },
+    {
+      "path": "migrations/0020_recycle_bin.sql",
+      "mainBlob": "5eb8a39f79f76fa3c95b1cc131547a69ef151206",
+      "candidateBlob": "5eb8a39f79f76fa3c95b1cc131547a69ef151206"
+    },
+    {
+      "path": "migrations/0021_operation_history.sql",
+      "mainBlob": "a2fa22274027e2de6ae817bd72b679eec7de7785",
+      "candidateBlob": "a2fa22274027e2de6ae817bd72b679eec7de7785"
+    },
+    {
+      "path": "migrations/0022_assistant_requests.sql",
+      "mainBlob": "4c3a392aada72a6c6423ac169c0733262d20dd6f",
+      "candidateBlob": "4c3a392aada72a6c6423ac169c0733262d20dd6f"
+    },
+    {
+      "path": "migrations/0023_account_freezes.sql",
+      "mainBlob": "c3f2b9af984d9c0c0f12af8ab53cac63b8d7528f",
+      "candidateBlob": "c3f2b9af984d9c0c0f12af8ab53cac63b8d7528f"
+    },
+    {
+      "path": "migrations/0024_palette_preferences.sql",
+      "mainBlob": "88a7c5d66ceffd4ee42492ac1e05cd3ae47a03ce",
+      "candidateBlob": "88a7c5d66ceffd4ee42492ac1e05cd3ae47a03ce"
+    },
+    {
+      "path": "migrations/0025_teacher_attendance.sql",
+      "mainBlob": "4c5437cfd97a545e2efcf17451c1e78c70ef69e5",
+      "candidateBlob": "4c5437cfd97a545e2efcf17451c1e78c70ef69e5"
+    },
+    {
+      "path": "migrations/0026_layout_preferences.sql",
+      "mainBlob": "b3bf88e9d837438abd9ac4e63368673f14987e94",
+      "candidateBlob": "b3bf88e9d837438abd9ac4e63368673f14987e94"
+    },
+    {
+      "path": "migrations/0027_personal_palettes.sql",
+      "mainBlob": "445297f85f8db0cead792c317749c51b25c848b8",
+      "candidateBlob": "445297f85f8db0cead792c317749c51b25c848b8"
+    },
+    {
+      "path": "public/_headers",
+      "mainBlob": "7d3a5474db2f821a036de2bc0f425503def06b93",
+      "candidateBlob": "7d3a5474db2f821a036de2bc0f425503def06b93"
+    },
+    {
+      "path": "public/assets/mishkat-login-journey.webp",
+      "mainBlob": "f69f2d227e6888f23291173b5f88e5a90dda85f2",
+      "candidateBlob": "f69f2d227e6888f23291173b5f88e5a90dda85f2"
+    },
+    {
+      "path": "public/assets/mishkat-login-original.webp",
+      "mainBlob": "5c083bdba651a55a22ce19a8d2b7734eba54e9a6",
+      "candidateBlob": "5c083bdba651a55a22ce19a8d2b7734eba54e9a6"
+    },
+    {
+      "path": "public/assets/mishkat-logo-day.svg",
+      "mainBlob": "e33a14bb2753ecbdd2134eaecb11895d1a824f4f",
+      "candidateBlob": "e33a14bb2753ecbdd2134eaecb11895d1a824f4f"
+    },
+    {
+      "path": "public/assets/mishkat-logo.png",
+      "mainBlob": "f9ec0e052856658aa163a0462873e97a6ad5fbb4",
+      "candidateBlob": "f9ec0e052856658aa163a0462873e97a6ad5fbb4"
+    },
+    {
+      "path": "public/assets/mishkat-mark-dark.svg",
+      "mainBlob": "5f88aa4339f5f4cfb2de630a87c12d805846b285",
+      "candidateBlob": "5f88aa4339f5f4cfb2de630a87c12d805846b285"
+    },
+    {
+      "path": "public/assets/mishkat-mark-light.svg",
+      "mainBlob": "c0cf612150d6a29101745390a21a9d87e27eb3f8",
+      "candidateBlob": "c0cf612150d6a29101745390a21a9d87e27eb3f8"
+    },
+    {
+      "path": "public/assets/mishkat-mark.png",
+      "mainBlob": "9a6da55d0664ca5746c01e436a000ed23b428bc4",
+      "candidateBlob": "9a6da55d0664ca5746c01e436a000ed23b428bc4"
+    },
+    {
+      "path": "public/fonts/OFL-Tajawal.txt",
+      "mainBlob": "76c01b50a1da8b3ae44a6f05c2e0d6ccb1cac5b9",
+      "candidateBlob": "76c01b50a1da8b3ae44a6f05c2e0d6ccb1cac5b9"
+    },
+    {
+      "path": "public/fonts/Tajawal-Bold.ttf",
+      "mainBlob": "71e1488e90215abcc8aedc541d94a2bcbec574f3",
+      "candidateBlob": "71e1488e90215abcc8aedc541d94a2bcbec574f3"
+    },
+    {
+      "path": "public/fonts/Tajawal-Medium.ttf",
+      "mainBlob": "96dee5410d185adfa57475bb02695c11f8836208",
+      "candidateBlob": "96dee5410d185adfa57475bb02695c11f8836208"
+    },
+    {
+      "path": "public/fonts/Tajawal-Regular.ttf",
+      "mainBlob": "d23d25b8b68db86d5b727d181c2008fd874216eb",
+      "candidateBlob": "d23d25b8b68db86d5b727d181c2008fd874216eb"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "mainBlob": "21399903a799ef552580a110292b35ef6819c4f2",
+      "candidateBlob": "21399903a799ef552580a110292b35ef6819c4f2"
+    },
+    {
+      "path": "public/sw.js",
+      "mainBlob": "1ea9fff68b0e3a3cf9b636d195da3a335cf981b5",
+      "candidateBlob": "1ea9fff68b0e3a3cf9b636d195da3a335cf981b5"
+    },
+    {
+      "path": "src/lib/account-freeze.functions.ts",
+      "mainBlob": "44728bfc398dcb8f74b50c97cbe81a1e26658c9c",
+      "candidateBlob": "44728bfc398dcb8f74b50c97cbe81a1e26658c9c"
+    },
+    {
+      "path": "src/lib/account-sessions.functions.ts",
+      "mainBlob": "647563bfddb16927193c1420a5a5d0a35c9bb5cc",
+      "candidateBlob": "647563bfddb16927193c1420a5a5d0a35c9bb5cc"
+    },
+    {
+      "path": "src/lib/account-settings.functions.ts",
+      "mainBlob": "355d13c88a01065e89374e8e1121c813842e0b82",
+      "candidateBlob": "355d13c88a01065e89374e8e1121c813842e0b82"
+    },
+    {
+      "path": "src/lib/assistant.functions.ts",
+      "mainBlob": "6ca6bdf00febb000e290c22882f6e419cdcaea8c",
+      "candidateBlob": "6ca6bdf00febb000e290c22882f6e419cdcaea8c"
+    },
+    {
+      "path": "src/lib/attendance-history.functions.ts",
+      "mainBlob": "2797f14f2a7d331021a486b4e4f2576d4b867410",
+      "candidateBlob": "2797f14f2a7d331021a486b4e4f2576d4b867410"
+    },
+    {
+      "path": "src/lib/attendance.server.ts",
+      "mainBlob": "93b7861724228c0ecceb20c134da296fb646e61f",
+      "candidateBlob": "93b7861724228c0ecceb20c134da296fb646e61f"
+    },
+    {
+      "path": "src/lib/audit.functions.ts",
+      "mainBlob": "6478aa1d6f542b1452fe3ae29c9e76153997abd7",
+      "candidateBlob": "6478aa1d6f542b1452fe3ae29c9e76153997abd7"
+    },
+    {
+      "path": "src/lib/backup.functions.ts",
+      "mainBlob": "46c5d986143999c7ad412f90e25f5183703bb890",
+      "candidateBlob": "46c5d986143999c7ad412f90e25f5183703bb890"
+    },
+    {
+      "path": "src/lib/bindings.server.ts",
+      "mainBlob": "dfa16a9115b88ea8ab6ca4b45d81c33b6c78fcea",
+      "candidateBlob": "dfa16a9115b88ea8ab6ca4b45d81c33b6c78fcea"
+    },
+    {
+      "path": "src/lib/complex-schema.ts",
+      "mainBlob": "7ca9fa911334de72e8ccc52a55496927ef311f0a",
+      "candidateBlob": "7ca9fa911334de72e8ccc52a55496927ef311f0a"
+    },
+    {
+      "path": "src/lib/complex-scope.server.ts",
+      "mainBlob": "eedda62ff678b447a0af837e647ad7b2680fc4df",
+      "candidateBlob": "eedda62ff678b447a0af837e647ad7b2680fc4df"
+    },
+    {
+      "path": "src/lib/complexes.functions.ts",
+      "mainBlob": "d011f81e3fdb9e98c2815174aaf86a6eca04b3f5",
+      "candidateBlob": "d011f81e3fdb9e98c2815174aaf86a6eca04b3f5"
+    },
+    {
+      "path": "src/lib/creation-undo.server.ts",
+      "mainBlob": "b2ce6969fce6f6a7b370bbe5e5ed3676a4fb5de6",
+      "candidateBlob": "b2ce6969fce6f6a7b370bbe5e5ed3676a4fb5de6"
+    },
+    {
+      "path": "src/lib/daily-report.functions.ts",
+      "mainBlob": "db72e21f36a81629c8c3160ba03319e44193cc8d",
+      "candidateBlob": "db72e21f36a81629c8c3160ba03319e44193cc8d"
+    },
+    {
+      "path": "src/lib/dashboard-preferences.functions.ts",
+      "mainBlob": "110dfa7c245d9948304c9acde759c26840a96946",
+      "candidateBlob": "110dfa7c245d9948304c9acde759c26840a96946"
+    },
+    {
+      "path": "src/lib/director.functions.ts",
+      "mainBlob": "09932d7c510a6645b7c3f9ba26b235842a9f3142",
+      "candidateBlob": "09932d7c510a6645b7c3f9ba26b235842a9f3142"
+    },
+    {
+      "path": "src/lib/dismissal.functions.ts",
+      "mainBlob": "4da6c249eacd113271b5b47e92a84e76e1918978",
+      "candidateBlob": "4da6c249eacd113271b5b47e92a84e76e1918978"
+    },
+    {
+      "path": "src/lib/dismissal.server.ts",
+      "mainBlob": "7ee86438fc4caa150ecde0a258637a1ce30cf9ef",
+      "candidateBlob": "7ee86438fc4caa150ecde0a258637a1ce30cf9ef"
+    },
+    {
+      "path": "src/lib/export-records.functions.ts",
+      "mainBlob": "3e7c756cccce8dbe0c6e1af0aa80d7b5e252ee30",
+      "candidateBlob": "3e7c756cccce8dbe0c6e1af0aa80d7b5e252ee30"
+    },
+    {
+      "path": "src/lib/family.functions.ts",
+      "mainBlob": "c1c493eaf607900ade2fd99188d6afecd8a9fc4f",
+      "candidateBlob": "c1c493eaf607900ade2fd99188d6afecd8a9fc4f"
+    },
+    {
+      "path": "src/lib/login-attempts.server.ts",
+      "mainBlob": "47d6373ecdec3f4cdf7fffbb395daaf1fe523a06",
+      "candidateBlob": "47d6373ecdec3f4cdf7fffbb395daaf1fe523a06"
+    },
+    {
+      "path": "src/lib/management.functions.ts",
+      "mainBlob": "a15ce26ba3b4cc594c8c6f5d7aa68eb19adc2f62",
+      "candidateBlob": "a15ce26ba3b4cc594c8c6f5d7aa68eb19adc2f62"
+    },
+    {
+      "path": "src/lib/message-templates.functions.ts",
+      "mainBlob": "871ebd1fc705b13e2556772854ae017d6715534a",
+      "candidateBlob": "871ebd1fc705b13e2556772854ae017d6715534a"
+    },
+    {
+      "path": "src/lib/milestone-exams.functions.ts",
+      "mainBlob": "78d71d5e29da12a7154022e082abcc3c549d1f7e",
+      "candidateBlob": "78d71d5e29da12a7154022e082abcc3c549d1f7e"
+    },
+    {
+      "path": "src/lib/milestones.functions.ts",
+      "mainBlob": "89c8cc57c96616e9b9d6d6a3a273d0652d280139",
+      "candidateBlob": "89c8cc57c96616e9b9d6d6a3a273d0652d280139"
+    },
+    {
+      "path": "src/lib/mishkat.functions.ts",
+      "mainBlob": "5b5311048ac5ec8c92f21577c4176af974ef6b49",
+      "candidateBlob": "5b5311048ac5ec8c92f21577c4176af974ef6b49"
+    },
+    {
+      "path": "src/lib/mishkat.server.ts",
+      "mainBlob": "39fd4fc7d30df4bcc872c667d7ff5bcf80a73922",
+      "candidateBlob": "39fd4fc7d30df4bcc872c667d7ff5bcf80a73922"
+    },
+    {
+      "path": "src/lib/missing-recitation.functions.ts",
+      "mainBlob": "3e0cb5bd9409dcd6ec2779f409777efd47a2c1c4",
+      "candidateBlob": "3e0cb5bd9409dcd6ec2779f409777efd47a2c1c4"
+    },
+    {
+      "path": "src/lib/notification-center.functions.ts",
+      "mainBlob": "1a32e7aed1b14317bf5c624d8beae6179754476d",
+      "candidateBlob": "1a32e7aed1b14317bf5c624d8beae6179754476d"
+    },
+    {
+      "path": "src/lib/operation-history.functions.ts",
+      "mainBlob": "e10dae64efea8de07fb0810f472aabe75baf116d",
+      "candidateBlob": "e10dae64efea8de07fb0810f472aabe75baf116d"
+    },
+    {
+      "path": "src/lib/operation-history.server.ts",
+      "mainBlob": "2ca181324c9240a708e11c99414e78382c3e3001",
+      "candidateBlob": "2ca181324c9240a708e11c99414e78382c3e3001"
+    },
+    {
+      "path": "src/lib/operations-overview.functions.ts",
+      "mainBlob": "665d14b360a62562ee762e8d2a0fc2c572f68195",
+      "candidateBlob": "665d14b360a62562ee762e8d2a0fc2c572f68195"
+    },
+    {
+      "path": "src/lib/owner-identity.server.ts",
+      "mainBlob": "3d29514f0cf79f033c67ab28c7798814ae01f93c",
+      "candidateBlob": "3d29514f0cf79f033c67ab28c7798814ae01f93c"
+    },
+    {
+      "path": "src/lib/palette-store.server.ts",
+      "mainBlob": "75cb9770ea36d4a89b6753e044f007b9bb19a01a",
+      "candidateBlob": "75cb9770ea36d4a89b6753e044f007b9bb19a01a"
+    },
+    {
+      "path": "src/lib/palette.functions.ts",
+      "mainBlob": "bb75faa2771bcd5aa4448b6e1a396c19f848b72c",
+      "candidateBlob": "bb75faa2771bcd5aa4448b6e1a396c19f848b72c"
+    },
+    {
+      "path": "src/lib/privacy-quota.server.ts",
+      "mainBlob": "6e4abd5ccbacae9aac3b5cee79ca5715f34eddce",
+      "candidateBlob": "6e4abd5ccbacae9aac3b5cee79ca5715f34eddce"
+    },
+    {
+      "path": "src/lib/privacy.functions.ts",
+      "mainBlob": "56342d61120fb560dd76c277acd7e646f4ba1e84",
+      "candidateBlob": "56342d61120fb560dd76c277acd7e646f4ba1e84"
+    },
+    {
+      "path": "src/lib/private-messages.functions.ts",
+      "mainBlob": "c3e99f2935b95eceb8f2f278bf5032e277a51974",
+      "candidateBlob": "c3e99f2935b95eceb8f2f278bf5032e277a51974"
+    },
+    {
+      "path": "src/lib/recitation-measure.ts",
+      "mainBlob": "c1a6755a70f4f6dc964c005d9a7d5a85530b39b7",
+      "candidateBlob": "c1a6755a70f4f6dc964c005d9a7d5a85530b39b7"
+    },
+    {
+      "path": "src/lib/recovery.functions.ts",
+      "mainBlob": "15f06ccb462add66b602c9bb035db38d3fd85f17",
+      "candidateBlob": "15f06ccb462add66b602c9bb035db38d3fd85f17"
+    },
+    {
+      "path": "src/lib/reports.functions.ts",
+      "mainBlob": "f64cd458d0ef567ab1ffdf8fa6a4bdfccfec2bed",
+      "candidateBlob": "f64cd458d0ef567ab1ffdf8fa6a4bdfccfec2bed"
+    },
+    {
+      "path": "src/lib/security-headers.ts",
+      "mainBlob": "77211939849af72a90b1389125c008f2c8be9485",
+      "candidateBlob": "77211939849af72a90b1389125c008f2c8be9485"
+    },
+    {
+      "path": "src/lib/security-policy.ts",
+      "mainBlob": "a1fd11eca6a7257e27749a693510fcbab41c861b",
+      "candidateBlob": "a1fd11eca6a7257e27749a693510fcbab41c861b"
+    },
+    {
+      "path": "src/lib/security.server.ts",
+      "mainBlob": "1885da8b88450b95b54c86efcca950a4fa87d61e",
+      "candidateBlob": "1885da8b88450b95b54c86efcca950a4fa87d61e"
+    },
+    {
+      "path": "src/lib/student-messages.functions.ts",
+      "mainBlob": "19f293aa86687e72bf6787edfb6d40ec47bfcf75",
+      "candidateBlob": "19f293aa86687e72bf6787edfb6d40ec47bfcf75"
+    },
+    {
+      "path": "src/lib/student-search.functions.ts",
+      "mainBlob": "7f3e9ae78e8cf30ad76eefc13ea83d258c8bb2e8",
+      "candidateBlob": "7f3e9ae78e8cf30ad76eefc13ea83d258c8bb2e8"
+    },
+    {
+      "path": "src/lib/summons.functions.ts",
+      "mainBlob": "d689d0c20127aa17cf1e63b236a596d9b3c813d3",
+      "candidateBlob": "d689d0c20127aa17cf1e63b236a596d9b3c813d3"
+    },
+    {
+      "path": "src/lib/system-health.functions.ts",
+      "mainBlob": "f1e546260ffbf32f38eb9306f818e5b4fd276d5d",
+      "candidateBlob": "f1e546260ffbf32f38eb9306f818e5b4fd276d5d"
+    },
+    {
+      "path": "src/lib/teacher-attendance.functions.ts",
+      "mainBlob": "158017450752979ae3adf78c334ebe1491ce8a61",
+      "candidateBlob": "158017450752979ae3adf78c334ebe1491ce8a61"
+    },
+    {
+      "path": "src/lib/transfer-contact.functions.ts",
+      "mainBlob": "ce43c539253c96120fb251abe58fea63ab031505",
+      "candidateBlob": "ce43c539253c96120fb251abe58fea63ab031505"
+    },
+    {
+      "path": "src/lib/trash.functions.ts",
+      "mainBlob": "476b694354645de2298cfaa8e2c230fd33b6bb82",
+      "candidateBlob": "476b694354645de2298cfaa8e2c230fd33b6bb82"
+    },
+    {
+      "path": "src/lib/trash.server.ts",
+      "mainBlob": "8f2fb5484d312badfd55842fec164ab3a59b2dbd",
+      "candidateBlob": "8f2fb5484d312badfd55842fec164ab3a59b2dbd"
+    },
+    {
+      "path": "src/lib/whatsapp-send.server.ts",
+      "mainBlob": "cd279f29dc910e041591f15711353b9de995a9fc",
+      "candidateBlob": "cd279f29dc910e041591f15711353b9de995a9fc"
+    },
+    {
+      "path": "src/lib/whatsapp.functions.ts",
+      "mainBlob": "415c928a23c19c9394f033f5657af77c96650647",
+      "candidateBlob": "415c928a23c19c9394f033f5657af77c96650647"
+    },
+    {
+      "path": "src/lib/workload-history.server.ts",
+      "mainBlob": "abacd94e7125133e24553bc051b34feb524f1d3d",
+      "candidateBlob": "abacd94e7125133e24553bc051b34feb524f1d3d"
+    },
+    {
+      "path": "src/lib/workload.functions.ts",
+      "mainBlob": "843de29cc3d1a3bf417fbe899c6e8191f38f1687",
+      "candidateBlob": "843de29cc3d1a3bf417fbe899c6e8191f38f1687"
+    },
+    {
+      "path": "src/quran-layout.json",
+      "mainBlob": "2892a250f31ba83adbcacd2e5eca727501bb1432",
+      "candidateBlob": "2892a250f31ba83adbcacd2e5eca727501bb1432"
+    },
+    {
+      "path": "src/quran-pages.json",
+      "mainBlob": "2c2147dc6bb2a1e23e8d33aa38db4bf394e3ddff",
+      "candidateBlob": "2c2147dc6bb2a1e23e8d33aa38db4bf394e3ddff"
+    },
+    {
+      "path": "src/server.ts",
+      "mainBlob": "e6c5815e8c744a04a535f5bed0873a75bfc91a06",
+      "candidateBlob": "e6c5815e8c744a04a535f5bed0873a75bfc91a06"
+    },
+    {
+      "path": "src/surahs.json",
+      "mainBlob": "b34e65859406825a075b1658eb4893fa13092f1f",
+      "candidateBlob": "b34e65859406825a075b1658eb4893fa13092f1f"
+    }
+  ],
+  "changedPaths": [
+    ".github/workflows/verify.yml",
+    "AGENTS.md",
+    "docs/ui-moments-adaptation.md",
+    "package.json",
+    "src/components/AttendancePanel.tsx",
+    "src/components/RolePreview.tsx",
+    "src/lib/attendance.functions.ts",
+    "docs/stage04-reset-regression.md",
+    "scripts/test-learning-start-browser.mjs",
+    "scripts/test-learning-start.mjs",
+    "src/components/LearningStartSelect.tsx",
+    "src/learning-start.css",
+    "src/lib/learning-start.ts"
+  ],
+  "scopedTableDeclarations": [
+    "mishkat_account_freezes",
+    "mishkat_admin_audit",
+    "mishkat_admin_summons",
+    "mishkat_attempts",
+    "mishkat_attendance",
+    "mishkat_attendance_days",
+    "mishkat_attendance_mark_time",
+    "mishkat_attendance_saved_by",
+    "mishkat_audit_details",
+    "mishkat_blacklist",
+    "mishkat_classes",
+    "mishkat_complex_settings",
+    "mishkat_daily_report_delivery",
+    "mishkat_daily_report_history",
+    "mishkat_director",
+    "mishkat_dismissal_log",
+    "mishkat_dismissal_policy",
+    "mishkat_exam_notice_drafts",
+    "mishkat_exam_results",
+    "mishkat_guardian_consent_log",
+    "mishkat_learning_directions",
+    "mishkat_login_history",
+    "mishkat_message_switches",
+    "mishkat_message_templates",
+    "mishkat_milestone_exams",
+    "mishkat_milestones",
+    "mishkat_next_plans",
+    "mishkat_notice_retractions",
+    "mishkat_notification_reads",
+    "mishkat_operation_history",
+    "mishkat_operation_parts",
+    "mishkat_owner_mfa_sessions_v2",
+    "mishkat_owner_mfa_steps",
+    "mishkat_person_contacts",
+    "mishkat_policy_acceptance",
+    "mishkat_preferences",
+    "mishkat_privacy_requests",
+    "mishkat_progress",
+    "mishkat_recitation_assessment",
+    "mishkat_recitations",
+    "mishkat_report_api_attempts",
+    "mishkat_review_workload",
+    "mishkat_roster",
+    "mishkat_session_closure",
+    "mishkat_sessions",
+    "mishkat_site_notices",
+    "mishkat_staff_details",
+    "mishkat_student_archive",
+    "mishkat_student_details",
+    "mishkat_student_message_pause",
+    "mishkat_substitutes",
+    "mishkat_teacher_attendance",
+    "mishkat_trash",
+    "mishkat_trash_rows",
+    "mishkat_whatsapp_config",
+    "mishkat_workload",
+    "mishkat_workload_changes"
+  ],
+  "globalTableExamples": [
+    "mishkat_complex_directory",
+    "mishkat_palette_preferences",
+    "mishkat_layout_preferences",
+    "mishkat_personal_palettes"
+  ],
+  "ci": [
+    {
+      "run": 47896369955,
+      "ref": "abf290d4a64541cf8bd539d28737d4eaf9f2d102",
+      "verify": 101,
+      "security": 10
+    },
+    {
+      "run": 48137577279,
+      "ref": "9b53b9e1faaf4d3e12c218c9dd152c60a3c0b07a",
+      "verify": 102,
+      "security": 10
+    }
+  ],
+  "remaining": [
+    "provider D1 schema and encrypted backup/restore",
+    "all RPC negative matrix",
+    "actual configured owner MFA and recovery",
+    "strict CSP script policy",
+    "provider secrets and distributed rate limits",
+    "physical device and live deployment verification"
+  ]
+}
