@@ -12,8 +12,8 @@ import {createRoot} from 'react-dom/client';
 import {LearningStartSelect} from '../src/components/LearningStartSelect';
 import '../src/mishkat.css';
 function Fixture(){
- const [mem,setMem]=useState(''),[review,setReview]=useState(''),[direction,setDirection]=useState<'ascending'|'descending'>('ascending'),[theme,setTheme]=useState('light'),[saved,setSaved]=useState('');
- return <main className={'mishkat '+theme} dir="rtl"><form className="staff-form account-create-form" onSubmit={e=>{e.preventDefault();setSaved(JSON.stringify([mem,review,direction]));}}><LearningStartSelect title="بداية الحفظ" value={mem} onChange={setMem} direction={direction}/><LearningStartSelect title="بداية المراجعة" value={review} onChange={setReview} direction="ascending"/><button type="button" onClick={()=>setDirection(d=>d==='ascending'?'descending':'ascending')}>الاتجاه</button><button type="button" onClick={()=>setTheme(t=>t==='light'?'dark':'light')}>المظهر</button><button type="button" onClick={()=>{setMem('');setReview('');setSaved('');}}>إعادة ضبط</button><button type="submit">حفظ تجريبي</button><output>{saved}</output></form></main>;
+ const [mem,setMem]=useState(''),[review,setReview]=useState(''),[direction,setDirection]=useState<'ascending'|'descending'>('ascending'),[theme,setTheme]=useState('light'),[saved,setSaved]=useState(''),[resetEpoch,setResetEpoch]=useState(0);
+ return <main className={'mishkat '+theme} dir="rtl"><form className="staff-form account-create-form" onSubmit={e=>{e.preventDefault();setSaved(JSON.stringify([mem,review,direction]));}}><LearningStartSelect key={"memorization-"+resetEpoch} title="بداية الحفظ" value={mem} onChange={setMem} direction={direction}/><LearningStartSelect key={"review-"+resetEpoch} title="بداية المراجعة" value={review} onChange={setReview} direction="ascending"/><button type="button" onClick={()=>setDirection(d=>d==='ascending'?'descending':'ascending')}>الاتجاه</button><button type="button" onClick={()=>setTheme(t=>t==='light'?'dark':'light')}>المظهر</button><button type="button" onClick={()=>{setMem('');setReview('');setSaved('');setResetEpoch(v=>v+1);}}>إعادة ضبط</button><button type="submit">حفظ تجريبي</button><output>{saved}</output></form></main>;
 }
 createRoot(document.getElementById('root')!).render(<Fixture/>);`);
  server=await createServer({configFile:false,root,logLevel:'error',server:{host:'127.0.0.1',port:4194,strictPort:true},optimizeDeps:{include:['react','react-dom/client','react/jsx-runtime']}});
@@ -30,6 +30,15 @@ createRoot(document.getElementById('root')!).render(<Fixture/>);`);
     await page.getByRole('button',{name:'إعادة ضبط'}).click();
     assert.equal(await ms.inputValue(),'');assert.equal(await rs.inputValue(),'');assert.ok(await ma.isDisabled());assert.ok(await ra.isDisabled());
     assert.equal(await ms.locator('option').count(),115);
+    // Reset while both controlled values are already empty (surah drafts only).
+    await ms.selectOption('2');await rs.selectOption('114');
+    assert.equal(await ma.inputValue(),'');assert.equal(await ra.inputValue(),'');
+    await page.getByRole('button',{name:'إعادة ضبط'}).click();
+    assert.equal(await ms.inputValue(),'');assert.equal(await rs.inputValue(),'');assert.ok(await ma.isDisabled());assert.ok(await ra.isDisabled());
+    // Reset a committed memorization pair and an incomplete review draft together.
+    await ms.selectOption('1');await ma.selectOption('7');await rs.selectOption('114');
+    await page.getByRole('button',{name:'إعادة ضبط'}).click();
+    assert.equal(await ms.inputValue(),'');assert.equal(await rs.inputValue(),'');assert.ok(await ma.isDisabled());assert.ok(await ra.isDisabled());
     await page.getByRole('button',{name:'حفظ تجريبي'}).click();assert.equal(await page.locator('output').textContent(),'');
     await ms.selectOption('2');assert.equal(await ma.locator('option').count(),287);assert.equal(await ma.inputValue(),'');
     await ma.selectOption('286');await rs.selectOption('114');assert.equal(await ra.locator('option').count(),7);await ra.selectOption('6');

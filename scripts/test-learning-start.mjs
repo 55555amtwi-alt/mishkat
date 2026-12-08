@@ -37,5 +37,8 @@ const direction=batches[0].find(s=>s.query.includes('INSERT INTO mishkat_learnin
 const edit=attendance.slice(attendance.indexOf('export const editPerson='));assert.ok(!edit.includes('parseLearningStart('),'Legacy edit path must remain compatible');
 const panel=source('src/components/AttendancePanel.tsx'),preview=source('src/components/RolePreview.tsx');
 for(const token of ['title="بداية الحفظ" value={memorizationStart} onChange={setMemorizationStart} direction={memorizationDirection}','title="بداية المراجعة" value={reviewStart} onChange={setReviewStart} direction={reviewDirection}',"setMemorizationStart('')","setReviewStart('')","setMemorizationLines('30')","setReviewLines('30')"])assert.ok(panel.includes(token),token);
+assert.equal(panel.split('setLearningStartReset(v=>v+1)').length-1,2,'Reset on confirmed creation and role change');
+for(const token of ['key={"memorization-"+learningStartReset}','key={"review-"+learningStartReset}'])assert.ok(panel.includes(token),token);
+for(const token of ['key={"demo-memorization-"+demoLearningStartReset}','key={"demo-review-"+demoLearningStartReset}','setDemoLearningStartReset(v=>v+1)'])assert.ok(preview.includes(token),token);
 assert.ok(preview.includes('value={newDemoMem}')&&preview.includes('value={newDemoReview}')&&!preview.includes('createPerson('));
 console.log('Stage 04: real create handler rejects invalid starts and unauthorized actor before writes; valid pair and directions stored together; legacy edit preserved');
