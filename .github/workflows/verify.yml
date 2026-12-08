@@ -199,6 +199,8 @@ jobs:
       - name: Check M39 account creation at phone and desktop sizes
         if: success()
         run: node scripts/test-m39-account-create.mjs
+      - name: Check stage 04 student learning start at phone, tablet and desktop sizes
+        run: node scripts/test-learning-start-browser.mjs
       - name: Check M38 account editing at phone and desktop sizes
         if: success()
         run: node scripts/test-m38-account-edit.mjs
