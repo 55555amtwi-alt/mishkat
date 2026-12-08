@@ -1,0 +1,45 @@
+name: Mishkat Codex skill discovery
+on:
+  pull_request:
+    paths:
+      - 'docs/mishkat-skills/prepare-review-tools.sh'
+      - 'docs/mishkat-skills/codex-discovery.mjs'
+      - '.github/workflows/design-skill-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  discovery:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chore/mishkat-design-skills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Prepare isolated pinned tool sources
+        run: bash docs/mishkat-skills/prepare-review-tools.sh "$RUNNER_TEMP/mishkat-review-tools"
+      - name: Download official pinned Codex binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/codex-bin"
+          cd "$RUNNER_TEMP/codex-bin"
+          curl --fail --location --proto '=https' --tlsv1.2 --retry 2 --max-time 180 -o codex.tar.gz https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-unknown-linux-musl.tar.gz
+          echo 'f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1  codex.tar.gz' | sha256sum -c -
+          entry="$(tar -tzf codex.tar.gz | grep -E '(^|/)codex-x86_64-unknown-linux-musl$')"
+          test -n "$entry"
+          tar -xOzf codex.tar.gz "$entry" > codex
+          chmod 555 codex
+          chmod 755 "$RUNNER_TEMP/codex-bin"
+      - name: Real discovery in an isolated offline Codex process
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/mishkat-review-tools/review"
+          chmod 755 "$RUNNER_TEMP/mishkat-review-tools"
+          chmod -R a+rX "$stage"
+          # umask 077 made directories private; grant read/traverse only to fixture.
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --pids-limit 128 --memory 1g --tmpfs /tmp:rw,nosuid,nodev,size=256m -v "$stage:/review:ro" -v "$RUNNER_TEMP/codex-bin:/bin-tools:ro" -v "$GITHUB_WORKSPACE/docs/mishkat-skills/codex-discovery.mjs:/probe.mjs:ro" -w /review node:22.16.0-bookworm-slim@sha256:048ed02c5fd52e86fda6fbd2f6a76cf0d4492fd6c6fee9e2c463ed5108da0e34 node /probe.mjs /review /bin-tools/codex

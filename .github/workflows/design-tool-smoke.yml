@@ -1,0 +1,71 @@
+name: Mishkat isolated design tool smoke
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/design-tool-smoke.yml'
+      - 'docs/mishkat-skills/runtime-review.md'
+permissions:
+  contents: read
+jobs:
+  impeccable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download pinned engine and verify digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/impeccable"
+          cd "$RUNNER_TEMP/impeccable"
+          curl --fail --location --proto '=https' --retry 2 --max-time 120 -o impeccable https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.35/impeccable-linux-x64
+          echo 'a11f6e63263cb2f8e7500aea6c1f9a46194a7ed305c2c22054f166c019fb8334  impeccable' | sha256sum --check
+          chmod 555 impeccable
+      - name: Smoke verified binary without network or repository mount
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --tmpfs /tmp:rw,nosuid,nodev,size=64m -e HOME=/tmp -v "$RUNNER_TEMP/impeccable:/tools:ro" node:22.16.0-bookworm-slim /tools/impeccable --version
+  taste:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch pinned source, no hooks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/taste"
+          git -C "$RUNNER_TEMP/taste" fetch --depth=1 https://github.com/Leonxlnx/taste-skill.git 952435f63acece7d2fcb4b4d3c1786c1c43603e0
+          git -C "$RUNNER_TEMP/taste" -c advice.detachedHead=false checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/taste" rev-parse HEAD)" = 952435f63acece7d2fcb4b4d3c1786c1c43603e0
+          test "$(git -C "$RUNNER_TEMP/taste" hash-object skills/taste-skill/SKILL.md)" = 7dc7a9fed097364515581a28ec45ef955620eede
+          mkdir -p "$RUNNER_TEMP/taste-fixture"
+          printf '%s\n' '<!doctype html><html lang="en"><head><title>Reading room</title></head><body><main><h1>Reading room</h1><p>Choose a book to read.</p></main></body></html>' > "$RUNNER_TEMP/taste-fixture/index.html"
+      - name: Check syntax and run copy lint offline on synthetic HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --tmpfs /tmp:rw,nosuid,nodev,size=64m -e HOME=/tmp -v "$RUNNER_TEMP/taste/skills/taste-skill:/skill:ro" -v "$RUNNER_TEMP/taste-fixture:/fixture:ro" node:22.16.0-bookworm-slim sh -ec 'node --check /skill/scripts/gate.mjs; node --check /skill/scripts/copy-lint.mjs; node /skill/scripts/copy-lint.mjs /fixture/index.html --json'
+  designlang:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch pinned source and verify package lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/designlang"
+          git -C "$RUNNER_TEMP/designlang" fetch --depth=1 https://github.com/Manavarya09/design-extract.git 795aac2f28ae9a7957307f22f8181997edc73ea6
+          git -C "$RUNNER_TEMP/designlang" -c advice.detachedHead=false checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/designlang" rev-parse HEAD)" = 795aac2f28ae9a7957307f22f8181997edc73ea6
+          test "$(git -C "$RUNNER_TEMP/designlang" hash-object package-lock.json)" = 5a989d3c6fe9c2cc2db9f195ceb99f294ee5fe6e
+          test "$(git -C "$RUNNER_TEMP/designlang" hash-object package.json)" = 05b88b95b5c1b622dc7069f0f0f50756403f9203
+      - name: Install locked dependencies with scripts disabled and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -e HOME=/tmp -e npm_config_registry=https://registry.npmjs.org/ -v "$RUNNER_TEMP/designlang:/tool" -w /tool node:22.16.0-bookworm-slim sh -ec 'npm ci --ignore-scripts --no-audit --no-fund; npm audit --omit=dev --audit-level=high'
+      - name: Run CLI help and version offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 --tmpfs /tmp:rw,nosuid,nodev,size=64m -e HOME=/tmp -v "$RUNNER_TEMP/designlang:/tool:ro" -w /tool node:22.16.0-bookworm-slim sh -ec 'node bin/design-extract.js --version; node bin/design-extract.js --help'

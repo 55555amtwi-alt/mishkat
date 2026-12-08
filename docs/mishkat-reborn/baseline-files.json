@@ -1,0 +1,2159 @@
+{
+  "schema": 1,
+  "reviewHead": "9a3ddb5ee9acb663602e15e9fb62fe7ff4a505d1",
+  "scope": "application and test file hashes only; not data backup",
+  "files": [
+    {
+      "path": "migrations/0001_init.sql",
+      "blob": "16eb903716bcccadf5656e5ff20f4d454ef3cf91"
+    },
+    {
+      "path": "migrations/0002_mishkat.sql",
+      "blob": "b8d1700f716d3103d62e9c693eadaf08ab9c1688"
+    },
+    {
+      "path": "migrations/0003_attendance.sql",
+      "blob": "eede19304adaab583a76badf021efdd092f7e666"
+    },
+    {
+      "path": "migrations/0004_student_details.sql",
+      "blob": "d51171509dd9cbeed2bf25a739be6ff712ae301d"
+    },
+    {
+      "path": "migrations/0005_staff_substitutes_recitation.sql",
+      "blob": "c81958ce96a2b06778e010cbea2884f625dfae7c"
+    },
+    {
+      "path": "migrations/0006_reports_and_plans.sql",
+      "blob": "cfad90deafe1f14a8f45da989e61a60d84628ec4"
+    },
+    {
+      "path": "migrations/0007_dismissal.sql",
+      "blob": "420fe17360f9f5d2e06772dc1ec3d84bb93df506"
+    },
+    {
+      "path": "migrations/0008_milestones.sql",
+      "blob": "fb052918bf8f9cebbd4274e2b0c19ece87df51ec"
+    },
+    {
+      "path": "migrations/0009_message_pause.sql",
+      "blob": "f55ea62a162ba0a10b3819ecafcdf43beb741d0e"
+    },
+    {
+      "path": "migrations/0010_person_contacts.sql",
+      "blob": "bd38d75f4b8349b515b6c126f9b5affc5a5c6156"
+    },
+    {
+      "path": "migrations/0011_director.sql",
+      "blob": "2efc360fb6faea888b90e53998cae5e3aeaeb2c0"
+    },
+    {
+      "path": "migrations/0012_admin_summons.sql",
+      "blob": "811b2371f55dad2573e2678ddaac5160383d728d"
+    },
+    {
+      "path": "migrations/0013_daily_report_delivery.sql",
+      "blob": "fc046b7b5becfa3c40eaec76d0bbb200f18e076e"
+    },
+    {
+      "path": "migrations/0014_daily_report_history.sql",
+      "blob": "a3d5d476df0aace7fc549b1b48305000062c4939"
+    },
+    {
+      "path": "migrations/0015_report_api_attempts.sql",
+      "blob": "93215a791693ca9efc3ec301bd5d06cc68e2af75"
+    },
+    {
+      "path": "migrations/0016_management_dashboard.sql",
+      "blob": "95cafda3de134240c458f3ab0fd722c34547d741"
+    },
+    {
+      "path": "migrations/0017_site_notices.sql",
+      "blob": "bbe22f1920de583fb6d9b29816fbb9add3d6ac3a"
+    },
+    {
+      "path": "migrations/0018_exam_results.sql",
+      "blob": "ad7786b6024effc09f32ce46c8a0e46c4bdc4faf"
+    },
+    {
+      "path": "migrations/0019_recovery.sql",
+      "blob": "e76a010597f8de247f37b5748e4e26bcd53eb116"
+    },
+    {
+      "path": "migrations/0020_recycle_bin.sql",
+      "blob": "5eb8a39f79f76fa3c95b1cc131547a69ef151206"
+    },
+    {
+      "path": "migrations/0021_operation_history.sql",
+      "blob": "a2fa22274027e2de6ae817bd72b679eec7de7785"
+    },
+    {
+      "path": "migrations/0022_assistant_requests.sql",
+      "blob": "4c3a392aada72a6c6423ac169c0733262d20dd6f"
+    },
+    {
+      "path": "migrations/0023_account_freezes.sql",
+      "blob": "c3f2b9af984d9c0c0f12af8ab53cac63b8d7528f"
+    },
+    {
+      "path": "migrations/0024_palette_preferences.sql",
+      "blob": "88a7c5d66ceffd4ee42492ac1e05cd3ae47a03ce"
+    },
+    {
+      "path": "migrations/0025_teacher_attendance.sql",
+      "blob": "4c5437cfd97a545e2efcf17451c1e78c70ef69e5"
+    },
+    {
+      "path": "migrations/0026_layout_preferences.sql",
+      "blob": "b3bf88e9d837438abd9ac4e63368673f14987e94"
+    },
+    {
+      "path": "migrations/0027_personal_palettes.sql",
+      "blob": "445297f85f8db0cead792c317749c51b25c848b8"
+    },
+    {
+      "path": "package.json",
+      "blob": "c569b9a5fd0085e93aa3a554087641f83e4c6592"
+    },
+    {
+      "path": "public/_headers",
+      "blob": "7d3a5474db2f821a036de2bc0f425503def06b93"
+    },
+    {
+      "path": "public/assets/mishkat-login-original.webp",
+      "blob": "5c083bdba651a55a22ce19a8d2b7734eba54e9a6"
+    },
+    {
+      "path": "public/assets/mishkat-logo-day.svg",
+      "blob": "e33a14bb2753ecbdd2134eaecb11895d1a824f4f"
+    },
+    {
+      "path": "public/assets/mishkat-logo.png",
+      "blob": "f9ec0e052856658aa163a0462873e97a6ad5fbb4"
+    },
+    {
+      "path": "public/assets/mishkat-mark-dark.svg",
+      "blob": "5f88aa4339f5f4cfb2de630a87c12d805846b285"
+    },
+    {
+      "path": "public/assets/mishkat-mark-light.svg",
+      "blob": "c0cf612150d6a29101745390a21a9d87e27eb3f8"
+    },
+    {
+      "path": "public/assets/mishkat-mark.png",
+      "blob": "9a6da55d0664ca5746c01e436a000ed23b428bc4"
+    },
+    {
+      "path": "public/fonts/OFL-Tajawal.txt",
+      "blob": "76c01b50a1da8b3ae44a6f05c2e0d6ccb1cac5b9"
+    },
+    {
+      "path": "public/fonts/Tajawal-Bold.ttf",
+      "blob": "71e1488e90215abcc8aedc541d94a2bcbec574f3"
+    },
+    {
+      "path": "public/fonts/Tajawal-Medium.ttf",
+      "blob": "96dee5410d185adfa57475bb02695c11f8836208"
+    },
+    {
+      "path": "public/fonts/Tajawal-Regular.ttf",
+      "blob": "d23d25b8b68db86d5b727d181c2008fd874216eb"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "blob": "21399903a799ef552580a110292b35ef6819c4f2"
+    },
+    {
+      "path": "public/sw.js",
+      "blob": "1ea9fff68b0e3a3cf9b636d195da3a335cf981b5"
+    },
+    {
+      "path": "scripts/check-framework.mjs",
+      "blob": "7cb25b276257860af513bd2b95db72cf2dbefb38"
+    },
+    {
+      "path": "scripts/encrypted-backup.mjs",
+      "blob": "78c77e87c4005484ddd7bb2fcad96800f7a7d3f9"
+    },
+    {
+      "path": "scripts/prepare-assets.mjs",
+      "blob": "ba37d370bbb9cf5f93fbbcf35765cb4f91e90c6f"
+    },
+    {
+      "path": "scripts/scan-secret-history.mjs",
+      "blob": "6b23412bb20f4848f7cc266ee712ac8a94fc8de5"
+    },
+    {
+      "path": "scripts/test-appearance-offline.mjs",
+      "blob": "eea19ca6cfbc34fb9e08ac1a06bd207fcd90a50a"
+    },
+    {
+      "path": "scripts/test-assistant.mjs",
+      "blob": "777daccf08ef3a75c4854d29d08a9e1bf1167a84"
+    },
+    {
+      "path": "scripts/test-complex-scope.mjs",
+      "blob": "50fecbeaf00cbc28b681a341111664f204078e41"
+    },
+    {
+      "path": "scripts/test-diagnostics.mjs",
+      "blob": "210d5b5b20559e03b4f3f7070c9bbf08410992ee"
+    },
+    {
+      "path": "scripts/test-encrypted-backup.mjs",
+      "blob": "2af71baf387153ca8e7cebd4f1c6c09c2f0854ed"
+    },
+    {
+      "path": "scripts/test-login-browser.mjs",
+      "blob": "95cd03f84911395ae14af8490cd97a083075527c"
+    },
+    {
+      "path": "scripts/test-login-original-art.mjs",
+      "blob": "2ece146f3f9ed470759430982e4df3bd19147b01"
+    },
+    {
+      "path": "scripts/test-m01-login-background.mjs",
+      "blob": "62b1ec71afac6600b18b49f525b23c18dcb94e30"
+    },
+    {
+      "path": "scripts/test-m04-journey-words.mjs",
+      "blob": "da6aad4625910ab5279a02b926127106fbbe92b2"
+    },
+    {
+      "path": "scripts/test-m07-secret-eye.mjs",
+      "blob": "0b37e2a056fe6a1389b9f06e94d84f96c24ccc83"
+    },
+    {
+      "path": "scripts/test-m09-login-error.mjs",
+      "blob": "eace90d1eb7aa68c946dcb6744b4cf0c7b9bd03d"
+    },
+    {
+      "path": "scripts/test-m10-login-success.mjs",
+      "blob": "32df16a8191c78d640b22dc79e545affe102090b"
+    },
+    {
+      "path": "scripts/test-m100-footer.mjs",
+      "blob": "1edfb112a289b44f293a36d3e267a07580dcabdd"
+    },
+    {
+      "path": "scripts/test-m11-drawer-motion.mjs",
+      "blob": "0350519f51ff9420a0baf64e8ba5918f629016df"
+    },
+    {
+      "path": "scripts/test-m12-drawer-toggle.mjs",
+      "blob": "0951f013f24e029810e201129bb0da8793fdc113"
+    },
+    {
+      "path": "scripts/test-m13-section-icons.mjs",
+      "blob": "e501343f6835ad60219651e570420f72f6f06d51"
+    },
+    {
+      "path": "scripts/test-m14-active-indicator.mjs",
+      "blob": "29b9a5187da3b4745cb42fb13a9902fbde74f533"
+    },
+    {
+      "path": "scripts/test-m15-page-reveal.mjs",
+      "blob": "569bf02fa233c2a69a5766562f1a748966228cea"
+    },
+    {
+      "path": "scripts/test-m16-account-menu.mjs",
+      "blob": "aadcc9d175b50635b9d34b6cfca9ecbb706c1bc1"
+    },
+    {
+      "path": "scripts/test-m17-profile-spring.mjs",
+      "blob": "ea491ad4ea8d6f244113bc6ddaf7b7cedf6b5032"
+    },
+    {
+      "path": "scripts/test-m18-theme-icon.mjs",
+      "blob": "d16f84631716ff2f82a7ae16ac6b98153d4256ee"
+    },
+    {
+      "path": "scripts/test-m19-complex-choice.mjs",
+      "blob": "c2205ab403d3d32edd1da99662d58ebf34d67c0f"
+    },
+    {
+      "path": "scripts/test-m20-logout-transition.mjs",
+      "blob": "02c70e0dcb2cfc3c2e15abfb181188066c2e1f8b"
+    },
+    {
+      "path": "scripts/test-m21-dashboard-cards.mjs",
+      "blob": "f1e2b5a36bf07fae56fcf38f8c01b383a3f13b4d"
+    },
+    {
+      "path": "scripts/test-m22-metric-count.mjs",
+      "blob": "198b5230ce0c01c356ac21e755728c9e9b7520a0"
+    },
+    {
+      "path": "scripts/test-m23-progress-ring.mjs",
+      "blob": "65e0d24b225debecff4fd3d8fd053b8692fa0281"
+    },
+    {
+      "path": "scripts/test-m24-chart-reveal.mjs",
+      "blob": "9b9aeca7a405552920203f049bfd834c75c2dc1a"
+    },
+    {
+      "path": "scripts/test-m25-weekly-comparison.mjs",
+      "blob": "30ed2d30c9a3a106c09045f7923df6de714e0a6a"
+    },
+    {
+      "path": "scripts/test-m26-period-selection.mjs",
+      "blob": "2478a54c507e0111a61ebb6edbc066aea6897e9b"
+    },
+    {
+      "path": "scripts/test-m27-card-customization.mjs",
+      "blob": "32baf9a65ee4c380c9c1fa2fa8284cb266e8844a"
+    },
+    {
+      "path": "scripts/test-m28-card-order.mjs",
+      "blob": "28d33dd10b0399bc625390938dac259f310fa28b"
+    },
+    {
+      "path": "scripts/test-m29-statistics-refresh.mjs",
+      "blob": "1ffbf3ea35230488eb0c71b2e99ef506d83f22a6"
+    },
+    {
+      "path": "scripts/test-m30-achievement-cards.mjs",
+      "blob": "170c6223ba77dc62c4e5716d335142d75201f699"
+    },
+    {
+      "path": "scripts/test-m31-account-tabs.mjs",
+      "blob": "f92553e53f5ca1cf88555a82b7f7de7f9a670a16"
+    },
+    {
+      "path": "scripts/test-m32-search-field.mjs",
+      "blob": "3d5ef8fc35938e0e9e5ffbec1431dee143c4e5ff"
+    },
+    {
+      "path": "scripts/test-m33-search-results.mjs",
+      "blob": "509aec6bffc1f56bdb730fc65e9f0d45710c885b"
+    },
+    {
+      "path": "scripts/test-m34-student-card.mjs",
+      "blob": "1251b6809814a28b779dfbbc2b4b5ad4472a2deb"
+    },
+    {
+      "path": "scripts/test-m35-teacher-card.mjs",
+      "blob": "6313821045109085501fbe0b7dfc1cfab1adacbb"
+    },
+    {
+      "path": "scripts/test-m36-supervisor-card.mjs",
+      "blob": "23fa850b3aa150499d041ac3512bec45de598645"
+    },
+    {
+      "path": "scripts/test-m37-account-info.mjs",
+      "blob": "fc426ad92aa12b0520ce2df65550b65569da75ee"
+    },
+    {
+      "path": "scripts/test-m38-account-edit.mjs",
+      "blob": "97adaec078bad0791c8445fe8f646a83c0420947"
+    },
+    {
+      "path": "scripts/test-m39-account-create.mjs",
+      "blob": "ead165907a838e100e47cb9955310b9f2ed634ba"
+    },
+    {
+      "path": "scripts/test-m40-account-selection.mjs",
+      "blob": "6a590c6e4fc9c7d7e22d9a03198d783c40d88949"
+    },
+    {
+      "path": "scripts/test-m41-bulk-delete.mjs",
+      "blob": "a885a7909eec5539c5325d408cbc9a5ed830cd6e"
+    },
+    {
+      "path": "scripts/test-m42-student-transfer.mjs",
+      "blob": "d6d3929111eaa67fb2d0cd77a1846257bbaa9be1"
+    },
+    {
+      "path": "scripts/test-m43-account-freeze.mjs",
+      "blob": "969457ed6cc6bd1f3b22fcce938ddc8474d31b91"
+    },
+    {
+      "path": "scripts/test-m44-account-restore.mjs",
+      "blob": "933ab3be6fa5ac22b92a80adc27c0a2b3891420d"
+    },
+    {
+      "path": "scripts/test-m45-circle-management.mjs",
+      "blob": "35f589b72e9f5a7fd1996700c19f81045c4a5e9c"
+    },
+    {
+      "path": "scripts/test-m46-present-button.mjs",
+      "blob": "2f1de1aa503ed129e723ed3e7ee27b4f6f58592f"
+    },
+    {
+      "path": "scripts/test-m47-absent-button.mjs",
+      "blob": "7a1f91f6ce318d7a5eb0d207ee9cb67f74b9d466"
+    },
+    {
+      "path": "scripts/test-m48-excused-button.mjs",
+      "blob": "a3f3fb1f033aebf5839cf540addf0a9e1c61127f"
+    },
+    {
+      "path": "scripts/test-m49-late-button.mjs",
+      "blob": "9008bc98a2b085d37c98d498545786f65390b5bd"
+    },
+    {
+      "path": "scripts/test-m50-recitation-kind.mjs",
+      "blob": "ea49c966423c977632090328fcab9ff762871ac0"
+    },
+    {
+      "path": "scripts/test-m51-surah-select.mjs",
+      "blob": "bf7256b7be46199e8b2621e326e471937b3dc64f"
+    },
+    {
+      "path": "scripts/test-m52-verse-page.mjs",
+      "blob": "f47c05f026acdc5c8b2a7c256a8afc28fcf76f02"
+    },
+    {
+      "path": "scripts/test-m53-recitation-metrics.mjs",
+      "blob": "057213a695a70e9c477d4d0043655302380e6b45"
+    },
+    {
+      "path": "scripts/test-m54-grade-select.mjs",
+      "blob": "29fce492b423277578d376c573cd3b387cd6aadb"
+    },
+    {
+      "path": "scripts/test-m55-recitation-save.mjs",
+      "blob": "6abb9110d2442ec95c77b9d5f48c25341ce42f88"
+    },
+    {
+      "path": "scripts/test-m56-next-student.mjs",
+      "blob": "63461f6a5e86e40eb92ce9c9074adfd9b54d3bc6"
+    },
+    {
+      "path": "scripts/test-m57-next-assignment.mjs",
+      "blob": "d77c37120dd774973c4f58cf0f5a6b1fc683a457"
+    },
+    {
+      "path": "scripts/test-m58-draft-feedback.mjs",
+      "blob": "bed773c6a40539670e98854daf483b612abd10b5"
+    },
+    {
+      "path": "scripts/test-m59-record-history.mjs",
+      "blob": "becf54c4249adc0494776af134ad5d318e1fe027"
+    },
+    {
+      "path": "scripts/test-m60-session-closure.mjs",
+      "blob": "9a9e806026d44573bb9194f3bdfe54dd865b3b32"
+    },
+    {
+      "path": "scripts/test-m61-hifz-interface.mjs",
+      "blob": "1a520cb89dd48596e080a8319960083f7bec756a"
+    },
+    {
+      "path": "scripts/test-m62-hifz-range.mjs",
+      "blob": "5f98f4a9df217d43ee16a2a0802747b06e2ae913"
+    },
+    {
+      "path": "scripts/test-m63-reciter-select.mjs",
+      "blob": "b0e44bf29005fc2beb6c7a488976f5ee8f5538e4"
+    },
+    {
+      "path": "scripts/test-m64-play-button.mjs",
+      "blob": "8871c6e5091020efa67c40206ab7a2c8ded63058"
+    },
+    {
+      "path": "scripts/test-m65-audio-state.mjs",
+      "blob": "d69e188b5ba4d9dac4ee5bed63033e3c605e8e43"
+    },
+    {
+      "path": "scripts/test-m66-repeat-progress.mjs",
+      "blob": "955355b37daef81d9a0a71b30944f2a829971594"
+    },
+    {
+      "path": "scripts/test-m67-ayah-navigation.mjs",
+      "blob": "855dd4022f0265b445698992ed8a6a1bf1a6922f"
+    },
+    {
+      "path": "scripts/test-m68-ayah-visibility.mjs",
+      "blob": "71abf073f559d875ccc0bcaab8921d6e33e111f4"
+    },
+    {
+      "path": "scripts/test-m69-mushaf-open.mjs",
+      "blob": "8f89e2eabdbec18932becc8812b378889f3a0797"
+    },
+    {
+      "path": "scripts/test-m70-mushaf-navigation.mjs",
+      "blob": "c3945a7335ed4b84e44a877ac4ca827fb0d96518"
+    },
+    {
+      "path": "scripts/test-m71-tajweed-guide.mjs",
+      "blob": "9ba3a5f1d8816e67f6c446f24c2f509bc1bb7dcc"
+    },
+    {
+      "path": "scripts/test-m72-hifz-mark.mjs",
+      "blob": "ad58704bf34d79307dfa1a7730683af4d57ff812"
+    },
+    {
+      "path": "scripts/test-m73-notification-bell.mjs",
+      "blob": "29b4cb9dbc2d577a1af2e33eee2bf88f51688c8e"
+    },
+    {
+      "path": "scripts/test-m74-unread-counter.mjs",
+      "blob": "a94666c03896dd28fdc9d378151ce49bf3a36ad5"
+    },
+    {
+      "path": "scripts/test-m75-notification-center.mjs",
+      "blob": "76db72c8a7c0457fe6531c1531f3b67bb50809d6"
+    },
+    {
+      "path": "scripts/test-m76-success-toast.mjs",
+      "blob": "a6fd9f44a1aa11f3abdf4ecdc1ebe435d36452c0"
+    },
+    {
+      "path": "scripts/test-m77-error-toast.mjs",
+      "blob": "494ef92279b091432d24ac222b039c7105dfe72c"
+    },
+    {
+      "path": "scripts/test-m78-toast-duration.mjs",
+      "blob": "323d55737eda07eb87802f3b8a91a426e3e55486"
+    },
+    {
+      "path": "scripts/test-m79-message-send.mjs",
+      "blob": "8866d3c6a0d80464c2324e8947d6ef8a1ccb7452"
+    },
+    {
+      "path": "scripts/test-m80-message-copy.mjs",
+      "blob": "b1246927dd52114301150f434f6169070cdc77f4"
+    },
+    {
+      "path": "scripts/test-m81-milestone-cards.mjs",
+      "blob": "b963441a7f8f402b28dea8d5c73637ca5dfc8d82"
+    },
+    {
+      "path": "scripts/test-m82-milestone-passed.mjs",
+      "blob": "a6862c53020949fc6180f39f23b0032e52f70fb5"
+    },
+    {
+      "path": "scripts/test-m83-milestone-failed.mjs",
+      "blob": "c16ab39c6447b8fb3b827cb585f07d4041aa6863"
+    },
+    {
+      "path": "scripts/test-m84-milestone-absent.mjs",
+      "blob": "6c1faaec54022c1d648b7fcf14e6ab65b1b0e1a8"
+    },
+    {
+      "path": "scripts/test-m85-achievement-reports.mjs",
+      "blob": "983edcee53cafff11f35f2c09a9d5fb4e2743235"
+    },
+    {
+      "path": "scripts/test-m86-report-export.mjs",
+      "blob": "929e3d5e79d72a1f749b6fc6c7ebab94828c3b1c"
+    },
+    {
+      "path": "scripts/test-m87-report-preview.mjs",
+      "blob": "6a12e1a839b5de7a27f5fcfe6398ae8f56ab944a"
+    },
+    {
+      "path": "scripts/test-m88-settings-switch.mjs",
+      "blob": "945ca5be37ae816be44e8681ec3703b3e15259af"
+    },
+    {
+      "path": "scripts/test-m89-palette-selection.mjs",
+      "blob": "9cf5f00d0d6e8e4a46e000972822c3d2bdcb2b1a"
+    },
+    {
+      "path": "scripts/test-m90-layout-selection.mjs",
+      "blob": "557dbda33c87b2de73642733e60f3942c45a886f"
+    },
+    {
+      "path": "scripts/test-m91-security-privacy.mjs",
+      "blob": "0e13e6e4bb675290ad983b62e27ff95c3f43c16d"
+    },
+    {
+      "path": "scripts/test-m92-trash-recovery.mjs",
+      "blob": "8c0827ab272cb8e46f97a9c82b29ed1083e816d8"
+    },
+    {
+      "path": "scripts/test-m93-system-health.mjs",
+      "blob": "36bdc65013c32d70982e56c920b355cfe0fa0830"
+    },
+    {
+      "path": "scripts/test-m94-assistant-icon.mjs",
+      "blob": "30751a1c257902ed911f69d42321b305071f63f8"
+    },
+    {
+      "path": "scripts/test-m95-assistant-window.mjs",
+      "blob": "ceffc114cc8bbba79ba208a8577a47547b497ba2"
+    },
+    {
+      "path": "scripts/test-m96-assistant-responses.mjs",
+      "blob": "6d4079de032868767d557337ec8fcff07eaa206e"
+    },
+    {
+      "path": "scripts/test-m97-assistant-loading.mjs",
+      "blob": "9c819c29303997ad74e90aa815a60147a59a5225"
+    },
+    {
+      "path": "scripts/test-m98-connectivity.mjs",
+      "blob": "e5b7dd6b6ec185a7f005f75f34f5b5ad34b998aa"
+    },
+    {
+      "path": "scripts/test-m99-install-app.mjs",
+      "blob": "6dd49b016beacee9361247f90b06cf226e2cd4c8"
+    },
+    {
+      "path": "scripts/test-metric-format.mjs",
+      "blob": "c5c516eba024db6f6ad56ce83c6a3847e21b8bc9"
+    },
+    {
+      "path": "scripts/test-milestone-notices.mjs",
+      "blob": "4222d1ec5773a2f53c2e2bcfac5ac14e34488d2b"
+    },
+    {
+      "path": "scripts/test-missing-recitation.mjs",
+      "blob": "162ffb511ab960cf7d4e0b60a2f1e0614f329a96"
+    },
+    {
+      "path": "scripts/test-navigation.mjs",
+      "blob": "ece0aff137668f0319758d8c759fb165730a008e"
+    },
+    {
+      "path": "scripts/test-operation-history.mjs",
+      "blob": "6bc881b98c2c5003be66a48cc6f3978729c76dbd"
+    },
+    {
+      "path": "scripts/test-owner-identity.mjs",
+      "blob": "f390a476913ae6e7828a7896d5a80b6330c53fe5"
+    },
+    {
+      "path": "scripts/test-palettes.mjs",
+      "blob": "209550885fa85ed0b1159803f1aea4bec56d4f4a"
+    },
+    {
+      "path": "scripts/test-recitation-pages.mjs",
+      "blob": "8adb30e40af79c78fabae2fac6aeb3a5e56f7e22"
+    },
+    {
+      "path": "scripts/test-recovery.mjs",
+      "blob": "f4f118ceb86d94ccfe99a4dcb8f6d226f066b09f"
+    },
+    {
+      "path": "scripts/test-runtime.mjs",
+      "blob": "d30ffde5e630a82c7227b42dc5f19d2258147ee6"
+    },
+    {
+      "path": "scripts/test-secret-history.mjs",
+      "blob": "811602808124c214e75fe5440b128bf6ae56ba92"
+    },
+    {
+      "path": "scripts/test-security-batch.mjs",
+      "blob": "db568d45003d9513da3fd25ea586da577f1cd33c"
+    },
+    {
+      "path": "scripts/test-trash.mjs",
+      "blob": "2abf2ee2736613d7d2f5ce326f86c1f584dfdc1d"
+    },
+    {
+      "path": "scripts/test-verify-live-release.mjs",
+      "blob": "1ec9bba44281c9302d4e92f74efda782b5b272fe"
+    },
+    {
+      "path": "scripts/verify-live-release.mjs",
+      "blob": "28ee8dcaee438cb46d0e02e271ba404486489414"
+    },
+    {
+      "path": "src/cloudflare-workers.d.ts",
+      "blob": "5b52dc0c13a897e8aff9dae9a2cb06f732b0a360"
+    },
+    {
+      "path": "src/components/AbsentButton.tsx",
+      "blob": "d381659810e75847eb244e576ff2baa2dac49021"
+    },
+    {
+      "path": "src/components/AccountFreezePanel.tsx",
+      "blob": "6cad0e82ed597cd38b6c748c62d01c5742d16cb2"
+    },
+    {
+      "path": "src/components/AccountInfo.tsx",
+      "blob": "1a7faad0c5af8a115de72366a1c797189d4e9c56"
+    },
+    {
+      "path": "src/components/AccountRoleTabs.tsx",
+      "blob": "18ddac079439ee9889ce060d1c0f98722c537197"
+    },
+    {
+      "path": "src/components/AccountSelection.tsx",
+      "blob": "98daf475ece2e1c8db5a2c5e34d515f90cc73e43"
+    },
+    {
+      "path": "src/components/AccountSettings.tsx",
+      "blob": "48d78537ae1811441e2dcbab9a9bf4ffa381e853"
+    },
+    {
+      "path": "src/components/AchievementCards.tsx",
+      "blob": "3a78d61dc8ac9eb641d4675310fd62d821ddd2c5"
+    },
+    {
+      "path": "src/components/AchievementReportFrame.tsx",
+      "blob": "debc2267806621f3ae97f245d9da9947f0e1bcac"
+    },
+    {
+      "path": "src/components/AnimatedMetric.tsx",
+      "blob": "13d9d953946a4c270d026440c9afe80536f20830"
+    },
+    {
+      "path": "src/components/Announcements.tsx",
+      "blob": "52b2a03579a19dd826f5182c4f76115971e4eb3d"
+    },
+    {
+      "path": "src/components/ArchivePanel.tsx",
+      "blob": "4cdb386fbc1ace534c0efac5e7336d26a9b71274"
+    },
+    {
+      "path": "src/components/AssistantResponse.tsx",
+      "blob": "b4e642662bb1eae9184667e138b669791d0e082f"
+    },
+    {
+      "path": "src/components/AssistantWaiting.tsx",
+      "blob": "13925ffc8ee14e3e5e204f7babcbd7640f7a1bbf"
+    },
+    {
+      "path": "src/components/AssistantWindow.tsx",
+      "blob": "ef125d24acc925e19b7a2fd860e862851c315ee0"
+    },
+    {
+      "path": "src/components/AttendanceHistoryPanel.tsx",
+      "blob": "a16a964a24dd54252c6f7f07fe6527ddc86cc013"
+    },
+    {
+      "path": "src/components/AttendancePanel.tsx",
+      "blob": "85447b93c7f168e71277b0b3e4ddd506a37510df"
+    },
+    {
+      "path": "src/components/AuditPanel.tsx",
+      "blob": "9a181ac88efd81dd08ea0ba2be1cd146c8acc9b6"
+    },
+    {
+      "path": "src/components/AyahVisibility.tsx",
+      "blob": "230d949c2b0fc9a933d20a65c399fb2226a635bc"
+    },
+    {
+      "path": "src/components/BackupPanel.tsx",
+      "blob": "f08c648a2a5a026c9a785ac42de71435adb6bc64"
+    },
+    {
+      "path": "src/components/BirthDateField.tsx",
+      "blob": "205283eee0f0a614f52dafa9a4610612f6020bc4"
+    },
+    {
+      "path": "src/components/BulkAccountList.tsx",
+      "blob": "84a9c252dcdd9d0d3752c8db5b20335feabdb6dc"
+    },
+    {
+      "path": "src/components/BulkReview.tsx",
+      "blob": "991c5ed4f8cc5deae101b5fb86ef27219c166fa2"
+    },
+    {
+      "path": "src/components/CardCustomization.tsx",
+      "blob": "4395a562dfaafbcfc53bf35b8898f7645d58e65a"
+    },
+    {
+      "path": "src/components/CardOrderStatus.tsx",
+      "blob": "922133f95b3f416ff9c96ed9e6fc705d5b01df6b"
+    },
+    {
+      "path": "src/components/CinematicChart.tsx",
+      "blob": "fc2163a71f91092384948ff8583716ff5073be50"
+    },
+    {
+      "path": "src/components/CircleCard.tsx",
+      "blob": "97ec9ba5b0af7a6dcb3d40df62d4450653cc675e"
+    },
+    {
+      "path": "src/components/ComplexChoiceCards.tsx",
+      "blob": "70e6221dece050085f085f24d8a938d372aefd5e"
+    },
+    {
+      "path": "src/components/ComplexNameSettings.tsx",
+      "blob": "93a1b06fda2708aca5a48482d8c65bfab6c24afc"
+    },
+    {
+      "path": "src/components/ComplexSettings.tsx",
+      "blob": "7584c59309cadb464b6749d8a46bea26af09f035"
+    },
+    {
+      "path": "src/components/ConnectivityNotice.tsx",
+      "blob": "49be97a673787f9a7bd428c1946a366c92f77d45"
+    },
+    {
+      "path": "src/components/CreatedAccountUndoPanel.tsx",
+      "blob": "1020810a9f40e8a342a0e12b5acb958c119413c3"
+    },
+    {
+      "path": "src/components/DailyReportPanel.tsx",
+      "blob": "875b5727394ee6773f6bd277079a139bb52ce809"
+    },
+    {
+      "path": "src/components/DismissalPanel.tsx",
+      "blob": "ac5ab60a5b957212d7f364f4b54e8c198c7880ac"
+    },
+    {
+      "path": "src/components/DraftFeedback.tsx",
+      "blob": "3f31d021f33e7a1c341f7c206f710916b3e80ecf"
+    },
+    {
+      "path": "src/components/ExcusedButton.tsx",
+      "blob": "9b317456c4d0ac24540bc75e2d1813118948253c"
+    },
+    {
+      "path": "src/components/ExportPanel.tsx",
+      "blob": "cd56e7b95f201b2cbb1ccdc93bcd66c220df18b8"
+    },
+    {
+      "path": "src/components/FamilyDashboard.tsx",
+      "blob": "7681a00188b98f20a264641ec577e6d5edb68e2a"
+    },
+    {
+      "path": "src/components/FreezeStatus.tsx",
+      "blob": "26ab7a65c512b6596a0aa96a9057f4ff0b6d4b41"
+    },
+    {
+      "path": "src/components/GradeSelect.tsx",
+      "blob": "7fdf3ed6ca1dd8c4b6482f042906d8c296197dae"
+    },
+    {
+      "path": "src/components/HealthCheckSummary.tsx",
+      "blob": "c7d899e71ab341bf3b61861a524dfbd1596e4f2a"
+    },
+    {
+      "path": "src/components/HifzAudioStatus.tsx",
+      "blob": "b22ae0d2b081e23a543c0c5a8bac0ec94f8612b9"
+    },
+    {
+      "path": "src/components/HifzAyahPosition.tsx",
+      "blob": "b79e344cc5c11e6eae233567f1f25914130d90ad"
+    },
+    {
+      "path": "src/components/HifzMarkActions.tsx",
+      "blob": "18c5d697cca81cb6acaaf1ec0c542a6630a636c6"
+    },
+    {
+      "path": "src/components/HifzRangeSummary.tsx",
+      "blob": "6878f1f1b084d1751b787a6e08bd414a178f69a4"
+    },
+    {
+      "path": "src/components/HifzReader.tsx",
+      "blob": "fc616c97d47a8a1a8d2307f31affd42c515557bd"
+    },
+    {
+      "path": "src/components/HifzRepeatProgress.tsx",
+      "blob": "3115934cdfa7ebc5cba9302a9afcb0f4943969f9"
+    },
+    {
+      "path": "src/components/HifzStage.tsx",
+      "blob": "37318e26211a85b6075140ea59db62dac81df4ba"
+    },
+    {
+      "path": "src/components/HistoryRecordGroup.tsx",
+      "blob": "2a2ada73462e5a083928a1093ccafc169aee0921"
+    },
+    {
+      "path": "src/components/InstallApp.tsx",
+      "blob": "d633c873a46f51af18c8dde2d89529a9c6f5ba65"
+    },
+    {
+      "path": "src/components/LateButton.tsx",
+      "blob": "41a80a8dc616674e81feeb6babca2f9eebe98839"
+    },
+    {
+      "path": "src/components/LayoutMotionPreview.tsx",
+      "blob": "bb0d3b95ff2e14de8fde3681ecccf865685ae080"
+    },
+    {
+      "path": "src/components/LearningDirectionSelect.tsx",
+      "blob": "d66a5c114080a1bd78a009d12dd11ac1eb66e2ae"
+    },
+    {
+      "path": "src/components/LearningStartFields.tsx",
+      "blob": "dc0b5f3a49b6181090d73b0d9526116c477ab313"
+    },
+    {
+      "path": "src/components/LogoutTransition.tsx",
+      "blob": "bbcc25149696577050ec5611b38495a32b6ec1fe"
+    },
+    {
+      "path": "src/components/ManagementDashboard.tsx",
+      "blob": "8a10a8bd30c46f2011bb018fb492b45adcd6dcd5"
+    },
+    {
+      "path": "src/components/MessageCopyButton.tsx",
+      "blob": "fb307626cfb87ca8e44bc0c4fac96c347d3d3e09"
+    },
+    {
+      "path": "src/components/MessageSendButton.tsx",
+      "blob": "fe02b185f0ff73ce0c67467cbb9e22f579c95b81"
+    },
+    {
+      "path": "src/components/MessageSwitches.tsx",
+      "blob": "3e192ee096e4da327fa69b7056998a9e31569359"
+    },
+    {
+      "path": "src/components/MessageTemplates.tsx",
+      "blob": "73f7682bef0e3bc18446d97540597ea503189549"
+    },
+    {
+      "path": "src/components/MilestoneAbsent.tsx",
+      "blob": "d242b15de972f4033c3a5d364ed47bd7e8263161"
+    },
+    {
+      "path": "src/components/MilestoneCards.tsx",
+      "blob": "69636afc9e9d50c0522262a4a50138581869a7e3"
+    },
+    {
+      "path": "src/components/MilestoneExams.tsx",
+      "blob": "52ee1bd7040a8be54e1e6378344cb9cb5404fc49"
+    },
+    {
+      "path": "src/components/MilestoneFailed.tsx",
+      "blob": "9db3785bb320085d1761037a99eb917be372046d"
+    },
+    {
+      "path": "src/components/MilestonePanel.tsx",
+      "blob": "66df4a9f442006fe87e8a3cbdab357ae40b4aa12"
+    },
+    {
+      "path": "src/components/MilestonePassed.tsx",
+      "blob": "15e66fe78f6e16306ebbe8a1b36edbb035254867"
+    },
+    {
+      "path": "src/components/MishkatAssistant.tsx",
+      "blob": "f6717f6c3580001969bb038a7b08a777d21171c1"
+    },
+    {
+      "path": "src/components/MissingRecitationReport.tsx",
+      "blob": "276d6e621b51cb89154a1568ecc48cfee27067a4"
+    },
+    {
+      "path": "src/components/MushafDisclosure.tsx",
+      "blob": "719ad48937970a7887ff82faecc3958f80892211"
+    },
+    {
+      "path": "src/components/MushafPage.tsx",
+      "blob": "e34ae4d5d5b9689ed2f2cf373e28ae9f3910edc8"
+    },
+    {
+      "path": "src/components/NationalityField.tsx",
+      "blob": "761f3f5c2a5da15611124508c76e650c1b8595ec"
+    },
+    {
+      "path": "src/components/NextAssignmentSurface.tsx",
+      "blob": "2d39655de7f23aa806a76d686ee7ce59497de292"
+    },
+    {
+      "path": "src/components/NextStudentCue.tsx",
+      "blob": "b7727605bb8e30d4e15b9d5e140325e8d036251d"
+    },
+    {
+      "path": "src/components/NoticeList.tsx",
+      "blob": "57b2786b9ac6ccc14fb8d76fc8c564cb9e7bc7a3"
+    },
+    {
+      "path": "src/components/NotificationBell.tsx",
+      "blob": "ef179c8ce053920e5661468f0499cc71d6860555"
+    },
+    {
+      "path": "src/components/NotificationCenter.tsx",
+      "blob": "eb8582cab65464f1d6ce92382b7fb6229f76ec07"
+    },
+    {
+      "path": "src/components/OperationHistoryPanel.tsx",
+      "blob": "c82979db90df5d9cd9b05ac5e6ef680f025703bc"
+    },
+    {
+      "path": "src/components/OperationToasts.tsx",
+      "blob": "3e54fe6098e33c69417229e51290c185b6808530"
+    },
+    {
+      "path": "src/components/OperationsOverview.tsx",
+      "blob": "8876a57d5e3260d8f028a82f3be758a09ab26cbc"
+    },
+    {
+      "path": "src/components/PaletteSelectionSummary.tsx",
+      "blob": "c102bb3815df7338d2e71baceb1746da500ee583"
+    },
+    {
+      "path": "src/components/PaletteSettings.tsx",
+      "blob": "af3f545a1a3325e12cf835d1f41719e3c0a32689"
+    },
+    {
+      "path": "src/components/PeriodQuickSelect.tsx",
+      "blob": "af575eb89eae8931cab1dd0cd00d32cbbd6cfd2e"
+    },
+    {
+      "path": "src/components/Policy.tsx",
+      "blob": "0e4807ada4b1c25dc7bba1b7cf64d3b590327a2c"
+    },
+    {
+      "path": "src/components/PresentButton.tsx",
+      "blob": "ed39d635e6bc58019c35b69b59e3fac6b78588e0"
+    },
+    {
+      "path": "src/components/PrivateMessages.tsx",
+      "blob": "a157927a163be35295ccbc9794076287581af31b"
+    },
+    {
+      "path": "src/components/ProgressRing.tsx",
+      "blob": "54a2c74fbb0ccc282e9c879c9c6c904c6378c917"
+    },
+    {
+      "path": "src/components/RecitationKindButton.tsx",
+      "blob": "ff9fdd683567ec612b7613205de3a520d973aa50"
+    },
+    {
+      "path": "src/components/RecitationMetrics.tsx",
+      "blob": "a6099abca6661254743a5189f87c030ecf9037c9"
+    },
+    {
+      "path": "src/components/RecitationMushaf.tsx",
+      "blob": "8f5902c3288e766aa7f8e0ce70338844f962ed24"
+    },
+    {
+      "path": "src/components/RecitationPanel.tsx",
+      "blob": "cd86f69e6057cf74a02261cd11dfff2e1e28eec4"
+    },
+    {
+      "path": "src/components/RecitationPlayButton.tsx",
+      "blob": "d96b62f18293a5c6ca39924330bb61e5db048bdb"
+    },
+    {
+      "path": "src/components/RecitationSaveButton.tsx",
+      "blob": "aaf8f36e256a69acf373d3cd4fbfb4e49b1295db"
+    },
+    {
+      "path": "src/components/ReciterSelect.tsx",
+      "blob": "af8e66c2a1ff935bd6240670089c7c64fb7e75b5"
+    },
+    {
+      "path": "src/components/RecoveryPanel.tsx",
+      "blob": "705a272eea9c3da70acfba0958181159d4dd6b83"
+    },
+    {
+      "path": "src/components/ReportExportButton.tsx",
+      "blob": "46808a91fd6329692adc30204810b97967ee6114"
+    },
+    {
+      "path": "src/components/ReportMessages.tsx",
+      "blob": "55c21427465a9c089f1a289cfcc2e2165203217a"
+    },
+    {
+      "path": "src/components/ReportPreview.tsx",
+      "blob": "bf4881d978bd26129a2ade62ff2217c50e098b20"
+    },
+    {
+      "path": "src/components/ReportsPanel.tsx",
+      "blob": "4cc0b66309d4331d932d11278265c3cc041e83af"
+    },
+    {
+      "path": "src/components/RestoreFeedback.tsx",
+      "blob": "d7ff894e91fcd3b0c7b44309b18611065bf88662"
+    },
+    {
+      "path": "src/components/RolePreview.tsx",
+      "blob": "184d71a51da383e9d920a49fead865ccffaf466f"
+    },
+    {
+      "path": "src/components/SectionDrawer.tsx",
+      "blob": "2b05c8b3a86ed77b75a67591f28025488b9c4120"
+    },
+    {
+      "path": "src/components/SecurityPanelHeader.tsx",
+      "blob": "f4dfc06d2036dc416d8797b88108e23508e1303c"
+    },
+    {
+      "path": "src/components/SessionClosure.tsx",
+      "blob": "da2482a777e83ef3d05d96cd26994c4827477222"
+    },
+    {
+      "path": "src/components/SettingsSwitch.tsx",
+      "blob": "a73714cd4f03e2673f913a4e0c3f0f79f30bf9b3"
+    },
+    {
+      "path": "src/components/StatisticsRefresh.tsx",
+      "blob": "4e63f19751d14906c0a73f519e8d1320bc71f3c2"
+    },
+    {
+      "path": "src/components/StudentInfo.tsx",
+      "blob": "923b97abffece27625aa6a791b8f155d9ff11ba0"
+    },
+    {
+      "path": "src/components/StudentMessageSettings.tsx",
+      "blob": "c83208d16d1897e073fc52f955afcd5befbe5cfa"
+    },
+    {
+      "path": "src/components/StudentProfileDetails.tsx",
+      "blob": "6e20f1ea527ca426518cd0d081bf4b8f3aa031b2"
+    },
+    {
+      "path": "src/components/SummonsPanel.tsx",
+      "blob": "4a4de4cdd675b7c01d265f726c543f9bb8cbf106"
+    },
+    {
+      "path": "src/components/SupervisorCard.tsx",
+      "blob": "8ae69c80812b7957c59611d9e67f1249bd2f5945"
+    },
+    {
+      "path": "src/components/SupervisorReports.tsx",
+      "blob": "58010e16a2f2ddd4236880ab9cfbbe5f77472516"
+    },
+    {
+      "path": "src/components/SurahSelect.tsx",
+      "blob": "7c207ed400052b138e324ed0a083ac7d5a3328c6"
+    },
+    {
+      "path": "src/components/SystemHealthPanel.tsx",
+      "blob": "4296b7e11debd9dcd5b1a513fa46ed1b48acd3b2"
+    },
+    {
+      "path": "src/components/TeacherAttendancePanel.tsx",
+      "blob": "81dae1027164133bea15dec93c74621c6b06eef4"
+    },
+    {
+      "path": "src/components/TeacherCard.tsx",
+      "blob": "46d6fec96a578545f6cf26a217853c343693f705"
+    },
+    {
+      "path": "src/components/ToastDuration.tsx",
+      "blob": "4e2504adeab4e0333d3cfb7fcad859d53e863c26"
+    },
+    {
+      "path": "src/components/TransferContactFields.tsx",
+      "blob": "db0569b6e0bd912f25420713243eda4a8d972c52"
+    },
+    {
+      "path": "src/components/TransferFeedback.tsx",
+      "blob": "bd60e671ed5d3ddbf4e197287622a0bde5315897"
+    },
+    {
+      "path": "src/components/TransferStudentContact.tsx",
+      "blob": "719343115eb0736cf27fa53d9b557c3a3b3730ae"
+    },
+    {
+      "path": "src/components/TrashPanel.tsx",
+      "blob": "37a1fda686568c17fba9efd80c1960fe8812c39b"
+    },
+    {
+      "path": "src/components/TrashSummary.tsx",
+      "blob": "26c6046e111d525979e36c7dbbdc59635ac38b14"
+    },
+    {
+      "path": "src/components/Ui.tsx",
+      "blob": "b051c830d90c6e9e15720734056909bdb82ddb30"
+    },
+    {
+      "path": "src/components/VersePageControls.tsx",
+      "blob": "bf69e8b7c81af7523bf8de42c5394e2bef3a37aa"
+    },
+    {
+      "path": "src/components/WeeklyComparisonCard.tsx",
+      "blob": "cfd85eb1342e0003d5812bb4e3f63cd777feff47"
+    },
+    {
+      "path": "src/components/WhatsAppSettings.tsx",
+      "blob": "9d1c6ee4c022185bec64781c2a2d5fed9afa98ea"
+    },
+    {
+      "path": "src/components/WorkloadEditor.tsx",
+      "blob": "a3e37b473f5a25d763b224251c2a034a8658ab75"
+    },
+    {
+      "path": "src/components/recitation-mushaf.css",
+      "blob": "ca46cd0c1acdc0cc1d6d7f07662fe60e76f82fcf"
+    },
+    {
+      "path": "src/components/useAccountCreateMotion.ts",
+      "blob": "c6b93989f17cee051c9dcbeae03c8d6342dc1ebe"
+    },
+    {
+      "path": "src/components/useAssistantIconMotion.ts",
+      "blob": "517a53e6f918baef583081f8a40f46c7abcc85d4"
+    },
+    {
+      "path": "src/components/useDashboardCardEntrance.ts",
+      "blob": "d4132f174db649e76b6441fd8894c539e0ef794b"
+    },
+    {
+      "path": "src/components/useHifzMotion.ts",
+      "blob": "9528336a9c6d4c369bda233566e126f528ddaef6"
+    },
+    {
+      "path": "src/components/useSearchResultsMotion.ts",
+      "blob": "5d8f4ccd36e8ce22dbf560af861913d27e8c05df"
+    },
+    {
+      "path": "src/components/useStatisticsRefresh.ts",
+      "blob": "d721ce8f81933c755140839db7315119a01d604b"
+    },
+    {
+      "path": "src/components/useStudentSearch.ts",
+      "blob": "919beb3cd09795707bbc8a5d85b017721d36555c"
+    },
+    {
+      "path": "src/lib/account-create-motion.ts",
+      "blob": "f1dc762a9d3b8abc26aed693fc7321ef040172ec"
+    },
+    {
+      "path": "src/lib/account-edit-motion.ts",
+      "blob": "9e813f2ab1c9d86c539a80feeff0af69c6fad062"
+    },
+    {
+      "path": "src/lib/account-freeze.functions.ts",
+      "blob": "44728bfc398dcb8f74b50c97cbe81a1e26658c9c"
+    },
+    {
+      "path": "src/lib/account-info-motion.ts",
+      "blob": "8100244145e4e5526774520088b7db47a69e19d1"
+    },
+    {
+      "path": "src/lib/account-menu-motion.ts",
+      "blob": "3eaff772cd81c86960ebf015c76f02bd69b67b8e"
+    },
+    {
+      "path": "src/lib/account-selection-motion.ts",
+      "blob": "ba0a5f6df641ec50c77935da0c2cc4171cc057c4"
+    },
+    {
+      "path": "src/lib/account-settings.functions.ts",
+      "blob": "355d13c88a01065e89374e8e1121c813842e0b82"
+    },
+    {
+      "path": "src/lib/account-tab-motion.ts",
+      "blob": "a394fa47f5e3b35643da82423ad280b585d6bc19"
+    },
+    {
+      "path": "src/lib/achievement-entrance.ts",
+      "blob": "ebac83bfdf13a8958566d00d82574620f1374c6c"
+    },
+    {
+      "path": "src/lib/active-indicator-motion.ts",
+      "blob": "e9ffd454cff9cbb6af169f47dab7aa749eed74e9"
+    },
+    {
+      "path": "src/lib/appearance.ts",
+      "blob": "8df2827f2fc8d1207b12bc8997bc185e83f00f25"
+    },
+    {
+      "path": "src/lib/assistant-access.ts",
+      "blob": "f30f0041f9cca8bfc22508c2761798964aaff4cf"
+    },
+    {
+      "path": "src/lib/assistant-guide.ts",
+      "blob": "169152668aa5fba417338a0e31b72ed90b4790cb"
+    },
+    {
+      "path": "src/lib/assistant-response-motion.ts",
+      "blob": "a10460267cd2a4e0c27a4c4c2559dace514bc55a"
+    },
+    {
+      "path": "src/lib/assistant-waiting-motion.ts",
+      "blob": "e15b66566e3cc09a1d90218d22c78812df2b6fc5"
+    },
+    {
+      "path": "src/lib/assistant-window-motion.ts",
+      "blob": "5887ed3ae08779962af640346f76c3905c1099fb"
+    },
+    {
+      "path": "src/lib/assistant.functions.ts",
+      "blob": "8f183ad3e761155c4a77bbaf8f5d1202afdd79d8"
+    },
+    {
+      "path": "src/lib/attendance-history.functions.ts",
+      "blob": "2797f14f2a7d331021a486b4e4f2576d4b867410"
+    },
+    {
+      "path": "src/lib/attendance.functions.ts",
+      "blob": "8bbf7cae982c911020d6938de76feee3e78c00d2"
+    },
+    {
+      "path": "src/lib/attendance.server.ts",
+      "blob": "9c469cf63791cb85b277644a07e789fa01d52ef4"
+    },
+    {
+      "path": "src/lib/audit-labels.ts",
+      "blob": "d1d41e3d19ba46ff47ce8f1faea5b2294b8925e7"
+    },
+    {
+      "path": "src/lib/audit.functions.ts",
+      "blob": "263e492eb46117bd738cc676bbfe8cc6b264b617"
+    },
+    {
+      "path": "src/lib/backup.functions.ts",
+      "blob": "fc62de8dca107e2fd0ac2b4543c3052454c129fa"
+    },
+    {
+      "path": "src/lib/batch-report-template.ts",
+      "blob": "b18392ea6a073b10076925ca345111f45cda90df"
+    },
+    {
+      "path": "src/lib/bindings.server.ts",
+      "blob": "dfa16a9115b88ea8ab6ca4b45d81c33b6c78fcea"
+    },
+    {
+      "path": "src/lib/build-version.generated.d.ts",
+      "blob": "1f72e1d39601b4d7b8d3fcb75c925ead2982d7eb"
+    },
+    {
+      "path": "src/lib/bulk-review-motion.ts",
+      "blob": "201561b10d4d5afe502cd9337b84199eaffd4332"
+    },
+    {
+      "path": "src/lib/card-customization-motion.ts",
+      "blob": "377c796aea2d9119932dbcba87de0d8930cf82d2"
+    },
+    {
+      "path": "src/lib/card-order-motion.ts",
+      "blob": "c6d2a0c9536def2765efc227d70b4a7caf84c06a"
+    },
+    {
+      "path": "src/lib/chart-reveal-motion.ts",
+      "blob": "54e13fa7a0b74bee19b4c924bc3979e79561677f"
+    },
+    {
+      "path": "src/lib/complex-choice-motion.ts",
+      "blob": "db59b394bec5d41d6ac8f1a95880c1206f05abdb"
+    },
+    {
+      "path": "src/lib/complex-schema.ts",
+      "blob": "322413ac96df0fbaa19a470fec6be5f6162bae40"
+    },
+    {
+      "path": "src/lib/complex-scope.server.ts",
+      "blob": "eedda62ff678b447a0af837e647ad7b2680fc4df"
+    },
+    {
+      "path": "src/lib/complexes.functions.ts",
+      "blob": "d011f81e3fdb9e98c2815174aaf86a6eca04b3f5"
+    },
+    {
+      "path": "src/lib/connectivity-motion.ts",
+      "blob": "1be302e30f537f8130d43ca5507f0ff41785c7a7"
+    },
+    {
+      "path": "src/lib/connectivity.ts",
+      "blob": "9b35b4ba73683ea35c7b054825eff57c737ac88c"
+    },
+    {
+      "path": "src/lib/creation-undo.server.ts",
+      "blob": "b2ce6969fce6f6a7b370bbe5e5ed3676a4fb5de6"
+    },
+    {
+      "path": "src/lib/credential-policy.ts",
+      "blob": "20293ca3e30d621503dafd2289fb615e899ce11e"
+    },
+    {
+      "path": "src/lib/daily-report.functions.ts",
+      "blob": "e3285365a20a1435bdf72bdce3bc46f141bc2142"
+    },
+    {
+      "path": "src/lib/dashboard-card-motion.ts",
+      "blob": "b654f80d8ff872b25a1ee3ec5812e0533bcb6fc9"
+    },
+    {
+      "path": "src/lib/dashboard-preferences.functions.ts",
+      "blob": "110dfa7c245d9948304c9acde759c26840a96946"
+    },
+    {
+      "path": "src/lib/director.functions.ts",
+      "blob": "09932d7c510a6645b7c3f9ba26b235842a9f3142"
+    },
+    {
+      "path": "src/lib/dismissal.functions.ts",
+      "blob": "4da6c249eacd113271b5b47e92a84e76e1918978"
+    },
+    {
+      "path": "src/lib/dismissal.server.ts",
+      "blob": "7ee86438fc4caa150ecde0a258637a1ce30cf9ef"
+    },
+    {
+      "path": "src/lib/drafts.ts",
+      "blob": "06449514b49bca6776e774cac620530ecc3b7574"
+    },
+    {
+      "path": "src/lib/drawer-toggle-motion.ts",
+      "blob": "0ada4a67573319b284318c61b2baff9d647db947"
+    },
+    {
+      "path": "src/lib/error-capture.ts",
+      "blob": "171c9b5800c5b17efc0598eae4c760b3778021e6"
+    },
+    {
+      "path": "src/lib/error-page.ts",
+      "blob": "725235ce7bdf496daf2d870148978939f4f40a9b"
+    },
+    {
+      "path": "src/lib/error-toast-motion.ts",
+      "blob": "fa4fcdec7a7fa1d6ae103c320b765c70b19bc4d0"
+    },
+    {
+      "path": "src/lib/exam-dates.ts",
+      "blob": "b0765edd746eb6f401df4c0f54f7753c70adfabf"
+    },
+    {
+      "path": "src/lib/export-records.functions.ts",
+      "blob": "e1460739990b42a9ce5d7c1f26a096e6eece3527"
+    },
+    {
+      "path": "src/lib/export-xlsx.ts",
+      "blob": "a2b84a4d189fd732d84b8cdc0e340efebe440f5b"
+    },
+    {
+      "path": "src/lib/family.functions.ts",
+      "blob": "a210078f13b17cd65784cfda4d6311283d314fc4"
+    },
+    {
+      "path": "src/lib/footer-motion.ts",
+      "blob": "b37bcb961edee632fefd15766c2e9b23fba483c1"
+    },
+    {
+      "path": "src/lib/hifz-audio-state.ts",
+      "blob": "058ace555a8d78ab87c19a304eb5fe471dac5941"
+    },
+    {
+      "path": "src/lib/hifz-listening.ts",
+      "blob": "08de3a10cb9964833e724849693ce34db0e8dbd4"
+    },
+    {
+      "path": "src/lib/hifz-range.ts",
+      "blob": "b1c9b6368484949ee5b019fcac3e774a794076b7"
+    },
+    {
+      "path": "src/lib/install-motion.ts",
+      "blob": "95f580b104a87e3a022a310ad55311bf540cd942"
+    },
+    {
+      "path": "src/lib/login-attempts.server.ts",
+      "blob": "47d6373ecdec3f4cdf7fffbb395daaf1fe523a06"
+    },
+    {
+      "path": "src/lib/logout-transition-motion.ts",
+      "blob": "6b1f65f8b028d05f7ccfae395c9b02642292ee25"
+    },
+    {
+      "path": "src/lib/management.functions.ts",
+      "blob": "a15ce26ba3b4cc594c8c6f5d7aa68eb19adc2f62"
+    },
+    {
+      "path": "src/lib/message-dates.ts",
+      "blob": "e92cdff6b2718a49d473b8c7eff161bf61c55bbe"
+    },
+    {
+      "path": "src/lib/message-send-motion.ts",
+      "blob": "1ab737a447c689153dd021765408c47312be11a8"
+    },
+    {
+      "path": "src/lib/message-templates.functions.ts",
+      "blob": "2a4f9b401c763da128f3f6749e571a29d1fcf3bb"
+    },
+    {
+      "path": "src/lib/message-templates.ts",
+      "blob": "5c9c6ff76bc3a6e1a704fce6e16a46fb1745422d"
+    },
+    {
+      "path": "src/lib/metric-count-motion.ts",
+      "blob": "8c857275d53f9b763dd0edba348e3e4dfe133efc"
+    },
+    {
+      "path": "src/lib/metric-format.ts",
+      "blob": "f4da964eeb8153ae444d0eb6759f814c439cdfae"
+    },
+    {
+      "path": "src/lib/milestone-card-motion.ts",
+      "blob": "5b6c41ac16b5dfb8916e25841723dc3199f59a20"
+    },
+    {
+      "path": "src/lib/milestone-exams.functions.ts",
+      "blob": "c35789602de520b5d1ea89443470d58b2bc6fd56"
+    },
+    {
+      "path": "src/lib/milestone-ranges.ts",
+      "blob": "bfb7d213a81e7ca8bf0ecb2af0993cbcb29b4aa2"
+    },
+    {
+      "path": "src/lib/milestones.functions.ts",
+      "blob": "1079a5a946e4420dca162f460f6aa09da6d31c19"
+    },
+    {
+      "path": "src/lib/mishkat.functions.ts",
+      "blob": "5b5311048ac5ec8c92f21577c4176af974ef6b49"
+    },
+    {
+      "path": "src/lib/mishkat.server.ts",
+      "blob": "afe9c5535906a73fb15e7f4794b32be1066ca61b"
+    },
+    {
+      "path": "src/lib/missing-recitation-query.ts",
+      "blob": "5f5cba09f549f9f838162fc0f9c97f1417731ab5"
+    },
+    {
+      "path": "src/lib/missing-recitation.functions.ts",
+      "blob": "3e0cb5bd9409dcd6ec2779f409777efd47a2c1c4"
+    },
+    {
+      "path": "src/lib/normalize.ts",
+      "blob": "3192e629bbaae6ca7fe0b7201eb0b81f09f53c21"
+    },
+    {
+      "path": "src/lib/notification-center-motion.ts",
+      "blob": "7da2bcf2f8ecf25756915cee20150b24c069c30a"
+    },
+    {
+      "path": "src/lib/notification-center.functions.ts",
+      "blob": "ad410840ac3dee36840908977d089b1f39ccf287"
+    },
+    {
+      "path": "src/lib/operation-history.functions.ts",
+      "blob": "e3a674131bc2058f01218c367888c18898b6edee"
+    },
+    {
+      "path": "src/lib/operation-history.server.ts",
+      "blob": "24d77c262f3d5fc8479a965e3b45ec93f923eb76"
+    },
+    {
+      "path": "src/lib/operations-overview.functions.ts",
+      "blob": "1207f3ad4de4620eed932586d71aa9170c6b1ac7"
+    },
+    {
+      "path": "src/lib/owner-identity.server.ts",
+      "blob": "3d29514f0cf79f033c67ab28c7798814ae01f93c"
+    },
+    {
+      "path": "src/lib/owner-identity.ts",
+      "blob": "d6b61725be71ef22491a68555f7afa26442ffe93"
+    },
+    {
+      "path": "src/lib/page-reveal-motion.ts",
+      "blob": "604b667d16be8a2f0d32d718ce7375f23ec012ac"
+    },
+    {
+      "path": "src/lib/palette-details.ts",
+      "blob": "745c0ca291136b6fcc00efe2e61efb92610d7a7f"
+    },
+    {
+      "path": "src/lib/palette-store.server.ts",
+      "blob": "75cb9770ea36d4a89b6753e044f007b9bb19a01a"
+    },
+    {
+      "path": "src/lib/palette-tokens.json",
+      "blob": "c6c8dc4383060200bbb66481d8b31a20df65eec2"
+    },
+    {
+      "path": "src/lib/palette.functions.ts",
+      "blob": "bb75faa2771bcd5aa4448b6e1a396c19f848b72c"
+    },
+    {
+      "path": "src/lib/palettes.json",
+      "blob": "13d0a9a3ec404ad43db47be740b88710a48568f3"
+    },
+    {
+      "path": "src/lib/palettes.ts",
+      "blob": "9ce26a26eff890560fab07256113d40546e5293e"
+    },
+    {
+      "path": "src/lib/period-choices.ts",
+      "blob": "bbad91c3440bb1cd02adf9392600b9272dbedd17"
+    },
+    {
+      "path": "src/lib/period-selection-motion.ts",
+      "blob": "d65532e3f0e0abb43f590f9d44930371a2806a3a"
+    },
+    {
+      "path": "src/lib/privacy-quota.server.ts",
+      "blob": "6e4abd5ccbacae9aac3b5cee79ca5715f34eddce"
+    },
+    {
+      "path": "src/lib/privacy.functions.ts",
+      "blob": "56342d61120fb560dd76c277acd7e646f4ba1e84"
+    },
+    {
+      "path": "src/lib/private-exam-notices.ts",
+      "blob": "844f5109925a218e69bf8078c073d7f6012790b0"
+    },
+    {
+      "path": "src/lib/private-messages.functions.ts",
+      "blob": "baa1b9fe97a27a5d4d66713815e7e8d351ea9110"
+    },
+    {
+      "path": "src/lib/progress-ring-motion.ts",
+      "blob": "30dca59350bcbc54545d0cb9645c34efaac22eb9"
+    },
+    {
+      "path": "src/lib/recitation-measure.ts",
+      "blob": "c1a6755a70f4f6dc964c005d9a7d5a85530b39b7"
+    },
+    {
+      "path": "src/lib/recovery.functions.ts",
+      "blob": "fd203cc9589dcf6c97e9668b987b1ccd4d5ea441"
+    },
+    {
+      "path": "src/lib/report-achievements.ts",
+      "blob": "d881c071c88d724481ea47da4b04cc62316cdc8d"
+    },
+    {
+      "path": "src/lib/reports.functions.ts",
+      "blob": "cdecff92a33dddb4cdbc45811a0031d576886eb3"
+    },
+    {
+      "path": "src/lib/school.ts",
+      "blob": "f00fa46c4a274facfab7242520700e6d5fec7ca3"
+    },
+    {
+      "path": "src/lib/search-field-motion.ts",
+      "blob": "c684697765c00091b1078769836fe9995af2eccc"
+    },
+    {
+      "path": "src/lib/search-results-motion.ts",
+      "blob": "126e67b1de5fc92910a36f9f570e1aa4e5d34b81"
+    },
+    {
+      "path": "src/lib/section-icon-motion.ts",
+      "blob": "f903196bf75d4b18976421bedcee62b01afe632d"
+    },
+    {
+      "path": "src/lib/security-headers.ts",
+      "blob": "76ebcb84a319212101bd1b11242acc99b8d79d2a"
+    },
+    {
+      "path": "src/lib/security-policy.ts",
+      "blob": "a1fd11eca6a7257e27749a693510fcbab41c861b"
+    },
+    {
+      "path": "src/lib/security.server.ts",
+      "blob": "7b9f5bed76e66dc3e14447f58fccb28e6f11ec73"
+    },
+    {
+      "path": "src/lib/site-layouts.ts",
+      "blob": "202bd99dcbeb07900b2a15141942ce3ef1b3a191"
+    },
+    {
+      "path": "src/lib/statistics-refresh-motion.ts",
+      "blob": "404f77f7d10c27427f9e75ae29c3a33b09b58992"
+    },
+    {
+      "path": "src/lib/student-card-motion.ts",
+      "blob": "420e7e9963f479df4e1141c6808d8de24af479a6"
+    },
+    {
+      "path": "src/lib/student-messages.functions.ts",
+      "blob": "19f293aa86687e72bf6787edfb6d40ec47bfcf75"
+    },
+    {
+      "path": "src/lib/student-search.functions.ts",
+      "blob": "7f3e9ae78e8cf30ad76eefc13ea83d258c8bb2e8"
+    },
+    {
+      "path": "src/lib/student-transfer-motion.ts",
+      "blob": "469cfb82c17fa96156960a3a0be002ca618933df"
+    },
+    {
+      "path": "src/lib/success-toast-motion.ts",
+      "blob": "fc6521ad0de227b3ddf4422ad49a5e83aacc05a2"
+    },
+    {
+      "path": "src/lib/summons.functions.ts",
+      "blob": "d689d0c20127aa17cf1e63b236a596d9b3c813d3"
+    },
+    {
+      "path": "src/lib/system-checks.ts",
+      "blob": "1e59a4b4d52c7aa441a5ef49d52c8fef8efc438b"
+    },
+    {
+      "path": "src/lib/system-health.functions.ts",
+      "blob": "f1e546260ffbf32f38eb9306f818e5b4fd276d5d"
+    },
+    {
+      "path": "src/lib/teacher-attendance.functions.ts",
+      "blob": "158017450752979ae3adf78c334ebe1491ce8a61"
+    },
+    {
+      "path": "src/lib/theme-icon-motion.ts",
+      "blob": "c6e362282c1a865a2c1bfcdf82475a317eeefcc9"
+    },
+    {
+      "path": "src/lib/toast-duration-motion.ts",
+      "blob": "57cb58c27e2309a986dffd0c15c4fa85e001e756"
+    },
+    {
+      "path": "src/lib/toasts.ts",
+      "blob": "62c00cb525713d048a53f43ba478cfc8bc3f2a99"
+    },
+    {
+      "path": "src/lib/transfer-contact.functions.ts",
+      "blob": "ce43c539253c96120fb251abe58fea63ab031505"
+    },
+    {
+      "path": "src/lib/trash-restore-flow.ts",
+      "blob": "76a13559e182034277464d9848b8bf3283b15e7a"
+    },
+    {
+      "path": "src/lib/trash-specs.ts",
+      "blob": "e7bffba5b78cb069c2e2ea7500d633f2005cb5a0"
+    },
+    {
+      "path": "src/lib/trash.functions.ts",
+      "blob": "476b694354645de2298cfaa8e2c230fd33b6bb82"
+    },
+    {
+      "path": "src/lib/trash.server.ts",
+      "blob": "741396c005bad355e92f465945169238fdcae4e5"
+    },
+    {
+      "path": "src/lib/ui-motion.ts",
+      "blob": "9bb25f8146fbee9531abf60b2a97be7e68c11fb5"
+    },
+    {
+      "path": "src/lib/use-unread-notices.ts",
+      "blob": "4aabf82bc4ba5b70fb5b02cdb10bc47018c01f54"
+    },
+    {
+      "path": "src/lib/whatsapp-send.server.ts",
+      "blob": "483a1aa4e01f46010f5543ee7694f9e9d7c2ea61"
+    },
+    {
+      "path": "src/lib/whatsapp.functions.ts",
+      "blob": "70561bf7e239a3770c9cddb7c501bd9ce1950eef"
+    },
+    {
+      "path": "src/lib/workload-history.server.ts",
+      "blob": "abacd94e7125133e24553bc051b34feb524f1d3d"
+    },
+    {
+      "path": "src/lib/workload.functions.ts",
+      "blob": "843de29cc3d1a3bf417fbe899c6e8191f38f1687"
+    },
+    {
+      "path": "src/m04-journey-motion.css",
+      "blob": "d4cd7e36642d1335257ae5af2af38e6c79843d10"
+    },
+    {
+      "path": "src/m05-username-focus.css",
+      "blob": "a620830ea34d50140af7b32a73815ac30b3bb98e"
+    },
+    {
+      "path": "src/m06-password-focus.css",
+      "blob": "7c0aaea34be4d7d6b916a57a60a919bf0a954847"
+    },
+    {
+      "path": "src/m08-login-button.css",
+      "blob": "feb485a338dcae9c482b475e69ce7b4ee5b236ad"
+    },
+    {
+      "path": "src/m09-login-error.css",
+      "blob": "9869ae604c9931586438ae0046ca0c621aeed0d7"
+    },
+    {
+      "path": "src/m10-login-success.css",
+      "blob": "906fac06b0882399865852df492ecfb86fa18366"
+    },
+    {
+      "path": "src/m100-footer.css",
+      "blob": "eec937b61a1bfb5b084cd229b117399850a5956e"
+    },
+    {
+      "path": "src/m12-drawer-toggle.css",
+      "blob": "0dab5c58347f86a24827d1f3bc58365b13c931a1"
+    },
+    {
+      "path": "src/m13-section-icons.css",
+      "blob": "c70490a4770ca2628ca2ba001abce5cd70996206"
+    },
+    {
+      "path": "src/m14-active-indicator.css",
+      "blob": "50b10d400a8a139d8092c24f3e4785a9f0f37526"
+    },
+    {
+      "path": "src/m16-account-menu.css",
+      "blob": "6bbb6a0fe68ee35eb447e6529b27e7e874044e99"
+    },
+    {
+      "path": "src/m18-theme-icon.css",
+      "blob": "0830cb85c5d06c52749cb4d42784a12a29400933"
+    },
+    {
+      "path": "src/m19-complex-choice.css",
+      "blob": "1e62290ad4ef2753544949a04b278100361f4bf1"
+    },
+    {
+      "path": "src/m20-logout-transition.css",
+      "blob": "1243227b4643d79d5135f442dd00b3c518b93ca9"
+    },
+    {
+      "path": "src/m21-dashboard-cards.css",
+      "blob": "634ec3613d00ced263d1e6c12f1859fee64e2a96"
+    },
+    {
+      "path": "src/m22-metric-count.css",
+      "blob": "4f177680896abb4ce9a36f893fe448eaf500be19"
+    },
+    {
+      "path": "src/m23-progress-ring.css",
+      "blob": "fcfe9763d42f06f33faacd8453cd6e0e59cf953b"
+    },
+    {
+      "path": "src/m24-chart-reveal.css",
+      "blob": "303b87d2b0e4595128ca746c61bc3f223773a9e1"
+    },
+    {
+      "path": "src/m25-weekly-comparison.css",
+      "blob": "7111694c72419b2b41a724510a0f454953f033ea"
+    },
+    {
+      "path": "src/m26-period-selection.css",
+      "blob": "abc1f22e5caf21de2cc04017dc3dab25ef8ee498"
+    },
+    {
+      "path": "src/m27-card-customization.css",
+      "blob": "6a638c0839d4333ebfc47a66853acc24ea4c7ab8"
+    },
+    {
+      "path": "src/m28-card-order.css",
+      "blob": "1243bde04bd12980807d618a6b20000086d98e6e"
+    },
+    {
+      "path": "src/m29-statistics-refresh.css",
+      "blob": "7a27f16e14382ba08c6546380daedac5eb4b5846"
+    },
+    {
+      "path": "src/m30-achievement-cards.css",
+      "blob": "71f6b99994ea31170a3575edf1216a4ed3da9985"
+    },
+    {
+      "path": "src/m31-account-tabs.css",
+      "blob": "1325de351d33e5acb6e79db88cf25c1dc3f596e8"
+    },
+    {
+      "path": "src/m32-search-field.css",
+      "blob": "c8acf8ecdbd1baf95d7174b8bc5a89a43a7f0756"
+    },
+    {
+      "path": "src/m33-search-results.css",
+      "blob": "161a0826f4bb2d26b8afa8b4bde2be8467d62088"
+    },
+    {
+      "path": "src/m34-student-card.css",
+      "blob": "b32d7b4c5f8862d91324c579c93c1d441dc2878f"
+    },
+    {
+      "path": "src/m35-teacher-card.css",
+      "blob": "da1512f738515eb61116c9288f903a04e312ac0e"
+    },
+    {
+      "path": "src/m36-supervisor-card.css",
+      "blob": "29afeb0b8771ee3be4973dd75ef4c400695c2e64"
+    },
+    {
+      "path": "src/m37-account-info.css",
+      "blob": "7668bd4ce89c48c0487743cc94e660e5c7885988"
+    },
+    {
+      "path": "src/m38-account-edit.css",
+      "blob": "1b9e148e1d5ae1dae59d7d073fd1ca13e3de25b3"
+    },
+    {
+      "path": "src/m39-account-create.css",
+      "blob": "d868070fd5107bd540a119c84206f03b0151fb53"
+    },
+    {
+      "path": "src/m40-account-selection.css",
+      "blob": "96498f8e6b98116df196da58ec2676fc8f6bb1c4"
+    },
+    {
+      "path": "src/m41-bulk-delete.css",
+      "blob": "3272dd09c7f73bc3db168cdb89f5f0a6d9f78e4b"
+    },
+    {
+      "path": "src/m42-student-transfer.css",
+      "blob": "d81d70a16f87165d49a30f332e42711f86d6d3d4"
+    },
+    {
+      "path": "src/m43-account-freeze.css",
+      "blob": "82b38e24fd0e738f81284cb0b87b1196b8d82874"
+    },
+    {
+      "path": "src/m44-account-restore.css",
+      "blob": "7c9bf9f6ed1c5672ee2ba4a266d5a958ed8f00af"
+    },
+    {
+      "path": "src/m45-circle-management.css",
+      "blob": "8ea51eb745e15cdddf67aa494647371f4a87638c"
+    },
+    {
+      "path": "src/m46-present-button.css",
+      "blob": "2523080891598f52b3beac79414d9090f072ce5f"
+    },
+    {
+      "path": "src/m47-absent-button.css",
+      "blob": "4966e49895e2713aab6d1c9ee95592a17b6beb7c"
+    },
+    {
+      "path": "src/m48-excused-button.css",
+      "blob": "139487e796b698b1093f0653452ad1ed81e56a91"
+    },
+    {
+      "path": "src/m49-late-button.css",
+      "blob": "bc67ce7dee7c18af55227069ed0c45293f45aba4"
+    },
+    {
+      "path": "src/m50-recitation-kind.css",
+      "blob": "697199f4fdf2e89b3a9f5cd552a6d331838292e0"
+    },
+    {
+      "path": "src/m51-surah-select.css",
+      "blob": "5b836e51e03e5b3618595978cb342b53602a7c39"
+    },
+    {
+      "path": "src/m52-verse-page.css",
+      "blob": "dda299e7be968fe2b810a120811c6a5774a56e8a"
+    },
+    {
+      "path": "src/m53-recitation-metrics.css",
+      "blob": "ee64bfd8b538c6fe6a9b559152049bbec9c8dc6e"
+    },
+    {
+      "path": "src/m54-grade-select.css",
+      "blob": "19d35ca4191e135baed8d53424777d8f2f7eb7f1"
+    },
+    {
+      "path": "src/m55-recitation-save.css",
+      "blob": "b6c2f234e9f201591aa6ce3b0c224bcd28ce922d"
+    },
+    {
+      "path": "src/m56-next-student.css",
+      "blob": "796b1f659e59d1d339dc50d38826d5f5c132f51a"
+    },
+    {
+      "path": "src/m57-next-assignment.css",
+      "blob": "2845ecfe97e2f93e97a51548f667f8b3c7325a3e"
+    },
+    {
+      "path": "src/m58-draft-feedback.css",
+      "blob": "32b10543808270df165cb1f88ae6f6537a93be95"
+    },
+    {
+      "path": "src/m59-record-history.css",
+      "blob": "5353fa1888c90e347978693f1bfa423d49633fa8"
+    },
+    {
+      "path": "src/m60-session-closure.css",
+      "blob": "195e9b9f91dac9571a69fd591fddc011bf7e4656"
+    },
+    {
+      "path": "src/m61-hifz-interface.css",
+      "blob": "7c37cdfe7e280e084fb8fd02450af4fa754c86cb"
+    },
+    {
+      "path": "src/m62-hifz-range.css",
+      "blob": "d33b043b05b54bf67436fef0f1976fce875e29bf"
+    },
+    {
+      "path": "src/m63-reciter-select.css",
+      "blob": "94b33673800b525683de8f5dbdc6e4d382276209"
+    },
+    {
+      "path": "src/m64-play-button.css",
+      "blob": "33cbd556912b0d54d676484662e0320f91ffbdba"
+    },
+    {
+      "path": "src/m65-audio-state.css",
+      "blob": "f7142ef2250f4324428489133e04584e46a6dce7"
+    },
+    {
+      "path": "src/m66-repeat-progress.css",
+      "blob": "10891925b63f2aa77e73e51672cd7a999fec98f0"
+    },
+    {
+      "path": "src/m67-ayah-navigation.css",
+      "blob": "19dec15a2718a2c3115ad485611f47da8cba1568"
+    },
+    {
+      "path": "src/m68-ayah-visibility.css",
+      "blob": "0e3f236b77ad84a1945e7c2529a87c41cfce2540"
+    },
+    {
+      "path": "src/m69-mushaf-open.css",
+      "blob": "f49e7816ea35365a8ab69e58a407c138cede305e"
+    },
+    {
+      "path": "src/m70-mushaf-navigation.css",
+      "blob": "ae4e42dfa9ba5fc059b1f4a522bd3797702592c8"
+    },
+    {
+      "path": "src/m71-tajweed-guide.css",
+      "blob": "4569aedb12c1f2741cc2318a53466d3163b6506d"
+    },
+    {
+      "path": "src/m72-hifz-mark.css",
+      "blob": "979ca34ab5df1dbc9cc6bd4c0b0ad8b9f54042bc"
+    },
+    {
+      "path": "src/m73-notification-bell.css",
+      "blob": "bb38a50c4ce569cdde73e673ec701568d42b01ca"
+    },
+    {
+      "path": "src/m74-unread-counter.css",
+      "blob": "d7298e7b8b251b613f65bd768b24a4075b94c821"
+    },
+    {
+      "path": "src/m75-notification-center.css",
+      "blob": "3211c555817850224e4cd0113db6948c3e29a08a"
+    },
+    {
+      "path": "src/m76-success-toast.css",
+      "blob": "c1b96641df71dd632dc8e9e79620dfdab594ec2f"
+    },
+    {
+      "path": "src/m77-error-toast.css",
+      "blob": "a59b50123cbb7746dcfb6295f598e3b9e3934d35"
+    },
+    {
+      "path": "src/m78-toast-duration.css",
+      "blob": "2d98d5f3e9b411eb5f6c435a297c6a69dae34f32"
+    },
+    {
+      "path": "src/m79-message-send.css",
+      "blob": "67a442e54cb609f5b9235ca62983d9a38775ffd1"
+    },
+    {
+      "path": "src/m80-message-copy.css",
+      "blob": "5c5742effc64a6c251805dfe94073427651194e8"
+    },
+    {
+      "path": "src/m81-milestone-cards.css",
+      "blob": "f1e04b52c4a1264066884ed9007a359d3e788a0e"
+    },
+    {
+      "path": "src/m82-milestone-passed.css",
+      "blob": "b830b6ac28152b12dfebd2f124f01e7b3bc9cab0"
+    },
+    {
+      "path": "src/m83-milestone-failed.css",
+      "blob": "f332946970fe71a7cfd321376243a7e70e5be104"
+    },
+    {
+      "path": "src/m84-milestone-absent.css",
+      "blob": "d015da46a349d75e2086e80cc1055864a7f169ee"
+    },
+    {
+      "path": "src/m85-achievement-reports.css",
+      "blob": "79bffc20881468ee49da5973c02d4d2808d3bf3c"
+    },
+    {
+      "path": "src/m86-report-export.css",
+      "blob": "513a8080332bed756a64eac7f7dfd821b83266a9"
+    },
+    {
+      "path": "src/m87-report-preview.css",
+      "blob": "d9a05e85844edeba0cea5be850596166a5d96424"
+    },
+    {
+      "path": "src/m88-settings-switch.css",
+      "blob": "aab778b6c035d7bc0296fe9363608a11017f0fd4"
+    },
+    {
+      "path": "src/m89-palette-selection.css",
+      "blob": "97199661e40479be8419dd6d6308e20a7c08569d"
+    },
+    {
+      "path": "src/m90-layout-selection.css",
+      "blob": "c7051182c96a15b768f4ff9310112fe289c6307a"
+    },
+    {
+      "path": "src/m91-security-privacy.css",
+      "blob": "f93d6ada5964b33751e0644450833fee301445c6"
+    },
+    {
+      "path": "src/m92-trash-recovery.css",
+      "blob": "45cb78925ae115f89145754e25ad62215028cd4d"
+    },
+    {
+      "path": "src/m93-system-health.css",
+      "blob": "0e9bd7d6246dd200c6d12787bc822adbccb113f7"
+    },
+    {
+      "path": "src/m94-assistant-icon.css",
+      "blob": "0377f06e52fd0ccffe9585d470e5481c2910db3b"
+    },
+    {
+      "path": "src/m95-assistant-window.css",
+      "blob": "b43e46d4cb62f3d2836d8fdfee88a991f9cd6636"
+    },
+    {
+      "path": "src/m96-assistant-responses.css",
+      "blob": "145bb28d92962b714592e3e067cda450f0dc75a6"
+    },
+    {
+      "path": "src/m97-assistant-loading.css",
+      "blob": "997c775c7d1b1dc3bb4fbb57491a9a6e2ce0855c"
+    },
+    {
+      "path": "src/m98-connectivity.css",
+      "blob": "dee085730057ee4c0fe51e7b899bac9e21f514e4"
+    },
+    {
+      "path": "src/m99-install-app.css",
+      "blob": "397de1029f2e030b01f83e763fc72541770e943f"
+    },
+    {
+      "path": "src/mishkat.css",
+      "blob": "4ac985b275b08f48ae89319e0acd8f26728a22ac"
+    },
+    {
+      "path": "src/palettes.css",
+      "blob": "d8f6e98aff6982931632eb61d238bb1ef1e866c0"
+    },
+    {
+      "path": "src/quran-layout.json",
+      "blob": "2892a250f31ba83adbcacd2e5eca727501bb1432"
+    },
+    {
+      "path": "src/quran-pages.json",
+      "blob": "2c2147dc6bb2a1e23e8d33aa38db4bf394e3ddff"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "blob": "cb9387077fa77c837d0e7af6d74d49e0f9fe4f41"
+    },
+    {
+      "path": "src/router.tsx",
+      "blob": "3423d598036579e62f42faec438f868b4bb0bb17"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "blob": "a8a1a6199e3e983cbf4b864a7985c4e8e43ba517"
+    },
+    {
+      "path": "src/routes/index.tsx",
+      "blob": "86f2cf1640e8373e2d96a6d502001b34fd5c5020"
+    },
+    {
+      "path": "src/routes/robots[.]txt.ts",
+      "blob": "367894e77a65606b928260d97e06c72079f5914d"
+    },
+    {
+      "path": "src/routes/sitemap[.]xml.ts",
+      "blob": "8e7b96116dfe77971ebb95262d58c1b0d93b0ed0"
+    },
+    {
+      "path": "src/server.ts",
+      "blob": "164b81eb5edb2aeaaf53ddd9786320bfface746e"
+    },
+    {
+      "path": "src/start.ts",
+      "blob": "1621dd9571a4b5149ed2c47eb0492da325e1799a"
+    },
+    {
+      "path": "src/styles.css",
+      "blob": "384fb2fefb24cebd02dd8df0bcb36a58cf2fd172"
+    },
+    {
+      "path": "src/surahs.json",
+      "blob": "b34e65859406825a075b1658eb4893fa13092f1f"
+    },
+    {
+      "path": "vite.config.ts",
+      "blob": "97e68c4a9a1768583a16c80c98352c8eb177bfc4"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "blob": "4d39467b470084e4b7d94fb770c59ae9a4688780"
+    }
+  ]
+}
