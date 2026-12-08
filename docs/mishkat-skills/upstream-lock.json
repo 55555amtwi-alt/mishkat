@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "upstream": [
+    {
+      "repository": "Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "source": "skills/taste-skill-v1/agents/openai.yaml",
+      "path": ".agents/skills/design-taste-frontend-v1/agents/openai.yaml",
+      "blob": "5b1f887a9138416870f64ba2fe21602e4a59cfa7"
+    },
+    {
+      "repository": "Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "source": "LICENSE",
+      "path": ".agents/skills/design-taste-frontend-v1/LICENSE",
+      "blob": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b"
+    },
+    {
+      "repository": "Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "source": "skills/taste-skill-v1/SKILL.md",
+      "path": ".agents/skills/design-taste-frontend-v1/SKILL.md",
+      "blob": "fe03fc42f4c46409fe2d4e224f4d6bab1b794b23"
+    },
+    {
+      "repository": "Manavarya09/design-extract",
+      "commit": "795aac2f28ae9a7957307f22f8181997edc73ea6",
+      "source": "LICENSE",
+      "path": ".agents/skills/extract-design/LICENSE",
+      "blob": "b3301040571a69c1dee504ab0e42edb1f9b4eb46"
+    },
+    {
+      "repository": "Manavarya09/design-extract",
+      "commit": "795aac2f28ae9a7957307f22f8181997edc73ea6",
+      "source": "skills/extract-design/SKILL.md",
+      "path": ".agents/skills/extract-design/SKILL.md",
+      "blob": "9fe3b068dc7eaec1dabcb7e83c3149fad90eeb1b"
+    },
+    {
+      "repository": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "source": "skills/frontend-design/LICENSE.txt",
+      "path": ".agents/skills/frontend-design/LICENSE.txt",
+      "blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+    },
+    {
+      "repository": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "source": "skills/frontend-design/SKILL.md",
+      "path": ".agents/skills/frontend-design/SKILL.md",
+      "blob": "a5333457c414d20d625f307df945842c0952ecc3"
+    },
+    {
+      "repository": "Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "source": "skills/minimalist-skill/agents/openai.yaml",
+      "path": ".agents/skills/minimalist-ui/agents/openai.yaml",
+      "blob": "5b1f887a9138416870f64ba2fe21602e4a59cfa7"
+    },
+    {
+      "repository": "Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "source": "LICENSE",
+      "path": ".agents/skills/minimalist-ui/LICENSE",
+      "blob": "48a2f6640b81ff8eca9ce7f6a96337692713ef5b"
+    },
+    {
+      "repository": "Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "source": "skills/minimalist-skill/SKILL.md",
+      "path": ".agents/skills/minimalist-ui/SKILL.md",
+      "blob": "e6902a6428723cfd98746eb08c5092bbd520ade3"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/_root.css",
+      "path": ".agents/skills/transitions-dev/_root.css",
+      "blob": "eb42d4873de6cc6c4102276536fb435257e316a1"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/01-card-resize.md",
+      "path": ".agents/skills/transitions-dev/01-card-resize.md",
+      "blob": "893c07f629954bca50a79b5c0a1848539d1352a0"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/02-number-pop-in.md",
+      "path": ".agents/skills/transitions-dev/02-number-pop-in.md",
+      "blob": "79065e9f453df0981b0843906505ae2a1d8fad7d"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/03-notification-badge.md",
+      "path": ".agents/skills/transitions-dev/03-notification-badge.md",
+      "blob": "f00b034f28981db7dd7336c4f1afcbe7ff463d7b"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/04-text-states-swap.md",
+      "path": ".agents/skills/transitions-dev/04-text-states-swap.md",
+      "blob": "39bbafd03546b56ea1b07896c2cb485c299a2474"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/05-menu-dropdown.md",
+      "path": ".agents/skills/transitions-dev/05-menu-dropdown.md",
+      "blob": "e2ef3f92f47a8fabdcf18289e0d23530a1177e4c"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/06-modal.md",
+      "path": ".agents/skills/transitions-dev/06-modal.md",
+      "blob": "87b2a5407f39835eebb88bc4bfe207015550b3e1"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/07-panel-reveal.md",
+      "path": ".agents/skills/transitions-dev/07-panel-reveal.md",
+      "blob": "5c7a32a04500960f6fef262c88226d61352bdba5"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/08-page-side-by-side.md",
+      "path": ".agents/skills/transitions-dev/08-page-side-by-side.md",
+      "blob": "257f4727f7fe403b314e8b8919d826c186d7c614"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/09-icon-swap.md",
+      "path": ".agents/skills/transitions-dev/09-icon-swap.md",
+      "blob": "10579532c265f9c52ccdf9caa9dc12ba52b2cf44"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/10-success-check.md",
+      "path": ".agents/skills/transitions-dev/10-success-check.md",
+      "blob": "67e180e171c62c07855941d9cae5bc75440eb0ee"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/11-avatar-group-hover.md",
+      "path": ".agents/skills/transitions-dev/11-avatar-group-hover.md",
+      "blob": "02564672d56ca3e08ab85d53a3aea6ed0966b787"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/12-error-state-shake.md",
+      "path": ".agents/skills/transitions-dev/12-error-state-shake.md",
+      "blob": "cad7a65326512b2bdd22284fcd29773841f8b418"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/13-input-clear-dissolve.md",
+      "path": ".agents/skills/transitions-dev/13-input-clear-dissolve.md",
+      "blob": "42ededa9bddd89b49c0cc7ee834b7ee97ac48b5e"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/14-skeleton-reveal.md",
+      "path": ".agents/skills/transitions-dev/14-skeleton-reveal.md",
+      "blob": "5bd2eaebad26bc1df25151a9630342ccda29e645"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/15-shimmer-text.md",
+      "path": ".agents/skills/transitions-dev/15-shimmer-text.md",
+      "blob": "4a8c11b3c63a7adb26a4a1c7ba92d4de9ce0c83f"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/16-tabs-sliding.md",
+      "path": ".agents/skills/transitions-dev/16-tabs-sliding.md",
+      "blob": "ac2875a9307b3e837c5e67b962dc661147c4424e"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/17-tooltip.md",
+      "path": ".agents/skills/transitions-dev/17-tooltip.md",
+      "blob": "32e42a1fd79bdc2ff89762c32d1e090d3c260df8"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/18-texts-reveal.md",
+      "path": ".agents/skills/transitions-dev/18-texts-reveal.md",
+      "blob": "954cd3675035c554e1000043b9b1edc8093d994a"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/19-card-tilt.md",
+      "path": ".agents/skills/transitions-dev/19-card-tilt.md",
+      "blob": "5a8fdce95bd0e2bd17b93083766c1d4b19fcf7b4"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/20-plus-menu-morph.md",
+      "path": ".agents/skills/transitions-dev/20-plus-menu-morph.md",
+      "blob": "7fc33949b49c3424d3ceb3417af4513d7089a2a1"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/21-accordion.md",
+      "path": ".agents/skills/transitions-dev/21-accordion.md",
+      "blob": "f7553d833555e7bdc9d9feb4dbc930e6418ba54e"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/22-toast.md",
+      "path": ".agents/skills/transitions-dev/22-toast.md",
+      "blob": "9abb9cd89db003d3170d45496983ed42b6f8f19a"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/23-like-button.md",
+      "path": ".agents/skills/transitions-dev/23-like-button.md",
+      "blob": "39019ccdf0d5c5714a649a6c5b9ae84eaea9e0de"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/24-learn-more-hover.md",
+      "path": ".agents/skills/transitions-dev/24-learn-more-hover.md",
+      "blob": "156876a96dfe9db34803b10a27110bde32545cc4"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/25-checkbox-check.md",
+      "path": ".agents/skills/transitions-dev/25-checkbox-check.md",
+      "blob": "9ceb6e70443f74cdf33392e2933bcc0feae86b1e"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/26-spinning-counter.md",
+      "path": ".agents/skills/transitions-dev/26-spinning-counter.md",
+      "blob": "c0b40baa869c86fddaf5786657bf187c89587b66"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/27-toggle.md",
+      "path": ".agents/skills/transitions-dev/27-toggle.md",
+      "blob": "116f17a16d1bc1d8fe8a8317ef27389e30780152"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/28-thinking-states.md",
+      "path": ".agents/skills/transitions-dev/28-thinking-states.md",
+      "blob": "1f133b6fcadbb681bea5cdd53d800d5846d9fb33"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/29-reasoning-stream.md",
+      "path": ".agents/skills/transitions-dev/29-reasoning-stream.md",
+      "blob": "335e04e9ff71a2030a73da9a48941687243c1a6f"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/30-streaming-text.md",
+      "path": ".agents/skills/transitions-dev/30-streaming-text.md",
+      "blob": "2364c9d4025f5b799b22ebe3ffb07c158ea2265a"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/31-matrix-loader.md",
+      "path": ".agents/skills/transitions-dev/31-matrix-loader.md",
+      "blob": "8dffc9ed05101c11580d8ff493b58ee69d0777db"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/32-banner-stacking.md",
+      "path": ".agents/skills/transitions-dev/32-banner-stacking.md",
+      "blob": "c19228793c2fb6015b24b71d903077f4ebed2844"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/33-text-morph.md",
+      "path": ".agents/skills/transitions-dev/33-text-morph.md",
+      "blob": "71bd99d69ec0151547bb63c11055f0031e519cf6"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/34-text-swap-soft.md",
+      "path": ".agents/skills/transitions-dev/34-text-swap-soft.md",
+      "blob": "87fcb393a0f9cdb87782979d7cbc82d9671b3351"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/35-donut-chart.md",
+      "path": ".agents/skills/transitions-dev/35-donut-chart.md",
+      "blob": "78e6c7205128a3998062cd54e4506759b0a4f38d"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/36-number-subtle-change.md",
+      "path": ".agents/skills/transitions-dev/36-number-subtle-change.md",
+      "blob": "bc474c632c4215084500c8f3f8ff8de4c8e41b74"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/37-to-do-reorder.md",
+      "path": ".agents/skills/transitions-dev/37-to-do-reorder.md",
+      "blob": "f708898377f36aa0eae9e7568548d7c90ad4c23a"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/38-magnetic-slider.md",
+      "path": ".agents/skills/transitions-dev/38-magnetic-slider.md",
+      "blob": "b50123fd9d5b704362ea35394afab51aff22e9af"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/LICENSE.txt",
+      "path": ".agents/skills/transitions-dev/LICENSE.txt",
+      "blob": "4ad9539de645f33dfdeed6aa6ed06e1e803ac6ed"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-dev/SKILL.md",
+      "path": ".agents/skills/transitions-dev/SKILL.md",
+      "blob": "650b091faf0a6bfc4ee7d9736161a17778d55107"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-polish/_refine-rules.md",
+      "path": ".agents/skills/transitions-polish/_refine-rules.md",
+      "blob": "dd2db9d86197dd0c70067c232bc3a159990fd2f0"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-polish/_root.css",
+      "path": ".agents/skills/transitions-polish/_root.css",
+      "blob": "e5fa79f98e959b8b476c8432357a9c3a050b4d9a"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-polish/LICENSE.txt",
+      "path": ".agents/skills/transitions-polish/LICENSE.txt",
+      "blob": "4ad9539de645f33dfdeed6aa6ed06e1e803ac6ed"
+    },
+    {
+      "repository": "Jakubantalik/transitions.dev",
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "source": "skills/transitions-polish/SKILL.md",
+      "path": ".agents/skills/transitions-polish/SKILL.md",
+      "blob": "37b53a464edfab6bf4a04bf1af6186227f512101"
+    }
+  ],
+  "custom": [
+    {
+      "path": ".agents/skills/mishkat-aceternity-ui/SKILL.md",
+      "blob": "ee7b985e4cdadc433a5d722e880bed08a6d3e645"
+    },
+    {
+      "path": ".agents/skills/mishkat-animate-ui/SKILL.md",
+      "blob": "c62d8175d45a4593760df98b1276166fd4aec2fd"
+    },
+    {
+      "path": ".agents/skills/mishkat-axe-accessibility/SKILL.md",
+      "blob": "4b8e6e03f406e14992c379b11bd78fbc7329d4d8"
+    },
+    {
+      "path": ".agents/skills/mishkat-component-discovery/SKILL.md",
+      "blob": "aa7abd38cf2ecfd3b62fe0fee9008be434b81a7c"
+    },
+    {
+      "path": ".agents/skills/mishkat-designlang/SKILL.md",
+      "blob": "f19e8a3825d17fb32be94a315f314043d5d55cbc"
+    },
+    {
+      "path": ".agents/skills/mishkat-figma-design-workflow/SKILL.md",
+      "blob": "c4fe5c7546a14c8b91ffc1feab3a403ba5f189fd"
+    },
+    {
+      "path": ".agents/skills/mishkat-frontend-design/SKILL.md",
+      "blob": "8063dc889bcb30991a3091ed25e9c935683cd959"
+    },
+    {
+      "path": ".agents/skills/mishkat-gsap-motion/SKILL.md",
+      "blob": "dd4400ffc17e9b9c489db6cc9bb2159928100f19"
+    },
+    {
+      "path": ".agents/skills/mishkat-high-end-visual-design/SKILL.md",
+      "blob": "326c24176d0688bc6ad1e498610115bef2fc7a37"
+    },
+    {
+      "path": ".agents/skills/mishkat-impeccable/SKILL.md",
+      "blob": "4a0bb66677950905c575bfb08e72515698977f7f"
+    },
+    {
+      "path": ".agents/skills/mishkat-lighthouse-web-performance/SKILL.md",
+      "blob": "12cb21915a9c51c2359d78a5768b27ed0438cb27"
+    },
+    {
+      "path": ".agents/skills/mishkat-lucide-icons/SKILL.md",
+      "blob": "4fd32b603ed72b5bfb2724d0dfc5c240f5a8999e"
+    },
+    {
+      "path": ".agents/skills/mishkat-magic-ui/SKILL.md",
+      "blob": "e787e9da8035169861fd96400e51aba231f62cde"
+    },
+    {
+      "path": ".agents/skills/mishkat-minimalist-ui/SKILL.md",
+      "blob": "caf4e02fe1a2fc6f84a92f810d0fd152ae25d953"
+    },
+    {
+      "path": ".agents/skills/mishkat-motion-primitives/SKILL.md",
+      "blob": "58cc8a56eb7a6f0aaadfbb47eecabc7e123f5f86"
+    },
+    {
+      "path": ".agents/skills/mishkat-motion-react/SKILL.md",
+      "blob": "7bc0c90baaeaac4b33d184f6d09faf9ac7a9e86c"
+    },
+    {
+      "path": ".agents/skills/mishkat-playwright-e2e/SKILL.md",
+      "blob": "680ac04e3bc4b625407c1c2b4fdc19b1b64659a5"
+    },
+    {
+      "path": ".agents/skills/mishkat-radix-accessible-primitives/SKILL.md",
+      "blob": "6b0e20d88a2707c7a2391714900da0605fe289c2"
+    },
+    {
+      "path": ".agents/skills/mishkat-react-bits/SKILL.md",
+      "blob": "e162352a3e7d33306bdf98c3b33a12f8142155b9"
+    },
+    {
+      "path": ".agents/skills/mishkat-rebuild-orchestrator/SKILL.md",
+      "blob": "3308745574c89a0201cf2eaa1655d2a07e3b6093"
+    },
+    {
+      "path": ".agents/skills/mishkat-recharts-data-visualization/SKILL.md",
+      "blob": "9eee12db8c44a9e0341dfc86f158abff392bbf01"
+    },
+    {
+      "path": ".agents/skills/mishkat-rtl-responsive-quran/SKILL.md",
+      "blob": "5c0c8de741117fed8961a258c3f99157a9baae01"
+    },
+    {
+      "path": ".agents/skills/mishkat-shadcn-ui/SKILL.md",
+      "blob": "87dac250725909304fca654d38fec7582109bfda"
+    },
+    {
+      "path": ".agents/skills/mishkat-storybook-component-qa/SKILL.md",
+      "blob": "a50da6b088155359cde62126cd1b2c8a664c62ec"
+    },
+    {
+      "path": ".agents/skills/mishkat-tailwind-design-tokens/SKILL.md",
+      "blob": "0041ae1c31107bcb7c6dabab399441f524b32baa"
+    },
+    {
+      "path": ".agents/skills/mishkat-taste-skill/SKILL.md",
+      "blob": "35cfdc1a4c2ee9b2242202b1271366e2f83bbfe5"
+    },
+    {
+      "path": ".agents/skills/mishkat-transitions-dev/SKILL.md",
+      "blob": "9a7f872f2d969ace4d7d0d5943c3230dc48c2348"
+    },
+    {
+      "path": ".agents/skills/mishkat-ui-moments/SKILL.md",
+      "blob": "824725365869a2217726d29005ba9fc85e6d3ce2"
+    },
+    {
+      "path": ".agents/skills/mishkat-ui-ux-pro-max/SKILL.md",
+      "blob": "bae854ea9a6c7dd1ff030ff97f12ee723234a4de"
+    },
+    {
+      "path": ".agents/skills/mishkat-vitest-react-testing/SKILL.md",
+      "blob": "6e6df2181295debb0609d8f20b830f0523ef85d7"
+    }
+  ]
+}
