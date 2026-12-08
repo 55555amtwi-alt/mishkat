@@ -1,0 +1,34 @@
+name: Reborn M03 isolated acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/mishkat-reborn/**'
+      - '.github/workflows/reborn-m03.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-acceptance:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'reborn/2.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact baseline and reviewed-file checks
+        run: node docs/mishkat-reborn/verify-m03.mjs
+      - name: Install locked test dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Synthetic isolated restore and authorization checks
+        run: |
+          node docs/mishkat-reborn/test-m03-restore.mjs
+          node scripts/test-complex-scope.mjs
+          node scripts/test-encrypted-backup.mjs
+      - name: Skill integrity
+        run: node docs/mishkat-skills/verify.mjs
