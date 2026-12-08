@@ -1,3 +1,4 @@
+import {parseLearningStart} from './learning-start';
 import {lineWorkloadWrites} from './workload-history.server';
 import {validLoginCode,phoneLoginCode} from './credential-policy';
 import {operationBatch} from './operation-history.server';
@@ -72,6 +73,7 @@ export const createPerson=createServerFn({method:'POST'}).validator(z.object({ro
  const identityConflict={ok:false as const,field:'identity' as const,message:'رقم الهوية أو اسم المستخدم مستخدم مسبقًا.'};
  if(isReservedOwnerUsername(x.username)||await duplicate())return identityConflict;
  const student=x.role==='student';
+ if(student&&(!parseLearningStart(x.memorizationStart??'')||!parseLearningStart(x.reviewStart??'')))throw Error('Invalid student learning start');
  if(!student&&(x.memorizationDirection!==undefined||x.reviewDirection!==undefined))throw Error('Invalid learning direction role');
  const memorizationLines=x.memorizationLines??30,reviewLines=x.reviewLines??30;
  if((x.memorizationLines!==undefined||x.reviewLines!==undefined)&&!student)throw Error('Invalid workload role');
