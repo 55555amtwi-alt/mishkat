@@ -24,7 +24,7 @@ export function LearningStartSelect({title,value,onChange,direction='legacy'}:{t
   if(value){pendingSurah.current=true;onChange('');}
  }
  function changeAyah(next:number){
-  const result=learningStartSelection(surah,next);requested.current=result||null;onChange(result);
+  const result=learningStartSelection(surah,next);setDraftSurah(surah);if(!result&&value)pendingSurah.current=true;requested.current=result||null;onChange(result);
  }
  return <fieldset className="learning-start" data-learning-start="">
   <legend><span className="learning-start-heading"><span ref={feedback} className="learning-start-cue" aria-hidden="true"><UiIcon name="book"/></span>{title}</span></legend>
