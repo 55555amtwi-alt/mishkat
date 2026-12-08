@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "phase": "M04",
+  "reviewedHead": "eea8460a70f018100b891f7dbd10ad97647ccdef",
+  "baseline": "abf290d4a64541cf8bd539d28737d4eaf9f2d102",
+  "sources": [
+    {
+      "path": "src/routes/index.tsx",
+      "blob": "585915e338a3af158de90d6e14a9b8ae479fdcbe"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "blob": "a8a1a6199e3e983cbf4b864a7985c4e8e43ba517"
+    },
+    {
+      "path": "src/components/ManagementDashboard.tsx",
+      "blob": "0a90f20b5bfc6ac84d4158b654cce5fd1fcef0bb"
+    },
+    {
+      "path": "src/components/AttendancePanel.tsx",
+      "blob": "cdbd27e48b98918f7025336658037f3ac7f2615e"
+    },
+    {
+      "path": "src/components/RecitationPanel.tsx",
+      "blob": "cd86f69e6057cf74a02261cd11dfff2e1e28eec4"
+    },
+    {
+      "path": "src/components/HifzReader.tsx",
+      "blob": "fc616c97d47a8a1a8d2307f31affd42c515557bd"
+    },
+    {
+      "path": "src/components/FamilyDashboard.tsx",
+      "blob": "a5edd878a5446b78dd844914c90461e05b167e85"
+    },
+    {
+      "path": "src/components/ReportsPanel.tsx",
+      "blob": "85c3658389607e77ad4c437c6222940a5a14978d"
+    },
+    {
+      "path": "src/components/SectionDrawer.tsx",
+      "blob": "6f18250c4745c2dd24073a29500396ef571006b7"
+    },
+    {
+      "path": "src/components/Policy.tsx",
+      "blob": "8d16cc7b777bf04aace11e2cbd726a16355e2a80"
+    },
+    {
+      "path": "src/components/RolePreview.tsx",
+      "blob": "4103efc90d5d6b92049711236d1f87fb20f57e2d"
+    },
+    {
+      "path": "src/mishkat.css",
+      "blob": "128835f3ab90fba2269ba2efdd88c3ca6d79cf32"
+    },
+    {
+      "path": "src/palettes.css",
+      "blob": "d8f6e98aff6982931632eb61d238bb1ef1e866c0"
+    },
+    {
+      "path": "src/styles.css",
+      "blob": "384fb2fefb24cebd02dd8df0bcb36a58cf2fd172"
+    },
+    {
+      "path": "src/components/Ui.tsx",
+      "blob": "b051c830d90c6e9e15720734056909bdb82ddb30"
+    },
+    {
+      "path": "src/components/SupportContact.tsx",
+      "blob": "78b87ca1c0a2e0fdc22eeda251f83a8d8fad500a"
+    },
+    {
+      "path": "src/components/AccountSettings.tsx",
+      "blob": "48d78537ae1811441e2dcbab9a9bf4ffa381e853"
+    },
+    {
+      "path": ".agents/skills/mishkat-rebuild-orchestrator/SKILL.md",
+      "blob": "3308745574c89a0201cf2eaa1655d2a07e3b6093"
+    },
+    {
+      "path": ".agents/skills/mishkat-frontend-design/SKILL.md",
+      "blob": "8063dc889bcb30991a3091ed25e9c935683cd959"
+    },
+    {
+      "path": ".agents/skills/mishkat-impeccable/SKILL.md",
+      "blob": "4a0bb66677950905c575bfb08e72515698977f7f"
+    },
+    {
+      "path": ".agents/skills/mishkat-rtl-responsive-quran/SKILL.md",
+      "blob": "5c0c8de741117fed8961a258c3f99157a9baae01"
+    },
+    {
+      "path": ".agents/skills/mishkat-ui-ux-pro-max/SKILL.md",
+      "blob": "bae854ea9a6c7dd1ff030ff97f12ee723234a4de"
+    },
+    {
+      "path": ".agents/skills/mishkat-designlang/SKILL.md",
+      "blob": "f19e8a3825d17fb32be94a315f314043d5d55cbc"
+    },
+    {
+      "path": ".agents/skills/mishkat-taste-skill/SKILL.md",
+      "blob": "35cfdc1a4c2ee9b2242202b1271366e2f83bbfe5"
+    },
+    {
+      "path": ".agents/skills/mishkat-ui-moments/SKILL.md",
+      "blob": "824725365869a2217726d29005ba9fc85e6d3ce2"
+    },
+    {
+      "path": ".agents/skills/mishkat-gsap-motion/SKILL.md",
+      "blob": "dd4400ffc17e9b9c489db6cc9bb2159928100f19"
+    },
+    {
+      "path": ".agents/skills/mishkat-axe-accessibility/SKILL.md",
+      "blob": "4b8e6e03f406e14992c379b11bd78fbc7329d4d8"
+    }
+  ],
+  "references": [
+    {
+      "id": "R01",
+      "name": "Quran.com — القراءة والتخصيص",
+      "url": "https://quran.com/sw/explore/build-your-personalized-quran-experience",
+      "observation": "أنماط قراءة متعددة، اختيار حجم الخط والقارئ والمظهر",
+      "application": "فصل إعدادات التلاوة عن مسار الورد، والحفاظ على مصدر المصحف الحالي دون استيراد بيانات أو أصول",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R02",
+      "name": "Moodle — لوحة التعلم",
+      "url": "https://docs.moodle.org/503/en/My_Moodle",
+      "observation": "عرض المقررات والجدول الزمني والتقويم",
+      "application": "ترتيب مهام اليوم والخطة القادمة دون إضافة تقويم أو مقررات جديدة",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R03",
+      "name": "GOV.UK — مراجعة المدخلات",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "observation": "مراجعة المعلومات وإتاحة تصحيحها قبل الإرسال",
+      "application": "عرض ملخص نطاق التسميع والتقييم أو الحذف قبل التأكيد مع حفظ صلاحياته",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R04",
+      "name": "GOV.UK — ملخص الأخطاء",
+      "url": "https://design-system.service.gov.uk/components/error-summary/",
+      "observation": "ملخص الأخطاء ورسائل بجانب الحقل",
+      "application": "ربط الخطأ بالحقل، عدم إظهار النجاح قبل استجابة الخادم",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R05",
+      "name": "Carbon — الجداول",
+      "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+      "observation": "شريط أدوات البحث والتصفية والإجراءات العامة والجماعية",
+      "application": "تنظيم حسابات الطلاب وتقارير الإدارة؛ لا تجاوز شروط الحذف الجماعي",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R06",
+      "name": "UI Moments — معرض التفاعلات",
+      "url": "https://guanmo-ai.github.io/ui-moments/",
+      "observation": "معرض عام للحركة والتفاعلات؛ تراخيص أعمال الغير مستقلة",
+      "application": "استلهام المبدأ فقط، لا نسخ كود أو رسوم أو استيراد تنفيذي",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R07",
+      "name": "GSAP — matchMedia",
+      "url": "https://gsap.com/docs/v3/GSAP/gsap.matchMedia%28%29/",
+      "observation": "حركة متكيفة مع media queries وتفضيل تقليل الحركة",
+      "application": "GSAP الأساسي مع تنظيف السياق وحفظ المعنى دون حركة",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R08",
+      "name": "W3C — WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "observation": "التباين، إعادة التدفق، التركيز وعدم حجبه، أهداف اللمس",
+      "application": "AA هدف قبول لا شهادة مطابقة؛ اختبارات لاحقة",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R09",
+      "name": "W3C — اتجاه النص",
+      "url": "https://www.w3.org/International/questions/qa-html-dir",
+      "observation": "اتجاه المستند RTL والتعامل مع النص مختلط الاتجاه",
+      "application": "الحفاظ على lang=ar وdir=rtl وعزل الأرقام والهواتف",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    },
+    {
+      "id": "R10",
+      "name": "وكالة الأنباء السعودية — كود المنصات",
+      "url": "https://www.spa.gov.sa/en/N2209319",
+      "observation": "نظام وطني مرجعي لتوحيد تصميم المنصات الحكومية",
+      "application": "مرجع استئناسي للاتساق في الواجهة العربية، لا ادعاء إلزام أو اعتماد حكومي",
+      "method": "public documentation / text review, 2026-12-08; not screenshot capture"
+    }
+  ],
+  "roles": [
+    {
+      "id": "guest",
+      "name": "زائر / دخول",
+      "source": "index.tsx؛ Policy.tsx",
+      "current": "هوية وصورة أصلية، الدخول وMFA عند الحاجة وقبول السياسة",
+      "proposal": "عنوان واضح وإجراء دخول واحد، أخطاء قابلة للتصحيح، الإبقاء على التذييل"
+    },
+    {
+      "id": "owner",
+      "name": "المالك",
+      "source": "ManagementDashboard.tsx؛ AttendancePanel.tsx؛ Policy.tsx",
+      "current": "إجماليات الجهات وتخصيص البطاقات وإدارة وصلاحيات وأمان",
+      "proposal": "نطاق الجهة ظاهر، مؤشرات ثم أعمال اليوم، فصل الإجراءات الحساسة"
+    },
+    {
+      "id": "director",
+      "name": "المدير",
+      "source": "ManagementDashboard.tsx؛ AttendancePanel.tsx",
+      "current": "لوحة جهة واحدة، مشرف معين مع تفويضات",
+      "proposal": "اسم الجهة ثابت، المهام المصرح بها فقط، لا مظهر يوحي بصلاحيات المالك"
+    },
+    {
+      "id": "supervisor",
+      "name": "المشرف / النائب",
+      "source": "AttendancePanel.tsx؛ SectionDrawer.tsx؛ ReportsPanel.tsx",
+      "current": "أقسام مشروطة بالصلاحيات، إدارة الحلقات والتقارير",
+      "proposal": "قائمة أقسام مرتبة حسب المهمة، شريط نطاق واضح، حالات فارغة بحسب التفويض"
+    },
+    {
+      "id": "teacher",
+      "name": "الشيخ",
+      "source": "AttendancePanel.tsx؛ RecitationPanel.tsx",
+      "current": "حضور اليوم، آخر حفظ ومراجعة، مسودة، نطاق وتقييم وحفظ",
+      "proposal": "مسار حلقة ← طالب ← حضور ← حفظ/مراجعة ← تأكيد؛ تبقى مسودة غير معتمدة"
+    },
+    {
+      "id": "student",
+      "name": "الطالب",
+      "source": "index.tsx؛ ReportsPanel.tsx؛ HifzReader.tsx",
+      "current": "ورد اليوم، ابدأ الحفظ، تقدم شخصي، مصحف وتجويد وتكرار",
+      "proposal": "الحفظ أولًا، مقدار الحفظ والمراجعة مستقلان، التركيز على الآية، لا تغيير اتجاه أو حساب"
+    },
+    {
+      "id": "guardian",
+      "name": "ولي الأمر",
+      "source": "FamilyDashboard.tsx",
+      "current": "متابعة داخل حساب الطالب، مؤشر شخصي منفصل عن سجل الشيخ",
+      "proposal": "عرض ملخص الحضور وآخر التسميع والتكليف، تمييز مؤشر الطالب عن اعتماد الشيخ؛ لا حساب مستقل"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "status": "مؤكد نصيًا",
+      "source": "src/components/RecitationPanel.tsx:59",
+      "observation": "رسالة تحقق لا تزال تذكر حدود المرحلية؛ لا دليل أن المرحليات مفعلة",
+      "proposal": "مراجعة نصوص الواجهة لاحقًا دون تعديل التحقق أو استعادة الميزة"
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "status": "خطر يحتاج تجربة",
+      "source": "src/routes/index.tsx:120-124",
+      "observation": "تعدد عناصر التنقل والرأس والبحث والقائمة قد يزاحم العرض الضيق",
+      "proposal": "اختبار 320/390 وzoom؛ الحفاظ على زر الأقسام أعلى اليمين"
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "status": "مؤكد في المصدر + فرصة",
+      "source": "src/components/FamilyDashboard.tsx:15",
+      "observation": "المؤشر الشخصي له إيضاح مستقل بالفعل",
+      "proposal": "تعزيز الفصل بصريًا دون دمج المقاييس"
+    },
+    {
+      "id": "F04",
+      "priority": "P1",
+      "status": "مؤكد في المصدر + فرصة",
+      "source": "src/components/RecitationPanel.tsx:45-78",
+      "observation": "مسودة وحفظ مؤكد وآخر تسميع موجودة؛ خطر الخلط بينهما يحتاج تجربة",
+      "proposal": "حالة نصية ثابتة وأزرار لا توحي بالنجاح قبل الخادم"
+    },
+    {
+      "id": "F05",
+      "priority": "P2",
+      "status": "فرصة لا عيب مثبت",
+      "source": "src/components/ManagementDashboard.tsx:47",
+      "observation": "تخصيص بطاقات ومؤشرات وتحكم في الترتيب",
+      "proposal": "تجميع المؤشرات حسب مهمة ونطاق مع حفظ التخصيص"
+    },
+    {
+      "id": "F06",
+      "priority": "P2",
+      "status": "فرصة لا عيب مثبت",
+      "source": "src/components/ReportsPanel.tsx:41-54",
+      "observation": "فلاتر وCSV وشرح احتساب الحضور موجودة",
+      "proposal": "تمييز نطاق التقرير والفترة والتعريفات؛ لا تغيير المقام أو الحساب"
+    },
+    {
+      "id": "F07",
+      "priority": "P1",
+      "status": "خطر يحتاج تحقق مرئي",
+      "source": "src/mishkat.css; src/palettes.css",
+      "observation": "بعض ألوان الخطوط الحدودية الأساسية قد لا تبلغ 3:1؛ لا تثبت مخالفة إن كانت زخرفية أو توجد مؤشرات أخرى",
+      "proposal": "اختبار كل palette وحالة التركيز والحدود الوظيفية؛ لا تعديل ألوان الآن"
+    },
+    {
+      "id": "F08",
+      "priority": "P2",
+      "status": "خطر يحتاج تجربة",
+      "source": "src/components/HifzReader.tsx:88-112",
+      "observation": "ضوابط نطاق وتكرار وتشغيل وتعليم الآية؛ كثرة الأدوات قد تزاحم النص",
+      "proposal": "أولوية الآية، ترتيب ضوابط الصوت، عدم إخفاء وظيفة أو إظهار تقدم كاذب"
+    },
+    {
+      "id": "F09",
+      "priority": "P1",
+      "status": "مؤكد من حالة PR",
+      "source": "PR302",
+      "observation": "تحديد البداية بالسورة والآية غير مدرج في الفرع",
+      "proposal": "حفظه مرشحًا؛ لا تصميم يَعِد بتوفره حاليًا ولا دمج دون إذن"
+    }
+  ],
+  "contrast": [
+    {
+      "pair": "dark ink/bg",
+      "foreground": "#f8f5ed",
+      "background": "#102721",
+      "ratio": 14.45
+    },
+    {
+      "pair": "dark muted/panel",
+      "foreground": "#bfd2c9",
+      "background": "#193b32",
+      "ratio": 7.75
+    },
+    {
+      "pair": "dark gold/panel",
+      "foreground": "#d6b785",
+      "background": "#193b32",
+      "ratio": 6.4
+    },
+    {
+      "pair": "light ink/bg",
+      "foreground": "#102721",
+      "background": "#f5f4ef",
+      "ratio": 14.29
+    },
+    {
+      "pair": "light muted/panel",
+      "foreground": "#655847",
+      "background": "#ffffff",
+      "ratio": 6.91
+    },
+    {
+      "pair": "light gold/panel",
+      "foreground": "#80602b",
+      "background": "#ffffff",
+      "ratio": 5.79
+    },
+    {
+      "pair": "light line/panel",
+      "foreground": "#d8cbbb",
+      "background": "#ffffff",
+      "ratio": 1.59
+    },
+    {
+      "pair": "dark line/panel",
+      "foreground": "#57796d",
+      "background": "#193b32",
+      "ratio": 2.55
+    }
+  ],
+  "limits": [
+    "source and public documentation review, not rendered screenshot inspection",
+    "no model skill invocation, no external tool extraction; prior smoke/discovery only",
+    "no WCAG conformance or physical device claim",
+    "no PR302 integration or product changes"
+  ]
+}
