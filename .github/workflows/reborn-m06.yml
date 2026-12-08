@@ -1,0 +1,46 @@
+name: Reborn M06 isolated component library
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/mishkat-reborn/M06-*'
+      - 'docs/mishkat-reborn/test-m06-components.mjs'
+      - '.github/workflows/reborn-m06.yml'
+permissions:
+  contents: read
+jobs:
+  component-library:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'reborn/2.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Protected baseline and M05/M06 static contracts
+        run: |
+          node docs/mishkat-reborn/verify-m03.mjs
+          node docs/mishkat-reborn/test-m05-design.mjs --static-only
+          node docs/mishkat-reborn/test-m06-components.mjs --static-only
+      - name: Install pinned tools in runner temp only
+        run: |
+          npm install --prefix "$RUNNER_TEMP/m06-tools" --ignore-scripts --no-audit --no-fund --no-package-lock playwright@1.56.1 gsap@3.15.1 axe-core@4.10.3
+          node "$RUNNER_TEMP/m06-tools/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Test component catalog, all palettes and keyboard flows
+        env:
+          M06_TOOLS: ${{ runner.temp }}/m06-tools/node_modules
+          M06_ARTIFACT_DIR: ${{ runner.temp }}/m06-evidence
+        run: node docs/mishkat-reborn/test-m06-components.mjs
+      - name: Attach component evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m06-isolated-component-evidence
+          path: ${{ runner.temp }}/m06-evidence
+          retention-days: 7
+          if-no-files-found: warn
