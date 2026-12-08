@@ -23,8 +23,8 @@ jobs:
           node-version: '22.16.0'
       - name: Exact baseline and reviewed-file checks
         run: node docs/mishkat-reborn/verify-m03.mjs
-      - name: Install locked test dependencies without lifecycle scripts
-        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install test dependencies without lifecycle scripts (baseline has no tracked lockfile)
+        run: npm install --ignore-scripts --no-audit --no-fund
       - name: Synthetic isolated restore and authorization checks
         run: |
           node docs/mishkat-reborn/test-m03-restore.mjs
